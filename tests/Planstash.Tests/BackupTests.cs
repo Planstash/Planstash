@@ -159,4 +159,52 @@ public sealed class BackupTests : IDisposable
         Assert.Equal(outside, _catalog.Backups.Create(outside).Path);
         Assert.Equal("invalid_input", Code(() => _catalog.Backups.Create(outside)));
     }
+
+    [Fact]
+    public void RestoringAnEmptyCatalogNeverReusesIds()
+    {
+        var empty = _catalog.Backups.Create();
+        var first = _catalog.Plans.SavePlan("First", "x");
+        var second = _catalog.Plans.SavePlan("Second", "x");
+
+        _catalog.Backups.Restore(empty.Name);
+
+        Assert.Empty(_catalog.Plans.AllPlans());
+        Assert.DoesNotContain(_catalog.Plans.SavePlan("New", "x").Id, new[] { first.Id, second.Id });
+    }
+
+    [Fact]
+    public async Task APlanSavedDuringARestoreIsKeptSomewhereAndItsIdStaysItsOwn()
+    {
+        _catalog.Plans.SavePlan("Old", "x");
+        var backup = _catalog.Backups.Create();
+        using var stop = new CancellationTokenSource();
+        var saved = new List<(string Id, string Title)>();
+        var writer = Task.Run(() =>
+        {
+            for (var i = 0; !stop.IsCancellationRequested; i++)
+            {
+                try
+                {
+                    saved.Add((_catalog.Plans.SavePlan($"Plan {i}", "x").Id, $"Plan {i}"));
+                }
+                catch (PlanstashException e) when (e.Code == "busy")
+                {
+                }
+                Thread.Sleep(2);
+            }
+        });
+        await Task.Delay(100);
+
+        _catalog.Backups.Restore(backup.Name);
+        await Task.Delay(100);
+        await stop.CancelAsync();
+        await writer;
+
+        Assert.Equal(saved.Count, saved.Select(p => p.Id).Distinct().Count());
+        var kept = _catalog.Plans.AllPlans().Select(p => p.Title).ToHashSet();
+        using var before = Connect(_catalog.Backups.List().Single(b => b.Reason == BackupReason.PreRestore).Path);
+        foreach (var plan in saved.Where(p => !kept.Contains(p.Title)))
+            Assert.Equal(1L, Scalar(before, $"SELECT COUNT(*) FROM plans WHERE title = '{plan.Title}'"));
+    }
 }

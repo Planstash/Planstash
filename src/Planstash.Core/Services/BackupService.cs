@@ -74,22 +74,7 @@ internal sealed class BackupService(CatalogDatabase db, IAccessLog accessLog) : 
             // The copy is brought to the current schema before anything of it is used.
             SchemaUpgrader.Upgrade(staged);
 
-            long sequence, lastPlan;
-            using (var live = Connect(db.FilePath))
-            {
-                sequence = live.Scalar<long>("SELECT value FROM meta WHERE key = 'change_seq'");
-                lastPlan = live.Scalar<long>("SELECT seq FROM sqlite_sequence WHERE name = 'plans'");
-            }
-
-            using var copy = Connect(staged);
-            copy.Execute("DELETE FROM plan_claims; DELETE FROM scan_lease;");
-            // Open windows notice the change, and ids given out since the backup are never used again.
-            copy.Execute("UPDATE meta SET value = max(value, $s) + 1 WHERE key = 'change_seq'", null, ("$s", sequence));
-            if (copy.Execute("UPDATE sqlite_sequence SET seq = max(seq, $n) WHERE name = 'plans'", null, ("$n", lastPlan)) == 0)
-                copy.Execute("INSERT INTO sqlite_sequence (name, seq) VALUES ('plans', $n)", null, ("$n", lastPlan));
-
-            _store.Create(BackupReason.PreRestore);
-            Replace(copy);
+            Replace(staged);
         }
         finally
         {
@@ -97,21 +82,46 @@ internal sealed class BackupService(CatalogDatabase db, IAccessLog accessLog) : 
         }
     }
 
-    // Pages are copied into the live database in one transaction; the file itself is never swapped,
-    // so processes that have it open keep working.
-    private void Replace(SqliteConnection source)
+    // Rows are copied in one write transaction, so nothing can be written between the safety copy and the
+    // replacement. The file itself is never swapped, so processes that have it open keep working.
+    private void Replace(string staged)
+    {
+        using var live = Connect(db.FilePath);
+        live.Execute("ATTACH DATABASE $path AS restored", null, ("$path", staged));
+        using var transaction = BeginWrite(live);
+        var sequence = live.Scalar<long>("SELECT value FROM meta WHERE key = 'change_seq'", transaction);
+        var lastPlan = live.Scalar<long>("SELECT seq FROM sqlite_sequence WHERE name = 'plans'", transaction);
+        _store.Create(BackupReason.PreRestore);
+
+        var tables = live.Query(
+            "SELECT name FROM main.sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite\\_%' ESCAPE '\\' AND name <> '__EFMigrationsLock'",
+            r => r.GetString(0), transaction);
+        foreach (var table in tables)
+        {
+            var columns = string.Join(", ", live.Query("SELECT name FROM pragma_table_info($table, 'main')",
+                r => $"\"{r.GetString(0)}\"", transaction, ("$table", table)));
+            live.Execute($"DELETE FROM main.\"{table}\"", transaction);
+            live.Execute($"INSERT INTO main.\"{table}\" ({columns}) SELECT {columns} FROM restored.\"{table}\"", transaction);
+        }
+        live.Execute("DELETE FROM main.sqlite_sequence; INSERT INTO main.sqlite_sequence SELECT name, seq FROM restored.sqlite_sequence", transaction);
+
+        live.Execute("DELETE FROM plan_claims; DELETE FROM scan_lease;", transaction);
+        // Open windows notice the change, and ids given out since the backup are never used again.
+        live.Execute("UPDATE meta SET value = max(value, $s) + 1 WHERE key = 'change_seq'", transaction, ("$s", sequence));
+        if (live.Execute("UPDATE sqlite_sequence SET seq = max(seq, $n) WHERE name = 'plans'", transaction, ("$n", lastPlan)) == 0)
+            live.Execute("INSERT INTO sqlite_sequence (name, seq) VALUES ('plans', $n)", transaction, ("$n", lastPlan));
+        transaction.Commit();
+    }
+
+    private static SqliteTransaction BeginWrite(SqliteConnection connection)
     {
         var deadline = DateTime.UtcNow + RestoreWait;
         while (true)
         {
             try
             {
-                using var live = Connect(db.FilePath);
-                source.BackupDatabase(live);
-                live.Execute("PRAGMA journal_mode = WAL");
-                return;
+                return connection.BeginTransaction();
             }
-            // A lock held elsewhere makes this fail at once, without honouring the busy timeout.
             catch (SqliteException e) when (e.SqliteErrorCode is 5 or 6)
             {
                 if (DateTime.UtcNow >= deadline)
@@ -124,7 +134,7 @@ internal sealed class BackupService(CatalogDatabase db, IAccessLog accessLog) : 
     private static SqliteConnection Connect(string path)
     {
         var connection = new SqliteConnection(
-            new SqliteConnectionStringBuilder { DataSource = path, DefaultTimeout = 5, Pooling = false }.ToString());
+            new SqliteConnectionStringBuilder { DataSource = path, DefaultTimeout = 5, Pooling = false, ForeignKeys = false }.ToString());
         connection.Open();
         return connection;
     }
