@@ -40,7 +40,6 @@ public sealed class Localizer : INotifyPropertyChanged
     /// <summary>The saved choice, else the system language, else English.</summary>
     public static CultureInfo Resolve(string? code)
     {
-        // Walk up the parents, so that de-AT finds de and zh-TW finds zh-Hant.
         for (var culture = code is null ? CultureInfo.CurrentUICulture : CultureInfo.GetCultureInfo(code);
              culture.Name.Length > 0;
              culture = culture.Parent)

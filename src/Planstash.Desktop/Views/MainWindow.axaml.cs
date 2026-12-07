@@ -43,9 +43,9 @@ public sealed partial class MainWindow : Window
         _createWatcher = createWatcher;
         _shell = shell;
         _agentConfig = agentConfig;
-        DataContext = model;
         InitializeComponent();
         UpdateBanner.DataContext = updates;
+        DataContext = model;
         // The banner shows only when there is something to say.
         UpdateBanner.IsVisible = updates.Banner is not null;
         updates.PropertyChanged += (_, e) =>

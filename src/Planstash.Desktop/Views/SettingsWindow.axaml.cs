@@ -31,7 +31,6 @@ public sealed partial class SettingsWindow : Window
         _model = model;
         _shell = shell;
         _agentConfig = agentConfig;
-        DataContext = model;
         InitializeComponent();
         DatabasePath.Text = Path.GetFullPath(PlanstashPaths.DefaultDatabasePath());
         AgentBox.SelectedIndex = 0;
@@ -47,6 +46,7 @@ public sealed partial class SettingsWindow : Window
         _updates = updates;
         updates.Refresh();
         UpdatePanel.DataContext = updates;
+        DataContext = model;
         // Row texts are computed, so they are rebuilt when the language changes.
         Localizer.Instance.PropertyChanged += OnLanguageChanged;
         Closed += (_, _) => Localizer.Instance.PropertyChanged -= OnLanguageChanged;
