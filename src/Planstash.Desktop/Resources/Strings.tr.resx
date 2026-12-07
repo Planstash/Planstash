@@ -592,4 +592,10 @@
   <data name="RelinkAction" xml:space="preserve">
     <value>Bağla</value>
   </data>
+  <data name="AboutApp" xml:space="preserve">
+    <value>Planstash Hakkında</value>
+  </data>
+  <data name="AboutBody" xml:space="preserve">
+    <value>Repolarındaki Markdown planları tek yerel listede, ajanlarınla paylaşımlı.</value>
+  </data>
 </root>

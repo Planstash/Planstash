@@ -1,0 +1,17 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l10n="using:Planstash.Desktop.Localization"
+        x:Class="Planstash.Desktop.Views.AboutWindow"
+        Title="{l10n:Loc AboutApp}" Width="360" SizeToContent="Height" CanResize="False" WindowStartupLocation="CenterScreen">
+  <StackPanel Margin="24,20" Spacing="8" HorizontalAlignment="Center">
+    <Viewbox Width="48" Height="48">
+      <Canvas Width="20" Height="20">
+        <Path Data="{StaticResource LogoGeometry}" Fill="{DynamicResource AccentBrush}" />
+      </Canvas>
+    </Viewbox>
+    <TextBlock Text="Planstash" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" />
+    <TextBlock x:Name="VersionText" Classes="muted" HorizontalAlignment="Center" />
+    <TextBlock Text="{l10n:Loc AboutBody}" TextWrapping="Wrap" TextAlignment="Center" />
+    <TextBlock Classes="muted" Text="© 2026 Mehmet Can Kanpolat · MIT" HorizontalAlignment="Center" />
+  </StackPanel>
+</Window>

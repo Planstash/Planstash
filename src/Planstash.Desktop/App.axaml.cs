@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Styling;
@@ -6,6 +7,8 @@ using Microsoft.Extensions.DependencyInjection;
 using Planstash.Core.Abstractions;
 using Planstash.Desktop.Abstractions;
 using Planstash.Desktop.DependencyInjection;
+using Planstash.Desktop.Localization;
+using Planstash.Desktop.Resources;
 using Planstash.Desktop.ViewModels;
 using Planstash.Desktop.Views;
 
@@ -13,7 +16,36 @@ namespace Planstash.Desktop;
 
 public sealed class App : Application
 {
-    public override void Initialize() => AvaloniaXamlLoader.Load(this);
+    private AboutWindow? _about;
+
+    public override void Initialize()
+    {
+        AvaloniaXamlLoader.Load(this);
+        SetApplicationMenu();
+    }
+
+    // Without a menu of its own, macOS shows Avalonia's "About Avalonia" in the application menu.
+    private void SetApplicationMenu()
+    {
+        var about = new NativeMenuItem();
+        about.Click += (_, _) =>
+        {
+            if (_about is null)
+            {
+                _about = new AboutWindow();
+                _about.Closed += (_, _) => _about = null;
+                _about.Show();
+            }
+            _about.Activate();
+        };
+        void Translate() => about.Header = Strings.AboutApp;
+        Translate();
+        Localizer.Instance.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(Localizer.Culture)) Translate();
+        };
+        NativeMenu.SetMenu(this, [about]);
+    }
 
     public override void OnFrameworkInitializationCompleted()
     {
