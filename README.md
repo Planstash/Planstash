@@ -61,6 +61,10 @@ A claim is advisory: it guards writes to Planstash, not the files an agent edits
 
 ## Connect an agent
 
+In the app, **Settings > Agents** adds or removes Planstash in Codex (also used by the ChatGPT desktop app), Claude Desktop, Claude Code, Antigravity and Gemini CLI. It shows what will be written first, backs up the file, keeps other settings and leaves files it cannot edit safely alone. The command line binary is copied to `~/Library/Application Support/Planstash/bin` and kept up to date when the app starts. Web and phone chats cannot reach a local server.
+
+By hand:
+
 Use the absolute path of the published binary.
 
 Claude Desktop, `claude_desktop_config.json`:

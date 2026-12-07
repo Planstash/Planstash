@@ -286,4 +286,52 @@
   <data name="CopyInstructions" xml:space="preserve">
     <value>Copy lines</value>
   </data>
+  <data name="AgentConnections" xml:space="preserve">
+    <value>Add Planstash to your agents</value>
+  </data>
+  <data name="AgentConnected" xml:space="preserve">
+    <value>Added</value>
+  </data>
+  <data name="AgentNotConnected" xml:space="preserve">
+    <value>Not added</value>
+  </data>
+  <data name="AgentNotDetected" xml:space="preserve">
+    <value>Not found on this computer</value>
+  </data>
+  <data name="AgentOtherCommand" xml:space="preserve">
+    <value>Added with a different command</value>
+  </data>
+  <data name="AgentUnreadable" xml:space="preserve">
+    <value>Settings file cannot be edited safely; set it up by hand</value>
+  </data>
+  <data name="AgentAdd" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="AgentUpdate" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="AgentAddTitle" xml:space="preserve">
+    <value>Add Planstash to {0}?</value>
+  </data>
+  <data name="AgentRemoveTitle" xml:space="preserve">
+    <value>Remove Planstash from {0}?</value>
+  </data>
+  <data name="AgentChangeBody" xml:space="preserve">
+    <value>The file above changes. A backup copy is made next to it and other settings are kept.</value>
+  </data>
+  <data name="AgentCommandBody" xml:space="preserve">
+    <value>Claude Code's own command makes the change.</value>
+  </data>
+  <data name="AgentRestart" xml:space="preserve">
+    <value>Restart {0} to apply the change.</value>
+  </data>
+  <data name="AgentNoBinary" xml:space="preserve">
+    <value>This build has no command line binary. Use the packaged app to add agents.</value>
+  </data>
+  <data name="AgentManual" xml:space="preserve">
+    <value>Set up by hand</value>
+  </data>
+  <data name="AgentLocalOnly" xml:space="preserve">
+    <value>ChatGPT and Gemini chats on the web or phone cannot reach a local server.</value>
+  </data>
 </root>

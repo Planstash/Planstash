@@ -3,15 +3,14 @@ using Planstash.Desktop.Abstractions;
 
 namespace Planstash.Desktop.Services;
 
-public sealed class AgentConfigProvider : IAgentConfigProvider
+public sealed class AgentConfigProvider(IMcpBinaryInstaller installer) : IAgentConfigProvider
 {
-    /// <summary>The command-line binary shipped next to the app, or a placeholder when running from source.</summary>
-    private static string Command()
-    {
-        var path = Path.Combine(AppContext.BaseDirectory, OperatingSystem.IsWindows() ? "planstash.exe" : "planstash");
+    /// <summary>The installed copy, or a placeholder until Planstash has been added to an agent.</summary>
+    private string Command() =>
         // A JSON string literal is also a valid TOML basic string.
-        return JsonSerializer.Serialize(File.Exists(path) ? path : "/absolute/path/to/planstash");
-    }
+        JsonSerializer.Serialize(File.Exists(installer.InstalledPath) || installer.CanInstall
+            ? installer.InstalledPath
+            : "/absolute/path/to/planstash");
 
     public string Claude() =>
         $"{{ \"mcpServers\": {{ \"planstash\": {{\n    \"command\": {Command()},\n    \"args\": [\"mcp\"]\n}} }} }}";

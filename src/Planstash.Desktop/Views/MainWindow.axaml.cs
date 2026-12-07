@@ -18,11 +18,15 @@ public sealed partial class MainWindow : Window
     private readonly Func<IRootWatcher> _createWatcher;
     private readonly IShellService _shell;
     private readonly IAgentConfigProvider _agentConfig;
+    private readonly AgentsViewModel _agents;
     private IRootWatcher? _watcher;
     private DateTime _lastScan = DateTime.MinValue;
 
-    public MainWindow(MainViewModel model, Func<IRootWatcher> createWatcher, IShellService shell, IAgentConfigProvider agentConfig)
+    public MainWindow(
+        MainViewModel model, Func<IRootWatcher> createWatcher, IShellService shell, IAgentConfigProvider agentConfig,
+        AgentsViewModel agents)
     {
+        _agents = agents;
         _model = model;
         _createWatcher = createWatcher;
         _shell = shell;
@@ -107,7 +111,7 @@ public sealed partial class MainWindow : Window
     private async void OpenSettings(object? sender, RoutedEventArgs e)
     {
         if (OwnedWindows.OfType<SettingsWindow>().Any()) return;
-        await new SettingsWindow(this, _model, _shell, _agentConfig).ShowDialog(this);
+        await new SettingsWindow(this, _model, _shell, _agentConfig, _agents).ShowDialog(this);
     }
 
     private async void CopyConfig(object? sender, RoutedEventArgs e)

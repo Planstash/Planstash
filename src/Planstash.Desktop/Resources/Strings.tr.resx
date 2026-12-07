@@ -286,4 +286,52 @@
   <data name="CopyInstructions" xml:space="preserve">
     <value>Satırları kopyala</value>
   </data>
+  <data name="AgentConnections" xml:space="preserve">
+    <value>Planstash'i ajanlarına ekle</value>
+  </data>
+  <data name="AgentConnected" xml:space="preserve">
+    <value>Ekli</value>
+  </data>
+  <data name="AgentNotConnected" xml:space="preserve">
+    <value>Ekli değil</value>
+  </data>
+  <data name="AgentNotDetected" xml:space="preserve">
+    <value>Bu bilgisayarda bulunamadı</value>
+  </data>
+  <data name="AgentOtherCommand" xml:space="preserve">
+    <value>Farklı bir komutla ekli</value>
+  </data>
+  <data name="AgentUnreadable" xml:space="preserve">
+    <value>Ayar dosyası güvenle düzenlenemiyor; elle ekle</value>
+  </data>
+  <data name="AgentAdd" xml:space="preserve">
+    <value>Ekle</value>
+  </data>
+  <data name="AgentUpdate" xml:space="preserve">
+    <value>Güncelle</value>
+  </data>
+  <data name="AgentAddTitle" xml:space="preserve">
+    <value>Planstash {0} ayarına eklensin mi?</value>
+  </data>
+  <data name="AgentRemoveTitle" xml:space="preserve">
+    <value>Planstash {0} ayarından kaldırılsın mı?</value>
+  </data>
+  <data name="AgentChangeBody" xml:space="preserve">
+    <value>Yukarıdaki dosya değişir. Yanına yedeği alınır, diğer ayarlara dokunulmaz.</value>
+  </data>
+  <data name="AgentCommandBody" xml:space="preserve">
+    <value>Değişikliği Claude Code'un kendi komutu yapar.</value>
+  </data>
+  <data name="AgentRestart" xml:space="preserve">
+    <value>Değişikliğin geçerli olması için {0} uygulamasını yeniden başlat.</value>
+  </data>
+  <data name="AgentNoBinary" xml:space="preserve">
+    <value>Bu derlemede komut satırı dosyası yok. Eklemek için paketlenmiş uygulamayı kullan.</value>
+  </data>
+  <data name="AgentManual" xml:space="preserve">
+    <value>Elle ekleme</value>
+  </data>
+  <data name="AgentLocalOnly" xml:space="preserve">
+    <value>Web veya telefondaki ChatGPT ve Gemini sohbetleri yerel sunucuya bağlanamaz.</value>
+  </data>
 </root>

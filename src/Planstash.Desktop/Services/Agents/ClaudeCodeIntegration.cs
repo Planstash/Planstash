@@ -1,0 +1,50 @@
+using System.Text.Json;
+using Planstash.Desktop.Abstractions;
+using Planstash.Desktop.Models;
+
+namespace Planstash.Desktop.Services.Agents;
+
+/// <summary>
+/// Claude Code rewrites its settings file while running, so changes go through its own command.
+/// The file is only read, to show the state.
+/// </summary>
+public sealed class ClaudeCodeIntegration(AgentLocations locations, IProcessRunner processes) : IAgentIntegration
+{
+    public string Name => "Claude Code";
+
+    public string ConfigPath => Path.Combine(locations.Home, ".claude.json");
+
+    public bool IsDetected() => locations.FindExecutable("claude") is not null;
+
+    public AgentConnectionState State(string command)
+    {
+        try
+        {
+            if (!File.Exists(ConfigPath)) return AgentConnectionState.NotConnected;
+            using var document = JsonDocument.Parse(File.ReadAllText(ConfigPath));
+            if (!document.RootElement.TryGetProperty("mcpServers", out var servers)
+                || !servers.TryGetProperty("planstash", out var entry))
+                return AgentConnectionState.NotConnected;
+            return entry.TryGetProperty("command", out var value) && value.GetString() == command
+                ? AgentConnectionState.Connected
+                : AgentConnectionState.OtherCommand;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException or InvalidOperationException)
+        {
+            return AgentConnectionState.Unreadable;
+        }
+    }
+
+    public string Preview(string command) => $"claude mcp add --scope user planstash -- \"{command}\" mcp";
+
+    public void Connect(string command)
+    {
+        var claude = Executable();
+        if (State(command) == AgentConnectionState.OtherCommand) Disconnect();
+        processes.Run(claude, "mcp", "add", "--scope", "user", "planstash", "--", command, "mcp");
+    }
+
+    public void Disconnect() => processes.Run(Executable(), "mcp", "remove", "--scope", "user", "planstash");
+
+    private string Executable() => locations.FindExecutable("claude") ?? throw new IOException("The claude command was not found.");
+}

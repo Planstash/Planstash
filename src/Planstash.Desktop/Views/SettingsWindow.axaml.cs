@@ -6,7 +6,9 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Planstash.Core.Configuration;
 using Planstash.Desktop.Abstractions;
+using Planstash.Desktop.Localization;
 using Planstash.Desktop.Resources;
+using Planstash.Desktop.Services.Agents;
 using Planstash.Desktop.ViewModels;
 
 namespace Planstash.Desktop.Views;
@@ -17,8 +19,10 @@ public sealed partial class SettingsWindow : Window
     private readonly MainViewModel _model;
     private readonly IShellService _shell;
     private readonly IAgentConfigProvider _agentConfig;
+    private readonly AgentsViewModel _agents;
 
-    public SettingsWindow(MainWindow owner, MainViewModel model, IShellService shell, IAgentConfigProvider agentConfig)
+    public SettingsWindow(
+        MainWindow owner, MainViewModel model, IShellService shell, IAgentConfigProvider agentConfig, AgentsViewModel agents)
     {
         _owner = owner;
         _model = model;
@@ -29,6 +33,13 @@ public sealed partial class SettingsWindow : Window
         DatabasePath.Text = Path.GetFullPath(PlanstashPaths.DefaultDatabasePath());
         AgentBox.SelectedIndex = 0;
         InstructionsText.Text = agentConfig.Instructions();
+        _agents = agents;
+        agents.Message = "";
+        agents.Refresh();
+        AgentPanel.DataContext = agents;
+        // Row texts are computed, so they are rebuilt when the language changes.
+        Localizer.Instance.PropertyChanged += OnLanguageChanged;
+        Closed += (_, _) => Localizer.Instance.PropertyChanged -= OnLanguageChanged;
         KeyDown += (_, e) =>
         {
             if (e.Key == Avalonia.Input.Key.Escape) Close();
@@ -54,6 +65,31 @@ public sealed partial class SettingsWindow : Window
         if (Clipboard is { } clipboard) await clipboard.SetTextAsync(InstructionsText.Text ?? "");
     }
 
+    private void OnLanguageChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName != nameof(Localizer.Culture)) return;
+        _agents.Message = "";
+        _agents.Refresh();
+    }
+
+    private async void ConnectAgent(object? sender, RoutedEventArgs e)
+    {
+        if (sender is Button { DataContext: AgentRow row } && await ConfirmAgent(row, Strings.AgentAddTitle,
+                $"{row.ConfigPath}\n\n{row.Integration.Preview(_agents.Command)}", row.ConnectLabel))
+            _agents.Connect(row);
+    }
+
+    private async void DisconnectAgent(object? sender, RoutedEventArgs e)
+    {
+        if (sender is Button { DataContext: AgentRow row }
+            && await ConfirmAgent(row, Strings.AgentRemoveTitle, row.ConfigPath, Strings.Remove))
+            _agents.Disconnect(row);
+    }
+
+    private Task<bool> ConfirmAgent(AgentRow row, string title, string detail, string action) => Confirm(
+        Localizer.Format(title, row.Name), detail,
+        row.Integration is ClaudeCodeIntegration ? Strings.AgentCommandBody : Strings.AgentChangeBody, action);
+
     private void RevealDatabase(object? sender, RoutedEventArgs e)
     {
         try
@@ -70,17 +106,18 @@ public sealed partial class SettingsWindow : Window
 
     private async void RemoveFolder(object? sender, RoutedEventArgs e)
     {
-        if (sender is Button { Tag: string path } && await Confirm(path)) _owner.RemoveFolder(path);
+        if (sender is Button { Tag: string path } && await Confirm(Strings.RemoveTitle, path, Strings.RemoveBody, Strings.Remove))
+            _owner.RemoveFolder(path);
     }
 
-    /// <summary>Removing drops status history, so it is asked for first.</summary>
-    private Task<bool> Confirm(string path)
+    /// <summary>Asked before removing a folder (history is dropped) or changing another tool's settings.</summary>
+    private Task<bool> Confirm(string title, string detail, string body, string action)
     {
         var cancel = new Button { Content = Strings.Cancel, IsCancel = true };
-        var remove = new Button { Content = Strings.Remove };
+        var remove = new Button { Content = action };
         var dialog = new Window
         {
-            Title = Strings.RemoveTitle,
+            Title = title,
             Width = 440,
             SizeToContent = SizeToContent.Height,
             CanResize = false,
@@ -91,9 +128,9 @@ public sealed partial class SettingsWindow : Window
                 Spacing = 12,
                 Children =
                 {
-                    new TextBlock { Text = Strings.RemoveTitle, FontSize = 15, FontWeight = FontWeight.SemiBold },
-                    new TextBlock { Text = path, TextWrapping = TextWrapping.Wrap, Classes = { "mono" } },
-                    new TextBlock { Text = Strings.RemoveBody, TextWrapping = TextWrapping.Wrap },
+                    new TextBlock { Text = title, FontSize = 15, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap },
+                    new TextBlock { Text = detail, TextWrapping = TextWrapping.Wrap, Classes = { "mono" } },
+                    new TextBlock { Text = body, TextWrapping = TextWrapping.Wrap },
                     new StackPanel
                     {
                         Orientation = Orientation.Horizontal,

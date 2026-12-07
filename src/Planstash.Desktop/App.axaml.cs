@@ -19,6 +19,7 @@ public sealed class App : Application
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             var services = new ServiceCollection().AddPlanstashDesktop().BuildServiceProvider();
+            services.GetRequiredService<IMcpBinaryInstaller>().RefreshIfInstalled();
             var model = services.GetRequiredService<MainViewModel>();
             ApplyTheme(model.Theme);
             var window = services.GetRequiredService<MainWindow>();

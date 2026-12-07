@@ -1,0 +1,30 @@
+using System.ComponentModel;
+using System.Diagnostics;
+using Planstash.Desktop.Abstractions;
+
+namespace Planstash.Desktop.Services;
+
+public sealed class ProcessRunner : IProcessRunner
+{
+    public void Run(string program, params string[] arguments)
+    {
+        try
+        {
+            var start = new ProcessStartInfo(program, arguments) { RedirectStandardError = true, RedirectStandardOutput = true };
+            using var process = Process.Start(start) ?? throw new IOException($"{program} did not start.");
+            var output = process.StandardOutput.ReadToEndAsync();
+            var error = process.StandardError.ReadToEndAsync();
+            if (!process.WaitForExit(TimeSpan.FromSeconds(30)))
+            {
+                process.Kill(entireProcessTree: true);
+                throw new IOException($"{program} did not finish in time.");
+            }
+            if (process.ExitCode != 0)
+                throw new IOException($"{error.GetAwaiter().GetResult()}{output.GetAwaiter().GetResult()}".Trim());
+        }
+        catch (Win32Exception e)
+        {
+            throw new IOException(e.Message, e);
+        }
+    }
+}

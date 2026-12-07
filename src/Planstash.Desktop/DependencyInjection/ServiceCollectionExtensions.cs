@@ -2,7 +2,9 @@ using Microsoft.Extensions.DependencyInjection;
 using Planstash.Core.Abstractions;
 using Planstash.Core.DependencyInjection;
 using Planstash.Desktop.Abstractions;
+using Planstash.Desktop.Models;
 using Planstash.Desktop.Services;
+using Planstash.Desktop.Services.Agents;
 using Planstash.Desktop.ViewModels;
 using Planstash.Desktop.Views;
 
@@ -11,8 +13,16 @@ namespace Planstash.Desktop.DependencyInjection;
 public static class ServiceCollectionExtensions
 {
     /// <summary>Registers everything the desktop app is built from.</summary>
-    public static IServiceCollection AddPlanstashDesktop(this IServiceCollection services, string? databasePath = null) =>
+    public static IServiceCollection AddPlanstashDesktop(
+        this IServiceCollection services, string? databasePath = null, AgentLocations? agentLocations = null,
+        IMcpBinaryInstaller? installer = null) =>
         services
+            .AddSingleton(agentLocations ?? AgentLocations.Current())
+            .AddSingleton(installer ?? DefaultInstaller())
+            .AddSingleton<IProcessRunner, ProcessRunner>()
+            .AddSingleton(provider => AgentCatalog.Create(
+                provider.GetRequiredService<AgentLocations>(), provider.GetRequiredService<IProcessRunner>()))
+            .AddSingleton<AgentsViewModel>()
             .AddPlanstashCore(databasePath)
             .AddSingleton<ISettingsStore>(_ => JsonSettingsStore.Default())
             .AddSingleton<IAgentConfigProvider, AgentConfigProvider>()
@@ -21,4 +31,12 @@ public static class ServiceCollectionExtensions
             .AddSingleton<Func<IRootWatcher>>(provider => provider.GetRequiredService<IRootWatcher>)
             .AddSingleton<MainViewModel>()
             .AddSingleton<MainWindow>();
+
+    /// <summary>From the binary shipped next to the app to a fixed place in the user's application data.</summary>
+    private static McpBinaryInstaller DefaultInstaller()
+    {
+        var name = OperatingSystem.IsWindows() ? "planstash.exe" : "planstash";
+        var data = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.Create);
+        return new(Path.Combine(AppContext.BaseDirectory, name), Path.Combine(data, "Planstash", "bin", name));
+    }
 }
