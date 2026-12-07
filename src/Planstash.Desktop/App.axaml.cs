@@ -3,6 +3,7 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Styling;
 using Microsoft.Extensions.DependencyInjection;
+using Planstash.Core.Abstractions;
 using Planstash.Desktop.Abstractions;
 using Planstash.Desktop.DependencyInjection;
 using Planstash.Desktop.ViewModels;
@@ -20,6 +21,7 @@ public sealed class App : Application
         {
             var services = new ServiceCollection().AddPlanstashDesktop().BuildServiceProvider();
             services.GetRequiredService<IMcpBinaryInstaller>().RefreshIfInstalled();
+            _ = Task.Run(services.GetRequiredService<IBackupService>().TryCreateDaily);
             var model = services.GetRequiredService<MainViewModel>();
             ApplyTheme(model.Theme);
             var window = services.GetRequiredService<MainWindow>();

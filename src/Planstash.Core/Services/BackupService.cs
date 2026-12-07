@@ -1,0 +1,125 @@
+using Microsoft.Data.Sqlite;
+using Planstash.Core.Abstractions;
+using Planstash.Core.Backups;
+using Planstash.Core.Data;
+using Planstash.Core.Exceptions;
+using Planstash.Core.Files;
+using Planstash.Core.Models;
+
+namespace Planstash.Core.Services;
+
+internal sealed class BackupService(SqliteDatabase db) : IBackupService
+{
+    private static readonly TimeSpan RestoreWait = TimeSpan.FromSeconds(10);
+
+    private readonly BackupStore _store = new(db.FilePath);
+
+    public string Folder => _store.Folder;
+
+    public BackupInfo Create(string? targetPath = null)
+    {
+        if (targetPath is null)
+        {
+            using var gate = _store.Lock(TimeSpan.FromSeconds(10));
+            return _store.Create(BackupReason.Manual);
+        }
+
+        var target = Path.GetFullPath(targetPath);
+        if (File.Exists(target)) throw Invalid($"{target} already exists.");
+        if (!Directory.Exists(Path.GetDirectoryName(target))) throw Invalid($"The folder of {target} does not exist.");
+        using (var c = db.Open())
+            if (c.Query("SELECT path FROM roots WHERE removed_at IS NULL", r => r.GetString(0))
+                    .Any(root => WorkingDirectory.IsInside(target, root)))
+                throw Invalid("A backup is not written into a tracked folder: it could end up in a repository.");
+        _store.CopyTo(target);
+        return new(Path.GetFileName(target), target, DateTime.UtcNow, BackupReason.Manual, new FileInfo(target).Length);
+    }
+
+    public IReadOnlyList<BackupInfo> List() => _store.List();
+
+    public void TryCreateDaily()
+    {
+        try
+        {
+            // Another process holding the lock is already doing this.
+            using var gate = _store.Lock(TimeSpan.Zero);
+            var last = _store.List().FirstOrDefault(b => b.Reason == BackupReason.Daily);
+            if (last is null || DateTime.UtcNow - last.CreatedAtUtc >= TimeSpan.FromDays(1))
+                _store.Create(BackupReason.Daily);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or SqliteException or PlanstashException)
+        {
+            // Tried again at the next start.
+        }
+    }
+
+    public void Restore(string nameOrPath)
+    {
+        var source = Resolve(nameOrPath);
+        using var gate = _store.Lock(TimeSpan.FromSeconds(10));
+        var staged = Path.Combine(_store.Folder, $"restore-{Guid.NewGuid():N}.tmp");
+        try
+        {
+            // Work on a copy: the backup itself stays as it is.
+            File.Copy(source, staged);
+            BackupStore.Restrict(staged);
+            BackupStore.Verify(staged);
+
+            long sequence, lastPlan;
+            using (var live = db.Open())
+            {
+                sequence = live.Scalar<long>("SELECT value FROM meta WHERE key = 'change_seq'");
+                lastPlan = live.Scalar<long>("SELECT seq FROM sqlite_sequence WHERE name = 'plans'");
+            }
+
+            using var copy = new SqliteConnection(
+                new SqliteConnectionStringBuilder { DataSource = staged, Pooling = false }.ToString());
+            copy.Open();
+            SchemaMigrator.Migrate(copy);
+            copy.Execute("DELETE FROM plan_claims; DELETE FROM scan_lease;");
+            // Open windows notice the change, and ids given out since the backup are never used again.
+            copy.Execute("UPDATE meta SET value = max(value, $s) + 1 WHERE key = 'change_seq'", null, ("$s", sequence));
+            if (copy.Execute("UPDATE sqlite_sequence SET seq = max(seq, $n) WHERE name = 'plans'", null, ("$n", lastPlan)) == 0)
+                copy.Execute("INSERT INTO sqlite_sequence (name, seq) VALUES ('plans', $n)", null, ("$n", lastPlan));
+
+            _store.Create(BackupReason.PreRestore);
+            Replace(copy);
+        }
+        finally
+        {
+            foreach (var file in new[] { staged, staged + "-wal", staged + "-shm" }) File.Delete(file);
+        }
+    }
+
+    // Pages are copied into the live database in one transaction; the file itself is never swapped,
+    // so processes that have it open keep working.
+    private void Replace(SqliteConnection source)
+    {
+        var deadline = DateTime.UtcNow + RestoreWait;
+        while (true)
+        {
+            try
+            {
+                using var live = db.Open();
+                source.BackupDatabase(live);
+                live.Execute("PRAGMA journal_mode = WAL");
+                return;
+            }
+            // A lock held elsewhere makes this fail at once, without honouring the busy timeout.
+            catch (SqliteException e) when (e.SqliteErrorCode is 5 or 6)
+            {
+                if (DateTime.UtcNow >= deadline)
+                    throw new PlanstashException("busy", "The catalog is in use. Close agents and try again.", retryable: true);
+                Thread.Sleep(200);
+            }
+        }
+    }
+
+    private string Resolve(string nameOrPath)
+    {
+        var path = _store.List().FirstOrDefault(b => b.Name == nameOrPath)?.Path ?? Path.GetFullPath(nameOrPath);
+        return File.Exists(path) ? path : throw Invalid($"Backup not found: {nameOrPath}");
+    }
+
+    private static PlanstashException Invalid(string message) => new("invalid_input", message);
+}

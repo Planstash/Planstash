@@ -412,4 +412,40 @@
   <data name="RemovedFolder" xml:space="preserve">
     <value>klasör kaldırılmış</value>
   </data>
+  <data name="Backups" xml:space="preserve">
+    <value>Yedekler</value>
+  </data>
+  <data name="BackupNow" xml:space="preserve">
+    <value>Şimdi yedekle</value>
+  </data>
+  <data name="RestoreAction" xml:space="preserve">
+    <value>Geri yükle</value>
+  </data>
+  <data name="BackupsBody" xml:space="preserve">
+    <value>Kataloğun kopyaları: uygulamaya kaydedilen planlar, durumlar, geçmiş ve notlar. Repo dosyaları dahil değildir. Günde bir kendiliğinden alınır.</value>
+  </data>
+  <data name="RestoreTitle" xml:space="preserve">
+    <value>Bu yedek geri yüklensin mi?</value>
+  </data>
+  <data name="RestoreBody" xml:space="preserve">
+    <value>Katalog bu kopyaya döner. Önce şu anki hâlinin yedeği alınır. Ajanların üstlendiği sahiplikler düşer.</value>
+  </data>
+  <data name="BackupManual" xml:space="preserve">
+    <value>Elle</value>
+  </data>
+  <data name="BackupDaily" xml:space="preserve">
+    <value>Günlük</value>
+  </data>
+  <data name="BackupPreMigrate" xml:space="preserve">
+    <value>Yükseltme öncesi</value>
+  </data>
+  <data name="BackupPreRestore" xml:space="preserve">
+    <value>Geri yükleme öncesi</value>
+  </data>
+  <data name="BackupCreated" xml:space="preserve">
+    <value>Yedek alındı.</value>
+  </data>
+  <data name="BackupRestored" xml:space="preserve">
+    <value>Geri yüklendi.</value>
+  </data>
 </root>

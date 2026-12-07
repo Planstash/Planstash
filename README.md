@@ -57,6 +57,18 @@ The catalog is stored in `~/Library/Application Support/Planstash/planstash.db` 
 
 The app's **Activity** window shows what was started and closed today, in 7 or 30 days, work that looks stuck, activity per agent, and a filterable list of recent actions. Removing a folder hides its plans but keeps their history. Agent names are self-reported.
 
+## Backups
+
+The catalog (`planstash.db`) is copied to `backups/` next to it: daily, before a schema upgrade, before a restore, and when you ask. Daily keeps 7, before-restore 5, before-upgrade 3; manual copies are kept. Repository files and window preferences are not included. Restore in **Settings > Backups** or:
+
+```bash
+planstash backup list
+```
+
+```bash
+planstash backup restore <name>
+```
+
 ## Handing work from one agent to another
 
 An agent claims a plan (`claim_plan`), leaves notes (`add_plan_note`) and releases it with a handoff (`release_plan`). The next agent sees the claim and the last handoff first in `get_plan`. A claim expires after two hours without a note (adjustable), then shows as stale. The user can release any claim in the app.

@@ -18,6 +18,7 @@ public static class ServiceCollectionExtensions
             .AddSingleton<IAccessLog, AccessLog>()
             .AddSingleton<IClaimService, ClaimService>()
             .AddSingleton<IActivityService, ActivityService>()
+            .AddSingleton<IBackupService, BackupService>()
             .AddSingleton<IScanService, ScanService>()
             .AddTransient<IRootWatcher, RootWatcher>();
 }

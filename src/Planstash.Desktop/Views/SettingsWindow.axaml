@@ -145,5 +145,36 @@
         </StackPanel>
       </ScrollViewer>
     </TabItem>
+
+    <TabItem Header="{l10n:Loc Backups}">
+      <DockPanel x:Name="BackupPanel" x:DataType="vm:BackupsViewModel" Margin="24,18">
+        <StackPanel DockPanel.Dock="Top" Spacing="10" Margin="0,0,0,10">
+          <TextBlock Classes="muted" Text="{l10n:Loc BackupsBody}" TextWrapping="Wrap" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Classes="primary" Content="{l10n:Loc BackupNow}" Command="{Binding CreateCommand}" FontSize="12" />
+            <Button Content="{l10n:Loc ShowInFiles}" Click="RevealBackups" FontSize="12" />
+          </StackPanel>
+          <TextBlock Text="{Binding Message}" FontSize="12" TextWrapping="Wrap"
+                     IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+        </StackPanel>
+        <ScrollViewer>
+          <ItemsControl ItemsSource="{Binding Rows}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:BackupRow">
+                <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,0,1" Padding="0,6">
+                  <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="{l10n:Loc RestoreAction}" Click="RestoreBackup" FontSize="12" VerticalAlignment="Center" />
+                    <StackPanel>
+                      <TextBlock Text="{Binding Date}" FontWeight="SemiBold" />
+                      <TextBlock Classes="muted" Text="{Binding Detail}" />
+                    </StackPanel>
+                  </DockPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </DockPanel>
+    </TabItem>
   </TabControl>
 </Window>

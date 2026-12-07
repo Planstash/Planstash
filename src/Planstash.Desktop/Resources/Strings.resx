@@ -412,4 +412,40 @@
   <data name="RemovedFolder" xml:space="preserve">
     <value>folder removed</value>
   </data>
+  <data name="Backups" xml:space="preserve">
+    <value>Backups</value>
+  </data>
+  <data name="BackupNow" xml:space="preserve">
+    <value>Back up now</value>
+  </data>
+  <data name="RestoreAction" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="BackupsBody" xml:space="preserve">
+    <value>Copies of the catalog: plans saved in Planstash, statuses, history and notes. Repository files are not included. A daily copy is made automatically.</value>
+  </data>
+  <data name="RestoreTitle" xml:space="preserve">
+    <value>Restore this backup?</value>
+  </data>
+  <data name="RestoreBody" xml:space="preserve">
+    <value>The catalog goes back to this copy. The current content is backed up first. Claims agents hold are dropped.</value>
+  </data>
+  <data name="BackupManual" xml:space="preserve">
+    <value>Manual</value>
+  </data>
+  <data name="BackupDaily" xml:space="preserve">
+    <value>Daily</value>
+  </data>
+  <data name="BackupPreMigrate" xml:space="preserve">
+    <value>Before an upgrade</value>
+  </data>
+  <data name="BackupPreRestore" xml:space="preserve">
+    <value>Before a restore</value>
+  </data>
+  <data name="BackupCreated" xml:space="preserve">
+    <value>Backup made.</value>
+  </data>
+  <data name="BackupRestored" xml:space="preserve">
+    <value>Restored.</value>
+  </data>
 </root>

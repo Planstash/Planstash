@@ -19,6 +19,7 @@ public sealed partial class MainWindow : Window
     private readonly IShellService _shell;
     private readonly IAgentConfigProvider _agentConfig;
     private readonly AgentsViewModel _agents;
+    private readonly BackupsViewModel _backups;
     private readonly Func<Action<string>, ActivityWindow> _createActivity;
     private ActivityWindow? _activity;
     private IRootWatcher? _watcher;
@@ -26,8 +27,9 @@ public sealed partial class MainWindow : Window
 
     public MainWindow(
         MainViewModel model, Func<IRootWatcher> createWatcher, IShellService shell, IAgentConfigProvider agentConfig,
-        AgentsViewModel agents, Func<Action<string>, ActivityWindow> createActivity)
+        AgentsViewModel agents, Func<Action<string>, ActivityWindow> createActivity, BackupsViewModel backups)
     {
+        _backups = backups;
         _agents = agents;
         _createActivity = createActivity;
         _model = model;
@@ -111,10 +113,17 @@ public sealed partial class MainWindow : Window
         _watcher?.Sync();
     }
 
+    /// <summary>A restore can bring back other folders and plans than the ones shown.</summary>
+    public void AfterRestore()
+    {
+        _model.ReloadIfChanged();
+        _watcher?.Sync();
+    }
+
     private async void OpenSettings(object? sender, RoutedEventArgs e)
     {
         if (OwnedWindows.OfType<SettingsWindow>().Any()) return;
-        await new SettingsWindow(this, _model, _shell, _agentConfig, _agents).ShowDialog(this);
+        await new SettingsWindow(this, _model, _shell, _agentConfig, _agents, _backups).ShowDialog(this);
     }
 
     private void OpenActivity(object? sender, RoutedEventArgs e)

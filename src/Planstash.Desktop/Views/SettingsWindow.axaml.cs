@@ -20,9 +20,11 @@ public sealed partial class SettingsWindow : Window
     private readonly IShellService _shell;
     private readonly IAgentConfigProvider _agentConfig;
     private readonly AgentsViewModel _agents;
+    private readonly BackupsViewModel _backups;
 
     public SettingsWindow(
-        MainWindow owner, MainViewModel model, IShellService shell, IAgentConfigProvider agentConfig, AgentsViewModel agents)
+        MainWindow owner, MainViewModel model, IShellService shell, IAgentConfigProvider agentConfig, AgentsViewModel agents,
+        BackupsViewModel backups)
     {
         _owner = owner;
         _model = model;
@@ -37,6 +39,10 @@ public sealed partial class SettingsWindow : Window
         agents.Message = "";
         agents.Refresh();
         AgentPanel.DataContext = agents;
+        _backups = backups;
+        backups.Message = "";
+        backups.Refresh();
+        BackupPanel.DataContext = backups;
         // Row texts are computed, so they are rebuilt when the language changes.
         Localizer.Instance.PropertyChanged += OnLanguageChanged;
         Closed += (_, _) => Localizer.Instance.PropertyChanged -= OnLanguageChanged;
@@ -70,6 +76,8 @@ public sealed partial class SettingsWindow : Window
         if (e.PropertyName != nameof(Localizer.Culture)) return;
         _agents.Message = "";
         _agents.Refresh();
+        _backups.Message = "";
+        _backups.Refresh();
     }
 
     private async void ConnectAgent(object? sender, RoutedEventArgs e)
@@ -89,6 +97,28 @@ public sealed partial class SettingsWindow : Window
     private Task<bool> ConfirmAgent(AgentRow row, string title, string detail, string action) => Confirm(
         Localizer.Format(title, row.Name), detail,
         row.Integration is ClaudeCodeIntegration ? Strings.AgentCommandBody : Strings.AgentChangeBody, action);
+
+    private async void RestoreBackup(object? sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { DataContext: BackupRow row }
+            || !await Confirm(Strings.RestoreTitle, $"{row.Date}\n{row.Detail}", Strings.RestoreBody, Strings.RestoreAction))
+            return;
+        _backups.Restore(row);
+        _owner.AfterRestore();
+    }
+
+    private void RevealBackups(object? sender, RoutedEventArgs e)
+    {
+        try
+        {
+            Directory.CreateDirectory(_backups.Folder);
+            _shell.RevealFile(_backups.Folder);
+        }
+        catch (Exception error) when (error is Win32Exception or IOException or UnauthorizedAccessException)
+        {
+            _backups.Message = error.Message;
+        }
+    }
 
     private void RevealDatabase(object? sender, RoutedEventArgs e)
     {

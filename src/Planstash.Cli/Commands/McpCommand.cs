@@ -24,7 +24,9 @@ internal sealed class McpCommand : ICliCommand
         var host = builder.Build();
         // Open the catalog now so that a problem with it is reported at startup, not on the first call.
         host.Services.GetRequiredService<IPlanService>();
+        var daily = Task.Run(host.Services.GetRequiredService<IBackupService>().TryCreateDaily);
         await host.RunAsync();
+        await daily;
         return 0;
     }
 }
