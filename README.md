@@ -47,12 +47,18 @@ Plans written with coding agents end up scattered across repositories, and the n
 
 ## Install
 
-| Platform | Release build | Notes |
+| Platform | Download | Install |
 | --- | --- | --- |
-| macOS 14+ (Apple silicon) | `Planstash-v<version>-osx-arm64.zip` | Signed ad hoc unless the release says otherwise, so macOS warns on first launch. |
-| Windows (x64) | `Planstash-v<version>-win-x64.zip` | |
+| macOS 14+ (Apple silicon) | `Planstash-v<version>-osx-arm64.dmg` | Open it and drag Planstash to Applications. |
+| Windows (x64) | `Planstash-v<version>-win-x64-setup.exe` | Run it; it installs for your user, without administrator rights. |
+| Windows (x64), portable | `Planstash-v<version>-win-x64.zip` | Unpack and run `PlanstashDesktop.exe`. |
 
-Release archives are published on the [Releases](https://github.com/Planstash/Planstash/releases) page with `SHA256SUMS.txt`. If there is no release yet, build from source. Linux is not packaged or tested.
+The builds are not yet signed and notarized, so the first launch is stopped:
+
+- **macOS:** try to open it, then choose **System Settings > Privacy & Security > Open Anyway**.
+- **Windows:** in the SmartScreen dialog choose **More info > Run anyway**.
+
+Downloads are published on the [Releases](https://github.com/Planstash/Planstash/releases) page with `SHA256SUMS.txt`. If there is no release yet, build from source. Linux is not packaged or tested.
 
 ### Build from source
 
@@ -72,7 +78,7 @@ Run the desktop app:
 dotnet run --project src/Planstash.Desktop
 ```
 
-On macOS, build `artifacts/Planstash.app` with the command line binary inside:
+On macOS, build `artifacts/Planstash.app`, with the command line binary inside, and its disk image:
 
 ```bash
 sh scripts/package-macos.sh
@@ -91,7 +97,7 @@ dotnet publish src/Planstash.Cli -c Release -r osx-arm64 --self-contained -p:Pub
 3. Open **Settings > Agents** (⌘, or Ctrl+,) and add Planstash to your agent, then restart the agent.
 4. Ask the agent, inside one of those repositories: *"What plans are open here?"*
 
-Or from the terminal. The `planstash` binary is `Planstash.app/Contents/MacOS/planstash` on macOS and `planstash.exe` in the Windows archive; add its folder to your `PATH`:
+Or from the terminal. The `planstash` binary is `Planstash.app/Contents/MacOS/planstash` on macOS and `planstash.exe` in the Windows installation folder; add its folder to your `PATH`:
 
 ```bash
 planstash scan ~/code

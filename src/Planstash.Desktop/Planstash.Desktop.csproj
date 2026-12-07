@@ -3,6 +3,7 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <AssemblyName>PlanstashDesktop</AssemblyName>
+    <ApplicationIcon>Assets\planstash.ico</ApplicationIcon>
     <NeutralLanguage>en</NeutralLanguage>
     <!-- Source generated native calls for the system-wide shortcut. -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>

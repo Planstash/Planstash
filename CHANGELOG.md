@@ -4,7 +4,9 @@ Notable changes are listed here. The format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
-First version, 0.1.0.
+## [0.1.0] - 2026-12-08
+
+First version.
 
 ### Added
 

@@ -44,11 +44,10 @@ jobs:
           rm "$RUNNER_TEMP/certificate.p12"
           echo "SIGN_IDENTITY=$IDENTITY" >> "$GITHUB_ENV"
       - run: sh scripts/package-macos.sh
-      - run: ditto -c -k --keepParent artifacts/Planstash.app "Planstash-$GITHUB_REF_NAME-osx-arm64.zip"
       - uses: actions/upload-artifact@v4
         with:
           name: macos
-          path: Planstash-*.zip
+          path: artifacts/Planstash-*.dmg
 
   windows:
     needs: version
@@ -65,10 +64,19 @@ jobs:
         run: |
           Copy-Item cli/planstash.exe out/
           Compress-Archive -Path out/* -DestinationPath "Planstash-$env:GITHUB_REF_NAME-win-x64.zip"
+      - name: Build the installer
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup --yes --no-progress }
+          & $iscc "/DVersion=$($env:GITHUB_REF_NAME.TrimStart('v'))" scripts/planstash.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@v4
         with:
           name: windows
-          path: Planstash-*.zip
+          path: |
+            Planstash-*.zip
+            Planstash-*-setup.exe
 
   draft:
     needs: [macos, windows]
@@ -79,7 +87,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           merge-multiple: true
-      - run: sha256sum Planstash-*.zip > SHA256SUMS.txt
+      - run: sha256sum Planstash-* > SHA256SUMS.txt
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" Planstash-*.zip SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --draft --title "$GITHUB_REF_NAME" --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" Planstash-* SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --draft --title "$GITHUB_REF_NAME" --generate-notes

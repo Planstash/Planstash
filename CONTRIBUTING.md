@@ -59,4 +59,4 @@ User-facing text lives in `src/Planstash.Desktop/Resources/Strings.resx` (Englis
 
 ## Releasing
 
-Set `<Version>` in `Directory.Build.props`, move the changelog entries under that version, then push a matching `v<version>` tag. The release workflow builds the macOS (arm64) and Windows (x64) archives with `SHA256SUMS.txt` and opens a **draft** release. macOS builds are signed with a Developer ID only when the signing secrets exist.
+Set `<Version>` in `Directory.Build.props`, move the changelog entries under that version, then push a matching `v<version>` tag. The release workflow builds the macOS (arm64) disk image, the Windows (x64) installer ([`scripts/planstash.iss`](scripts/planstash.iss)) and portable archive, with `SHA256SUMS.txt`, and opens a **draft** release for you to publish. macOS builds are signed with a Developer ID only when the signing secrets exist; they are not notarized yet.

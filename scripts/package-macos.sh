@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds artifacts/Planstash.app with the MCP/CLI binary inside it.
+# Builds artifacts/Planstash.app with the MCP/CLI binary inside it, and a disk image of it.
 # Signs ad hoc by default; set SIGN_IDENTITY to a Developer ID for distribution (notarization is separate).
 set -eu
 cd "$(dirname "$0")/.."
@@ -36,4 +36,14 @@ PLIST
 
 codesign --force --deep --sign "${SIGN_IDENTITY:--}" "$app"
 codesign --verify --deep --strict "$app"
+
+image="artifacts/Planstash-v$version-osx-arm64.dmg"
+staging=artifacts/dmg
+rm -rf "$staging" "$image"
+mkdir -p "$staging"
+cp -R "$app" "$staging/"
+ln -s /Applications "$staging/Applications"
+hdiutil create -volname Planstash -srcfolder "$staging" -format UDZO -quiet "$image"
+rm -rf "$staging"
 echo "$app"
+echo "$image"
