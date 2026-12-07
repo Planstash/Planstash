@@ -649,4 +649,25 @@
   <data name="FeedEmpty" xml:space="preserve">
     <value>Geen acties passen bij deze filters.</value>
   </data>
+  <data name="CliLabel" xml:space="preserve">
+    <value>Opdrachtregelprogramma</value>
+  </data>
+  <data name="CliBody" xml:space="preserve">
+    <value>Voer planstash uit in elke terminal. macOS vraagt om een beheerderswachtwoord.</value>
+  </data>
+  <data name="CliAdd" xml:space="preserve">
+    <value>Aan PATH toevoegen</value>
+  </data>
+  <data name="CliRemove" xml:space="preserve">
+    <value>Uit PATH verwijderen</value>
+  </data>
+  <data name="CliAdded" xml:space="preserve">
+    <value>planstash staat in je PATH. Open een nieuwe terminal.</value>
+  </data>
+  <data name="CliFailed" xml:space="preserve">
+    <value>Er is niets gewijzigd.</value>
+  </data>
+  <data name="CliNoBinary" xml:space="preserve">
+    <value>Deze build bevat het programma niet. Gebruik de verpakte app.</value>
+  </data>
 </root>

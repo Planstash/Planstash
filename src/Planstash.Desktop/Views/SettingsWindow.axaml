@@ -61,6 +61,15 @@
                        IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
           </StackPanel>
           <Border Height="1" Background="{DynamicResource LineBrush}" IsVisible="{Binding #HotkeyPanel.IsVisible}" />
+          <StackPanel x:Name="CommandLinePanel" x:DataType="vm:CommandLineViewModel" IsVisible="{Binding IsSupported}" Spacing="8">
+            <TextBlock Text="{l10n:Loc CliLabel}" FontWeight="SemiBold" />
+            <TextBlock Classes="muted" Text="{l10n:Loc CliBody}" TextWrapping="Wrap" />
+            <Button Content="{l10n:Loc CliAdd}" Command="{Binding AddCommand}" IsVisible="{Binding !IsAdded}" IsEnabled="{Binding CanAdd}" FontSize="12" />
+            <Button Content="{l10n:Loc CliRemove}" Command="{Binding RemoveCommand}" IsVisible="{Binding IsAdded}" FontSize="12" />
+            <TextBlock Text="{Binding Message}" FontSize="12" TextWrapping="Wrap"
+                       IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          </StackPanel>
+          <Border Height="1" Background="{DynamicResource LineBrush}" IsVisible="{Binding #CommandLinePanel.IsVisible}" />
           <StackPanel x:Name="UpdatePanel" x:DataType="vm:UpdatesViewModel" Spacing="8">
             <DockPanel>
               <ComboBox DockPanel.Dock="Right" Width="160" ItemsSource="{Binding Intervals}" SelectedItem="{Binding Interval}">

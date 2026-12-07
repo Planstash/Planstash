@@ -14,6 +14,7 @@ namespace Planstash.Desktop.Views;
 public sealed partial class MainWindow : Window
 {
     private readonly HotkeyViewModel _hotkey;
+    private readonly CommandLineViewModel _commandLine;
     private readonly MainViewModel _model;
     private readonly DispatcherTimer _poll;
     private readonly Func<IRootWatcher> _createWatcher;
@@ -33,9 +34,10 @@ public sealed partial class MainWindow : Window
         MainViewModel model, Func<IRootWatcher> createWatcher, IShellService shell, IAgentConfigProvider agentConfig,
         AgentsViewModel agents, Func<Action<string>, Action<long?>, ActivityWindow> createActivity, BackupsViewModel backups,
         Func<string, PreviewWindow> createPreview, Func<TriageWindow> createTriage, UpdatesViewModel updates,
-        HotkeyViewModel hotkey)
+        HotkeyViewModel hotkey, CommandLineViewModel commandLine)
     {
         _hotkey = hotkey;
+        _commandLine = commandLine;
         _updates = updates;
         _createTriage = createTriage;
         _createPreview = createPreview;
@@ -166,7 +168,7 @@ public sealed partial class MainWindow : Window
     private async void OpenSettings(object? sender, RoutedEventArgs e)
     {
         if (OwnedWindows.OfType<SettingsWindow>().Any()) return;
-        await new SettingsWindow(this, _model, _shell, _agentConfig, _agents, _backups, _updates, _hotkey).ShowDialog(this);
+        await new SettingsWindow(this, _model, _shell, _agentConfig, _agents, _backups, _updates, _hotkey, _commandLine).ShowDialog(this);
     }
 
     private void OpenRelease(object? sender, RoutedEventArgs e)

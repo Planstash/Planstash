@@ -97,7 +97,7 @@ dotnet publish src/Planstash.Cli -c Release -r osx-arm64 --self-contained -p:Pub
 3. Open **Settings > Agents** (⌘, or Ctrl+,) and add Planstash to your agent, then restart the agent.
 4. Ask the agent, inside one of those repositories: *"What plans are open here?"*
 
-Or from the terminal. The `planstash` binary is `Planstash.app/Contents/MacOS/planstash` on macOS and `planstash.exe` in the Windows installation folder; add its folder to your `PATH`:
+Or from the terminal. To have the `planstash` command there, choose **Settings > General > Add to PATH** on macOS (it links `/usr/local/bin/planstash`), or keep **Add the planstash command to PATH** ticked in the Windows installer:
 
 ```bash
 planstash scan ~/code

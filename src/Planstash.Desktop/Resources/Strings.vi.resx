@@ -649,4 +649,25 @@
   <data name="FeedEmpty" xml:space="preserve">
     <value>Không có thao tác nào khớp bộ lọc.</value>
   </data>
+  <data name="CliLabel" xml:space="preserve">
+    <value>Công cụ dòng lệnh</value>
+  </data>
+  <data name="CliBody" xml:space="preserve">
+    <value>Chạy planstash trong mọi terminal. macOS sẽ hỏi mật khẩu quản trị.</value>
+  </data>
+  <data name="CliAdd" xml:space="preserve">
+    <value>Thêm vào PATH</value>
+  </data>
+  <data name="CliRemove" xml:space="preserve">
+    <value>Gỡ khỏi PATH</value>
+  </data>
+  <data name="CliAdded" xml:space="preserve">
+    <value>planstash đã có trong PATH. Hãy mở terminal mới.</value>
+  </data>
+  <data name="CliFailed" xml:space="preserve">
+    <value>Không có gì thay đổi.</value>
+  </data>
+  <data name="CliNoBinary" xml:space="preserve">
+    <value>Bản dựng này không có công cụ. Hãy dùng ứng dụng đóng gói.</value>
+  </data>
 </root>

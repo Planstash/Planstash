@@ -649,4 +649,25 @@
   <data name="FeedEmpty" xml:space="preserve">
     <value>इन फ़िल्टरों से कोई क्रिया मेल नहीं खाती।</value>
   </data>
+  <data name="CliLabel" xml:space="preserve">
+    <value>कमांड लाइन टूल</value>
+  </data>
+  <data name="CliBody" xml:space="preserve">
+    <value>किसी भी टर्मिनल में planstash चलाएँ। macOS एडमिन पासवर्ड माँगेगा।</value>
+  </data>
+  <data name="CliAdd" xml:space="preserve">
+    <value>PATH में जोड़ें</value>
+  </data>
+  <data name="CliRemove" xml:space="preserve">
+    <value>PATH से हटाएँ</value>
+  </data>
+  <data name="CliAdded" xml:space="preserve">
+    <value>planstash आपके PATH में है। नया टर्मिनल खोलें।</value>
+  </data>
+  <data name="CliFailed" xml:space="preserve">
+    <value>कुछ नहीं बदला।</value>
+  </data>
+  <data name="CliNoBinary" xml:space="preserve">
+    <value>इस बिल्ड में टूल नहीं है। पैकेज्ड ऐप उपयोग करें।</value>
+  </data>
 </root>

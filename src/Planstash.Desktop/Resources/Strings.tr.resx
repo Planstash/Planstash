@@ -649,4 +649,25 @@
   <data name="FeedEmpty" xml:space="preserve">
     <value>Bu filtrelere uyan hareket yok.</value>
   </data>
+  <data name="CliLabel" xml:space="preserve">
+    <value>Komut satırı aracı</value>
+  </data>
+  <data name="CliBody" xml:space="preserve">
+    <value>planstash komutunu her terminalde çalıştır. macOS yönetici parolası ister.</value>
+  </data>
+  <data name="CliAdd" xml:space="preserve">
+    <value>PATH’e ekle</value>
+  </data>
+  <data name="CliRemove" xml:space="preserve">
+    <value>PATH’ten kaldır</value>
+  </data>
+  <data name="CliAdded" xml:space="preserve">
+    <value>planstash artık PATH’te. Yeni bir terminal aç.</value>
+  </data>
+  <data name="CliFailed" xml:space="preserve">
+    <value>Hiçbir şey değişmedi.</value>
+  </data>
+  <data name="CliNoBinary" xml:space="preserve">
+    <value>Bu derlemede komut satırı aracı yok. Paketlenmiş uygulamayı kullan.</value>
+  </data>
 </root>

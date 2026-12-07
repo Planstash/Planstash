@@ -649,4 +649,25 @@
   <data name="FeedEmpty" xml:space="preserve">
     <value>Brak działań pasujących do filtrów.</value>
   </data>
+  <data name="CliLabel" xml:space="preserve">
+    <value>Narzędzie wiersza poleceń</value>
+  </data>
+  <data name="CliBody" xml:space="preserve">
+    <value>Uruchamiaj planstash w każdym terminalu. macOS poprosi o hasło administratora.</value>
+  </data>
+  <data name="CliAdd" xml:space="preserve">
+    <value>Dodaj do PATH</value>
+  </data>
+  <data name="CliRemove" xml:space="preserve">
+    <value>Usuń z PATH</value>
+  </data>
+  <data name="CliAdded" xml:space="preserve">
+    <value>planstash jest w PATH. Otwórz nowy terminal.</value>
+  </data>
+  <data name="CliFailed" xml:space="preserve">
+    <value>Nic nie zmieniono.</value>
+  </data>
+  <data name="CliNoBinary" xml:space="preserve">
+    <value>Ta kompilacja nie zawiera narzędzia. Użyj spakowanej aplikacji.</value>
+  </data>
 </root>

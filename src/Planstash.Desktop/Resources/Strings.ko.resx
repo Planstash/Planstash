@@ -649,4 +649,25 @@
   <data name="FeedEmpty" xml:space="preserve">
     <value>필터에 맞는 작업이 없습니다.</value>
   </data>
+  <data name="CliLabel" xml:space="preserve">
+    <value>명령줄 도구</value>
+  </data>
+  <data name="CliBody" xml:space="preserve">
+    <value>어느 터미널에서나 planstash를 실행합니다. macOS가 관리자 암호를 요청합니다.</value>
+  </data>
+  <data name="CliAdd" xml:space="preserve">
+    <value>PATH에 추가</value>
+  </data>
+  <data name="CliRemove" xml:space="preserve">
+    <value>PATH에서 제거</value>
+  </data>
+  <data name="CliAdded" xml:space="preserve">
+    <value>planstash가 PATH에 추가되었습니다. 새 터미널을 여세요.</value>
+  </data>
+  <data name="CliFailed" xml:space="preserve">
+    <value>변경된 것이 없습니다.</value>
+  </data>
+  <data name="CliNoBinary" xml:space="preserve">
+    <value>이 빌드에는 도구가 없습니다. 패키지된 앱을 사용하세요.</value>
+  </data>
 </root>

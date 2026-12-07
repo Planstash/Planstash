@@ -649,4 +649,25 @@
   <data name="FeedEmpty" xml:space="preserve">
     <value>沒有符合篩選條件的操作。</value>
   </data>
+  <data name="CliLabel" xml:space="preserve">
+    <value>命令列工具</value>
+  </data>
+  <data name="CliBody" xml:space="preserve">
+    <value>在任何終端機中執行 planstash。macOS 會要求輸入管理者密碼。</value>
+  </data>
+  <data name="CliAdd" xml:space="preserve">
+    <value>加入 PATH</value>
+  </data>
+  <data name="CliRemove" xml:space="preserve">
+    <value>從 PATH 移除</value>
+  </data>
+  <data name="CliAdded" xml:space="preserve">
+    <value>planstash 已在 PATH 中。請開啟新的終端機。</value>
+  </data>
+  <data name="CliFailed" xml:space="preserve">
+    <value>未做任何變更。</value>
+  </data>
+  <data name="CliNoBinary" xml:space="preserve">
+    <value>此組建不含該工具。請使用封裝版應用程式。</value>
+  </data>
 </root>

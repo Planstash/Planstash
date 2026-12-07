@@ -4,7 +4,7 @@ using Planstash.Core.Abstractions;
 
 namespace Planstash.Core.Agents;
 
-public sealed class ProcessRunner : IProcessRunner
+public sealed class ProcessRunner(TimeSpan? timeout = null) : IProcessRunner
 {
     public void Run(string program, params string[] arguments)
     {
@@ -14,7 +14,7 @@ public sealed class ProcessRunner : IProcessRunner
             using var process = Process.Start(start) ?? throw new IOException($"{program} did not start.");
             var output = process.StandardOutput.ReadToEndAsync();
             var error = process.StandardError.ReadToEndAsync();
-            if (!process.WaitForExit(TimeSpan.FromSeconds(30)))
+            if (!process.WaitForExit(timeout ?? TimeSpan.FromSeconds(30)))
             {
                 process.Kill(entireProcessTree: true);
                 throw new IOException($"{program} did not finish in time.");

@@ -649,4 +649,25 @@
   <data name="FeedEmpty" xml:space="preserve">
     <value>Keine Aktionen passen zu diesen Filtern.</value>
   </data>
+  <data name="CliLabel" xml:space="preserve">
+    <value>Befehlszeilenwerkzeug</value>
+  </data>
+  <data name="CliBody" xml:space="preserve">
+    <value>Führe planstash in jedem Terminal aus. macOS fragt nach einem Administratorpasswort.</value>
+  </data>
+  <data name="CliAdd" xml:space="preserve">
+    <value>Zum PATH hinzufügen</value>
+  </data>
+  <data name="CliRemove" xml:space="preserve">
+    <value>Aus PATH entfernen</value>
+  </data>
+  <data name="CliAdded" xml:space="preserve">
+    <value>planstash ist im PATH. Öffne ein neues Terminal.</value>
+  </data>
+  <data name="CliFailed" xml:space="preserve">
+    <value>Es wurde nichts geändert.</value>
+  </data>
+  <data name="CliNoBinary" xml:space="preserve">
+    <value>Dieser Build enthält kein Befehlszeilenwerkzeug. Nutze die paketierte App.</value>
+  </data>
 </root>

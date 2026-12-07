@@ -649,4 +649,25 @@
   <data name="FeedEmpty" xml:space="preserve">
     <value>没有符合筛选条件的操作。</value>
   </data>
+  <data name="CliLabel" xml:space="preserve">
+    <value>命令行工具</value>
+  </data>
+  <data name="CliBody" xml:space="preserve">
+    <value>在任意终端中运行 planstash。macOS 会要求输入管理员密码。</value>
+  </data>
+  <data name="CliAdd" xml:space="preserve">
+    <value>添加到 PATH</value>
+  </data>
+  <data name="CliRemove" xml:space="preserve">
+    <value>从 PATH 移除</value>
+  </data>
+  <data name="CliAdded" xml:space="preserve">
+    <value>planstash 已在 PATH 中。请打开新的终端。</value>
+  </data>
+  <data name="CliFailed" xml:space="preserve">
+    <value>未做任何更改。</value>
+  </data>
+  <data name="CliNoBinary" xml:space="preserve">
+    <value>此构建不含该工具。请使用打包版应用。</value>
+  </data>
 </root>

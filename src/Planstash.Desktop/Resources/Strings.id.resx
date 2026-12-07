@@ -649,4 +649,25 @@
   <data name="FeedEmpty" xml:space="preserve">
     <value>Tidak ada tindakan yang cocok dengan filter ini.</value>
   </data>
+  <data name="CliLabel" xml:space="preserve">
+    <value>Alat baris perintah</value>
+  </data>
+  <data name="CliBody" xml:space="preserve">
+    <value>Jalankan planstash di terminal mana pun. macOS meminta kata sandi administrator.</value>
+  </data>
+  <data name="CliAdd" xml:space="preserve">
+    <value>Tambahkan ke PATH</value>
+  </data>
+  <data name="CliRemove" xml:space="preserve">
+    <value>Hapus dari PATH</value>
+  </data>
+  <data name="CliAdded" xml:space="preserve">
+    <value>planstash sudah ada di PATH. Buka terminal baru.</value>
+  </data>
+  <data name="CliFailed" xml:space="preserve">
+    <value>Tidak ada yang diubah.</value>
+  </data>
+  <data name="CliNoBinary" xml:space="preserve">
+    <value>Build ini tidak menyertakan alatnya. Gunakan aplikasi paket.</value>
+  </data>
 </root>

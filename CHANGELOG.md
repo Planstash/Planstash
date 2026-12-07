@@ -4,6 +4,10 @@ Notable changes are listed here. The format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+### Added
+
+- `planstash` can be added to the PATH: a button in Settings on macOS, an option in the Windows installer.
+
 ## [0.1.0] - 2026-12-08
 
 First version.

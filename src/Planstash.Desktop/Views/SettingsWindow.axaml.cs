@@ -27,7 +27,8 @@ public sealed partial class SettingsWindow : Window
 
     public SettingsWindow(
         MainWindow owner, MainViewModel model, IShellService shell, IAgentConfigProvider agentConfig, AgentsViewModel agents,
-        BackupsViewModel backups, UpdatesViewModel updates, HotkeyViewModel hotkey)
+        BackupsViewModel backups, UpdatesViewModel updates, HotkeyViewModel hotkey,
+        CommandLineViewModel commandLine)
     {
         _owner = owner;
         _model = model;
@@ -51,6 +52,8 @@ public sealed partial class SettingsWindow : Window
         _hotkey = hotkey;
         hotkey.Refresh();
         HotkeyPanel.DataContext = hotkey;
+        commandLine.Refresh();
+        CommandLinePanel.DataContext = commandLine;
         AddHandler(KeyDownEvent, CaptureHotkey, RoutingStrategies.Tunnel);
         Closed += (_, _) => hotkey.Cancel();
         DataContext = model;

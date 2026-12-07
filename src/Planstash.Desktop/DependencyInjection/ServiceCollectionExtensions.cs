@@ -22,7 +22,7 @@ public static class ServiceCollectionExtensions
         services
             .AddSingleton(agentLocations ?? AgentLocations.Current())
             .AddSingleton(installer ?? DefaultInstaller())
-            .AddSingleton<IProcessRunner, ProcessRunner>()
+            .AddSingleton<IProcessRunner>(_ => new ProcessRunner())
             .AddSingleton(provider => AgentCatalog.Create(
                 provider.GetRequiredService<AgentLocations>(), provider.GetRequiredService<IProcessRunner>()))
             .AddSingleton<AgentsViewModel>()
@@ -40,6 +40,10 @@ public static class ServiceCollectionExtensions
             .AddSingleton<MainViewModel>()
             .AddSingleton<BackupsViewModel>()
             .AddSingleton<HotkeyViewModel>()
+            .AddSingleton<ICommandLineLink>(provider => new CommandLineLink(provider.GetRequiredService<IMcpBinaryInstaller>(),
+                new ProcessRunner(TimeSpan.FromMinutes(5)), "/usr/local/bin/planstash"))
+            .AddSingleton(provider => new CommandLineViewModel(provider.GetRequiredService<ICommandLineLink>(),
+                provider.GetRequiredService<IMcpBinaryInstaller>(), OperatingSystem.IsMacOS()))
             .AddSingleton<IUpdateChecker>(_ => GitHubUpdateChecker.Create())
             .AddSingleton<UpdatesViewModel>()
             .AddSingleton<Func<string, PreviewWindow>>(provider => root => new PreviewWindow(new PreviewViewModel(

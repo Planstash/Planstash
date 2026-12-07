@@ -649,4 +649,25 @@
   <data name="FeedEmpty" xml:space="preserve">
     <value>条件に一致する操作はありません。</value>
   </data>
+  <data name="CliLabel" xml:space="preserve">
+    <value>コマンドラインツール</value>
+  </data>
+  <data name="CliBody" xml:space="preserve">
+    <value>どのターミナルでも planstash を実行できます。macOS が管理者パスワードを求めます。</value>
+  </data>
+  <data name="CliAdd" xml:space="preserve">
+    <value>PATH に追加</value>
+  </data>
+  <data name="CliRemove" xml:space="preserve">
+    <value>PATH から削除</value>
+  </data>
+  <data name="CliAdded" xml:space="preserve">
+    <value>planstash を PATH に追加しました。新しいターミナルを開いてください。</value>
+  </data>
+  <data name="CliFailed" xml:space="preserve">
+    <value>何も変更されていません。</value>
+  </data>
+  <data name="CliNoBinary" xml:space="preserve">
+    <value>このビルドにはツールがありません。パッケージ版アプリを使ってください。</value>
+  </data>
 </root>

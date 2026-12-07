@@ -649,4 +649,25 @@
   <data name="FeedEmpty" xml:space="preserve">
     <value>Нет действий, подходящих под фильтры.</value>
   </data>
+  <data name="CliLabel" xml:space="preserve">
+    <value>Инструмент командной строки</value>
+  </data>
+  <data name="CliBody" xml:space="preserve">
+    <value>Запускайте planstash в любом терминале. macOS запросит пароль администратора.</value>
+  </data>
+  <data name="CliAdd" xml:space="preserve">
+    <value>Добавить в PATH</value>
+  </data>
+  <data name="CliRemove" xml:space="preserve">
+    <value>Убрать из PATH</value>
+  </data>
+  <data name="CliAdded" xml:space="preserve">
+    <value>planstash добавлен в PATH. Откройте новый терминал.</value>
+  </data>
+  <data name="CliFailed" xml:space="preserve">
+    <value>Ничего не изменено.</value>
+  </data>
+  <data name="CliNoBinary" xml:space="preserve">
+    <value>В этой сборке нет инструмента. Используйте упакованное приложение.</value>
+  </data>
 </root>
