@@ -36,6 +36,7 @@ public sealed class TrayService(HotkeyViewModel hotkey) : ITrayService
         // A template icon follows the light or dark menu bar.
         MacOSProperties.SetIsTemplateIcon(_icon, true);
         _icon.Clicked += (_, _) => Restore();
+        TrayIcon.SetIcons(Application.Current!, [_icon]);
         Translate();
         Localizer.Instance.PropertyChanged += OnLanguageChanged;
         hotkey.PropertyChanged += OnShortcutChanged;
