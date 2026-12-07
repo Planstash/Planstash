@@ -4,6 +4,7 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
+using Planstash.Desktop.Resources;
 
 namespace Planstash.Desktop;
 
@@ -44,10 +45,10 @@ public sealed class Tray : IDisposable
         };
     }
 
-    public void Translate(Strings text)
+    public void Translate()
     {
-        _show.Header = text.ShowWindow;
-        _quit.Header = text.Quit;
+        _show.Header = Strings.ShowWindow;
+        _quit.Header = Strings.Quit;
     }
 
     private void HideWindow() => _window.Hide();

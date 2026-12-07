@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AddFolder" xml:space="preserve">
+    <value>Klasör ekle…</value>
+  </data>
+  <data name="ScanNow" xml:space="preserve">
+    <value>Şimdi tara</value>
+  </data>
+  <data name="NewPlan" xml:space="preserve">
+    <value>Yeni plan…</value>
+  </data>
+  <data name="AllRepositories" xml:space="preserve">
+    <value>Tüm repolar</value>
+  </data>
+  <data name="SearchHint" xml:space="preserve">
+    <value>Başlık, repo veya yol ara</value>
+  </data>
+  <data name="MissingFiles" xml:space="preserve">
+    <value>Kayıp dosyalar</value>
+  </data>
+  <data name="NoteHint" xml:space="preserve">
+    <value>Not (isteğe bağlı)</value>
+  </data>
+  <data name="OpenInEditor" xml:space="preserve">
+    <value>Editörde aç</value>
+  </data>
+  <data name="SaveAsMarkdown" xml:space="preserve">
+    <value>Markdown olarak kaydet…</value>
+  </data>
+  <data name="UseFileStatus" xml:space="preserve">
+    <value>Dosyadaki durumu kullan</value>
+  </data>
+  <data name="StatusHistory" xml:space="preserve">
+    <value>Durum geçmişi</value>
+  </data>
+  <data name="AgentAccesses" xml:space="preserve">
+    <value>Ajan erişimleri</value>
+  </data>
+  <data name="MarkOpen" xml:space="preserve">
+    <value>Seçilenleri Açık işaretle</value>
+  </data>
+  <data name="MarkClosed" xml:space="preserve">
+    <value>Seçilenleri Kapandı işaretle</value>
+  </data>
+  <data name="ChooseFolder" xml:space="preserve">
+    <value>Repo ana klasörünü seç</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>Başlık</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+  <data name="ShowWindow" xml:space="preserve">
+    <value>Planstash'i göster</value>
+  </data>
+  <data name="Quit" xml:space="preserve">
+    <value>Çıkış</value>
+  </data>
+  <data name="AllPlans" xml:space="preserve">
+    <value>Tüm planlar</value>
+  </data>
+  <data name="StatusLabel" xml:space="preserve">
+    <value>Durum</value>
+  </data>
+  <data name="Repositories" xml:space="preserve">
+    <value>Repolar</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>Dışa aktar…</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Vazgeç</value>
+  </data>
+  <data name="Repository" xml:space="preserve">
+    <value>Repo</value>
+  </data>
+  <data name="MarkdownPlan" xml:space="preserve">
+    <value>Plan (Markdown)</value>
+  </data>
+  <data name="StoredInApp" xml:space="preserve">
+    <value>Uygulamada saklanır; repoya dosya yazılmaz.</value>
+  </data>
+  <data name="SelectPlan" xml:space="preserve">
+    <value>Okumak için bir plan seç.</value>
+  </data>
+  <data name="NoMatches" xml:space="preserve">
+    <value>Bu filtreye uyan plan yok.</value>
+  </data>
+  <data name="EmptyTitle" xml:space="preserve">
+    <value>Planlarını tek listede topla</value>
+  </data>
+  <data name="EmptyBody" xml:space="preserve">
+    <value>Repolarının bulunduğu ana klasörü seç. Planstash içindeki Markdown planlarını bulur; taranan klasöre hiçbir şey yazmaz.</value>
+  </data>
+  <data name="ConnectAgent" xml:space="preserve">
+    <value>Bir ajan bağla (isteğe bağlı)</value>
+  </data>
+  <data name="ConnectAgentBody" xml:space="preserve">
+    <value>Claude ve Codex planlarını yerel MCP sunucusu üzerinden okuyup güncelleyebilir.</value>
+  </data>
+  <data name="CopyConfig" xml:space="preserve">
+    <value>Ayarı kopyala</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>Genel</value>
+  </data>
+  <data name="Folders" xml:space="preserve">
+    <value>Klasörler</value>
+  </data>
+  <data name="Agents" xml:space="preserve">
+    <value>Ajanlar</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>Görünüm</value>
+  </data>
+  <data name="SystemTheme" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="LightTheme" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="DarkTheme" xml:space="preserve">
+    <value>Koyu</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="AutoScan" xml:space="preserve">
+    <value>Otomatik tarama</value>
+  </data>
+  <data name="AutoScanBody" xml:space="preserve">
+    <value>Klasörlerdeki değişiklikleri izle ve pencere öne geldiğinde yeniden tara.</value>
+  </data>
+  <data name="Database" xml:space="preserve">
+    <value>Katalog veritabanı</value>
+  </data>
+  <data name="DatabaseHint" xml:space="preserve">
+    <value>Başka bir dosya kullanmak için PLANSTASH_DB ortam değişkenini ayarla.</value>
+  </data>
+  <data name="ShowInFiles" xml:space="preserve">
+    <value>Klasörde göster</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Kaldır</value>
+  </data>
+  <data name="RemoveTitle" xml:space="preserve">
+    <value>Klasör kaldırılsın mı?</value>
+  </data>
+  <data name="RemoveBody" xml:space="preserve">
+    <value>Bu klasördeki dosya planları, durum geçmişleriyle birlikte listeden silinir. Diskteki dosyalara dokunulmaz.</value>
+  </data>
+  <data name="ScanRules" xml:space="preserve">
+    <value>Tarama kuralları</value>
+  </data>
+  <data name="ScanRulesFiles" xml:space="preserve">
+    <value>Plan klasörlerindeki veya adında “plan” geçen Markdown dosyaları alınır. README.md ve AGENTS.md alınmaz.</value>
+  </data>
+  <data name="ScanRulesSkipped" xml:space="preserve">
+    <value>Atlanan klasörler: .git, node_modules, .venv, bin, obj, dist, build</value>
+  </data>
+  <data name="ScanRulesReadOnly" xml:space="preserve">
+    <value>Taranan klasörlere hiçbir şey yazılmaz.</value>
+  </data>
+  <data name="AgentTools" xml:space="preserve">
+    <value>Ajanın kullanabildiği araçlar</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="InProgress" xml:space="preserve">
+    <value>Devam ediyor</value>
+  </data>
+  <data name="Closed" xml:space="preserve">
+    <value>Kapandı</value>
+  </data>
+  <data name="Cancelled" xml:space="preserve">
+    <value>Vazgeçildi</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>Durumu belirsiz</value>
+  </data>
+  <data name="NoRepository" xml:space="preserve">
+    <value>Repo yok</value>
+  </data>
+  <data name="AppRecord" xml:space="preserve">
+    <value>Uygulama kaydı</value>
+  </data>
+  <data name="FileMissing" xml:space="preserve">
+    <value>Dosya bulunamadı</value>
+  </data>
+  <data name="SourceUnavailable" xml:space="preserve">
+    <value>Kaynağa erişilemiyor</value>
+  </data>
+  <data name="FileUnreadable" xml:space="preserve">
+    <value>Dosya okunamıyor.</value>
+  </data>
+  <data name="You" xml:space="preserve">
+    <value>Sen</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>Dosya</value>
+  </data>
+  <data name="NoFileToOpen" xml:space="preserve">
+    <value>Bu planın açılabilecek bir dosyası yok.</value>
+  </data>
+  <data name="ChangedMeanwhile" xml:space="preserve">
+    <value>Plan bu arada değişti; güncel hâli gösteriliyor.</value>
+  </data>
+  <data name="PlansShown" xml:space="preserve">
+    <value>{0} plan gösteriliyor</value>
+  </data>
+  <data name="FileStatusIs" xml:space="preserve">
+    <value>Dosyadaki durum: {0}</value>
+  </data>
+  <data name="LastScan" xml:space="preserve">
+    <value>Son tarama {0}</value>
+  </data>
+  <data name="Warnings" xml:space="preserve">
+    <value>{0} uyarı: {1}</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>{0} oluşturuldu</value>
+  </data>
+  <data name="ManyMarked" xml:space="preserve">
+    <value>{0} plan: {1}</value>
+  </data>
+  <data name="Added" xml:space="preserve">
+    <value>{0} ekledi ({1})</value>
+  </data>
+  <data name="ClosedBy" xml:space="preserve">
+    <value>{0} kapattı</value>
+  </data>
+  <data name="CancelledBy" xml:space="preserve">
+    <value>{0} vazgeçti</value>
+  </data>
+  <data name="Reopened" xml:space="preserve">
+    <value>{0} yeniden açtı ({1})</value>
+  </data>
+  <data name="Changed" xml:space="preserve">
+    <value>{0} durumu değiştirdi ({1} → {2})</value>
+  </data>
+  <data name="Read" xml:space="preserve">
+    <value>{0} okudu</value>
+  </data>
+</root>

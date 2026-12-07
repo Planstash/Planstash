@@ -25,21 +25,21 @@
                           HorizontalContentAlignment="Stretch" Background="Transparent" Padding="8,6">
               <DockPanel>
                 <TextBlock DockPanel.Dock="Right" Text="{Binding MissingCount}" Opacity="0.7" />
-                <TextBlock Text="{Binding T.MissingFiles}" />
+                <TextBlock Text="{app:Loc MissingFiles}" />
               </DockPanel>
             </ToggleButton>
-            <Button Content="{Binding T.AddFolder}" Click="AddFolder" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+            <Button Content="{app:Loc AddFolder}" Click="AddFolder" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
             <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
-              <Button x:Name="ScanButton" Content="{Binding T.ScanNow}" Click="ScanNow" IsEnabled="{Binding !IsScanning}"
+              <Button x:Name="ScanButton" Content="{app:Loc ScanNow}" Click="ScanNow" IsEnabled="{Binding !IsScanning}"
                       HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" FontSize="12" />
-              <Button x:Name="SettingsButton" Grid.Column="1" Content="{Binding T.Settings}" Click="OpenSettings"
+              <Button x:Name="SettingsButton" Grid.Column="1" Content="{app:Loc Settings}" Click="OpenSettings"
                       HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" FontSize="12" />
             </Grid>
           </StackPanel>
 
           <ScrollViewer HorizontalScrollBarVisibility="Disabled">
             <StackPanel>
-              <TextBlock Classes="section" Text="{Binding T.StatusLabel}" />
+              <TextBlock Classes="section" Text="{app:Loc StatusLabel}" />
               <ItemsControl x:Name="StatusFilters" ItemsSource="{Binding Counters}">
                 <ItemsControl.ItemTemplate>
                   <DataTemplate x:DataType="app:Counter">
@@ -56,7 +56,7 @@
                 </ItemsControl.ItemTemplate>
               </ItemsControl>
 
-              <TextBlock Classes="section" Text="{Binding T.Repositories}" Margin="8,20,0,4" />
+              <TextBlock Classes="section" Text="{app:Loc Repositories}" Margin="8,20,0,4" />
               <ListBox x:Name="RepoList" Classes="nav" ItemsSource="{Binding Repos}" SelectedItem="{Binding SelectedRepo}">
                 <ListBox.ItemTemplate>
                   <DataTemplate x:DataType="app:RepoOption">
@@ -75,10 +75,10 @@
       <!-- Plan list -->
       <DockPanel Grid.Column="1">
         <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" ColumnSpacing="8" Margin="12,12,8,6">
-          <TextBox x:Name="SearchBox" PlaceholderText="{Binding T.SearchHint}" Text="{Binding Search}" />
+          <TextBox x:Name="SearchBox" PlaceholderText="{app:Loc SearchHint}" Text="{Binding Search}" />
           <Button Grid.Column="1" Classes="primary" Click="NewPlan" Width="32" Height="32" Padding="0"
                   HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
-                  ToolTip.Tip="{Binding T.NewPlan}" AutomationProperties.Name="{Binding T.NewPlan}">
+                  ToolTip.Tip="{app:Loc NewPlan}" AutomationProperties.Name="{app:Loc NewPlan}">
             <Path Data="M6,0 L6,12 M0,6 L12,6" Stroke="White" StrokeThickness="1.8" />
           </Button>
         </Grid>
@@ -95,8 +95,8 @@
                    ScrollViewer.HorizontalScrollBarVisibility="Disabled">
             <ListBox.ContextMenu>
               <ContextMenu>
-                <MenuItem Header="{Binding T.MarkOpen}" Tag="open" Click="MarkSelected" />
-                <MenuItem Header="{Binding T.MarkClosed}" Tag="closed" Click="MarkSelected" />
+                <MenuItem Header="{app:Loc MarkOpen}" Tag="open" Click="MarkSelected" />
+                <MenuItem Header="{app:Loc MarkClosed}" Tag="closed" Click="MarkSelected" />
               </ContextMenu>
             </ListBox.ContextMenu>
             <ListBox.ItemTemplate>
@@ -119,7 +119,7 @@
               </DataTemplate>
             </ListBox.ItemTemplate>
           </ListBox>
-          <TextBlock Classes="muted" Text="{Binding T.NoMatches}" IsVisible="{Binding HasNoRows}"
+          <TextBlock Classes="muted" Text="{app:Loc NoMatches}" IsVisible="{Binding HasNoRows}"
                      HorizontalAlignment="Center" VerticalAlignment="Top" Margin="16,40" />
         </Panel>
       </DockPanel>
@@ -127,15 +127,15 @@
       <GridSplitter Grid.Column="2" Background="{DynamicResource LineBrush}" MinWidth="0" Width="1" HorizontalAlignment="Left" />
 
       <!-- Detail -->
-      <TextBlock Grid.Column="3" Classes="muted" Text="{Binding T.SelectPlan}" IsVisible="{Binding !HasSelection}"
+      <TextBlock Grid.Column="3" Classes="muted" Text="{app:Loc SelectPlan}" IsVisible="{Binding !HasSelection}"
                  HorizontalAlignment="Center" VerticalAlignment="Center" />
       <DockPanel Grid.Column="3" IsVisible="{Binding HasSelection}">
         <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,0,1" Padding="24,14">
           <StackPanel Spacing="10">
             <DockPanel>
               <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
-                <Button Content="{Binding T.OpenInEditor}" Click="OpenSource" FontSize="12" />
-                <Button Content="{Binding T.Export}" Click="Export" FontSize="12" />
+                <Button Content="{app:Loc OpenInEditor}" Click="OpenSource" FontSize="12" />
+                <Button Content="{app:Loc Export}" Click="Export" FontSize="12" />
               </StackPanel>
               <SelectableTextBlock Classes="muted mono" Text="{Binding SourceInfo}" VerticalAlignment="Center" Margin="0,0,8,0" />
             </DockPanel>
@@ -156,11 +156,11 @@
                   </ItemsControl.ItemTemplate>
                 </ItemsControl>
               </Border>
-              <TextBox x:Name="NoteBox" Width="220" PlaceholderText="{Binding T.NoteHint}" Text="{Binding Note}" />
+              <TextBox x:Name="NoteBox" Width="220" PlaceholderText="{app:Loc NoteHint}" Text="{Binding Note}" />
             </WrapPanel>
             <Border IsVisible="{Binding CanUseSourceStatus}" Background="{DynamicResource WarnBackBrush}" CornerRadius="8" Padding="12,4">
               <DockPanel>
-                <Button DockPanel.Dock="Right" Content="{Binding T.UseFileStatus}" Command="{Binding UseSourceStatusCommand}"
+                <Button DockPanel.Dock="Right" Content="{app:Loc UseFileStatus}" Command="{Binding UseSourceStatusCommand}"
                         Background="Transparent" Foreground="{DynamicResource WarnInkBrush}" FontSize="12" FontWeight="SemiBold" />
                 <TextBlock Text="{Binding FileStatusText}" Foreground="{DynamicResource WarnInkBrush}" FontSize="12" VerticalAlignment="Center" />
               </DockPanel>
@@ -177,7 +177,7 @@
                 <Setter Property="MinHeight" Value="32" />
               </Style>
             </TabControl.Styles>
-            <TabItem Header="{Binding T.StatusHistory}">
+            <TabItem Header="{app:Loc StatusHistory}">
               <ScrollViewer>
                 <ItemsControl x:Name="HistoryList" ItemsSource="{Binding History}" Margin="12,6">
                   <ItemsControl.ItemTemplate>
@@ -191,7 +191,7 @@
                 </ItemsControl>
               </ScrollViewer>
             </TabItem>
-            <TabItem Header="{Binding T.AgentAccesses}">
+            <TabItem Header="{app:Loc AgentAccesses}">
               <ScrollViewer>
                 <ItemsControl x:Name="AccessList" ItemsSource="{Binding Accesses}" Margin="12,6">
                   <ItemsControl.ItemTemplate>
@@ -222,20 +222,20 @@
             <Path Data="{StaticResource LogoGeometry}" Fill="{DynamicResource AccentBrush}" />
           </Canvas>
         </Viewbox>
-        <TextBlock Text="{Binding T.EmptyTitle}" FontSize="26" FontWeight="Bold" TextAlignment="Center" TextWrapping="Wrap" />
-        <TextBlock Classes="muted" FontSize="14" Text="{Binding T.EmptyBody}" TextAlignment="Center" MaxWidth="440" />
+        <TextBlock Text="{app:Loc EmptyTitle}" FontSize="26" FontWeight="Bold" TextAlignment="Center" TextWrapping="Wrap" />
+        <TextBlock Classes="muted" FontSize="14" Text="{app:Loc EmptyBody}" TextAlignment="Center" MaxWidth="440" />
         <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
-          <Button Classes="primary" Content="{Binding T.AddFolder}" Click="AddFolder" Padding="22,12" FontWeight="SemiBold" />
-          <Button Content="{Binding T.NewPlan}" Click="NewPlan" Padding="16,12" />
+          <Button Classes="primary" Content="{app:Loc AddFolder}" Click="AddFolder" Padding="22,12" FontWeight="SemiBold" />
+          <Button Content="{app:Loc NewPlan}" Click="NewPlan" Padding="16,12" />
         </StackPanel>
         <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="12" Padding="18" Margin="0,16,0,0">
           <StackPanel Spacing="10">
-            <TextBlock Text="{Binding T.ConnectAgent}" FontSize="14" FontWeight="SemiBold" />
-            <TextBlock Classes="muted" Text="{Binding T.ConnectAgentBody}" />
+            <TextBlock Text="{app:Loc ConnectAgent}" FontSize="14" FontWeight="SemiBold" />
+            <TextBlock Classes="muted" Text="{app:Loc ConnectAgentBody}" />
             <Border Background="{DynamicResource SubtleBrush}" CornerRadius="8" Padding="12">
               <SelectableTextBlock x:Name="EmptyConfig" Classes="mono" TextWrapping="Wrap" />
             </Border>
-            <Button Content="{Binding T.CopyConfig}" Click="CopyConfig" FontSize="12" />
+            <Button Content="{app:Loc CopyConfig}" Click="CopyConfig" FontSize="12" />
           </StackPanel>
         </Border>
       </StackPanel>

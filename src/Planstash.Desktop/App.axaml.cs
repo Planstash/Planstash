@@ -18,10 +18,13 @@ public sealed class App : Application
             ApplyTheme(model.Theme);
             var window = new MainWindow(model);
             var tray = new Tray(window, () => desktop.Shutdown());
-            tray.Translate(model.T);
+            tray.Translate();
+            Localizer.Instance.PropertyChanged += (_, e) =>
+            {
+                if (e.PropertyName == nameof(Localizer.Culture)) tray.Translate();
+            };
             model.PropertyChanged += (_, e) =>
             {
-                if (e.PropertyName == nameof(MainViewModel.T)) tray.Translate(model.T);
                 if (e.PropertyName == nameof(MainViewModel.Theme)) ApplyTheme(model.Theme);
             };
             desktop.Exit += (_, _) => tray.Dispose();

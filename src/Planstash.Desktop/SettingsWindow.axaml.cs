@@ -5,6 +5,7 @@ using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Planstash.Desktop.Resources;
 
 namespace Planstash.Desktop;
 
@@ -69,11 +70,11 @@ public sealed partial class SettingsWindow : Window
     /// <summary>Removing drops status history, so it is asked for first.</summary>
     private Task<bool> Confirm(string path)
     {
-        var cancel = new Button { Content = _model.T.Cancel, IsCancel = true };
-        var remove = new Button { Content = _model.T.Remove };
+        var cancel = new Button { Content = Strings.Cancel, IsCancel = true };
+        var remove = new Button { Content = Strings.Remove };
         var dialog = new Window
         {
-            Title = _model.T.RemoveTitle,
+            Title = Strings.RemoveTitle,
             Width = 440,
             SizeToContent = SizeToContent.Height,
             CanResize = false,
@@ -84,9 +85,9 @@ public sealed partial class SettingsWindow : Window
                 Spacing = 12,
                 Children =
                 {
-                    new TextBlock { Text = _model.T.RemoveTitle, FontSize = 15, FontWeight = FontWeight.SemiBold },
+                    new TextBlock { Text = Strings.RemoveTitle, FontSize = 15, FontWeight = FontWeight.SemiBold },
                     new TextBlock { Text = path, TextWrapping = TextWrapping.Wrap, Classes = { "mono" } },
-                    new TextBlock { Text = _model.T.RemoveBody, TextWrapping = TextWrapping.Wrap },
+                    new TextBlock { Text = Strings.RemoveBody, TextWrapping = TextWrapping.Wrap },
                     new StackPanel
                     {
                         Orientation = Orientation.Horizontal,

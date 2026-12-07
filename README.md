@@ -2,7 +2,7 @@
 
 One local list of the Markdown plans scattered across your repositories, shared with desktop agents over a local MCP server.
 
-Status: core, CLI, MCP and a first Avalonia desktop window. It watches tracked folders while open, stays in the menu bar / notification area when minimized or closed (quit from that icon), and speaks Turkish and English (add a language in `src/Planstash.Desktop/Strings.cs`). Settings (⌘, or Ctrl+,) cover appearance, language, automatic scanning, tracked folders and the agent configuration. No terminal UI or pre-tracking preview yet. The MVP plan lives in the `Plans` repository.
+Status: core, CLI, MCP and a first Avalonia desktop window. It watches tracked folders while open, stays in the menu bar / notification area when minimized or closed (quit from that icon), and speaks Turkish and English (to add a language, add `src/Planstash.Desktop/Resources/Strings.<code>.resx` and list it in `Localizer.Languages`). Settings (⌘, or Ctrl+,) cover appearance, language, automatic scanning, tracked folders and the agent configuration. No terminal UI or pre-tracking preview yet. The MVP plan lives in the `Plans` repository.
 
 ## Build and test
 

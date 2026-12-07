@@ -6,6 +6,7 @@ using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using Planstash.Core;
+using Planstash.Desktop.Resources;
 
 namespace Planstash.Desktop;
 
@@ -84,7 +85,7 @@ public sealed partial class MainWindow : Window
     {
         var folders = await owner.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
         {
-            Title = _model.T.ChooseFolder,
+            Title = Strings.ChooseFolder,
             AllowMultiple = false,
         });
         if (folders.Count == 0 || folders[0].TryGetLocalPath() is not { } path) return;
@@ -125,7 +126,7 @@ public sealed partial class MainWindow : Window
     {
         if (_model.SelectedSourceFile() is not { } path)
         {
-            _model.Message = _model.T.NoFileToOpen;
+            _model.Message = Strings.NoFileToOpen;
             return;
         }
         // Only a scanned .md file inside its repository reaches this point.
@@ -137,7 +138,7 @@ public sealed partial class MainWindow : Window
         if (_model.Selected is not { } row) return;
         var file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
         {
-            Title = _model.T.SaveAsMarkdown.TrimEnd('…'),
+            Title = Strings.SaveAsMarkdown.TrimEnd('…'),
             SuggestedFileName = $"{row.Plan.Id}.md",
             DefaultExtension = "md",
         });

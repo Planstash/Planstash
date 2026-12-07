@@ -1,9 +1,10 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:app="using:Planstash.Desktop"
+        xmlns:globalization="using:System.Globalization"
         x:Class="Planstash.Desktop.SettingsWindow"
         x:DataType="app:MainViewModel"
-        Title="{Binding T.Settings}" Width="720" Height="560" CanResize="False" WindowStartupLocation="CenterOwner">
+        Title="{app:Loc Settings}" Width="720" Height="560" CanResize="False" WindowStartupLocation="CenterOwner">
 
   <TabControl x:Name="Sections" TabStripPlacement="Left" Padding="0">
     <TabControl.Styles>
@@ -14,7 +15,7 @@
       </Style>
     </TabControl.Styles>
 
-    <TabItem Header="{Binding T.General}">
+    <TabItem Header="{app:Loc General}">
       <ScrollViewer>
         <StackPanel Margin="24,18" Spacing="16">
           <DockPanel>
@@ -25,41 +26,41 @@
                 </DataTemplate>
               </ComboBox.ItemTemplate>
             </ComboBox>
-            <TextBlock Text="{Binding T.Appearance}" FontWeight="SemiBold" VerticalAlignment="Center" />
+            <TextBlock Text="{app:Loc Appearance}" FontWeight="SemiBold" VerticalAlignment="Center" />
           </DockPanel>
           <DockPanel>
             <ComboBox x:Name="LanguageBox" DockPanel.Dock="Right" Width="160" ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}">
               <ComboBox.ItemTemplate>
-                <DataTemplate x:DataType="app:Strings">
-                  <TextBlock Text="{Binding Name}" />
+                <DataTemplate x:DataType="globalization:CultureInfo">
+                  <TextBlock Text="{Binding NativeName}" />
                 </DataTemplate>
               </ComboBox.ItemTemplate>
             </ComboBox>
-            <TextBlock Text="{Binding T.LanguageLabel}" FontWeight="SemiBold" VerticalAlignment="Center" />
+            <TextBlock Text="{app:Loc LanguageLabel}" FontWeight="SemiBold" VerticalAlignment="Center" />
           </DockPanel>
           <Border Height="1" Background="{DynamicResource LineBrush}" />
           <DockPanel>
             <CheckBox x:Name="AutoScanBox" DockPanel.Dock="Right" IsChecked="{Binding AutoScan}" MinWidth="0"
-                      AutomationProperties.Name="{Binding T.AutoScan}" VerticalAlignment="Top" />
+                      AutomationProperties.Name="{app:Loc AutoScan}" VerticalAlignment="Top" />
             <StackPanel Spacing="3" Margin="0,0,16,0">
-              <TextBlock Text="{Binding T.AutoScan}" FontWeight="SemiBold" />
-              <TextBlock Classes="muted" Text="{Binding T.AutoScanBody}" />
+              <TextBlock Text="{app:Loc AutoScan}" FontWeight="SemiBold" />
+              <TextBlock Classes="muted" Text="{app:Loc AutoScanBody}" />
             </StackPanel>
           </DockPanel>
           <Border Height="1" Background="{DynamicResource LineBrush}" />
           <StackPanel Spacing="8">
-            <TextBlock Text="{Binding T.Database}" FontWeight="SemiBold" />
+            <TextBlock Text="{app:Loc Database}" FontWeight="SemiBold" />
             <Border Background="{DynamicResource SubtleBrush}" CornerRadius="8" Padding="12,10">
               <SelectableTextBlock x:Name="DatabasePath" Classes="mono" TextWrapping="Wrap" />
             </Border>
-            <TextBlock Classes="muted" Text="{Binding T.DatabaseHint}" />
-            <Button Content="{Binding T.ShowInFiles}" Click="RevealDatabase" FontSize="12" />
+            <TextBlock Classes="muted" Text="{app:Loc DatabaseHint}" />
+            <Button Content="{app:Loc ShowInFiles}" Click="RevealDatabase" FontSize="12" />
           </StackPanel>
         </StackPanel>
       </ScrollViewer>
     </TabItem>
 
-    <TabItem Header="{Binding T.Folders}">
+    <TabItem Header="{app:Loc Folders}">
       <ScrollViewer>
         <StackPanel Margin="24,18" Spacing="16">
           <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="10" Padding="12,8">
@@ -68,7 +69,7 @@
                 <ItemsControl.ItemTemplate>
                   <DataTemplate x:DataType="x:String">
                     <DockPanel Margin="0,3">
-                      <Button DockPanel.Dock="Right" Content="{Binding $parent[Window].((app:MainViewModel)DataContext).T.Remove}"
+                      <Button DockPanel.Dock="Right" Content="{app:Loc Remove}"
                               Click="RemoveFolder" Tag="{Binding}" FontSize="12"
                               IsEnabled="{Binding !$parent[Window].((app:MainViewModel)DataContext).IsScanning}" />
                       <TextBlock Classes="mono" Text="{Binding}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
@@ -77,20 +78,20 @@
                   </DataTemplate>
                 </ItemsControl.ItemTemplate>
               </ItemsControl>
-              <Button Classes="primary" Content="{Binding T.AddFolder}" Click="AddFolder" FontSize="12" />
+              <Button Classes="primary" Content="{app:Loc AddFolder}" Click="AddFolder" FontSize="12" />
             </StackPanel>
           </Border>
           <StackPanel Spacing="6">
-            <TextBlock Text="{Binding T.ScanRules}" FontWeight="SemiBold" />
-            <TextBlock Classes="muted" Text="{Binding T.ScanRulesFiles}" />
-            <TextBlock Classes="muted" Text="{Binding T.ScanRulesSkipped}" />
-            <TextBlock Classes="muted" Text="{Binding T.ScanRulesReadOnly}" />
+            <TextBlock Text="{app:Loc ScanRules}" FontWeight="SemiBold" />
+            <TextBlock Classes="muted" Text="{app:Loc ScanRulesFiles}" />
+            <TextBlock Classes="muted" Text="{app:Loc ScanRulesSkipped}" />
+            <TextBlock Classes="muted" Text="{app:Loc ScanRulesReadOnly}" />
           </StackPanel>
         </StackPanel>
       </ScrollViewer>
     </TabItem>
 
-    <TabItem Header="{Binding T.Agents}">
+    <TabItem Header="{app:Loc Agents}">
       <ScrollViewer>
         <StackPanel Margin="24,18" Spacing="12">
           <ComboBox x:Name="AgentBox" Width="200" SelectionChanged="AgentChanged">
@@ -101,9 +102,9 @@
           <Border Background="{DynamicResource SubtleBrush}" CornerRadius="8" Padding="12">
             <SelectableTextBlock x:Name="ConfigText" Classes="mono" TextWrapping="Wrap" />
           </Border>
-          <Button Content="{Binding T.CopyConfig}" Click="CopyConfig" FontSize="12" />
+          <Button Content="{app:Loc CopyConfig}" Click="CopyConfig" FontSize="12" />
           <Border Height="1" Background="{DynamicResource LineBrush}" Margin="0,6" />
-          <TextBlock Text="{Binding T.AgentTools}" FontWeight="SemiBold" />
+          <TextBlock Text="{app:Loc AgentTools}" FontWeight="SemiBold" />
           <TextBlock Classes="muted mono" Text="list_repositories · list_plans · get_plan · save_plan · set_plan_status" />
         </StackPanel>
       </ScrollViewer>

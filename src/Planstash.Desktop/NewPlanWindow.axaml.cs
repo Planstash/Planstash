@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Planstash.Desktop.Resources;
 
 namespace Planstash.Desktop;
 
@@ -14,10 +15,10 @@ public sealed partial class NewPlanWindow : Window
         _model = model;
         DataContext = model;
         InitializeComponent();
-        Title = model.T.NewPlan.TrimEnd('…');
+        Title = Strings.NewPlan.TrimEnd('…');
 
         // "No repository" takes the place of the sidebar's "All repositories".
-        var repos = model.Repos.Where(r => r.Id is not null).Prepend(new RepoOption(null, model.T.NoRepository, 0)).ToList();
+        var repos = model.Repos.Where(r => r.Id is not null).Prepend(new RepoOption(null, Strings.NoRepository, 0)).ToList();
         RepoBox.ItemsSource = repos;
         RepoBox.SelectedItem = repos.FirstOrDefault(r => r.Id == model.SelectedRepo?.Id) ?? repos[0];
 

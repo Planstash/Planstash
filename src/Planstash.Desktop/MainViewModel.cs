@@ -3,6 +3,7 @@ using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Planstash.Core;
+using Planstash.Desktop.Resources;
 
 namespace Planstash.Desktop;
 
@@ -28,19 +29,19 @@ public sealed partial class Counter(string value) : ObservableObject
 
 public sealed record RepoOption(long? Id, string Label, int Count);
 
-public sealed record PlanRow(PlanSummary Plan, Strings Text)
+public sealed record PlanRow(PlanSummary Plan)
 {
     public string Title => Plan.Title;
     public string Id => Plan.Id;
     public string StatusValue => Plan.Status;
-    public string Status => Text.Status(Plan.Status);
-    public string Repository => Plan.Repo ?? Text.NoRepository;
-    public string Date => DateTime.Parse(Plan.UpdatedAt, null, DateTimeStyles.RoundtripKind).ToLocalTime().ToString("d MMM", Text.Culture);
+    public string Status => Localizer.Status(Plan.Status);
+    public string Repository => Plan.Repo ?? Strings.NoRepository;
+    public string Date => DateTime.Parse(Plan.UpdatedAt, null, DateTimeStyles.RoundtripKind).ToLocalTime().ToString("d MMM", Strings.Culture);
 
     public string? Warning => Plan.Availability switch
     {
-        Availability.Missing => Text.FileMissing,
-        Availability.Unavailable => Text.SourceUnavailable,
+        Availability.Missing => Strings.FileMissing,
+        Availability.Unavailable => Strings.SourceUnavailable,
         _ => null,
     };
 }
@@ -48,10 +49,10 @@ public sealed record PlanRow(PlanSummary Plan, Strings Text)
 public static class Labels
 {
     /// <summary>Client names are self-reported by each agent.</summary>
-    public static string Actor(string actor, Strings text)
+    public static string Actor(string actor)
     {
-        if (actor == "user") return text.You;
-        if (actor == "file") return text.File;
+        if (actor == "user") return Strings.You;
+        if (actor == "file") return Strings.File;
         var client = actor.StartsWith("mcp:", StringComparison.Ordinal) ? actor[4..] : actor;
         if (client.Contains("codex", StringComparison.OrdinalIgnoreCase)) return "Codex";
         if (client.Contains("claude", StringComparison.OrdinalIgnoreCase)
@@ -59,19 +60,19 @@ public static class Labels
         return client;
     }
 
-    public static LogLine Event(PlanEvent e, Strings text)
+    public static LogLine Event(PlanEvent e)
     {
-        var who = Actor(e.Actor, text);
-        var what = e.From is null ? text.Added(who, text.Status(e.To))
-            : e.To == PlanStatus.Closed ? text.ClosedBy(who)
-            : e.To == PlanStatus.Cancelled ? text.CancelledBy(who)
-            : e.From is PlanStatus.Closed or PlanStatus.Cancelled ? text.Reopened(who, text.Status(e.To))
-            : text.Changed(who, text.Status(e.From), text.Status(e.To));
-        return new(Date(e.At, text), what + (e.Note is null ? "" : $": {e.Note}"));
+        var who = Actor(e.Actor);
+        var what = e.From is null ? Localizer.Format(Strings.Added, who, Localizer.Status(e.To))
+            : e.To == PlanStatus.Closed ? Localizer.Format(Strings.ClosedBy, who)
+            : e.To == PlanStatus.Cancelled ? Localizer.Format(Strings.CancelledBy, who)
+            : e.From is PlanStatus.Closed or PlanStatus.Cancelled ? Localizer.Format(Strings.Reopened, who, Localizer.Status(e.To))
+            : Localizer.Format(Strings.Changed, who, Localizer.Status(e.From), Localizer.Status(e.To));
+        return new(Date(e.At), what + (e.Note is null ? "" : $": {e.Note}"));
     }
 
-    public static string Date(string utc, Strings text) =>
-        DateTime.Parse(utc, null, DateTimeStyles.RoundtripKind).ToLocalTime().ToString("d MMM yyyy HH:mm", text.Culture);
+    public static string Date(string utc) =>
+        DateTime.Parse(utc, null, DateTimeStyles.RoundtripKind).ToLocalTime().ToString("d MMM yyyy HH:mm", Strings.Culture);
 }
 
 public sealed partial class MainViewModel : ObservableObject
@@ -92,23 +93,22 @@ public sealed partial class MainViewModel : ObservableObject
             .Select(v => new Counter(v) { IsSelected = v == "" }).ToList();
         Theme = settings?.Theme;
         AutoScan = settings?.AutoScan ?? true;
-        Language = Strings.For(settings?.Language);
-        T = Language;
+        Localizer.Instance.Culture = Localizer.Resolve(settings?.Language);
+        Language = Localizer.Instance.Culture;
         Translate();
         Reload();
     }
 
     public Catalog Catalog => _catalog;
-    public IReadOnlyList<Strings> Languages => Strings.All;
-    [ObservableProperty] public partial Strings T { get; set; }
-    [ObservableProperty] public partial Strings Language { get; set; }
+    public IReadOnlyList<CultureInfo> Languages => Localizer.Languages;
+    [ObservableProperty] public partial CultureInfo Language { get; set; }
 
-    partial void OnLanguageChanged(Strings value)
+    partial void OnLanguageChanged(CultureInfo value)
     {
-        // Runs during construction too, before there is anything to redraw.
-        if (T is null || value is null || value == T) return;
-        T = value;
-        if (_settings is not null) _settings.Language = value.Code;
+        // Also runs during construction, where the language is already the active one.
+        if (value is null || Equals(value, Localizer.Instance.Culture)) return;
+        Localizer.Instance.Culture = value;
+        if (_settings is not null) _settings.Language = value.Name;
         Translate();
         Message = "";
         Reload();
@@ -116,9 +116,9 @@ public sealed partial class MainViewModel : ObservableObject
 
     private void Translate()
     {
-        foreach (var counter in Counters) counter.Label = counter.Value == "" ? T.AllPlans : T.Status(counter.Value);
-        StatusChoices = PlanStatus.Settable.Select(v => new StatusChoice(v, T.Status(v))).ToList();
-        ThemeOptions = [new(null, T.SystemTheme), new("light", T.LightTheme), new("dark", T.DarkTheme)];
+        foreach (var counter in Counters) counter.Label = counter.Value == "" ? Strings.AllPlans : Localizer.Status(counter.Value);
+        StatusChoices = PlanStatus.Settable.Select(v => new StatusChoice(v, Localizer.Status(v))).ToList();
+        ThemeOptions = [new(null, Strings.SystemTheme), new("light", Strings.LightTheme), new("dark", Strings.DarkTheme)];
         SelectedTheme = ThemeOptions.First(o => o.Value == Theme);
     }
 
@@ -178,7 +178,7 @@ public sealed partial class MainViewModel : ObservableObject
 
     private void ShowAccesses(IReadOnlyList<PlanAccess> accesses)
     {
-        var lines = accesses.Select(a => new LogLine(Labels.Date(a.At, T), T.Read(Labels.Actor(a.Actor, T)))).ToList();
+        var lines = accesses.Select(a => new LogLine(Labels.Date(a.At), Localizer.Format(Strings.Read, Labels.Actor(a.Actor)))).ToList();
         if (lines.SequenceEqual(Accesses)) return;
         Accesses.Clear();
         foreach (var line in lines) Accesses.Add(line);
@@ -203,7 +203,7 @@ public sealed partial class MainViewModel : ObservableObject
         var duplicates = repositories.GroupBy(r => r.Name).Where(g => g.Count() > 1).Select(g => g.Key).ToHashSet();
         var present = _all.Where(p => p.Availability != Availability.Missing).ToList();
         Repos.Clear();
-        Repos.Add(new(null, T.AllRepositories, present.Count));
+        Repos.Add(new(null, Strings.AllRepositories, present.Count));
         foreach (var r in repositories.Where(r => _all.Any(p => p.RepoId == r.Id)))
             Repos.Add(new(r.Id, duplicates.Contains(r.Name) ? $"{r.Name} ({r.Path})" : r.Name, present.Count(p => p.RepoId == r.Id)));
         SelectedRepo = Repos.FirstOrDefault(r => r.Id == repo) ?? Repos[0];
@@ -230,20 +230,20 @@ public sealed partial class MainViewModel : ObservableObject
         MissingCount = scope.Count(p => p.Availability == Availability.Missing);
 
         var status = Counters.FirstOrDefault(c => c.IsSelected && c.Value != "")?.Value;
-        var compare = T.Culture.CompareInfo;
+        var compare = Localizer.Instance.Culture.CompareInfo;
         var rows = scope.Where(p =>
                 (ShowMissing ? p.Availability == Availability.Missing : p.Availability != Availability.Missing)
                 && (status is null || p.Status == status)
                 && (string.IsNullOrWhiteSpace(Search)
                     || new[] { p.Title, p.Repo, p.Path }.Any(f => f is not null && compare.IndexOf(f, Search.Trim(), CompareOptions.IgnoreCase) >= 0)))
-            .Select(p => new PlanRow(p, T))
+            .Select(p => new PlanRow(p))
             .ToList();
 
         var selected = Selected?.Plan.Id;
         Rows.Clear();
         foreach (var row in rows) Rows.Add(row);
         Selected = Rows.FirstOrDefault(r => r.Plan.Id == selected);
-        Summary = T.PlansShown(rows.Count);
+        Summary = Localizer.Format(Strings.PlansShown, rows.Count);
         HasNoRows = rows.Count == 0;
     }
 
@@ -268,14 +268,14 @@ public sealed partial class MainViewModel : ObservableObject
         {
             var detail = _catalog.GetPlan(Selected.Plan.Id);
             var plan = detail.Plan;
-            Markdown = detail.Markdown ?? $"*{T.FileUnreadable}*";
+            Markdown = detail.Markdown ?? $"*{Strings.FileUnreadable}*";
             foreach (var choice in StatusChoices) choice.IsCurrent = choice.Value == plan.Status;
             CanUseSourceStatus = plan.Source == "file" && plan.SourceStatus is not null && plan.SourceStatus != plan.Status;
             SourceInfo = plan.Source != "file"
-                ? $"{plan.Id}  ·  {T.AppRecord}"
+                ? $"{plan.Id}  ·  {Strings.AppRecord}"
                 : $"{plan.Id}  ·  {plan.Repo}/{plan.Path}";
-            FileStatusText = CanUseSourceStatus ? T.FileStatusIs(T.Status(plan.SourceStatus!)) : null;
-            foreach (var e in detail.History) History.Add(Labels.Event(e, T));
+            FileStatusText = CanUseSourceStatus ? Localizer.Format(Strings.FileStatusIs, Localizer.Status(plan.SourceStatus!)) : null;
+            foreach (var e in detail.History) History.Add(Labels.Event(e));
             ShowAccesses(detail.Accesses);
         });
     }
@@ -291,7 +291,7 @@ public sealed partial class MainViewModel : ObservableObject
         {
             _catalog.SetStatus(row.Plan.Id, status, row.Plan.Revision, string.IsNullOrWhiteSpace(Note) ? null : Note.Trim());
             Note = "";
-            Message = $"{row.Plan.Id}: {T.Status(status)}";
+            Message = $"{row.Plan.Id}: {Localizer.Status(status)}";
         });
         Reload();
     }
@@ -302,7 +302,7 @@ public sealed partial class MainViewModel : ObservableObject
         Try(() =>
         {
             foreach (var row in rows) _catalog.SetStatus(row.Plan.Id, status, row.Plan.Revision);
-            Message = T.ManyMarked(rows.Count, T.Status(status));
+            Message = Localizer.Format(Strings.ManyMarked, rows.Count, Localizer.Status(status));
         });
         Reload();
     }
@@ -338,8 +338,8 @@ public sealed partial class MainViewModel : ObservableObject
     }
 
     public void ShowScan(IReadOnlyList<string> issues) =>
-        Message = T.LastScan(DateTime.Now.ToString("HH:mm"))
-            + (issues.Count == 0 ? "" : $"  ·  {T.Warnings(issues.Count, issues[0])}");
+        Message = Localizer.Format(Strings.LastScan, DateTime.Now.ToString("HH:mm"))
+            + (issues.Count == 0 ? "" : $"  ·  {Localizer.Format(Strings.Warnings, issues.Count, issues[0])}");
 
     public void RemoveFolder(string path)
     {
@@ -352,7 +352,7 @@ public sealed partial class MainViewModel : ObservableObject
         var plan = _catalog.SavePlan(title, markdown, repoId);
         Reload();
         Selected = Rows.FirstOrDefault(r => r.Plan.Id == plan.Id);
-        Message = T.Created(plan.Id);
+        Message = Localizer.Format(Strings.Created, plan.Id);
     });
 
     public string? SelectedSourceFile() => Selected is { } row ? _catalog.SourceFile(row.Plan.Id) : null;
@@ -365,7 +365,7 @@ public sealed partial class MainViewModel : ObservableObject
         }
         catch (PlanstashException e)
         {
-            Message = e.Code == "conflict" ? T.ChangedMeanwhile : e.Message;
+            Message = e.Code == "conflict" ? Strings.ChangedMeanwhile : e.Message;
         }
     }
 }

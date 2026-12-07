@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AddFolder" xml:space="preserve">
+    <value>Add folder…</value>
+  </data>
+  <data name="ScanNow" xml:space="preserve">
+    <value>Scan now</value>
+  </data>
+  <data name="NewPlan" xml:space="preserve">
+    <value>New plan…</value>
+  </data>
+  <data name="AllRepositories" xml:space="preserve">
+    <value>All repositories</value>
+  </data>
+  <data name="SearchHint" xml:space="preserve">
+    <value>Search title, repository or path</value>
+  </data>
+  <data name="MissingFiles" xml:space="preserve">
+    <value>Missing files</value>
+  </data>
+  <data name="NoteHint" xml:space="preserve">
+    <value>Note (optional)</value>
+  </data>
+  <data name="OpenInEditor" xml:space="preserve">
+    <value>Open in editor</value>
+  </data>
+  <data name="SaveAsMarkdown" xml:space="preserve">
+    <value>Save as Markdown…</value>
+  </data>
+  <data name="UseFileStatus" xml:space="preserve">
+    <value>Use the file's status</value>
+  </data>
+  <data name="StatusHistory" xml:space="preserve">
+    <value>Status history</value>
+  </data>
+  <data name="AgentAccesses" xml:space="preserve">
+    <value>Agent access</value>
+  </data>
+  <data name="MarkOpen" xml:space="preserve">
+    <value>Mark selected as Open</value>
+  </data>
+  <data name="MarkClosed" xml:space="preserve">
+    <value>Mark selected as Closed</value>
+  </data>
+  <data name="ChooseFolder" xml:space="preserve">
+    <value>Choose the folder that holds your repositories</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="ShowWindow" xml:space="preserve">
+    <value>Show Planstash</value>
+  </data>
+  <data name="Quit" xml:space="preserve">
+    <value>Quit</value>
+  </data>
+  <data name="AllPlans" xml:space="preserve">
+    <value>All plans</value>
+  </data>
+  <data name="StatusLabel" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Repositories" xml:space="preserve">
+    <value>Repositories</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>Export…</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Repository" xml:space="preserve">
+    <value>Repository</value>
+  </data>
+  <data name="MarkdownPlan" xml:space="preserve">
+    <value>Plan (Markdown)</value>
+  </data>
+  <data name="StoredInApp" xml:space="preserve">
+    <value>Saved in Planstash; nothing is written to the repository.</value>
+  </data>
+  <data name="SelectPlan" xml:space="preserve">
+    <value>Select a plan to read it.</value>
+  </data>
+  <data name="NoMatches" xml:space="preserve">
+    <value>No plan matches this filter.</value>
+  </data>
+  <data name="EmptyTitle" xml:space="preserve">
+    <value>Collect your plans in one list</value>
+  </data>
+  <data name="EmptyBody" xml:space="preserve">
+    <value>Choose the folder that holds your repositories. Planstash finds the Markdown plans in it and never writes into a scanned folder.</value>
+  </data>
+  <data name="ConnectAgent" xml:space="preserve">
+    <value>Connect an agent (optional)</value>
+  </data>
+  <data name="ConnectAgentBody" xml:space="preserve">
+    <value>Claude and Codex can read and update your plans through the local MCP server.</value>
+  </data>
+  <data name="CopyConfig" xml:space="preserve">
+    <value>Copy configuration</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="Folders" xml:space="preserve">
+    <value>Folders</value>
+  </data>
+  <data name="Agents" xml:space="preserve">
+    <value>Agents</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="SystemTheme" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="LightTheme" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="DarkTheme" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="AutoScan" xml:space="preserve">
+    <value>Automatic scanning</value>
+  </data>
+  <data name="AutoScanBody" xml:space="preserve">
+    <value>Watch the folders for changes and rescan when the window comes forward.</value>
+  </data>
+  <data name="Database" xml:space="preserve">
+    <value>Catalog database</value>
+  </data>
+  <data name="DatabaseHint" xml:space="preserve">
+    <value>Set the PLANSTASH_DB environment variable to use another file.</value>
+  </data>
+  <data name="ShowInFiles" xml:space="preserve">
+    <value>Show in folder</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="RemoveTitle" xml:space="preserve">
+    <value>Remove this folder?</value>
+  </data>
+  <data name="RemoveBody" xml:space="preserve">
+    <value>This folder's file plans leave the list together with their status history. Files on disk are not touched.</value>
+  </data>
+  <data name="ScanRules" xml:space="preserve">
+    <value>Scan rules</value>
+  </data>
+  <data name="ScanRulesFiles" xml:space="preserve">
+    <value>Markdown files in plan folders, or with “plan” in their name, are included. README.md and AGENTS.md are not.</value>
+  </data>
+  <data name="ScanRulesSkipped" xml:space="preserve">
+    <value>Skipped folders: .git, node_modules, .venv, bin, obj, dist, build</value>
+  </data>
+  <data name="ScanRulesReadOnly" xml:space="preserve">
+    <value>Nothing is written into a scanned folder.</value>
+  </data>
+  <data name="AgentTools" xml:space="preserve">
+    <value>Tools the agent can use</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="InProgress" xml:space="preserve">
+    <value>In progress</value>
+  </data>
+  <data name="Closed" xml:space="preserve">
+    <value>Closed</value>
+  </data>
+  <data name="Cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="NoRepository" xml:space="preserve">
+    <value>No repository</value>
+  </data>
+  <data name="AppRecord" xml:space="preserve">
+    <value>Saved in Planstash</value>
+  </data>
+  <data name="FileMissing" xml:space="preserve">
+    <value>File not found</value>
+  </data>
+  <data name="SourceUnavailable" xml:space="preserve">
+    <value>Source unavailable</value>
+  </data>
+  <data name="FileUnreadable" xml:space="preserve">
+    <value>The file cannot be read.</value>
+  </data>
+  <data name="You" xml:space="preserve">
+    <value>You</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="NoFileToOpen" xml:space="preserve">
+    <value>This plan has no file that can be opened.</value>
+  </data>
+  <data name="ChangedMeanwhile" xml:space="preserve">
+    <value>The plan changed in the meantime; showing the current version.</value>
+  </data>
+  <data name="PlansShown" xml:space="preserve">
+    <value>Plans shown: {0}</value>
+  </data>
+  <data name="FileStatusIs" xml:space="preserve">
+    <value>Status in file: {0}</value>
+  </data>
+  <data name="LastScan" xml:space="preserve">
+    <value>Last scan {0}</value>
+  </data>
+  <data name="Warnings" xml:space="preserve">
+    <value>{0} warning(s): {1}</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>{0} created</value>
+  </data>
+  <data name="ManyMarked" xml:space="preserve">
+    <value>{0} plan(s): {1}</value>
+  </data>
+  <data name="Added" xml:space="preserve">
+    <value>{0} added it ({1})</value>
+  </data>
+  <data name="ClosedBy" xml:space="preserve">
+    <value>{0} closed it</value>
+  </data>
+  <data name="CancelledBy" xml:space="preserve">
+    <value>{0} cancelled it</value>
+  </data>
+  <data name="Reopened" xml:space="preserve">
+    <value>{0} reopened it ({1})</value>
+  </data>
+  <data name="Changed" xml:space="preserve">
+    <value>{0} changed the status ({1} → {2})</value>
+  </data>
+  <data name="Read" xml:space="preserve">
+    <value>{0} read it</value>
+  </data>
+</root>

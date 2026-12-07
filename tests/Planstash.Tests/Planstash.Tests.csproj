@@ -21,6 +21,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Planstash.Core\Planstash.Core.csproj" />
     <ProjectReference Include="..\..\src\Planstash.Cli\Planstash.Cli.csproj" />
+    <ProjectReference Include="..\..\src\Planstash.Desktop\Planstash.Desktop.csproj" />
   </ItemGroup>
 
 </Project>
