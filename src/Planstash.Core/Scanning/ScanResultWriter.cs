@@ -94,7 +94,6 @@ internal sealed class ScanResultWriter(CatalogDatabase database)
                 continue;
             }
 
-            // Unchanged when it was walked, but another scan has moved its record since; the next one reads it.
             if (file.Document is not { } document) continue;
             var plan = new PlanEntity
             {

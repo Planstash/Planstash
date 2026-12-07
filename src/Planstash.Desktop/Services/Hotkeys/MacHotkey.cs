@@ -79,7 +79,6 @@ internal sealed partial class MacHotkey : IGlobalHotkey
         return RegisterEventHotKey(key, modifiers, id, target, 0, out _hotKey) == 0;
     }
 
-    // Virtual key codes name positions on the keyboard, as laid out on a US keyboard.
     private static uint? KeyCode(Key key)
     {
         ReadOnlySpan<byte> letters = [0, 11, 8, 2, 14, 3, 5, 4, 34, 38, 40, 37, 46, 45, 31, 35, 12, 15, 1, 17, 32, 9, 13, 7, 16, 6];

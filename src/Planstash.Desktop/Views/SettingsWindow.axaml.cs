@@ -51,7 +51,6 @@ public sealed partial class SettingsWindow : Window
         _hotkey = hotkey;
         hotkey.Refresh();
         HotkeyPanel.DataContext = hotkey;
-        // Tunnelled, so that the keys are captured before a focused button acts on them.
         AddHandler(KeyDownEvent, CaptureHotkey, RoutingStrategies.Tunnel);
         Closed += (_, _) => hotkey.Cancel();
         DataContext = model;
@@ -98,7 +97,6 @@ public sealed partial class SettingsWindow : Window
     {
         if (!_hotkey.IsCapturing) return;
         e.Handled = true;
-        // On macOS a shortcut is registered by key position, so the position is what is captured.
         _hotkey.Press(OperatingSystem.IsMacOS() ? e.PhysicalKey.ToQwertyKey() : e.Key, e.KeyModifiers);
     }
 

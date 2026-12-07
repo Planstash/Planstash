@@ -82,8 +82,6 @@ internal sealed class BackupService(CatalogDatabase db, IAccessLog accessLog) : 
         }
     }
 
-    // Rows are copied in one write transaction, so nothing can be written between the safety copy and the
-    // replacement. The file itself is never swapped, so processes that have it open keep working.
     private void Replace(string staged)
     {
         using var live = Connect(db.FilePath);

@@ -6,12 +6,10 @@ using Planstash.Desktop.Resources;
 
 namespace Planstash.Desktop.ViewModels;
 
-/// <summary>The quick note shortcut: what it is, whether the system accepted it and how it is changed.</summary>
 public sealed partial class HotkeyViewModel(IGlobalHotkey hotkey, ISettingsStore settings) : ObservableObject
 {
     private const string Default = "Ctrl+Alt+N";
 
-    // Shortcuts of the operating system itself, which registering would not report as taken.
     private static readonly string[] Reserved =
         ["Shift+Meta+D3", "Shift+Meta+D4", "Shift+Meta+D5", "Shift+Meta+Q", "Ctrl+Meta+Q", "Ctrl+Meta+Space", "Alt+Meta+Space"];
 
@@ -21,14 +19,12 @@ public sealed partial class HotkeyViewModel(IGlobalHotkey hotkey, ISettingsStore
 
     [ObservableProperty] public partial string Text { get; set; } = "";
 
-    /// <summary>The shortcut in use, empty when turned off or unsupported.</summary>
     [ObservableProperty] public partial string Shortcut { get; set; } = "";
 
     [ObservableProperty] public partial bool IsCapturing { get; set; }
 
     [ObservableProperty] public partial string Message { get; set; } = "";
 
-    /// <summary>Registers the saved shortcut; <paramref name="pressed"/> runs whenever it is used.</summary>
     public void Start(Action pressed)
     {
         _pressed = pressed;
@@ -44,7 +40,6 @@ public sealed partial class HotkeyViewModel(IGlobalHotkey hotkey, ISettingsStore
     [RelayCommand]
     private void Change()
     {
-        // Released while capturing, so that pressing the current shortcut is seen here.
         hotkey.Dispose();
         IsCapturing = true;
         Message = "";
@@ -108,7 +103,6 @@ public sealed partial class HotkeyViewModel(IGlobalHotkey hotkey, ISettingsStore
         Refresh();
     }
 
-    // Two modifiers keep clear of the shortcuts apps use, such as Ctrl+C or Ctrl+N.
     private static bool IsSafe(Key key, KeyModifiers modifiers) =>
         (key is >= Key.A and <= Key.Z or >= Key.D0 and <= Key.D9 or >= Key.F1 and <= Key.F12 or Key.Space)
         && System.Numerics.BitOperations.PopCount((uint)modifiers) >= 2;
@@ -128,7 +122,6 @@ public sealed partial class HotkeyViewModel(IGlobalHotkey hotkey, ISettingsStore
                 "Meta" => KeyModifiers.Meta,
                 _ => KeyModifiers.None,
             };
-        // A hand-edited value that makes no sense falls back to the default.
         return Enum.TryParse<Key>(parts[^1], out var key) && IsSafe(key, modifiers)
             ? new KeyGesture(key, modifiers)
             : new KeyGesture(Key.N, KeyModifiers.Control | KeyModifiers.Alt);

@@ -64,7 +64,6 @@ public sealed class App : Application
                 Console.Error.WriteLine(e.Exception);
                 model.Message = e.Exception.Message;
                 e.Handled = true;
-                // One at a time: an error that repeats must not bury the screen in windows.
                 if (failure is not null) return;
                 failure = new ErrorWindow(new ErrorReport(e.Exception), services.GetRequiredService<IShellService>());
                 failure.Closed += (_, _) => failure = null;

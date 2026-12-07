@@ -321,7 +321,6 @@ public sealed class CatalogTests : IDisposable
         _catalog.Scans.Scan(_root);
         File.WriteAllText(large, new string('x', 3 * 1024 * 1024));
         var folder = Path.GetDirectoryName(hidden)!;
-        // Windows has no file mode to take the folder away with.
         if (!OperatingSystem.IsWindows()) File.SetUnixFileMode(folder, UnixFileMode.None);
         try
         {

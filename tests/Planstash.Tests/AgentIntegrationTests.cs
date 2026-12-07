@@ -165,7 +165,6 @@ public sealed class AgentIntegrationTests : IDisposable
     [Fact]
     public void ALinkedSettingsFileStaysALinkAndItsTargetIsEdited()
     {
-        // Creating links needs extra rights on Windows.
         if (OperatingSystem.IsWindows()) return;
         var target = Put("dotfiles.json", "{}");
         var link = Path.Combine(_temp, "config.json");

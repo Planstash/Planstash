@@ -82,7 +82,6 @@ internal sealed class ScanService(CatalogDatabase database) : IScanService
         }
         catch (Exception)
         {
-            // Tried again at the next beat; this runs on a timer thread, where a throw ends the process.
         }
     }
 
@@ -95,7 +94,6 @@ internal sealed class ScanService(CatalogDatabase database) : IScanService
         }
         catch (Exception e) when (CatalogDatabase.IsBusy(e))
         {
-            // The lease expires on its own.
         }
     }
 
@@ -111,8 +109,6 @@ internal sealed class ScanService(CatalogDatabase database) : IScanService
             .Select(r => r.Path)
             .ToList();
 
-        // A scan that outlasts the budget is not cancelled: it finishes behind the caller, so that large folders
-        // are brought up to date too. Until then its lease makes the next calls return at once.
         var scans = Task.Run(() => due.Aggregate(true, (all, path) => Rescan(path, CancellationToken.None).Completed && all));
         return Task.WaitAny(new Task[] { scans }, (int)budget.TotalMilliseconds) < 0 || !scans.GetAwaiter().GetResult();
     }

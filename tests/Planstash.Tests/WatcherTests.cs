@@ -6,7 +6,22 @@ public sealed class WatcherTests : IDisposable
 {
     private readonly string _temp = Directory.CreateTempSubdirectory("planstash-watch-").FullName;
 
-    public void Dispose() => Directory.Delete(_temp, recursive: true);
+    public void Dispose()
+    {
+        var deadline = DateTime.UtcNow.AddSeconds(10);
+        while (true)
+        {
+            try
+            {
+                Directory.Delete(_temp, recursive: true);
+                return;
+            }
+            catch (IOException) when (DateTime.UtcNow < deadline)
+            {
+                Thread.Sleep(100);
+            }
+        }
+    }
 
     private static async Task Eventually(Func<bool> condition)
     {

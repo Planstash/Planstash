@@ -3,7 +3,6 @@ using System.Runtime.Versioning;
 
 namespace Planstash.Desktop.Services;
 
-/// <summary>Shows or removes the Dock icon. A hidden window alone leaves the app in the Dock.</summary>
 [SupportedOSPlatform("macos")]
 internal static partial class MacDock
 {

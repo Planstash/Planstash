@@ -28,7 +28,6 @@ public sealed partial class ErrorWindow : Window
         }
         catch (Win32Exception)
         {
-            // No browser could be started; the text can still be copied.
         }
     }
 
