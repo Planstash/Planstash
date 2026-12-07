@@ -1,8 +1,8 @@
 using System.Diagnostics;
-using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
-using Avalonia.Layout;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using Planstash.Core;
@@ -13,7 +13,7 @@ public sealed partial class MainWindow : Window
 {
     private readonly MainViewModel _model;
     private readonly DispatcherTimer _poll;
-    private readonly RootWatcher _watcher;
+    private RootWatcher? _watcher;
     private DateTime _lastScan = DateTime.MinValue;
 
     public MainWindow() : this(new MainViewModel(new Catalog(), Settings.Default())) { }
@@ -26,47 +26,93 @@ public sealed partial class MainWindow : Window
 
         _poll = new DispatcherTimer(TimeSpan.FromSeconds(2), DispatcherPriority.Background, (_, _) => _model.ReloadIfChanged());
         _poll.Start();
-        _watcher = new RootWatcher(model.Catalog);
-        _watcher.Scanned += report => Dispatcher.UIThread.Post(() =>
+        WatchFolders();
+        EmptyConfig.Text = AgentConfig.Codex();
+        model.PropertyChanged += (_, e) =>
         {
-            if (!report.Completed || report.Added + report.Updated + report.Moved + report.Missing == 0) return;
-            _model.ShowScan(report.Issues);
-            _model.ReloadIfChanged();
-        });
-        _watcher.Sync();
+            if (e.PropertyName == nameof(MainViewModel.AutoScan)) WatchFolders();
+        };
+        var command = OperatingSystem.IsMacOS() ? KeyModifiers.Meta : KeyModifiers.Control;
+        KeyDown += (_, e) =>
+        {
+            if (e.Key != Key.OemComma || e.KeyModifiers != command) return;
+            e.Handled = true;
+            OpenSettings(this, new RoutedEventArgs());
+        };
 
         Activated += async (_, _) => await RescanIfStale();
         Closed += (_, _) =>
         {
             _poll.Stop();
-            _watcher.Dispose();
+            _watcher?.Dispose();
         };
+    }
+
+    private void WatchFolders()
+    {
+        if (!_model.AutoScan)
+        {
+            _watcher?.Dispose();
+            _watcher = null;
+            return;
+        }
+        if (_watcher is null)
+        {
+            _watcher = new RootWatcher(_model.Catalog);
+            _watcher.Scanned += report => Dispatcher.UIThread.Post(() =>
+            {
+                if (!report.Completed || report.Added + report.Updated + report.Moved + report.Missing == 0) return;
+                _model.ShowScan(report.Issues);
+                _model.ReloadIfChanged();
+            });
+        }
+        _watcher.Sync();
     }
 
     private async Task RescanIfStale()
     {
-        if (DateTime.UtcNow - _lastScan < TimeSpan.FromSeconds(15)) return;
+        if (!_model.AutoScan || DateTime.UtcNow - _lastScan < TimeSpan.FromSeconds(15)) return;
         _lastScan = DateTime.UtcNow;
         await _model.ScanAsync();
-        _watcher.Sync();
+        _watcher?.Sync();
     }
 
-    private async void AddFolder(object? sender, RoutedEventArgs e)
+    private async void AddFolder(object? sender, RoutedEventArgs e) => await PickFolder(this);
+
+    /// <summary>Asks for a folder on behalf of <paramref name="owner"/> and starts tracking it.</summary>
+    public async Task PickFolder(TopLevel owner)
     {
-        var folders = await StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
+        var folders = await owner.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
         {
             Title = _model.T.ChooseFolder,
             AllowMultiple = false,
         });
         if (folders.Count == 0 || folders[0].TryGetLocalPath() is not { } path) return;
         await _model.ScanAsync([path]);
-        _watcher.Sync();
+        _watcher?.Sync();
+    }
+
+    public void RemoveFolder(string path)
+    {
+        _model.RemoveFolder(path);
+        _watcher?.Sync();
+    }
+
+    private async void OpenSettings(object? sender, RoutedEventArgs e)
+    {
+        if (OwnedWindows.OfType<SettingsWindow>().Any()) return;
+        await new SettingsWindow(this, _model).ShowDialog(this);
+    }
+
+    private async void CopyConfig(object? sender, RoutedEventArgs e)
+    {
+        if (Clipboard is { } clipboard) await clipboard.SetTextAsync(EmptyConfig.Text ?? "");
     }
 
     private async void ScanNow(object? sender, RoutedEventArgs e)
     {
         await _model.ScanAsync();
-        _watcher.Sync();
+        _watcher?.Sync();
     }
 
     private void MarkSelected(object? sender, RoutedEventArgs e)
@@ -109,25 +155,5 @@ public sealed partial class MainWindow : Window
         }
     }
 
-    private async void NewPlan(object? sender, RoutedEventArgs e)
-    {
-        var title = new TextBox { PlaceholderText = _model.T.Title };
-        var body = new TextBox { PlaceholderText = "Markdown", AcceptsReturn = true, Height = 300 };
-        var save = new Button { Content = _model.T.Save, HorizontalAlignment = HorizontalAlignment.Right };
-        var dialog = new Window
-        {
-            Title = _model.T.NewPlan.TrimEnd('…'),
-            Width = 560,
-            SizeToContent = SizeToContent.Height,
-            WindowStartupLocation = WindowStartupLocation.CenterOwner,
-            Content = new StackPanel { Margin = new Thickness(16), Spacing = 10, Children = { title, body, save } },
-        };
-        save.Click += (_, _) =>
-        {
-            if (string.IsNullOrWhiteSpace(title.Text)) return;
-            _model.CreatePlan(title.Text, body.Text ?? "");
-            dialog.Close();
-        };
-        await dialog.ShowDialog(this);
-    }
+    private async void NewPlan(object? sender, RoutedEventArgs e) => await new NewPlanWindow(_model).ShowDialog(this);
 }

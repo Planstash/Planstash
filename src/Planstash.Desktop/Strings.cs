@@ -19,9 +19,7 @@ public sealed class Strings
     public required string AllRepositories { get; init; }
     public required string SearchHint { get; init; }
     public required string MissingFiles { get; init; }
-    public required string ChooseStatus { get; init; }
     public required string NoteHint { get; init; }
-    public required string Apply { get; init; }
     public required string OpenInEditor { get; init; }
     public required string SaveAsMarkdown { get; init; }
     public required string UseFileStatus { get; init; }
@@ -34,6 +32,44 @@ public sealed class Strings
     public required string Save { get; init; }
     public required string ShowWindow { get; init; }
     public required string Quit { get; init; }
+
+    public required string AllPlans { get; init; }
+    public required string StatusLabel { get; init; }
+    public required string Repositories { get; init; }
+    public required string Export { get; init; }
+    public required string Cancel { get; init; }
+    public required string Repository { get; init; }
+    public required string MarkdownPlan { get; init; }
+    public required string StoredInApp { get; init; }
+    public required string SelectPlan { get; init; }
+    public required string NoMatches { get; init; }
+    public required string EmptyTitle { get; init; }
+    public required string EmptyBody { get; init; }
+    public required string ConnectAgent { get; init; }
+    public required string ConnectAgentBody { get; init; }
+    public required string CopyConfig { get; init; }
+    public required string Settings { get; init; }
+    public required string General { get; init; }
+    public required string Folders { get; init; }
+    public required string Agents { get; init; }
+    public required string Appearance { get; init; }
+    public required string SystemTheme { get; init; }
+    public required string LightTheme { get; init; }
+    public required string DarkTheme { get; init; }
+    public required string LanguageLabel { get; init; }
+    public required string AutoScan { get; init; }
+    public required string AutoScanBody { get; init; }
+    public required string Database { get; init; }
+    public required string DatabaseHint { get; init; }
+    public required string ShowInFiles { get; init; }
+    public required string Remove { get; init; }
+    public required string RemoveTitle { get; init; }
+    public required string RemoveBody { get; init; }
+    public required string ScanRules { get; init; }
+    public required string ScanRulesFiles { get; init; }
+    public required string ScanRulesSkipped { get; init; }
+    public required string ScanRulesReadOnly { get; init; }
+    public required string AgentTools { get; init; }
 
     public required string Open { get; init; }
     public required string InProgress { get; init; }
@@ -86,9 +122,7 @@ public sealed class Strings
         AllRepositories = "Tüm repolar",
         SearchHint = "Başlık, repo veya yol ara",
         MissingFiles = "Kayıp dosyalar",
-        ChooseStatus = "Durum seç",
         NoteHint = "Not (isteğe bağlı)",
-        Apply = "Uygula",
         OpenInEditor = "Editörde aç",
         SaveAsMarkdown = "Markdown olarak kaydet…",
         UseFileStatus = "Dosyadaki durumu kullan",
@@ -101,6 +135,43 @@ public sealed class Strings
         Save = "Kaydet",
         ShowWindow = "Planstash'i göster",
         Quit = "Çıkış",
+        AllPlans = "Tüm planlar",
+        StatusLabel = "Durum",
+        Repositories = "Repolar",
+        Export = "Dışa aktar…",
+        Cancel = "Vazgeç",
+        Repository = "Repo",
+        MarkdownPlan = "Plan (Markdown)",
+        StoredInApp = "Uygulamada saklanır; repoya dosya yazılmaz.",
+        SelectPlan = "Okumak için bir plan seç.",
+        NoMatches = "Bu filtreye uyan plan yok.",
+        EmptyTitle = "Planlarını tek listede topla",
+        EmptyBody = "Repolarının bulunduğu ana klasörü seç. Planstash içindeki Markdown planlarını bulur; taranan klasöre hiçbir şey yazmaz.",
+        ConnectAgent = "Bir ajan bağla (isteğe bağlı)",
+        ConnectAgentBody = "Claude ve Codex planlarını yerel MCP sunucusu üzerinden okuyup güncelleyebilir.",
+        CopyConfig = "Ayarı kopyala",
+        Settings = "Ayarlar",
+        General = "Genel",
+        Folders = "Klasörler",
+        Agents = "Ajanlar",
+        Appearance = "Görünüm",
+        SystemTheme = "Sistem",
+        LightTheme = "Açık",
+        DarkTheme = "Koyu",
+        LanguageLabel = "Dil",
+        AutoScan = "Otomatik tarama",
+        AutoScanBody = "Klasörlerdeki değişiklikleri izle ve pencere öne geldiğinde yeniden tara.",
+        Database = "Katalog veritabanı",
+        DatabaseHint = "Başka bir dosya kullanmak için PLANSTASH_DB ortam değişkenini ayarla.",
+        ShowInFiles = "Klasörde göster",
+        Remove = "Kaldır",
+        RemoveTitle = "Klasör kaldırılsın mı?",
+        RemoveBody = "Bu klasördeki dosya planları, durum geçmişleriyle birlikte listeden silinir. Diskteki dosyalara dokunulmaz.",
+        ScanRules = "Tarama kuralları",
+        ScanRulesFiles = "Plan klasörlerindeki veya adında “plan” geçen Markdown dosyaları alınır. README.md ve AGENTS.md alınmaz.",
+        ScanRulesSkipped = "Atlanan klasörler: .git, node_modules, .venv, bin, obj, dist, build",
+        ScanRulesReadOnly = "Taranan klasörlere hiçbir şey yazılmaz.",
+        AgentTools = "Ajanın kullanabildiği araçlar",
         Open = "Açık",
         InProgress = "Devam ediyor",
         Closed = "Kapandı",
@@ -140,9 +211,7 @@ public sealed class Strings
         AllRepositories = "All repositories",
         SearchHint = "Search title, repository or path",
         MissingFiles = "Missing files",
-        ChooseStatus = "Choose status",
         NoteHint = "Note (optional)",
-        Apply = "Apply",
         OpenInEditor = "Open in editor",
         SaveAsMarkdown = "Save as Markdown…",
         UseFileStatus = "Use the file's status",
@@ -155,6 +224,43 @@ public sealed class Strings
         Save = "Save",
         ShowWindow = "Show Planstash",
         Quit = "Quit",
+        AllPlans = "All plans",
+        StatusLabel = "Status",
+        Repositories = "Repositories",
+        Export = "Export…",
+        Cancel = "Cancel",
+        Repository = "Repository",
+        MarkdownPlan = "Plan (Markdown)",
+        StoredInApp = "Saved in Planstash; nothing is written to the repository.",
+        SelectPlan = "Select a plan to read it.",
+        NoMatches = "No plan matches this filter.",
+        EmptyTitle = "Collect your plans in one list",
+        EmptyBody = "Choose the folder that holds your repositories. Planstash finds the Markdown plans in it and never writes into a scanned folder.",
+        ConnectAgent = "Connect an agent (optional)",
+        ConnectAgentBody = "Claude and Codex can read and update your plans through the local MCP server.",
+        CopyConfig = "Copy configuration",
+        Settings = "Settings",
+        General = "General",
+        Folders = "Folders",
+        Agents = "Agents",
+        Appearance = "Appearance",
+        SystemTheme = "System",
+        LightTheme = "Light",
+        DarkTheme = "Dark",
+        LanguageLabel = "Language",
+        AutoScan = "Automatic scanning",
+        AutoScanBody = "Watch the folders for changes and rescan when the window comes forward.",
+        Database = "Catalog database",
+        DatabaseHint = "Set the PLANSTASH_DB environment variable to use another file.",
+        ShowInFiles = "Show in folder",
+        Remove = "Remove",
+        RemoveTitle = "Remove this folder?",
+        RemoveBody = "This folder's file plans leave the list together with their status history. Files on disk are not touched.",
+        ScanRules = "Scan rules",
+        ScanRulesFiles = "Markdown files in plan folders, or with “plan” in their name, are included. README.md and AGENTS.md are not.",
+        ScanRulesSkipped = "Skipped folders: .git, node_modules, .venv, bin, obj, dist, build",
+        ScanRulesReadOnly = "Nothing is written into a scanned folder.",
+        AgentTools = "Tools the agent can use",
         Open = "Open",
         InProgress = "In progress",
         Closed = "Closed",

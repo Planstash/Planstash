@@ -6,8 +6,18 @@ using Planstash.Core;
 
 namespace Planstash.Desktop;
 
-public sealed record StatusOption(string? Value, string Label);
+public sealed partial class StatusChoice(string value, string label) : ObservableObject
+{
+    public string Value { get; } = value;
+    public string Label { get; } = label;
+    [ObservableProperty] public partial bool IsCurrent { get; set; }
+}
 
+public sealed record ThemeOption(string? Value, string Label);
+
+public sealed record LogLine(string Date, string Text);
+
+/// <summary>A sidebar status filter. An empty value stands for every status.</summary>
 public sealed partial class Counter(string value) : ObservableObject
 {
     public string Value { get; } = value;
@@ -16,24 +26,23 @@ public sealed partial class Counter(string value) : ObservableObject
     [ObservableProperty] public partial bool IsSelected { get; set; }
 }
 
-public sealed record RepoOption(long? Id, string Label);
+public sealed record RepoOption(long? Id, string Label, int Count);
 
 public sealed record PlanRow(PlanSummary Plan, Strings Text)
 {
     public string Title => Plan.Title;
+    public string Id => Plan.Id;
+    public string StatusValue => Plan.Status;
     public string Status => Text.Status(Plan.Status);
-    public string Details => string.Join("  ·  ", new[]
+    public string Repository => Plan.Repo ?? Text.NoRepository;
+    public string Date => DateTime.Parse(Plan.UpdatedAt, null, DateTimeStyles.RoundtripKind).ToLocalTime().ToString("d MMM", Text.Culture);
+
+    public string? Warning => Plan.Availability switch
     {
-        Plan.Repo ?? Text.NoRepository,
-        Plan.Source == "file" ? Plan.Path : Text.AppRecord,
-        Labels.Date(Plan.UpdatedAt, Text),
-        Plan.Availability switch
-        {
-            Availability.Missing => Text.FileMissing,
-            Availability.Unavailable => Text.SourceUnavailable,
-            _ => null,
-        },
-    }.Where(x => x is not null));
+        Availability.Missing => Text.FileMissing,
+        Availability.Unavailable => Text.SourceUnavailable,
+        _ => null,
+    };
 }
 
 public static class Labels
@@ -50,7 +59,7 @@ public static class Labels
         return client;
     }
 
-    public static string Event(PlanEvent e, Strings text)
+    public static LogLine Event(PlanEvent e, Strings text)
     {
         var who = Actor(e.Actor, text);
         var what = e.From is null ? text.Added(who, text.Status(e.To))
@@ -58,7 +67,7 @@ public static class Labels
             : e.To == PlanStatus.Cancelled ? text.CancelledBy(who)
             : e.From is PlanStatus.Closed or PlanStatus.Cancelled ? text.Reopened(who, text.Status(e.To))
             : text.Changed(who, text.Status(e.From), text.Status(e.To));
-        return $"{Date(e.At, text)}  {what}" + (e.Note is null ? "" : $": {e.Note}");
+        return new(Date(e.At, text), what + (e.Note is null ? "" : $": {e.Note}"));
     }
 
     public static string Date(string utc, Strings text) =>
@@ -79,8 +88,10 @@ public sealed partial class MainViewModel : ObservableObject
     {
         _catalog = catalog;
         _settings = settings;
-        Counters = new[] { PlanStatus.Open, PlanStatus.InProgress, PlanStatus.Closed, PlanStatus.Cancelled, PlanStatus.Unknown }
-            .Select(v => new Counter(v)).ToList();
+        Counters = new[] { "", PlanStatus.Open, PlanStatus.InProgress, PlanStatus.Closed, PlanStatus.Cancelled, PlanStatus.Unknown }
+            .Select(v => new Counter(v) { IsSelected = v == "" }).ToList();
+        Theme = settings?.Theme;
+        AutoScan = settings?.AutoScan ?? true;
         Language = Strings.For(settings?.Language);
         T = Language;
         Translate();
@@ -98,25 +109,43 @@ public sealed partial class MainViewModel : ObservableObject
         if (T is null || value is null || value == T) return;
         T = value;
         if (_settings is not null) _settings.Language = value.Code;
-        var status = NewStatus?.Value;
         Translate();
         Message = "";
         Reload();
-        NewStatus = StatusOptions.FirstOrDefault(o => o.Value == status);
     }
 
     private void Translate()
     {
-        foreach (var counter in Counters) counter.Label = T.Status(counter.Value);
-        StatusOptions = PlanStatus.Settable.Select(v => new StatusOption(v, T.Status(v))).ToList();
+        foreach (var counter in Counters) counter.Label = counter.Value == "" ? T.AllPlans : T.Status(counter.Value);
+        StatusChoices = PlanStatus.Settable.Select(v => new StatusChoice(v, T.Status(v))).ToList();
+        ThemeOptions = [new(null, T.SystemTheme), new("light", T.LightTheme), new("dark", T.DarkTheme)];
+        SelectedTheme = ThemeOptions.First(o => o.Value == Theme);
+    }
+
+    [ObservableProperty] public partial string? Theme { get; set; }
+    [ObservableProperty] public partial IReadOnlyList<ThemeOption> ThemeOptions { get; set; } = [];
+    [ObservableProperty] public partial ThemeOption? SelectedTheme { get; set; }
+    [ObservableProperty] public partial bool AutoScan { get; set; }
+
+    partial void OnSelectedThemeChanged(ThemeOption? value)
+    {
+        if (value is null || value.Value == Theme) return;
+        Theme = value.Value;
+        if (_settings is not null) _settings.Theme = value.Value;
+    }
+
+    partial void OnAutoScanChanged(bool value)
+    {
+        if (_settings is not null && _settings.AutoScan != value) _settings.AutoScan = value;
     }
 
     public IReadOnlyList<Counter> Counters { get; }
-    [ObservableProperty] public partial IReadOnlyList<StatusOption> StatusOptions { get; set; } = [];
+    [ObservableProperty] public partial IReadOnlyList<StatusChoice> StatusChoices { get; set; } = [];
     public ObservableCollection<RepoOption> Repos { get; } = [];
     public ObservableCollection<PlanRow> Rows { get; } = [];
-    public ObservableCollection<string> History { get; } = [];
-    public ObservableCollection<string> Accesses { get; } = [];
+    public ObservableCollection<LogLine> History { get; } = [];
+    public ObservableCollection<LogLine> Accesses { get; } = [];
+    public ObservableCollection<string> Folders { get; } = [];
 
     [ObservableProperty] public partial RepoOption? SelectedRepo { get; set; }
     [ObservableProperty] public partial string Search { get; set; } = "";
@@ -124,7 +153,9 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty] public partial PlanRow? Selected { get; set; }
     [ObservableProperty] public partial string Markdown { get; set; } = "";
     [ObservableProperty] public partial string SourceInfo { get; set; } = "";
-    [ObservableProperty] public partial StatusOption? NewStatus { get; set; }
+    [ObservableProperty] public partial string? FileStatusText { get; set; }
+    [ObservableProperty] public partial bool IsEmpty { get; set; }
+    [ObservableProperty] public partial bool HasNoRows { get; set; }
     [ObservableProperty] public partial string Note { get; set; } = "";
     [ObservableProperty] public partial string Message { get; set; } = "";
     [ObservableProperty] public partial string Summary { get; set; } = "";
@@ -147,7 +178,7 @@ public sealed partial class MainViewModel : ObservableObject
 
     private void ShowAccesses(IReadOnlyList<PlanAccess> accesses)
     {
-        var lines = accesses.Select(a => $"{Labels.Date(a.At, T)}  {T.Read(Labels.Actor(a.Actor, T))}").ToList();
+        var lines = accesses.Select(a => new LogLine(Labels.Date(a.At, T), T.Read(Labels.Actor(a.Actor, T)))).ToList();
         if (lines.SequenceEqual(Accesses)) return;
         Accesses.Clear();
         foreach (var line in lines) Accesses.Add(line);
@@ -160,12 +191,21 @@ public sealed partial class MainViewModel : ObservableObject
 
         _reloading = true;
         var repo = SelectedRepo?.Id;
-        var repositories = _all.Count == 0 && _catalog.Roots().Count == 0 ? [] : _catalog.ListRepositories();
+        var roots = _catalog.Roots();
+        if (!roots.SequenceEqual(Folders))
+        {
+            Folders.Clear();
+            foreach (var root in roots) Folders.Add(root);
+        }
+        IsEmpty = _all.Count == 0 && roots.Count == 0;
+
+        var repositories = IsEmpty ? [] : _catalog.ListRepositories();
         var duplicates = repositories.GroupBy(r => r.Name).Where(g => g.Count() > 1).Select(g => g.Key).ToHashSet();
+        var present = _all.Where(p => p.Availability != Availability.Missing).ToList();
         Repos.Clear();
-        Repos.Add(new(null, T.AllRepositories));
+        Repos.Add(new(null, T.AllRepositories, present.Count));
         foreach (var r in repositories.Where(r => _all.Any(p => p.RepoId == r.Id)))
-            Repos.Add(new(r.Id, duplicates.Contains(r.Name) ? $"{r.Name} ({r.Path})" : r.Name));
+            Repos.Add(new(r.Id, duplicates.Contains(r.Name) ? $"{r.Name} ({r.Path})" : r.Name, present.Count(p => p.RepoId == r.Id)));
         SelectedRepo = Repos.FirstOrDefault(r => r.Id == repo) ?? Repos[0];
         _reloading = false;
 
@@ -175,9 +215,9 @@ public sealed partial class MainViewModel : ObservableObject
     [RelayCommand]
     private void ToggleStatus(Counter counter)
     {
-        var select = !counter.IsSelected;
-        foreach (var c in Counters) c.IsSelected = false;
-        counter.IsSelected = select;
+        // Choosing the active filter again returns to every status.
+        var next = counter.IsSelected ? Counters[0] : counter;
+        foreach (var c in Counters) c.IsSelected = c == next;
         ApplyFilter();
     }
 
@@ -186,9 +226,10 @@ public sealed partial class MainViewModel : ObservableObject
         if (_reloading) return;
         var scope = _all.Where(p => SelectedRepo?.Id is not { } id || p.RepoId == id).ToList();
         foreach (var counter in Counters)
-            counter.Count = scope.Count(p => p.Status == counter.Value && p.Availability != Availability.Missing);
+            counter.Count = scope.Count(p => (counter.Value == "" || p.Status == counter.Value) && p.Availability != Availability.Missing);
+        MissingCount = scope.Count(p => p.Availability == Availability.Missing);
 
-        var status = Counters.FirstOrDefault(c => c.IsSelected)?.Value;
+        var status = Counters.FirstOrDefault(c => c.IsSelected && c.Value != "")?.Value;
         var compare = T.Culture.CompareInfo;
         var rows = scope.Where(p =>
                 (ShowMissing ? p.Availability == Availability.Missing : p.Availability != Availability.Missing)
@@ -203,6 +244,7 @@ public sealed partial class MainViewModel : ObservableObject
         foreach (var row in rows) Rows.Add(row);
         Selected = Rows.FirstOrDefault(r => r.Plan.Id == selected);
         Summary = T.PlansShown(rows.Count);
+        HasNoRows = rows.Count == 0;
     }
 
     private void ShowDetail()
@@ -214,7 +256,7 @@ public sealed partial class MainViewModel : ObservableObject
         {
             Markdown = SourceInfo = "";
             CanUseSourceStatus = false;
-            NewStatus = null;
+            FileStatusText = null;
             return;
         }
 
@@ -227,21 +269,24 @@ public sealed partial class MainViewModel : ObservableObject
             var detail = _catalog.GetPlan(Selected.Plan.Id);
             var plan = detail.Plan;
             Markdown = detail.Markdown ?? $"*{T.FileUnreadable}*";
-            NewStatus = StatusOptions.FirstOrDefault(o => o.Value == plan.Status);
+            foreach (var choice in StatusChoices) choice.IsCurrent = choice.Value == plan.Status;
             CanUseSourceStatus = plan.Source == "file" && plan.SourceStatus is not null && plan.SourceStatus != plan.Status;
             SourceInfo = plan.Source != "file"
                 ? $"{plan.Id}  ·  {T.AppRecord}"
-                : $"{plan.Id}  ·  {plan.Repo}/{plan.Path}"
-                  + (CanUseSourceStatus ? $"  ·  {T.FileStatusIs(T.Status(plan.SourceStatus!))}" : "");
+                : $"{plan.Id}  ·  {plan.Repo}/{plan.Path}";
+            FileStatusText = CanUseSourceStatus ? T.FileStatusIs(T.Status(plan.SourceStatus!)) : null;
             foreach (var e in detail.History) History.Add(Labels.Event(e, T));
             ShowAccesses(detail.Accesses);
         });
     }
 
+    [ObservableProperty] public partial int MissingCount { get; set; }
+
     [RelayCommand]
-    private void ApplyStatus()
+    private void ApplyStatus(string status)
     {
-        if (Selected is not { } row || NewStatus?.Value is not { } status) return;
+        // Pressing the current status again changes nothing and keeps the typed note.
+        if (Selected is not { } row || row.Plan.Status == status) return;
         Try(() =>
         {
             _catalog.SetStatus(row.Plan.Id, status, row.Plan.Revision, string.IsNullOrWhiteSpace(Note) ? null : Note.Trim());
@@ -296,9 +341,15 @@ public sealed partial class MainViewModel : ObservableObject
         Message = T.LastScan(DateTime.Now.ToString("HH:mm"))
             + (issues.Count == 0 ? "" : $"  ·  {T.Warnings(issues.Count, issues[0])}");
 
-    public void CreatePlan(string title, string markdown) => Try(() =>
+    public void RemoveFolder(string path)
     {
-        var plan = _catalog.SavePlan(title, markdown, SelectedRepo?.Id);
+        Try(() => _catalog.RemoveRoot(path));
+        Reload();
+    }
+
+    public void CreatePlan(string title, string markdown, long? repoId) => Try(() =>
+    {
+        var plan = _catalog.SavePlan(title, markdown, repoId);
         Reload();
         Selected = Rows.FirstOrDefault(r => r.Plan.Id == plan.Id);
         Message = T.Created(plan.Id);

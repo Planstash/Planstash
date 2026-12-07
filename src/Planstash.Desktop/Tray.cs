@@ -59,7 +59,7 @@ public sealed class Tray : IDisposable
         _window.Activate();
     }
 
-    /// <summary>Three list lines, drawn at run time so no image asset is needed.</summary>
+    /// <summary>The app's mark, drawn at run time so it can be a single colour for the menu bar.</summary>
     private static WindowIcon Draw()
     {
         var bitmap = new RenderTargetBitmap(new PixelSize(36, 36));
@@ -67,11 +67,10 @@ public sealed class Tray : IDisposable
         {
             // Black is recoloured by macOS; elsewhere a mid blue stays visible on light and dark taskbars.
             IBrush brush = OperatingSystem.IsMacOS() ? Brushes.Black : Brushes.DodgerBlue;
-            foreach (var y in new[] { 7, 16, 25 })
-            {
-                context.FillRectangle(brush, new Rect(4, y, 5, 4));
-                context.FillRectangle(brush, new Rect(13, y, 19, 4));
-            }
+            var mark = (Geometry)Application.Current!.FindResource("LogoGeometry")!;
+            // The mark spans 3.5..14.3 by 2..18 on its 20x20 grid.
+            using (context.PushTransform(Matrix.CreateTranslation(1.1, 0) * Matrix.CreateScale(1.8, 1.8)))
+                context.DrawGeometry(brush, null, mark);
         }
         var stream = new MemoryStream();
         bitmap.Save(stream, new PngBitmapEncoderOptions());

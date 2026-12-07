@@ -1,0 +1,112 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:app="using:Planstash.Desktop"
+        x:Class="Planstash.Desktop.SettingsWindow"
+        x:DataType="app:MainViewModel"
+        Title="{Binding T.Settings}" Width="720" Height="560" CanResize="False" WindowStartupLocation="CenterOwner">
+
+  <TabControl x:Name="Sections" TabStripPlacement="Left" Padding="0">
+    <TabControl.Styles>
+      <Style Selector="TabItem">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="MinWidth" Value="150" />
+        <Setter Property="MinHeight" Value="36" />
+      </Style>
+    </TabControl.Styles>
+
+    <TabItem Header="{Binding T.General}">
+      <ScrollViewer>
+        <StackPanel Margin="24,18" Spacing="16">
+          <DockPanel>
+            <ComboBox x:Name="ThemeBox" DockPanel.Dock="Right" Width="160" ItemsSource="{Binding ThemeOptions}" SelectedItem="{Binding SelectedTheme}">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="app:ThemeOption">
+                  <TextBlock Text="{Binding Label}" />
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <TextBlock Text="{Binding T.Appearance}" FontWeight="SemiBold" VerticalAlignment="Center" />
+          </DockPanel>
+          <DockPanel>
+            <ComboBox x:Name="LanguageBox" DockPanel.Dock="Right" Width="160" ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="app:Strings">
+                  <TextBlock Text="{Binding Name}" />
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <TextBlock Text="{Binding T.LanguageLabel}" FontWeight="SemiBold" VerticalAlignment="Center" />
+          </DockPanel>
+          <Border Height="1" Background="{DynamicResource LineBrush}" />
+          <DockPanel>
+            <CheckBox x:Name="AutoScanBox" DockPanel.Dock="Right" IsChecked="{Binding AutoScan}" MinWidth="0"
+                      AutomationProperties.Name="{Binding T.AutoScan}" VerticalAlignment="Top" />
+            <StackPanel Spacing="3" Margin="0,0,16,0">
+              <TextBlock Text="{Binding T.AutoScan}" FontWeight="SemiBold" />
+              <TextBlock Classes="muted" Text="{Binding T.AutoScanBody}" />
+            </StackPanel>
+          </DockPanel>
+          <Border Height="1" Background="{DynamicResource LineBrush}" />
+          <StackPanel Spacing="8">
+            <TextBlock Text="{Binding T.Database}" FontWeight="SemiBold" />
+            <Border Background="{DynamicResource SubtleBrush}" CornerRadius="8" Padding="12,10">
+              <SelectableTextBlock x:Name="DatabasePath" Classes="mono" TextWrapping="Wrap" />
+            </Border>
+            <TextBlock Classes="muted" Text="{Binding T.DatabaseHint}" />
+            <Button Content="{Binding T.ShowInFiles}" Click="RevealDatabase" FontSize="12" />
+          </StackPanel>
+        </StackPanel>
+      </ScrollViewer>
+    </TabItem>
+
+    <TabItem Header="{Binding T.Folders}">
+      <ScrollViewer>
+        <StackPanel Margin="24,18" Spacing="16">
+          <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="10" Padding="12,8">
+            <StackPanel Spacing="8">
+              <ItemsControl x:Name="FolderList" ItemsSource="{Binding Folders}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="x:String">
+                    <DockPanel Margin="0,3">
+                      <Button DockPanel.Dock="Right" Content="{Binding $parent[Window].((app:MainViewModel)DataContext).T.Remove}"
+                              Click="RemoveFolder" Tag="{Binding}" FontSize="12"
+                              IsEnabled="{Binding !$parent[Window].((app:MainViewModel)DataContext).IsScanning}" />
+                      <TextBlock Classes="mono" Text="{Binding}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                 ToolTip.Tip="{Binding}" Margin="0,0,10,0" />
+                    </DockPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <Button Classes="primary" Content="{Binding T.AddFolder}" Click="AddFolder" FontSize="12" />
+            </StackPanel>
+          </Border>
+          <StackPanel Spacing="6">
+            <TextBlock Text="{Binding T.ScanRules}" FontWeight="SemiBold" />
+            <TextBlock Classes="muted" Text="{Binding T.ScanRulesFiles}" />
+            <TextBlock Classes="muted" Text="{Binding T.ScanRulesSkipped}" />
+            <TextBlock Classes="muted" Text="{Binding T.ScanRulesReadOnly}" />
+          </StackPanel>
+        </StackPanel>
+      </ScrollViewer>
+    </TabItem>
+
+    <TabItem Header="{Binding T.Agents}">
+      <ScrollViewer>
+        <StackPanel Margin="24,18" Spacing="12">
+          <ComboBox x:Name="AgentBox" Width="200" SelectionChanged="AgentChanged">
+            <ComboBoxItem Content="Claude Desktop" />
+            <ComboBoxItem Content="Codex" />
+          </ComboBox>
+          <TextBlock x:Name="ConfigFile" Classes="muted mono" />
+          <Border Background="{DynamicResource SubtleBrush}" CornerRadius="8" Padding="12">
+            <SelectableTextBlock x:Name="ConfigText" Classes="mono" TextWrapping="Wrap" />
+          </Border>
+          <Button Content="{Binding T.CopyConfig}" Click="CopyConfig" FontSize="12" />
+          <Border Height="1" Background="{DynamicResource LineBrush}" Margin="0,6" />
+          <TextBlock Text="{Binding T.AgentTools}" FontWeight="SemiBold" />
+          <TextBlock Classes="muted mono" Text="list_repositories · list_plans · get_plan · save_plan · set_plan_status" />
+        </StackPanel>
+      </ScrollViewer>
+    </TabItem>
+  </TabControl>
+</Window>

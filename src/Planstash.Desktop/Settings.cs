@@ -5,31 +5,48 @@ namespace Planstash.Desktop;
 /// <summary>Window preferences, kept next to the catalog.</summary>
 public sealed class Settings(string path)
 {
-    private sealed record Data(string? Language);
+    private sealed record Data(string? Language = null, string? Theme = null, bool? AutoScan = null);
 
     public string? Language
     {
-        get
+        get => Load().Language;
+        set => Save(Load() with { Language = value });
+    }
+
+    /// <summary>"light", "dark", or null to follow the system.</summary>
+    public string? Theme
+    {
+        get => Load().Theme;
+        set => Save(Load() with { Theme = value });
+    }
+
+    public bool AutoScan
+    {
+        get => Load().AutoScan ?? true;
+        set => Save(Load() with { AutoScan = value });
+    }
+
+    private Data Load()
+    {
+        try
         {
-            try
-            {
-                return JsonSerializer.Deserialize<Data>(File.ReadAllText(path))?.Language;
-            }
-            catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException)
-            {
-                return null;
-            }
+            return JsonSerializer.Deserialize<Data>(File.ReadAllText(path)) ?? new();
         }
-        set
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException)
         {
-            try
-            {
-                File.WriteAllText(path, JsonSerializer.Serialize(new Data(value)));
-            }
-            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
-            {
-                // The choice still applies to this session.
-            }
+            return new();
+        }
+    }
+
+    private void Save(Data data)
+    {
+        try
+        {
+            File.WriteAllText(path, JsonSerializer.Serialize(data));
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            // The choice still applies to this session.
         }
     }
 

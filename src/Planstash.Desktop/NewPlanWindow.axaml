@@ -1,0 +1,28 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:app="using:Planstash.Desktop"
+        x:Class="Planstash.Desktop.NewPlanWindow"
+        x:DataType="app:MainViewModel"
+        Width="560" Height="560" MinWidth="460" MinHeight="420" WindowStartupLocation="CenterOwner">
+
+  <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,*,Auto" Margin="24,20" RowSpacing="6">
+    <TextBlock Text="{Binding T.Title}" FontSize="12" FontWeight="SemiBold" />
+    <TextBox Grid.Row="1" x:Name="TitleBox" Margin="0,0,0,8" />
+    <TextBlock Grid.Row="2" Text="{Binding T.Repository}" FontSize="12" FontWeight="SemiBold" />
+    <ComboBox Grid.Row="3" x:Name="RepoBox" HorizontalAlignment="Stretch" Margin="0,0,0,8">
+      <ComboBox.ItemTemplate>
+        <DataTemplate x:DataType="app:RepoOption">
+          <TextBlock Text="{Binding Label}" />
+        </DataTemplate>
+      </ComboBox.ItemTemplate>
+    </ComboBox>
+    <TextBlock Grid.Row="4" Text="{Binding T.MarkdownPlan}" FontSize="12" FontWeight="SemiBold" />
+    <TextBox Grid.Row="5" x:Name="BodyBox" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top"
+             FontFamily="{StaticResource MonoFont}" FontSize="12" />
+    <Grid Grid.Row="6" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" Margin="0,8,0,0">
+      <TextBlock Classes="muted" Text="{Binding T.StoredInApp}" VerticalAlignment="Center" />
+      <Button Grid.Column="1" Content="{Binding T.Cancel}" IsCancel="True" Click="Cancel" />
+      <Button Grid.Column="2" x:Name="SaveButton" Classes="primary" Content="{Binding T.Save}" IsEnabled="False" Click="Save" />
+    </Grid>
+  </Grid>
+</Window>

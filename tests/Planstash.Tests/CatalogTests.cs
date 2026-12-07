@@ -83,6 +83,27 @@ public sealed class CatalogTests : IDisposable
     }
 
     [Fact]
+    public void RemovingAFolderDropsItsFilePlansButKeepsSavedOnesAndTheFiles()
+    {
+        var file = Put("PLAN.md", "# From a file");
+        _catalog.Scan(_root);
+        var scanned = Only();
+        _catalog.SetStatus(scanned.Id, PlanStatus.Closed, scanned.Revision);
+        _catalog.RecordAccess(scanned.Id, "mcp:codex");
+        var saved = _catalog.SavePlan("Saved", "body", scanned.RepoId);
+        var sequence = _catalog.ChangeSequence();
+
+        _catalog.RemoveRoot(Assert.Single(_catalog.Roots()));
+
+        var left = Assert.Single(_catalog.AllPlans());
+        Assert.Equal(saved.Id, left.Id);
+        Assert.Null(left.RepoId);
+        Assert.Empty(_catalog.Roots());
+        Assert.True(File.Exists(file));
+        Assert.True(_catalog.ChangeSequence() > sequence);
+    }
+
+    [Fact]
     public void BrokenFrontMatterStaysVisibleAsUnknown()
     {
         Put("PLAN.md", "---\nstatus: done\n# Heading wins");

@@ -211,6 +211,32 @@ public sealed class Catalog
         return c.Query("SELECT path FROM roots ORDER BY path", r => r.GetString(0));
     }
 
+    /// <summary>
+    /// Stops tracking a folder. Nothing on disk changes. Its file plans leave the catalog with their history;
+    /// plans saved in Planstash are kept without a repository.
+    /// </summary>
+    public void RemoveRoot(string path) => Write((c, tx) =>
+    {
+        var id = c.Scalar<long?>("SELECT id FROM roots WHERE path = $p", tx, ("$p", path));
+        if (id is null) return false;
+        // A running scan would write its results back under the removed folder.
+        if (c.Scalar<long>("SELECT COUNT(*) FROM scan_lease WHERE root_id = $r AND expires_at >= $now", tx,
+                ("$r", id), ("$now", DateTimeOffset.UtcNow.ToUnixTimeSeconds())) > 0)
+            throw new PlanstashException("busy", "This folder is being scanned. Try again.", retryable: true);
+
+        const string repos = "(SELECT id FROM repos WHERE root_id = $r)";
+        const string files = $"(SELECT id FROM plans WHERE source = 'file' AND repo_id IN {repos})";
+        c.Execute($"DELETE FROM events WHERE plan_id IN {files}", tx, ("$r", id));
+        c.Execute($"DELETE FROM accesses WHERE plan_id IN {files}", tx, ("$r", id));
+        c.Execute($"DELETE FROM plans WHERE source = 'file' AND repo_id IN {repos}", tx, ("$r", id));
+        c.Execute($"UPDATE plans SET repo_id = NULL WHERE repo_id IN {repos}", tx, ("$r", id));
+        c.Execute("DELETE FROM repos WHERE root_id = $r", tx, ("$r", id));
+        c.Execute("DELETE FROM scan_lease WHERE root_id = $r", tx, ("$r", id));
+        c.Execute("DELETE FROM roots WHERE id = $r", tx, ("$r", id));
+        c.Touch(tx);
+        return true;
+    });
+
     /// <summary>Grows with every write by any process; lets an open window notice changes.</summary>
     public long ChangeSequence()
     {

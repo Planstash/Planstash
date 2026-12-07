@@ -6,7 +6,8 @@ cd "$(dirname "$0")/.."
 
 app=artifacts/Planstash.app
 rm -rf "$app"
-mkdir -p "$app/Contents/MacOS"
+mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
+cp src/Planstash.Desktop/Assets/Planstash.icns "$app/Contents/Resources/"
 
 dotnet publish src/Planstash.Desktop -c Release -r osx-arm64 --self-contained -o "$app/Contents/MacOS"
 dotnet publish src/Planstash.Cli -c Release -r osx-arm64 --self-contained \
@@ -21,6 +22,7 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
 <dict>
   <key>CFBundleName</key><string>Planstash</string>
   <key>CFBundleIdentifier</key><string>app.planstash.desktop</string>
+  <key>CFBundleIconFile</key><string>Planstash</string>
   <key>CFBundleExecutable</key><string>PlanstashDesktop</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>0.1.0</string>
