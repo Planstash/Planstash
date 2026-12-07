@@ -70,6 +70,19 @@
                   </DataTemplate>
                 </ListBox.ItemTemplate>
               </ListBox>
+
+              <TextBlock Classes="section" Text="{l10n:Loc Groups}" Margin="8,20,0,4" IsVisible="{Binding HasGroups}" />
+              <ListBox x:Name="GroupList" Classes="nav" ItemsSource="{Binding Groups}" SelectedItem="{Binding SelectedGroup}"
+                       IsVisible="{Binding HasGroups}">
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="vm:GroupOption">
+                    <DockPanel>
+                      <TextBlock DockPanel.Dock="Right" Text="{Binding Progress}" Foreground="{DynamicResource MutedBrush}" Margin="8,0,0,0" />
+                      <TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Label}" />
+                    </DockPanel>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
             </StackPanel>
           </ScrollViewer>
         </DockPanel>
@@ -119,6 +132,8 @@
                         <TextBlock Classes="muted" FontSize="11" Text="{Binding Date}" />
                       </StackPanel>
                     </Grid>
+                    <TextBlock Text="{Binding Tags}" IsVisible="{Binding Tags, Converter={x:Static ObjectConverters.IsNotNull}}"
+                               Classes="muted" FontSize="11" />
                     <TextBlock Text="{Binding Claim}" IsVisible="{Binding Claim, Converter={x:Static ObjectConverters.IsNotNull}}"
                                Foreground="{DynamicResource AccentBrush}" FontSize="11" FontWeight="SemiBold" />
                     <TextBlock Text="{Binding Warning}" IsVisible="{Binding Warning, Converter={x:Static ObjectConverters.IsNotNull}}"
@@ -175,6 +190,10 @@
                 <TextBlock Text="{Binding ClaimText}" FontSize="12" VerticalAlignment="Center" TextWrapping="Wrap" />
               </DockPanel>
             </Border>
+            <Border IsVisible="{Binding Relations.BlockedText, Converter={x:Static ObjectConverters.IsNotNull}}"
+                    Background="{DynamicResource WarnBackBrush}" CornerRadius="8" Padding="12,8">
+              <TextBlock Text="{Binding Relations.BlockedText}" Foreground="{DynamicResource WarnInkBrush}" FontSize="12" TextWrapping="Wrap" />
+            </Border>
             <Border IsVisible="{Binding CanUseSourceStatus}" Background="{DynamicResource WarnBackBrush}" CornerRadius="8" Padding="12,4">
               <DockPanel>
                 <Button DockPanel.Dock="Right" Content="{l10n:Loc UseFileStatus}" Command="{Binding UseSourceStatusCommand}"
@@ -186,7 +205,7 @@
         </Border>
 
         <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0" Padding="12,0">
-          <TabControl x:Name="LogTabs" Height="176">
+          <TabControl x:Name="LogTabs" Height="210">
             <TabControl.Styles>
               <Style Selector="TabItem">
                 <Setter Property="FontSize" Value="12" />
@@ -206,6 +225,53 @@
                     </DataTemplate>
                   </ItemsControl.ItemTemplate>
                 </ItemsControl>
+              </ScrollViewer>
+            </TabItem>
+            <TabItem x:Name="RelationsTab" Header="{l10n:Loc Relations}">
+              <ScrollViewer>
+                <StackPanel x:DataType="vm:RelationsViewModel" DataContext="{Binding $parent[Window].((vm:MainViewModel)DataContext).Relations}"
+                            Margin="12,6" Spacing="6">
+                  <WrapPanel ItemSpacing="8" LineSpacing="6">
+                    <CheckBox Content="{l10n:Loc HighPriority}" IsChecked="{Binding IsHighPriority}" />
+                    <AutoCompleteBox Width="200" ItemsSource="{Binding GroupNames}" Text="{Binding GroupName}"
+                                     PlaceholderText="{l10n:Loc GroupLabel}" MinimumPrefixLength="0" />
+                    <Button Content="{l10n:Loc Save}" Command="{Binding SetGroupCommand}" FontSize="12" />
+                  </WrapPanel>
+                  <TextBlock Text="{l10n:Loc WaitsFor}" FontSize="12" />
+                  <ItemsControl ItemsSource="{Binding Dependencies}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="vm:RelationRow">
+                        <DockPanel Margin="0,2">
+                          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="6">
+                            <Button Content="{l10n:Loc OpenRelated}" Tag="{Binding Id}" Click="OpenRelated" FontSize="11" />
+                            <Button Content="{l10n:Loc Remove}" FontSize="11" CommandParameter="{Binding}"
+                                    Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).Relations.RemoveDependencyCommand}" />
+                          </StackPanel>
+                          <StackPanel>
+                            <TextBlock Text="{Binding Text}" FontSize="12" FontWeight="Normal" TextWrapping="Wrap" />
+                            <TextBlock Classes="muted" Text="{Binding Note}" FontSize="11" FontWeight="Normal" TextWrapping="Wrap" />
+                          </StackPanel>
+                        </DockPanel>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                  <WrapPanel ItemSpacing="8">
+                    <AutoCompleteBox Width="340" ItemsSource="{Binding Candidates}" Text="{Binding NewDependency}"
+                                     PlaceholderText="{l10n:Loc DependencyHint}" FilterMode="Contains" />
+                    <Button Content="{l10n:Loc AddDependency}" Command="{Binding AddDependencyCommand}" FontSize="12" />
+                  </WrapPanel>
+                  <TextBlock Text="{l10n:Loc BlocksPlans}" FontSize="12" />
+                  <ItemsControl ItemsSource="{Binding Dependents}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="vm:RelationRow">
+                        <DockPanel Margin="0,2">
+                          <Button DockPanel.Dock="Right" Content="{l10n:Loc OpenRelated}" Tag="{Binding Id}" Click="OpenRelated" FontSize="11" />
+                          <TextBlock Text="{Binding Text}" FontSize="12" FontWeight="Normal" TextWrapping="Wrap" />
+                        </DockPanel>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
               </ScrollViewer>
             </TabItem>
             <TabItem Header="{l10n:Loc StatusHistory}">

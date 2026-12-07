@@ -23,6 +23,21 @@ public sealed record PlanRow(PlanSummary Plan)
     /// <summary>Checklist progress, for plans that have one.</summary>
     public string? Progress => Plan.TasksTotal > 0 ? $"{Plan.TasksDone}/{Plan.TasksTotal}" : null;
 
+    /// <summary>Priority, being blocked and the group, in one line.</summary>
+    public string? Tags
+    {
+        get
+        {
+            var tags = new[]
+            {
+                Plan.Priority == PlanPriority.High ? $"↑ {Strings.High}" : null,
+                Plan.BlockedBy.Count > 0 ? $"⛔ {Strings.Blocked}" : null,
+                Plan.Group,
+            }.OfType<string>().ToList();
+            return tags.Count == 0 ? null : string.Join("  ·  ", tags);
+        }
+    }
+
     public string? Warning => Plan.Availability switch
     {
         Availability.Missing => Strings.FileMissing,

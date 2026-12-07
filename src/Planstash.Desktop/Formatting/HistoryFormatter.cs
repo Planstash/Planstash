@@ -38,6 +38,7 @@ public static class HistoryFormatter
             NoteKind.Progress => Strings.NoteProgress,
             NoteKind.Decision => Strings.NoteDecision,
             NoteKind.Takeover => Strings.NoteTakeover,
+            NoteKind.Change => Strings.NoteChange,
             _ => Strings.NoteHandoff,
         };
         var where = string.Join(" @ ", new[] { note.Branch, note.HeadCommit }.Where(v => !string.IsNullOrWhiteSpace(v)));

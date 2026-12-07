@@ -54,11 +54,33 @@ public sealed class McpTests : IDisposable
     }
 
     [Fact]
+    public async Task OneAgentSeesWhatTheApiItWaitsForLeftBehind()
+    {
+        await using var codex = await Connect("codex");
+        await using var claude = await Connect("claude");
+        var api = (await Call(codex, "save_plan", new { title = "API", markdown = "x" })).GetProperty("id").GetString();
+        var web = (await Call(claude, "save_plan", new { title = "Web", markdown = "x" })).GetProperty("id").GetString();
+
+        await Call(claude, "link_plans", new { id = web, depends_on = api });
+        var grouped = await Call(claude, "set_plan_details", new { id = web, priority = "high", group = "Payment" });
+        Assert.Equal(api, grouped.GetProperty("blocked_by")[0].GetString());
+        await Call(claude, "link_plans", new { id = api, depends_on = web }, expectError: true);
+
+        await Call(codex, "set_plan_status", new { id = api, status = "closed", expected_revision = 1, note = "POST /pay is live" });
+
+        var detail = await Call(claude, "get_plan", new { id = web });
+        Assert.Equal(0, detail.GetProperty("plan").GetProperty("blocked_by").GetArrayLength());
+        Assert.Equal("POST /pay is live", detail.GetProperty("dependencies")[0].GetProperty("closing_note").GetString());
+        Assert.Equal(1, (await Call(claude, "list_plans", new { group = "Payment" })).GetProperty("total").GetInt32());
+    }
+
+    [Fact]
     public async Task TwoClientsShareOneCatalog()
     {
         await using var codex = await Connect("codex");
         await using var claude = await Connect("claude");
-        Assert.Equal(["add_plan_note", "claim_plan", "get_plan", "list_plans", "list_repositories", "release_plan", "save_plan", "set_plan_status"],
+        Assert.Equal(["add_plan_note", "claim_plan", "get_plan", "link_plans", "list_plans", "list_repositories", "release_plan", "save_plan",
+            "set_plan_details", "set_plan_status"],
             (await claude.ListToolsAsync()).Select(t => t.Name).Order());
 
         var saved = await Call(codex, "save_plan", new { title = "Research", markdown = "# Notes", request_id = "a" });

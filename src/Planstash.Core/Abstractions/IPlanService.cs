@@ -12,7 +12,8 @@ public interface IPlanService
         string? query = null,
         int limit = 25,
         string? cursor = null,
-        bool includeMissing = false);
+        bool includeMissing = false,
+        string? group = null);
 
     /// <summary>Every plan, newest id first. For the desktop list, which filters in memory.</summary>
     IReadOnlyList<PlanSummary> AllPlans();

@@ -6,7 +6,7 @@ namespace Planstash.Core.Data;
 /// <summary>Creates or upgrades the schema. Safe to run again, and on a copy of a catalog.</summary>
 internal static class SchemaMigrator
 {
-    public const int Version = 5;
+    public const int Version = 6;
 
     public static void Migrate(SqliteConnection connection)
     {
@@ -48,10 +48,16 @@ internal static class SchemaMigrator
                 actor TEXT NOT NULL, session_label TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS repo_rules (repo_path TEXT NOT NULL, kind TEXT NOT NULL, pattern TEXT NOT NULL,
                 PRIMARY KEY (repo_path, kind, pattern));
+            CREATE TABLE IF NOT EXISTS plan_links (
+                plan_id INTEGER NOT NULL REFERENCES plans(id), depends_on_id INTEGER NOT NULL REFERENCES plans(id),
+                PRIMARY KEY (plan_id, depends_on_id));
+            CREATE TABLE IF NOT EXISTS plan_groups (id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE COLLATE NOCASE);
             CREATE TABLE IF NOT EXISTS scan_lease (root_id INTEGER PRIMARY KEY, owner TEXT NOT NULL, expires_at INTEGER NOT NULL);
             CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value INTEGER NOT NULL);
             INSERT OR IGNORE INTO meta VALUES ('change_seq', 0);
             """, tx: tx);
+        AddColumn(connection, tx, "plans", "priority", "TEXT NOT NULL DEFAULT 'normal'");
+        AddColumn(connection, tx, "plans", "group_id", "INTEGER REFERENCES plan_groups(id)");
         // A removed folder is hidden, not deleted, so that its history stays.
         AddColumn(connection, tx, "roots", "removed_at", "TEXT");
         if (AddColumn(connection, tx, "plans", "tasks_done", "INTEGER NOT NULL DEFAULT 0")

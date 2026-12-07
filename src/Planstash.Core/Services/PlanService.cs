@@ -49,7 +49,8 @@ internal sealed class PlanService(SqliteDatabase db) : IPlanService
         string? query = null,
         int limit = 25,
         string? cursor = null,
-        bool includeMissing = false)
+        bool includeMissing = false,
+        string? group = null)
     {
         if (limit is < 1 or > 100) throw Invalid("limit must be between 1 and 100.");
         foreach (var status in statuses ?? [])
@@ -62,6 +63,7 @@ internal sealed class PlanService(SqliteDatabase db) : IPlanService
         var inText = SearchContent(query ?? "");
         var all = c.Query(PlanQueries.SelectPlans + " ORDER BY p.id DESC", PlanQueries.Map)
             .Where(p => (repoId is null || p.RepoId == repoId)
+                && (group is null || string.Equals(p.Group, group.Trim(), StringComparison.OrdinalIgnoreCase))
                 && (statuses is not { Count: > 0 } || statuses.Contains(p.Status))
                 && (includeMissing || p.Availability != Availability.Missing)
                 && (CatalogRules.Matches(query, p.Title, p.Repo, p.Path) || inText.Contains(p.Id)))
@@ -91,7 +93,8 @@ internal sealed class PlanService(SqliteDatabase db) : IPlanService
         var history = c.Query("SELECT at, from_status, to_status, actor, note FROM events WHERE plan_id = $id ORDER BY id DESC LIMIT 20",
             r => new PlanEvent(r.GetString(0), r.Text(1), r.GetString(2), r.GetString(3), r.Text(4)), null, ("$id", key));
         return new(plan, stored, history, Accesses(c, key), ClaimStore.Notes(c, null, key, 5),
-            ClaimStore.Notes(c, null, key, 1, NoteKind.Handoff).FirstOrDefault());
+            ClaimStore.Notes(c, null, key, 1, NoteKind.Handoff).FirstOrDefault(),
+            Relations.DependenciesOf(c, key), Relations.DependentsOf(c, key));
     }
 
     public PlanSummary SavePlan(string title, string markdown, long? repoId = null, string? requestId = null, string actor = "user")

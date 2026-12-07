@@ -20,6 +20,7 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly IAccessLog _accessLog;
     private readonly IScanService _scans;
     private readonly IClaimService _claims;
+    private readonly IRelationService _relations;
     private IReadOnlyList<PlanSummary> _all = [];
     private long _sequence = -1;
     private bool _reloading;
@@ -29,8 +30,15 @@ public sealed partial class MainViewModel : ObservableObject
 
     public MainViewModel(
         IPlanService plans, IRepositoryService repositories, IAccessLog accessLog, IScanService scans, IClaimService claims,
-        ISettingsStore? settings = null)
+        IRelationService relations, ISettingsStore? settings = null)
     {
+        _relations = relations;
+        Relations = new(relations);
+        Relations.Changed += error =>
+        {
+            Reload();
+            Message = error ?? "";
+        };
         _claims = claims;
         _plans = plans;
         _repositories = repositories;
@@ -90,6 +98,13 @@ public sealed partial class MainViewModel : ObservableObject
     public IReadOnlyList<Counter> Counters { get; }
     [ObservableProperty] public partial IReadOnlyList<StatusChoice> StatusChoices { get; set; } = [];
     public ObservableCollection<RepoOption> Repos { get; } = [];
+    public ObservableCollection<GroupOption> Groups { get; } = [];
+    public RelationsViewModel Relations { get; }
+
+    [ObservableProperty] public partial GroupOption? SelectedGroup { get; set; }
+    [ObservableProperty] public partial bool HasGroups { get; set; }
+
+    partial void OnSelectedGroupChanged(GroupOption? value) => ApplyFilter();
     public ObservableCollection<PlanRow> Rows { get; } = [];
     public ObservableCollection<LogLine> History { get; } = [];
     public ObservableCollection<LogLine> Accesses { get; } = [];
@@ -161,6 +176,14 @@ public sealed partial class MainViewModel : ObservableObject
         foreach (var r in repositories.Where(r => _all.Any(p => p.RepoId == r.Id)))
             Repos.Add(new(r.Id, duplicates.Contains(r.Name) ? $"{r.Name} ({r.Path})" : r.Name, present.Count(p => p.RepoId == r.Id)));
         SelectedRepo = Repos.FirstOrDefault(r => r.Id == repo) ?? Repos[0];
+
+        var group = SelectedGroup?.Name;
+        var groups = _relations.ListGroups();
+        HasGroups = groups.Count > 0;
+        Groups.Clear();
+        Groups.Add(new(null, Strings.AllGroups, ""));
+        foreach (var g in groups) Groups.Add(new(g.Name, g.Name, $"{g.Done}/{g.Total}"));
+        SelectedGroup = Groups.FirstOrDefault(g => g.Name == group) ?? Groups[0];
         _reloading = false;
 
         ApplyFilter();
@@ -178,7 +201,8 @@ public sealed partial class MainViewModel : ObservableObject
     private void ApplyFilter()
     {
         if (_reloading) return;
-        var scope = _all.Where(p => SelectedRepo?.Id is not { } id || p.RepoId == id).ToList();
+        var scope = _all.Where(p => (SelectedRepo?.Id is not { } id || p.RepoId == id)
+            && (SelectedGroup?.Name is not { } group || string.Equals(p.Group, group, StringComparison.OrdinalIgnoreCase))).ToList();
         foreach (var counter in Counters)
             counter.Count = scope.Count(p => (counter.Value == "" || p.Status == counter.Value) && p.Availability != Availability.Missing);
         MissingCount = scope.Count(p => p.Availability == Availability.Missing);
@@ -209,6 +233,7 @@ public sealed partial class MainViewModel : ObservableObject
         Accesses.Clear();
         Notes.Clear();
         ClaimText = null;
+        if (Selected is null) Relations.Clear();
         HasSelection = Selected is not null;
         if (Selected is null)
         {
@@ -236,6 +261,7 @@ public sealed partial class MainViewModel : ObservableObject
             foreach (var e in detail.History) History.Add(HistoryFormatter.Event(e));
             foreach (var note in _claims.ListNotes(plan.Id)) Notes.Add(HistoryFormatter.Note(note));
             ClaimText = plan.Claim is { } claim ? HistoryFormatter.Claim(claim) : null;
+            Relations.Show(detail, _all);
             ShowAccesses(detail.Accesses);
         });
     }
@@ -331,6 +357,7 @@ public sealed partial class MainViewModel : ObservableObject
         Search = "";
         ShowMissing = _all.Any(p => p.Id == id && p.Availability == Availability.Missing);
         SelectedRepo = Repos[0];
+        SelectedGroup = Groups[0];
         ApplyFilter();
         Selected = Rows.FirstOrDefault(r => r.Id == id);
     }

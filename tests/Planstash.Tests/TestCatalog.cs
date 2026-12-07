@@ -39,6 +39,8 @@ internal sealed class TestCatalog : IDisposable
 
     public IAccessLog Accesses => _services.GetRequiredService<IAccessLog>();
 
+    public IRelationService Relations => _services.GetRequiredService<IRelationService>();
+
     public IScanRuleService Rules => _services.GetRequiredService<IScanRuleService>();
 
     public IScanService Scans => _services.GetRequiredService<IScanService>();

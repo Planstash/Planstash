@@ -475,4 +475,46 @@
   <data name="Rules" xml:space="preserve">
     <value>Rules…</value>
   </data>
+  <data name="Relations" xml:space="preserve">
+    <value>Relations</value>
+  </data>
+  <data name="HighPriority" xml:space="preserve">
+    <value>High priority</value>
+  </data>
+  <data name="GroupLabel" xml:space="preserve">
+    <value>Group</value>
+  </data>
+  <data name="Groups" xml:space="preserve">
+    <value>Groups</value>
+  </data>
+  <data name="AllGroups" xml:space="preserve">
+    <value>All groups</value>
+  </data>
+  <data name="WaitsFor" xml:space="preserve">
+    <value>Waits for</value>
+  </data>
+  <data name="BlocksPlans" xml:space="preserve">
+    <value>Plans waiting for this</value>
+  </data>
+  <data name="AddDependency" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="DependencyHint" xml:space="preserve">
+    <value>Search a plan to wait for</value>
+  </data>
+  <data name="BlockedBy" xml:space="preserve">
+    <value>Blocked: waiting for {0}</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>Blocked</value>
+  </data>
+  <data name="High" xml:space="preserve">
+    <value>High</value>
+  </data>
+  <data name="NoteChange" xml:space="preserve">
+    <value>Change</value>
+  </data>
+  <data name="OpenRelated" xml:space="preserve">
+    <value>Open</value>
+  </data>
 </root>

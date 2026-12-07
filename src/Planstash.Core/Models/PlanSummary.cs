@@ -15,4 +15,7 @@ public sealed record PlanSummary(
     PlanClaim? Claim,
     string? LastNoteAt,
     int TasksDone,
-    int TasksTotal);
+    int TasksTotal,
+    string Priority,
+    string? Group,
+    IReadOnlyList<string> BlockedBy);

@@ -63,6 +63,10 @@ Adding a folder first shows its repositories and Markdown files; common plan loc
 
 The list shows checklist progress (`7/12`) and search also looks inside plan text. Files are only read.
 
+## Dependencies, priority and groups
+
+A plan can wait for others, also across repositories (a screen waiting for its API). Until they are finished it shows as blocked; that is a warning, not a lock, and cycles are refused. `get_plan` carries what the finished work left behind (closing note, handoff, branch, commit). Plans can be marked high priority and grouped (`Payment flow 1/2`). Set them in the **Relations** tab or with `link_plans` and `set_plan_details`. Nothing is written into repositories.
+
 ## Backups
 
 The catalog (`planstash.db`) is copied to `backups/` next to it: daily, before a schema upgrade, before a restore, and when you ask. Daily keeps 7, before-restore 5, before-upgrade 3; manual copies are kept. Repository files and window preferences are not included. Restore in **Settings > Backups** or:

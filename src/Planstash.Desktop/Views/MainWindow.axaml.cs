@@ -163,6 +163,11 @@ public sealed partial class MainWindow : Window
         _watcher?.Sync();
     }
 
+    private void OpenRelated(object? sender, RoutedEventArgs e)
+    {
+        if (sender is Button { Tag: string id }) _model.Reveal(id);
+    }
+
     private void MarkSelected(object? sender, RoutedEventArgs e)
     {
         var rows = PlanList.SelectedItems!.OfType<PlanRow>().ToList();

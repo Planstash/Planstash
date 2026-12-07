@@ -475,4 +475,46 @@
   <data name="Rules" xml:space="preserve">
     <value>Kurallar…</value>
   </data>
+  <data name="Relations" xml:space="preserve">
+    <value>İlişkiler</value>
+  </data>
+  <data name="HighPriority" xml:space="preserve">
+    <value>Yüksek öncelik</value>
+  </data>
+  <data name="GroupLabel" xml:space="preserve">
+    <value>Grup</value>
+  </data>
+  <data name="Groups" xml:space="preserve">
+    <value>Gruplar</value>
+  </data>
+  <data name="AllGroups" xml:space="preserve">
+    <value>Tüm gruplar</value>
+  </data>
+  <data name="WaitsFor" xml:space="preserve">
+    <value>Beklediği planlar</value>
+  </data>
+  <data name="BlocksPlans" xml:space="preserve">
+    <value>Bunu bekleyen planlar</value>
+  </data>
+  <data name="AddDependency" xml:space="preserve">
+    <value>Ekle</value>
+  </data>
+  <data name="DependencyHint" xml:space="preserve">
+    <value>Beklenecek planı ara</value>
+  </data>
+  <data name="BlockedBy" xml:space="preserve">
+    <value>Bloke: {0} bekleniyor</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>Bloke</value>
+  </data>
+  <data name="High" xml:space="preserve">
+    <value>Yüksek</value>
+  </data>
+  <data name="NoteChange" xml:space="preserve">
+    <value>Düzenleme</value>
+  </data>
+  <data name="OpenRelated" xml:space="preserve">
+    <value>Aç</value>
+  </data>
 </root>
