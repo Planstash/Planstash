@@ -1,0 +1,21 @@
+using Planstash.Core.Abstractions;
+
+namespace Planstash.Cli.Commands;
+
+internal sealed class ListCommand(IPlanService plans) : ICliCommand
+{
+    public Task<int> RunAsync(string[] args)
+    {
+        var status = CommandOptions.Value(args, "--status");
+        string? cursor = null;
+        do
+        {
+            var page = plans.ListPlans(statuses: status is null ? null : [status], query: CommandOptions.Value(args, "--query"),
+                limit: 100, cursor: cursor);
+            foreach (var p in page.Plans)
+                Console.WriteLine($"{p.Id,-7} {p.Status,-11} {p.Repo ?? "-",-24} {p.Title}");
+            cursor = page.NextCursor;
+        } while (cursor is not null);
+        return Task.FromResult(0);
+    }
+}

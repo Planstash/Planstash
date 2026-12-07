@@ -1,0 +1,165 @@
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Input.Platform;
+using Avalonia.Interactivity;
+using Avalonia.Platform.Storage;
+using Avalonia.Threading;
+using Planstash.Core.Abstractions;
+using Planstash.Desktop.Abstractions;
+using Planstash.Desktop.Resources;
+using Planstash.Desktop.ViewModels;
+
+namespace Planstash.Desktop.Views;
+
+public sealed partial class MainWindow : Window
+{
+    private readonly MainViewModel _model;
+    private readonly DispatcherTimer _poll;
+    private readonly Func<IRootWatcher> _createWatcher;
+    private readonly IShellService _shell;
+    private readonly IAgentConfigProvider _agentConfig;
+    private IRootWatcher? _watcher;
+    private DateTime _lastScan = DateTime.MinValue;
+
+    public MainWindow(MainViewModel model, Func<IRootWatcher> createWatcher, IShellService shell, IAgentConfigProvider agentConfig)
+    {
+        _model = model;
+        _createWatcher = createWatcher;
+        _shell = shell;
+        _agentConfig = agentConfig;
+        DataContext = model;
+        InitializeComponent();
+
+        _poll = new DispatcherTimer(TimeSpan.FromSeconds(2), DispatcherPriority.Background, (_, _) => _model.ReloadIfChanged());
+        _poll.Start();
+        WatchFolders();
+        EmptyConfig.Text = agentConfig.Codex();
+        model.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(MainViewModel.AutoScan)) WatchFolders();
+        };
+        var command = OperatingSystem.IsMacOS() ? KeyModifiers.Meta : KeyModifiers.Control;
+        KeyDown += (_, e) =>
+        {
+            if (e.Key != Key.OemComma || e.KeyModifiers != command) return;
+            e.Handled = true;
+            OpenSettings(this, new RoutedEventArgs());
+        };
+
+        Activated += async (_, _) => await RescanIfStale();
+        Closed += (_, _) =>
+        {
+            _poll.Stop();
+            _watcher?.Dispose();
+        };
+    }
+
+    private void WatchFolders()
+    {
+        if (!_model.AutoScan)
+        {
+            _watcher?.Dispose();
+            _watcher = null;
+            return;
+        }
+        if (_watcher is null)
+        {
+            _watcher = _createWatcher();
+            _watcher.Scanned += report => Dispatcher.UIThread.Post(() =>
+            {
+                if (!report.Completed || report.Added + report.Updated + report.Moved + report.Missing == 0) return;
+                _model.ShowScan(report.Issues);
+                _model.ReloadIfChanged();
+            });
+        }
+        _watcher.Sync();
+    }
+
+    private async Task RescanIfStale()
+    {
+        if (!_model.AutoScan || DateTime.UtcNow - _lastScan < TimeSpan.FromSeconds(15)) return;
+        _lastScan = DateTime.UtcNow;
+        await _model.ScanAsync();
+        _watcher?.Sync();
+    }
+
+    private async void AddFolder(object? sender, RoutedEventArgs e) => await PickFolder(this);
+
+    /// <summary>Asks for a folder on behalf of <paramref name="owner"/> and starts tracking it.</summary>
+    public async Task PickFolder(TopLevel owner)
+    {
+        var folders = await owner.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
+        {
+            Title = Strings.ChooseFolder,
+            AllowMultiple = false,
+        });
+        if (folders.Count == 0 || folders[0].TryGetLocalPath() is not { } path) return;
+        await _model.ScanAsync([path]);
+        _watcher?.Sync();
+    }
+
+    public void RemoveFolder(string path)
+    {
+        _model.RemoveFolder(path);
+        _watcher?.Sync();
+    }
+
+    private async void OpenSettings(object? sender, RoutedEventArgs e)
+    {
+        if (OwnedWindows.OfType<SettingsWindow>().Any()) return;
+        await new SettingsWindow(this, _model, _shell, _agentConfig).ShowDialog(this);
+    }
+
+    private async void CopyConfig(object? sender, RoutedEventArgs e)
+    {
+        if (Clipboard is { } clipboard) await clipboard.SetTextAsync(EmptyConfig.Text ?? "");
+    }
+
+    private async void ScanNow(object? sender, RoutedEventArgs e)
+    {
+        await _model.ScanAsync();
+        _watcher?.Sync();
+    }
+
+    private void MarkSelected(object? sender, RoutedEventArgs e)
+    {
+        var rows = PlanList.SelectedItems!.OfType<PlanRow>().ToList();
+        if (rows.Count > 0 && sender is MenuItem { Tag: string status }) _model.SetMany(rows, status);
+    }
+
+    private void OpenSource(object? sender, RoutedEventArgs e)
+    {
+        if (_model.SelectedSourceFile() is not { } path)
+        {
+            _model.Message = Strings.NoFileToOpen;
+            return;
+        }
+        // Only a scanned .md file inside its repository reaches this point.
+        _shell.OpenFile(path);
+    }
+
+    private async void Export(object? sender, RoutedEventArgs e)
+    {
+        if (_model.Selected is not { } row) return;
+        var file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+        {
+            Title = Strings.SaveAsMarkdown.TrimEnd('…'),
+            SuggestedFileName = $"{row.Plan.Id}.md",
+            DefaultExtension = "md",
+        });
+        if (file is null) return;
+        try
+        {
+            await using var stream = await file.OpenWriteAsync();
+            stream.SetLength(0);
+            await using var writer = new StreamWriter(stream);
+            await writer.WriteAsync(_model.Markdown);
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+        {
+            _model.Message = error.Message;
+        }
+    }
+
+    private async void NewPlan(object? sender, RoutedEventArgs e) => await new NewPlanWindow(_model).ShowDialog(this);
+}

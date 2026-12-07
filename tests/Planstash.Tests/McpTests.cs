@@ -26,7 +26,7 @@ public sealed class McpTests : IDisposable
         var result = await client.CallToolAsync(tool, values);
         var text = Assert.IsType<TextContentBlock>(Assert.Single(result.Content)).Text;
         Assert.True((result.IsError ?? false) == expectError, text);
-        return JsonDocument.Parse(text).RootElement;
+        return JsonElement.Parse(text);
     }
 
     [Fact]

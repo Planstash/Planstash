@@ -1,0 +1,23 @@
+using System.Globalization;
+using Planstash.Core.Models;
+using Planstash.Desktop.Localization;
+using Planstash.Desktop.Resources;
+
+namespace Planstash.Desktop.ViewModels;
+
+public sealed record PlanRow(PlanSummary Plan)
+{
+    public string Title => Plan.Title;
+    public string Id => Plan.Id;
+    public string StatusValue => Plan.Status;
+    public string Status => Localizer.Status(Plan.Status);
+    public string Repository => Plan.Repo ?? Strings.NoRepository;
+    public string Date => DateTime.Parse(Plan.UpdatedAt, null, DateTimeStyles.RoundtripKind).ToLocalTime().ToString("d MMM", Strings.Culture);
+
+    public string? Warning => Plan.Availability switch
+    {
+        Availability.Missing => Strings.FileMissing,
+        Availability.Unavailable => Strings.SourceUnavailable,
+        _ => null,
+    };
+}

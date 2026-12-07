@@ -1,0 +1,14 @@
+namespace Planstash.Core.Models;
+
+public sealed record PlanSummary(
+    string Id,
+    string Title,
+    long? RepoId,
+    string? Repo,
+    string Status,
+    string? SourceStatus,
+    string Source,
+    string? Path,
+    string Availability,
+    long Revision,
+    string UpdatedAt);

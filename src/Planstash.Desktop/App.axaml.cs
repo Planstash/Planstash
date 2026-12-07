@@ -2,7 +2,11 @@ using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Styling;
-using Planstash.Core;
+using Microsoft.Extensions.DependencyInjection;
+using Planstash.Desktop.Abstractions;
+using Planstash.Desktop.DependencyInjection;
+using Planstash.Desktop.ViewModels;
+using Planstash.Desktop.Views;
 
 namespace Planstash.Desktop;
 
@@ -14,20 +18,17 @@ public sealed class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            var model = new MainViewModel(new Catalog(), Settings.Default());
+            var services = new ServiceCollection().AddPlanstashDesktop().BuildServiceProvider();
+            var model = services.GetRequiredService<MainViewModel>();
             ApplyTheme(model.Theme);
-            var window = new MainWindow(model);
-            var tray = new Tray(window, () => desktop.Shutdown());
-            tray.Translate();
-            Localizer.Instance.PropertyChanged += (_, e) =>
-            {
-                if (e.PropertyName == nameof(Localizer.Culture)) tray.Translate();
-            };
+            var window = services.GetRequiredService<MainWindow>();
+            var tray = services.GetRequiredService<ITrayService>();
+            tray.Attach(window, () => desktop.Shutdown());
             model.PropertyChanged += (_, e) =>
             {
                 if (e.PropertyName == nameof(MainViewModel.Theme)) ApplyTheme(model.Theme);
             };
-            desktop.Exit += (_, _) => tray.Dispose();
+            desktop.Exit += (_, _) => services.Dispose();
             // Clicking the Dock icon brings a hidden window back.
             if (this.TryGetFeature<IActivatableLifetime>() is { } activation)
                 activation.Activated += (_, e) =>

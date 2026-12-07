@@ -1,0 +1,83 @@
+using System.Security.Cryptography;
+using System.Text;
+using Planstash.Core.Documents;
+using Planstash.Core.Models;
+
+namespace Planstash.Core.Scanning;
+
+/// <summary>Reads the plan candidates of one repository.</summary>
+internal static class RepositoryWalker
+{
+    public static ScannedRepository Walk(string repo, List<KnownPlan> known, List<string> issues, CancellationToken cancellation)
+    {
+        var files = new List<FoundFile>();
+        var unreadable = new List<string>();
+        if (RepositoryDiscovery.ProbeDirectory(repo) is { } error)
+        {
+            issues.Add(error);
+            return new(repo, files, unreadable, Reachable: false);
+        }
+
+        var byPath = known.ToDictionary(k => k.Path, StringComparer.Ordinal);
+        var pending = new Stack<DirectoryInfo>([new DirectoryInfo(repo)]);
+        while (pending.TryPop(out var directory))
+        {
+            cancellation.ThrowIfCancellationRequested();
+            FileSystemInfo[] entries;
+            try
+            {
+                entries = directory.GetFileSystemInfos();
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                issues.Add(RepositoryDiscovery.Describe(directory.FullName, e));
+                unreadable.Add(Relative(repo, directory.FullName) + "/");
+                continue;
+            }
+
+            foreach (var entry in entries)
+            {
+                if (entry.LinkTarget is not null) continue;
+                if (entry is DirectoryInfo child)
+                {
+                    // Nested working copies are their own sources.
+                    if (!PlanCandidateRules.IsSkippedDirectory(child.Name) && !Path.Exists(Path.Combine(child.FullName, ".git")))
+                        pending.Push(child);
+                    continue;
+                }
+
+                var relative = Relative(repo, entry.FullName);
+                if (!PlanCandidateRules.IsPlanCandidate(relative)) continue;
+                var file = (FileInfo)entry;
+                try
+                {
+                    var mtime = file.LastWriteTimeUtc.Ticks;
+                    if (byPath.TryGetValue(relative, out var old) && old.Size == file.Length && old.Mtime == mtime
+                        && old.Availability == Availability.Ok)
+                    {
+                        files.Add(new(relative, old.Hash, file.Length, mtime, null));
+                    }
+                    else if (file.Length > ScanLimits.MaxFileBytes)
+                    {
+                        issues.Add($"{file.FullName}: larger than 2 MiB, skipped.");
+                        unreadable.Add(relative);
+                    }
+                    else
+                    {
+                        var bytes = File.ReadAllBytes(file.FullName);
+                        var document = PlanDocument.Parse(Encoding.UTF8.GetString(bytes), Path.GetFileNameWithoutExtension(file.Name));
+                        files.Add(new(relative, Convert.ToHexString(SHA256.HashData(bytes)), file.Length, mtime, document));
+                    }
+                }
+                catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+                {
+                    issues.Add(RepositoryDiscovery.Describe(file.FullName, e));
+                    unreadable.Add(relative);
+                }
+            }
+        }
+        return new(repo, files, unreadable, Reachable: true);
+    }
+
+    public static string Relative(string repo, string path) => Path.GetRelativePath(repo, path).Replace('\\', '/');
+}

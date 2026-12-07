@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Globalization;
 using System.Text.RegularExpressions;
-using Planstash.Desktop;
+using Planstash.Desktop.Localization;
 using Planstash.Desktop.Resources;
 
 namespace Planstash.Tests;

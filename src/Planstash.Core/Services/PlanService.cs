@@ -1,0 +1,150 @@
+using System.Security.Cryptography;
+using System.Text;
+using Microsoft.Data.Sqlite;
+using Planstash.Core.Abstractions;
+using Planstash.Core.Data;
+using Planstash.Core.Exceptions;
+using Planstash.Core.Files;
+using Planstash.Core.Models;
+using Planstash.Core.Scanning;
+
+namespace Planstash.Core.Services;
+
+internal sealed class PlanService(SqliteDatabase db) : IPlanService
+{
+    public PlanPage ListPlans(
+        long? repoId = null,
+        IReadOnlyCollection<string>? statuses = null,
+        string? query = null,
+        int limit = 25,
+        string? cursor = null,
+        bool includeMissing = false)
+    {
+        if (limit is < 1 or > 100) throw Invalid("limit must be between 1 and 100.");
+        foreach (var status in statuses ?? [])
+            if (status != PlanStatus.Unknown && !PlanStatus.Settable.Contains(status))
+                throw Invalid($"Unknown status '{status}'.");
+        var after = cursor is null ? long.MaxValue : PlanId.Parse(cursor);
+
+        using var c = db.Open();
+        CatalogRules.RequireInitialized(c);
+        var all = c.Query(PlanQueries.SelectPlans + " ORDER BY p.id DESC", PlanQueries.Map)
+            .Where(p => (repoId is null || p.RepoId == repoId)
+                && (statuses is not { Count: > 0 } || statuses.Contains(p.Status))
+                && (includeMissing || p.Availability != Availability.Missing)
+                && CatalogRules.Matches(query, p.Title, p.Repo, p.Path))
+            .ToList();
+        var rest = all.Where(p => PlanId.Parse(p.Id) < after).ToList();
+        var page = rest.Take(limit).ToList();
+        return new(page, all.Count, rest.Count > page.Count ? page[^1].Id : null);
+    }
+
+    public IReadOnlyList<PlanSummary> AllPlans()
+    {
+        using var c = db.Open();
+        return c.Query(PlanQueries.SelectPlans + " ORDER BY p.id DESC", PlanQueries.Map);
+    }
+
+    public PlanDetail GetPlan(string id)
+    {
+        var key = PlanId.Parse(id);
+        using var c = db.Open();
+        var plan = PlanQueries.Find(c, null, key);
+        var stored = c.Scalar<string>("SELECT markdown FROM plans WHERE id = $id", null, ("$id", key));
+        if (plan.Source == "file")
+        {
+            var repo = c.Scalar<string>("SELECT path FROM repos WHERE id = $id", null, ("$id", plan.RepoId))!;
+            stored = SafePath.TryRead(repo, plan.Path!);
+        }
+        var history = c.Query("SELECT at, from_status, to_status, actor, note FROM events WHERE plan_id = $id ORDER BY id DESC LIMIT 20",
+            r => new PlanEvent(r.GetString(0), r.Text(1), r.GetString(2), r.GetString(3), r.Text(4)), null, ("$id", key));
+        return new(plan, stored, history, Accesses(c, key));
+    }
+
+    public PlanSummary SavePlan(string title, string markdown, long? repoId = null, string? requestId = null, string actor = "user")
+    {
+        if (string.IsNullOrWhiteSpace(title)) throw Invalid("title is required.");
+        if (Encoding.UTF8.GetByteCount(markdown) > ScanLimits.MaxFileBytes) throw Invalid("markdown is larger than 2 MiB.");
+        var hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes($"{title.Length}:{title}{repoId}:{markdown}")));
+
+        return db.Write((c, tx) =>
+        {
+            if (requestId is not null)
+            {
+                var previous = c.Query("SELECT id, request_hash FROM plans WHERE request_id = $r",
+                    r => (Id: r.GetInt64(0), Hash: r.GetString(1)), tx, ("$r", requestId));
+                if (previous.Count > 0)
+                    return previous[0].Hash == hash
+                        ? PlanQueries.Find(c, tx, previous[0].Id)
+                        : throw new PlanstashException("conflict", "request_id was already used with different content. Use a new request_id.");
+            }
+            if (repoId is not null && c.Scalar<long>("SELECT COUNT(*) FROM repos WHERE id = $id", tx, ("$id", repoId)) == 0)
+                throw new PlanstashException("not_found", $"No repository with id {repoId}. Call list_repositories.");
+
+            var key = c.Scalar<long>("""
+                INSERT INTO plans (repo_id, source, title, markdown, local_status, updated_at, request_id, request_hash)
+                VALUES ($repo, 'app', $title, $markdown, 'open', $now, $request, $hash) RETURNING id
+                """, tx, ("$repo", repoId), ("$title", title.Trim()), ("$markdown", markdown), ("$now", SqlExtensions.Now()),
+                ("$request", requestId), ("$hash", hash));
+            c.AddEvent(tx, key, null, PlanStatus.Open, actor, null);
+            c.Touch(tx);
+            return PlanQueries.Find(c, tx, key);
+        });
+    }
+
+    public PlanSummary SetStatus(string id, string status, long expectedRevision, string? note = null, string actor = "user")
+    {
+        if (!PlanStatus.Settable.Contains(status))
+            throw Invalid($"status must be one of: {string.Join(", ", PlanStatus.Settable)}.");
+        var key = PlanId.Parse(id);
+
+        return db.Write((c, tx) =>
+        {
+            var plan = PlanQueries.Find(c, tx, key);
+            if (plan.Status == status) return plan;
+            if (plan.Revision != expectedRevision)
+                throw new PlanstashException("conflict", "The plan changed since it was read. Call get_plan and decide again.",
+                    retryable: true, currentRevision: plan.Revision);
+
+            c.Execute("""
+                UPDATE plans SET local_status = $status, local_snapshot = file_status, revision = revision + 1, updated_at = $now
+                WHERE id = $id
+                """, tx, ("$status", status), ("$now", SqlExtensions.Now()), ("$id", key));
+            c.AddEvent(tx, key, plan.Status, status, actor, note);
+            c.Touch(tx);
+            return PlanQueries.Find(c, tx, key);
+        });
+    }
+
+    public PlanSummary UseSourceStatus(string id, string actor = "user")
+    {
+        var key = PlanId.Parse(id);
+        return db.Write((c, tx) =>
+        {
+            var plan = PlanQueries.Find(c, tx, key);
+            if (plan.Source != "file") throw Invalid("Only file plans have a source status.");
+            var next = plan.SourceStatus ?? PlanStatus.Unknown;
+            var cleared = c.Execute("""
+                UPDATE plans SET local_status = NULL, local_snapshot = NULL, revision = revision + 1, updated_at = $now
+                WHERE id = $id AND local_status IS NOT NULL
+                """, tx, ("$now", SqlExtensions.Now()), ("$id", key));
+            if (cleared == 0) return plan;
+            if (plan.Status != next) c.AddEvent(tx, key, plan.Status, next, actor, null);
+            c.Touch(tx);
+            return PlanQueries.Find(c, tx, key);
+        });
+    }
+
+    public string? SourceFile(string id)
+    {
+        using var c = db.Open();
+        var plan = PlanQueries.Find(c, null, PlanId.Parse(id));
+        if (plan.Source != "file") return null;
+        var repo = c.Scalar<string>("SELECT path FROM repos WHERE id = $id", null, ("$id", plan.RepoId))!;
+        return SafePath.TryRead(repo, plan.Path!) is null ? null : System.IO.Path.GetFullPath(System.IO.Path.Combine(repo, plan.Path!));
+    }
+
+    private static List<PlanAccess> Accesses(SqliteConnection c, long id) => AccessLog.Read(c, id);
+
+    private static PlanstashException Invalid(string message) => new("invalid_input", message);
+}

@@ -1,0 +1,21 @@
+using Microsoft.Extensions.DependencyInjection;
+using Planstash.Core.Abstractions;
+using Planstash.Core.Configuration;
+using Planstash.Core.Data;
+using Planstash.Core.Scanning;
+using Planstash.Core.Services;
+
+namespace Planstash.Core.DependencyInjection;
+
+public static class ServiceCollectionExtensions
+{
+    /// <summary>Registers the catalog services over one SQLite file.</summary>
+    public static IServiceCollection AddPlanstashCore(this IServiceCollection services, string? databasePath = null) =>
+        services
+            .AddSingleton(_ => new SqliteDatabase(databasePath ?? PlanstashPaths.DefaultDatabasePath()))
+            .AddSingleton<IPlanService, PlanService>()
+            .AddSingleton<IRepositoryService, RepositoryService>()
+            .AddSingleton<IAccessLog, AccessLog>()
+            .AddSingleton<IScanService, ScanService>()
+            .AddTransient<IRootWatcher, RootWatcher>();
+}

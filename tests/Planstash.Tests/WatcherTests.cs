@@ -1,4 +1,4 @@
-using Planstash.Core;
+using Planstash.Core.Models;
 
 namespace Planstash.Tests;
 
@@ -23,21 +23,21 @@ public sealed class WatcherTests : IDisposable
     {
         var root = Path.Combine(_temp, "notes");
         Directory.CreateDirectory(root);
-        var catalog = new Catalog(Path.Combine(_temp, "db", "planstash.db"));
-        catalog.Scan(root);
-        using var watcher = new RootWatcher(catalog);
+        using var catalog = new TestCatalog(Path.Combine(_temp, "db", "planstash.db"));
+        catalog.Scans.Scan(root);
+        using var watcher = catalog.CreateWatcher();
         watcher.Sync();
         var plan = Path.Combine(root, "PLAN.md");
 
         File.WriteAllText(plan, "# First");
-        await Eventually(() => catalog.AllPlans() is [{ Title: "First" }]);
+        await Eventually(() => catalog.Plans.AllPlans() is [{ Title: "First" }]);
 
         // Editors often write a temporary file and move it over the original.
         File.WriteAllText(plan + ".tmp", "# Second");
         File.Move(plan + ".tmp", plan, overwrite: true);
-        await Eventually(() => catalog.AllPlans() is [{ Title: "Second", Id: "PL-1" }]);
+        await Eventually(() => catalog.Plans.AllPlans() is [{ Title: "Second", Id: "PL-1" }]);
 
         File.Delete(plan);
-        await Eventually(() => catalog.AllPlans() is [{ Availability: Availability.Missing }]);
+        await Eventually(() => catalog.Plans.AllPlans() is [{ Availability: Availability.Missing }]);
     }
 }
