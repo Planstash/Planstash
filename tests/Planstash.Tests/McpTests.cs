@@ -119,4 +119,20 @@ public sealed class McpTests : IDisposable
         Assert.Equal(["mcp:claude", "mcp:codex"],
             again.GetProperty("reads").EnumerateArray().Select(a => a.GetProperty("actor").GetString()!));
     }
+
+    [Fact]
+    public async Task AStaleUpdateIsRefusedAndRepositoriesReportTheirFreshness()
+    {
+        await using var claude = await Connect("claude");
+        var id = (await Call(claude, "save_plan", new { title = "Draft", markdown = "one" })).GetProperty("id").GetString();
+        await Call(claude, "update_plan", new { id, markdown = "two", expected_revision = 1 });
+
+        var refused = await Call(claude, "update_plan", new { id, markdown = "three", expected_revision = 1 }, expectError: true);
+
+        Assert.Equal(("conflict", 2), (refused.GetProperty("error").GetString(), refused.GetProperty("current_revision").GetInt32()));
+        await Call(claude, "add_plan_note", new { id, body = "half way", kind = "progress" });
+        Directory.CreateDirectory(Path.Combine(_temp, "code"));
+        using (var catalog = new TestCatalog(Path.Combine(_temp, "planstash.db"))) catalog.Scans.Scan(Path.Combine(_temp, "code"));
+        Assert.False((await Call(claude, "list_repositories", new { })).GetProperty("stale").GetBoolean());
+    }
 }

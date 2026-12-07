@@ -120,4 +120,25 @@ public sealed class ClaimTests : IDisposable
         Assert.Equal(PlanStatus.InProgress, Detail().Plan.Status);
         Assert.Equal("claude session", _catalog.Claims.Claim(_id, new("claude session"), Claude).Plan.Claim!.SessionLabel);
     }
+
+    [Fact]
+    public async Task OnlyOneOfManyParallelClaimsWins()
+    {
+        var results = await Task.WhenAll(Enumerable.Range(0, 8).Select(i => Task.Run(() =>
+        {
+            using var other = new TestCatalog(Path.Combine(_temp, "planstash.db"));
+            try
+            {
+                other.Claims.Claim(_id, new($"session {i}"), Codex);
+                return "won";
+            }
+            catch (PlanstashException e)
+            {
+                return e.Code;
+            }
+        })));
+
+        Assert.Single(results, "won");
+        Assert.All(results.Where(r => r != "won"), r => Assert.Contains(r, new[] { "claimed", "busy" }));
+    }
 }

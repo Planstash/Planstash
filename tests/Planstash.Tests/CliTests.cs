@@ -1,0 +1,48 @@
+using System.Diagnostics;
+
+namespace Planstash.Tests;
+
+public sealed class CliTests : IDisposable
+{
+    private readonly string _temp = Directory.CreateTempSubdirectory("planstash-cli-").FullName;
+
+    public void Dispose() => Directory.Delete(_temp, recursive: true);
+
+    private string Database => Path.Combine(_temp, "planstash.db");
+
+    private async Task<int> Run(params string[] args)
+    {
+        var start = new ProcessStartInfo("dotnet", [Path.Combine(AppContext.BaseDirectory, "planstash.dll"), .. args])
+        {
+            RedirectStandardInput = true,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+            Environment = { ["PLANSTASH_DB"] = Database },
+        };
+        using var process = Process.Start(start)!;
+        process.StandardInput.Close();
+        var output = process.StandardOutput.ReadToEndAsync();
+        var error = process.StandardError.ReadToEndAsync();
+        await process.WaitForExitAsync();
+        await Task.WhenAll(output, error);
+        return process.ExitCode;
+    }
+
+    [Fact]
+    public async Task AScriptMustConfirmARestore()
+    {
+        string backup;
+        using (var catalog = new TestCatalog(Database))
+        {
+            backup = catalog.Backups.Create().Name;
+            catalog.Plans.SavePlan("Kept unless confirmed", "x");
+        }
+
+        Assert.Equal(1, await Run("backup", "restore", backup));
+        using (var catalog = new TestCatalog(Database)) Assert.Single(catalog.Plans.AllPlans());
+
+        Assert.Equal(0, await Run("backup", "restore", backup, "--yes"));
+        using (var catalog = new TestCatalog(Database)) Assert.Empty(catalog.Plans.AllPlans());
+        Assert.Equal(2, await Run("backup", "bogus"));
+    }
+}

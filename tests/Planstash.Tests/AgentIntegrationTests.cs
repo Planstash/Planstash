@@ -161,4 +161,43 @@ public sealed class AgentIntegrationTests : IDisposable
         installer.RefreshIfInstalled();
         Assert.Equal("v2", File.ReadAllText(installed));
     }
+
+    [Fact]
+    public void ALinkedSettingsFileStaysALinkAndItsTargetIsEdited()
+    {
+        // Creating links needs extra rights on Windows.
+        if (OperatingSystem.IsWindows()) return;
+        var target = Put("dotfiles.json", "{}");
+        var link = Path.Combine(_temp, "config.json");
+        File.CreateSymbolicLink(link, target);
+
+        Json(link).Connect(Command);
+
+        Assert.NotNull(new FileInfo(link).LinkTarget);
+        Assert.Contains("planstash", File.ReadAllText(target));
+        Assert.Equal("{}", File.ReadAllText(Assert.Single(Backups(target))));
+    }
+
+    [Fact]
+    public void CodexRefusesArgsSpreadOverLines()
+    {
+        const string content = "[mcp_servers.planstash]\ncommand = \"/old\"\nargs = [\n  \"mcp\",\n]\n";
+        var path = Put("config.toml", content);
+
+        Assert.Throws<IOException>(() => Codex(path).Connect(Command));
+
+        Assert.Equal(content, File.ReadAllText(path));
+    }
+
+    [Theory]
+    [InlineData("[]")]
+    [InlineData("{ \"mcpServers\": [] }")]
+    public void JsonOfAnUnexpectedShapeIsNotRewritten(string content)
+    {
+        var path = Put("config.json", content);
+
+        Assert.Equal(AgentConnectionState.Unreadable, Json(path).State(Command));
+        Assert.Throws<IOException>(() => Json(path).Connect(Command));
+        Assert.Equal(content, File.ReadAllText(path));
+    }
 }

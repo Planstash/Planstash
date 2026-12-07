@@ -1,5 +1,7 @@
 using System.Diagnostics;
+using System.Globalization;
 using System.Text;
+using Microsoft.Data.Sqlite;
 using Planstash.Core.Exceptions;
 using Planstash.Core.Models;
 
@@ -309,5 +311,68 @@ public sealed class CatalogTests : IDisposable
         Assert.True(_catalog.Scans.Refresh(TimeSpan.Zero, TimeSpan.Zero));
 
         Assert.True(SpinWait.SpinUntil(() => _catalog.Plans.ListPlans().Total == 1 && _catalog.Scans.Rescan(_root).Completed, TimeSpan.FromSeconds(10)));
+    }
+
+    [Fact]
+    public void WhatCannotBeReadIsUnavailableNotMissing()
+    {
+        var hidden = Put("plans/hidden.md", "---\nstatus: open\n---\n# Hidden");
+        var large = Put("PLAN.md", "# Large");
+        _catalog.Scans.Scan(_root);
+        File.WriteAllText(large, new string('x', 3 * 1024 * 1024));
+        var folder = Path.GetDirectoryName(hidden)!;
+        // Windows has no file mode to take the folder away with.
+        if (!OperatingSystem.IsWindows()) File.SetUnixFileMode(folder, UnixFileMode.None);
+        try
+        {
+            _catalog.Scans.Scan(_root);
+        }
+        finally
+        {
+            if (!OperatingSystem.IsWindows())
+                File.SetUnixFileMode(folder, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+        }
+
+        var plans = _catalog.Plans.ListPlans(includeMissing: true).Plans;
+        Assert.Equal(Availability.Unavailable, plans.Single(p => p.Title == "Large").Availability);
+        if (!OperatingSystem.IsWindows())
+            Assert.Equal((Availability.Unavailable, PlanStatus.Open),
+                (plans.Single(p => p.Title == "Hidden").Availability, plans.Single(p => p.Title == "Hidden").Status));
+    }
+
+    [Fact]
+    public void ARecordPointingOutsideItsRepositoryIsNotRead()
+    {
+        Put("PLAN.md", "# Inside");
+        _catalog.Scans.Scan(_root);
+        var id = Only().Id;
+        File.WriteAllText(Path.Combine(_root, "secret.md"), "secret");
+        using (var connection = new SqliteConnection($"Data Source={Path.Combine(_temp, "db", "planstash.db")};Pooling=False"))
+        {
+            connection.Open();
+            using var command = connection.CreateCommand();
+            command.CommandText = "UPDATE plans SET rel_path = '../secret.md'";
+            Assert.Equal(1, command.ExecuteNonQuery());
+        }
+
+        Assert.Null(_catalog.Plans.GetPlan(id).Markdown);
+        Assert.Null(_catalog.Plans.SourceFile(id));
+        Assert.Empty(_catalog.Plans.SearchContent("secret", CultureInfo.InvariantCulture.CompareInfo));
+    }
+
+    [Fact]
+    public void ALocalStatusCanBeGivenUpForTheFilesStatus()
+    {
+        Put("PLAN.md", "---\nstatus: open\n---\n# Review");
+        _catalog.Scans.Scan(_root);
+        var plan = Only();
+        Assert.Equal(plan.Revision, _catalog.Plans.UseSourceStatus(plan.Id).Revision);
+        var closed = _catalog.Plans.SetStatus(plan.Id, PlanStatus.Closed, plan.Revision);
+
+        var restored = _catalog.Plans.UseSourceStatus(plan.Id);
+
+        Assert.Equal((PlanStatus.Open, closed.Revision + 1), (restored.Status, restored.Revision));
+        var saved = _catalog.Plans.SavePlan("In the app", "x");
+        Assert.Equal("invalid_input", Assert.Throws<PlanstashException>(() => _catalog.Plans.UseSourceStatus(saved.Id)).Code);
     }
 }
