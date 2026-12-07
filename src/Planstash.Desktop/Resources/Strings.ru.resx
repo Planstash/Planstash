@@ -1,0 +1,601 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AddFolder" xml:space="preserve">
+    <value>Добавить папку…</value>
+  </data>
+  <data name="ScanNow" xml:space="preserve">
+    <value>Сканировать</value>
+  </data>
+  <data name="NewPlan" xml:space="preserve">
+    <value>Новый план…</value>
+  </data>
+  <data name="AllRepositories" xml:space="preserve">
+    <value>Все репозитории</value>
+  </data>
+  <data name="SearchHint" xml:space="preserve">
+    <value>Поиск по названию, репозиторию, пути или тексту</value>
+  </data>
+  <data name="MissingFiles" xml:space="preserve">
+    <value>Пропавшие файлы</value>
+  </data>
+  <data name="NoteHint" xml:space="preserve">
+    <value>Заметка (необязательно)</value>
+  </data>
+  <data name="OpenInEditor" xml:space="preserve">
+    <value>Открыть в редакторе</value>
+  </data>
+  <data name="SaveAsMarkdown" xml:space="preserve">
+    <value>Сохранить как Markdown…</value>
+  </data>
+  <data name="UseFileStatus" xml:space="preserve">
+    <value>Взять статус из файла</value>
+  </data>
+  <data name="StatusHistory" xml:space="preserve">
+    <value>История статусов</value>
+  </data>
+  <data name="AgentAccesses" xml:space="preserve">
+    <value>Доступ агентов</value>
+  </data>
+  <data name="MarkOpen" xml:space="preserve">
+    <value>Отметить выбранные как «Открыт»</value>
+  </data>
+  <data name="MarkClosed" xml:space="preserve">
+    <value>Отметить выбранные как «Закрыт»</value>
+  </data>
+  <data name="ChooseFolder" xml:space="preserve">
+    <value>Выберите папку с вашими репозиториями</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>Название</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="ShowWindow" xml:space="preserve">
+    <value>Показать Planstash</value>
+  </data>
+  <data name="Quit" xml:space="preserve">
+    <value>Выйти</value>
+  </data>
+  <data name="AllPlans" xml:space="preserve">
+    <value>Все планы</value>
+  </data>
+  <data name="StatusLabel" xml:space="preserve">
+    <value>Статус</value>
+  </data>
+  <data name="Repositories" xml:space="preserve">
+    <value>Репозитории</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>Экспорт…</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="Repository" xml:space="preserve">
+    <value>Репозиторий</value>
+  </data>
+  <data name="MarkdownPlan" xml:space="preserve">
+    <value>План (Markdown)</value>
+  </data>
+  <data name="StoredInApp" xml:space="preserve">
+    <value>Сохраняется в Planstash; в репозиторий ничего не записывается.</value>
+  </data>
+  <data name="SelectPlan" xml:space="preserve">
+    <value>Выберите план, чтобы прочитать его.</value>
+  </data>
+  <data name="NoMatches" xml:space="preserve">
+    <value>Под этот фильтр не подходит ни один план.</value>
+  </data>
+  <data name="EmptyTitle" xml:space="preserve">
+    <value>Соберите планы в один список</value>
+  </data>
+  <data name="EmptyBody" xml:space="preserve">
+    <value>Выберите папку с репозиториями. Planstash найдёт в ней планы в Markdown и никогда не пишет в сканируемую папку.</value>
+  </data>
+  <data name="ConnectAgent" xml:space="preserve">
+    <value>Подключить агента (необязательно)</value>
+  </data>
+  <data name="ConnectAgentBody" xml:space="preserve">
+    <value>Claude и Codex могут читать и обновлять планы через локальный MCP-сервер.</value>
+  </data>
+  <data name="CopyConfig" xml:space="preserve">
+    <value>Копировать конфигурацию</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>Общие</value>
+  </data>
+  <data name="Folders" xml:space="preserve">
+    <value>Папки</value>
+  </data>
+  <data name="Agents" xml:space="preserve">
+    <value>Агенты</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>Оформление</value>
+  </data>
+  <data name="SystemTheme" xml:space="preserve">
+    <value>Системное</value>
+  </data>
+  <data name="LightTheme" xml:space="preserve">
+    <value>Светлое</value>
+  </data>
+  <data name="DarkTheme" xml:space="preserve">
+    <value>Тёмное</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="AutoScan" xml:space="preserve">
+    <value>Автоматическое сканирование</value>
+  </data>
+  <data name="AutoScanBody" xml:space="preserve">
+    <value>Следить за изменениями в папках и пересканировать, когда окно выходит на передний план.</value>
+  </data>
+  <data name="Database" xml:space="preserve">
+    <value>База данных каталога</value>
+  </data>
+  <data name="DatabaseHint" xml:space="preserve">
+    <value>Задайте переменную окружения PLANSTASH_DB, чтобы использовать другой файл.</value>
+  </data>
+  <data name="ShowInFiles" xml:space="preserve">
+    <value>Показать в папке</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="RemoveTitle" xml:space="preserve">
+    <value>Убрать эту папку?</value>
+  </data>
+  <data name="RemoveBody" xml:space="preserve">
+    <value>Планы из файлов этой папки скроются из списка; их история останется в разделе «Активность». Если добавить папку снова, они вернутся. Файлы на диске не затрагиваются.</value>
+  </data>
+  <data name="ScanRules" xml:space="preserve">
+    <value>Правила сканирования</value>
+  </data>
+  <data name="ScanRulesFiles" xml:space="preserve">
+    <value>Учитываются файлы Markdown в папках планов или с «plan» в имени. README.md и AGENTS.md не учитываются.</value>
+  </data>
+  <data name="ScanRulesSkipped" xml:space="preserve">
+    <value>Пропускаемые папки: .git, node_modules, .venv, bin, obj, dist, build</value>
+  </data>
+  <data name="ScanRulesReadOnly" xml:space="preserve">
+    <value>В сканируемую папку ничего не записывается.</value>
+  </data>
+  <data name="AgentTools" xml:space="preserve">
+    <value>Инструменты, доступные агенту</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Открыт</value>
+  </data>
+  <data name="InProgress" xml:space="preserve">
+    <value>В работе</value>
+  </data>
+  <data name="Closed" xml:space="preserve">
+    <value>Закрыт</value>
+  </data>
+  <data name="Cancelled" xml:space="preserve">
+    <value>Отменён</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>Неизвестно</value>
+  </data>
+  <data name="NoRepository" xml:space="preserve">
+    <value>Без репозитория</value>
+  </data>
+  <data name="AppRecord" xml:space="preserve">
+    <value>Сохранён в Planstash</value>
+  </data>
+  <data name="FileMissing" xml:space="preserve">
+    <value>Файл не найден</value>
+  </data>
+  <data name="SourceUnavailable" xml:space="preserve">
+    <value>Источник недоступен</value>
+  </data>
+  <data name="FileUnreadable" xml:space="preserve">
+    <value>Не удаётся прочитать файл.</value>
+  </data>
+  <data name="You" xml:space="preserve">
+    <value>Вы</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>Файл</value>
+  </data>
+  <data name="NoFileToOpen" xml:space="preserve">
+    <value>У этого плана нет файла, который можно открыть.</value>
+  </data>
+  <data name="ChangedMeanwhile" xml:space="preserve">
+    <value>План тем временем изменился; показана текущая версия.</value>
+  </data>
+  <data name="PlansShown" xml:space="preserve">
+    <value>Показано планов: {0}</value>
+  </data>
+  <data name="FileStatusIs" xml:space="preserve">
+    <value>Статус в файле: {0}</value>
+  </data>
+  <data name="LastScan" xml:space="preserve">
+    <value>Сканирование {0}</value>
+  </data>
+  <data name="Warnings" xml:space="preserve">
+    <value>Предупреждения ({0}): {1}</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Создан: {0}</value>
+  </data>
+  <data name="ManyMarked" xml:space="preserve">
+    <value>Планов: {0} — {1}</value>
+  </data>
+  <data name="Added" xml:space="preserve">
+    <value>{0}: добавил план ({1})</value>
+  </data>
+  <data name="ClosedBy" xml:space="preserve">
+    <value>{0}: закрыл план</value>
+  </data>
+  <data name="CancelledBy" xml:space="preserve">
+    <value>{0}: отменил план</value>
+  </data>
+  <data name="Reopened" xml:space="preserve">
+    <value>{0}: открыл заново ({1})</value>
+  </data>
+  <data name="Changed" xml:space="preserve">
+    <value>{0}: изменил статус ({1} → {2})</value>
+  </data>
+  <data name="Read" xml:space="preserve">
+    <value>{0}: прочитал план</value>
+  </data>
+  <data name="HandoffNotes" xml:space="preserve">
+    <value>Заметки о передаче</value>
+  </data>
+  <data name="ClaimActive" xml:space="preserve">
+    <value>{0} работает над этим: {1} · до {2}</value>
+  </data>
+  <data name="ClaimStale" xml:space="preserve">
+    <value>Бронь ({0}) истекла в {2}: {1}</value>
+  </data>
+  <data name="ReleaseClaim" xml:space="preserve">
+    <value>Освободить</value>
+  </data>
+  <data name="ClaimBadge" xml:space="preserve">
+    <value>{0} работает</value>
+  </data>
+  <data name="ClaimBadgeStale" xml:space="preserve">
+    <value>{0} остановился?</value>
+  </data>
+  <data name="NoteHandoff" xml:space="preserve">
+    <value>Передача</value>
+  </data>
+  <data name="NoteProgress" xml:space="preserve">
+    <value>Прогресс</value>
+  </data>
+  <data name="NoteDecision" xml:space="preserve">
+    <value>Решение</value>
+  </data>
+  <data name="NoteTakeover" xml:space="preserve">
+    <value>Ответственность</value>
+  </data>
+  <data name="AgentInstructions" xml:space="preserve">
+    <value>Строки для AGENTS.md или CLAUDE.md</value>
+  </data>
+  <data name="CopyInstructions" xml:space="preserve">
+    <value>Копировать строки</value>
+  </data>
+  <data name="AgentConnections" xml:space="preserve">
+    <value>Добавьте Planstash своим агентам</value>
+  </data>
+  <data name="AgentConnected" xml:space="preserve">
+    <value>Добавлен</value>
+  </data>
+  <data name="AgentNotConnected" xml:space="preserve">
+    <value>Не добавлен</value>
+  </data>
+  <data name="AgentNotDetected" xml:space="preserve">
+    <value>Не найден на этом компьютере</value>
+  </data>
+  <data name="AgentOtherCommand" xml:space="preserve">
+    <value>Добавлен с другой командой</value>
+  </data>
+  <data name="AgentUnreadable" xml:space="preserve">
+    <value>Файл настроек нельзя безопасно изменить; настройте вручную</value>
+  </data>
+  <data name="AgentAdd" xml:space="preserve">
+    <value>Добавить</value>
+  </data>
+  <data name="AgentUpdate" xml:space="preserve">
+    <value>Обновить</value>
+  </data>
+  <data name="AgentAddTitle" xml:space="preserve">
+    <value>Добавить Planstash в {0}?</value>
+  </data>
+  <data name="AgentRemoveTitle" xml:space="preserve">
+    <value>Удалить Planstash из {0}?</value>
+  </data>
+  <data name="AgentChangeBody" xml:space="preserve">
+    <value>Файл выше будет изменён. Рядом создаётся резервная копия, остальные настройки сохраняются.</value>
+  </data>
+  <data name="AgentCommandBody" xml:space="preserve">
+    <value>Изменение выполняет собственная команда Claude Code.</value>
+  </data>
+  <data name="AgentRestart" xml:space="preserve">
+    <value>Перезапустите {0}, чтобы применить изменение.</value>
+  </data>
+  <data name="AgentNoBinary" xml:space="preserve">
+    <value>В этой сборке нет программы командной строки. Чтобы добавить агентов, используйте упакованное приложение.</value>
+  </data>
+  <data name="AgentManual" xml:space="preserve">
+    <value>Настроить вручную</value>
+  </data>
+  <data name="AgentLocalOnly" xml:space="preserve">
+    <value>Чаты ChatGPT и Gemini в браузере или телефоне не могут обратиться к локальному серверу.</value>
+  </data>
+  <data name="Activity" xml:space="preserve">
+    <value>Активность</value>
+  </data>
+  <data name="Overview" xml:space="preserve">
+    <value>Обзор</value>
+  </data>
+  <data name="RecentActions" xml:space="preserve">
+    <value>Недавние действия</value>
+  </data>
+  <data name="PeriodToday" xml:space="preserve">
+    <value>Сегодня</value>
+  </data>
+  <data name="PeriodWeek" xml:space="preserve">
+    <value>7 дней</value>
+  </data>
+  <data name="PeriodMonth" xml:space="preserve">
+    <value>30 дней</value>
+  </data>
+  <data name="OpenedCount" xml:space="preserve">
+    <value>Начатые</value>
+  </data>
+  <data name="ClosedCount" xml:space="preserve">
+    <value>Закрытые</value>
+  </data>
+  <data name="StuckPlans" xml:space="preserve">
+    <value>Застрявшие</value>
+  </data>
+  <data name="NothingStuck" xml:space="preserve">
+    <value>Застрявших нет.</value>
+  </data>
+  <data name="ByAgent" xml:space="preserve">
+    <value>По агентам</value>
+  </data>
+  <data name="ActionsCount" xml:space="preserve">
+    <value>Действия</value>
+  </data>
+  <data name="DayTooltip" xml:space="preserve">
+    <value>{0}: начато {1}, закрыто {2}</value>
+  </data>
+  <data name="StuckClaim" xml:space="preserve">
+    <value>Бронь истекла, последняя активность {0}</value>
+  </data>
+  <data name="StuckIdle" xml:space="preserve">
+    <value>В работе, без изменений с {0}</value>
+  </data>
+  <data name="AllAgents" xml:space="preserve">
+    <value>Все агенты</value>
+  </data>
+  <data name="AllActions" xml:space="preserve">
+    <value>Все действия</value>
+  </data>
+  <data name="KindStatus" xml:space="preserve">
+    <value>Смены статуса</value>
+  </data>
+  <data name="KindNote" xml:space="preserve">
+    <value>Заметки</value>
+  </data>
+  <data name="KindClaim" xml:space="preserve">
+    <value>Брони</value>
+  </data>
+  <data name="IncludeReads" xml:space="preserve">
+    <value>Показывать чтения и найденные файлы</value>
+  </data>
+  <data name="ShowMore" xml:space="preserve">
+    <value>Показать ещё</value>
+  </data>
+  <data name="GoToPlan" xml:space="preserve">
+    <value>Открыть план</value>
+  </data>
+  <data name="ClaimedBy" xml:space="preserve">
+    <value>{0} взялся за план: {1}</value>
+  </data>
+  <data name="FoundFile" xml:space="preserve">
+    <value>Найден в папке</value>
+  </data>
+  <data name="RemovedFolder" xml:space="preserve">
+    <value>папка убрана</value>
+  </data>
+  <data name="Backups" xml:space="preserve">
+    <value>Резервные копии</value>
+  </data>
+  <data name="BackupNow" xml:space="preserve">
+    <value>Создать копию</value>
+  </data>
+  <data name="RestoreAction" xml:space="preserve">
+    <value>Восстановить</value>
+  </data>
+  <data name="BackupsBody" xml:space="preserve">
+    <value>Копии каталога: планы, сохранённые в Planstash, статусы, история и заметки. Файлы репозиториев не входят. Ежедневная копия создаётся автоматически.</value>
+  </data>
+  <data name="RestoreTitle" xml:space="preserve">
+    <value>Восстановить эту копию?</value>
+  </data>
+  <data name="RestoreBody" xml:space="preserve">
+    <value>Каталог вернётся к этой копии. Сначала будет сохранено текущее содержимое. Брони агентов будут сняты.</value>
+  </data>
+  <data name="BackupManual" xml:space="preserve">
+    <value>Вручную</value>
+  </data>
+  <data name="BackupDaily" xml:space="preserve">
+    <value>Ежедневная</value>
+  </data>
+  <data name="BackupPreMigrate" xml:space="preserve">
+    <value>Перед обновлением</value>
+  </data>
+  <data name="BackupPreRestore" xml:space="preserve">
+    <value>Перед восстановлением</value>
+  </data>
+  <data name="BackupCreated" xml:space="preserve">
+    <value>Копия создана.</value>
+  </data>
+  <data name="BackupRestored" xml:space="preserve">
+    <value>Восстановлено.</value>
+  </data>
+  <data name="PreviewTitle" xml:space="preserve">
+    <value>Выберите, что отслеживать</value>
+  </data>
+  <data name="PreviewBody" xml:space="preserve">
+    <value>Отмеченные файлы станут планами. Обычные места для планов уже отмечены. В эти папки ничего не записывается.</value>
+  </data>
+  <data name="StartTracking" xml:space="preserve">
+    <value>Начать отслеживание</value>
+  </data>
+  <data name="LinkedCheckout" xml:space="preserve">
+    <value>worktree или подмодуль</value>
+  </data>
+  <data name="SelectedFiles" xml:space="preserve">
+    <value>Файлов: {0} из {1}</value>
+  </data>
+  <data name="FilesAndPatterns" xml:space="preserve">
+    <value>Файлы и шаблоны</value>
+  </data>
+  <data name="IncludePatterns" xml:space="preserve">
+    <value>Также включить (по шаблону на строку)</value>
+  </data>
+  <data name="ExcludePatterns" xml:space="preserve">
+    <value>Исключить</value>
+  </data>
+  <data name="Rules" xml:space="preserve">
+    <value>Правила…</value>
+  </data>
+  <data name="Relations" xml:space="preserve">
+    <value>Связи</value>
+  </data>
+  <data name="HighPriority" xml:space="preserve">
+    <value>Высокий приоритет</value>
+  </data>
+  <data name="GroupLabel" xml:space="preserve">
+    <value>Группа</value>
+  </data>
+  <data name="Groups" xml:space="preserve">
+    <value>Группы</value>
+  </data>
+  <data name="AllGroups" xml:space="preserve">
+    <value>Все группы</value>
+  </data>
+  <data name="WaitsFor" xml:space="preserve">
+    <value>Ждёт</value>
+  </data>
+  <data name="BlocksPlans" xml:space="preserve">
+    <value>Планы, ждущие этот</value>
+  </data>
+  <data name="AddDependency" xml:space="preserve">
+    <value>Добавить</value>
+  </data>
+  <data name="DependencyHint" xml:space="preserve">
+    <value>Найдите план, которого нужно ждать</value>
+  </data>
+  <data name="BlockedBy" xml:space="preserve">
+    <value>Заблокирован: ждёт {0}</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>Заблокирован</value>
+  </data>
+  <data name="High" xml:space="preserve">
+    <value>Высокий</value>
+  </data>
+  <data name="NoteChange" xml:space="preserve">
+    <value>Изменение</value>
+  </data>
+  <data name="OpenRelated" xml:space="preserve">
+    <value>Открыть</value>
+  </data>
+  <data name="LastActivity" xml:space="preserve">
+    <value>Последняя активность</value>
+  </data>
+  <data name="WorkingNow" xml:space="preserve">
+    <value>Сейчас в работе</value>
+  </data>
+  <data name="Triage" xml:space="preserve">
+    <value>Разбор</value>
+  </data>
+  <data name="TriagePosition" xml:space="preserve">
+    <value>План {0} из {1}</value>
+  </data>
+  <data name="TriageDone" xml:space="preserve">
+    <value>Разбирать больше нечего.</value>
+  </data>
+  <data name="Later" xml:space="preserve">
+    <value>Позже</value>
+  </data>
+  <data name="StillOpen" xml:space="preserve">
+    <value>Ещё открыт</value>
+  </data>
+  <data name="QuickNote" xml:space="preserve">
+    <value>Быстрая заметка</value>
+  </data>
+  <data name="QuickNoteHint" xml:space="preserve">
+    <value>Первая строка — название. Cmd/Ctrl+Enter сохраняет.</value>
+  </data>
+  <data name="Updates" xml:space="preserve">
+    <value>Обновления</value>
+  </data>
+  <data name="UpdateCheckEvery" xml:space="preserve">
+    <value>Проверять новые версии</value>
+  </data>
+  <data name="UpdateOff" xml:space="preserve">
+    <value>Никогда</value>
+  </data>
+  <data name="UpdateStartup" xml:space="preserve">
+    <value>При запуске</value>
+  </data>
+  <data name="UpdateDaily" xml:space="preserve">
+    <value>Ежедневно</value>
+  </data>
+  <data name="UpdateWeekly" xml:space="preserve">
+    <value>Еженедельно</value>
+  </data>
+  <data name="UpdatePrereleases" xml:space="preserve">
+    <value>Включая предварительные версии</value>
+  </data>
+  <data name="UpdateCheckNow" xml:space="preserve">
+    <value>Проверить сейчас</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Проверка…</value>
+  </data>
+  <data name="UpdateNone" xml:space="preserve">
+    <value>Более новой версии нет.</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>Доступен Planstash {0}.</value>
+  </data>
+  <data name="UpdateOpen" xml:space="preserve">
+    <value>Открыть страницу выпуска</value>
+  </data>
+  <data name="UpdateSkip" xml:space="preserve">
+    <value>Пропустить эту версию</value>
+  </data>
+  <data name="UpdatePrivacy" xml:space="preserve">
+    <value>При проверке отправляется запрос в GitHub, который видит ваш IP-адрес, название и версию программы. Ничего не скачивается и не устанавливается.</value>
+  </data>
+  <data name="RelinkPrompt" xml:space="preserve">
+    <value>Файл не найден. Теперь он здесь:</value>
+  </data>
+  <data name="RelinkAction" xml:space="preserve">
+    <value>Связать</value>
+  </data>
+  <data name="AboutApp" xml:space="preserve">
+    <value>О программе Planstash</value>
+  </data>
+  <data name="AboutBody" xml:space="preserve">
+    <value>Планы Markdown из ваших репозиториев в одном локальном списке, общем с вашими агентами.</value>
+  </data>
+</root>

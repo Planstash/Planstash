@@ -11,8 +11,10 @@ namespace Planstash.Desktop.Localization;
 /// </summary>
 public sealed class Localizer : INotifyPropertyChanged
 {
-    public static IReadOnlyList<CultureInfo> Languages { get; } =
-        [CultureInfo.GetCultureInfo("tr"), CultureInfo.GetCultureInfo("en")];
+    public static IReadOnlyList<CultureInfo> Languages { get; } = new[]
+    {
+        "de", "en", "es", "fr", "id", "it", "nl", "pl", "pt", "vi", "tr", "ru", "uk", "hi", "ja", "ko", "zh-Hans", "zh-Hant",
+    }.Select(CultureInfo.GetCultureInfo).ToList();
 
     public static Localizer Instance { get; } = new();
 
@@ -38,8 +40,15 @@ public sealed class Localizer : INotifyPropertyChanged
     /// <summary>The saved choice, else the system language, else English.</summary>
     public static CultureInfo Resolve(string? code)
     {
-        code ??= CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
-        return Languages.FirstOrDefault(c => c.Name == code) ?? CultureInfo.GetCultureInfo("en");
+        // Walk up the parents, so that de-AT finds de and zh-TW finds zh-Hant.
+        for (var culture = code is null ? CultureInfo.CurrentUICulture : CultureInfo.GetCultureInfo(code);
+             culture.Name.Length > 0;
+             culture = culture.Parent)
+        {
+            if (Languages.FirstOrDefault(c => c.Name == culture.Name) is { } match) return match;
+        }
+
+        return CultureInfo.GetCultureInfo("en");
     }
 
     public static string Format(string format, params object[] args) => string.Format(Strings.Culture, format, args);

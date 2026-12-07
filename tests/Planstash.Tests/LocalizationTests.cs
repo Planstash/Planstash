@@ -30,4 +30,14 @@ public sealed partial class LocalizationTests
                 Assert.Equal(Placeholders(value), Placeholders(translated[key]));
         }
     }
+
+    [Theory]
+    [InlineData("de-AT", "de")]
+    [InlineData("pt-BR", "pt")]
+    [InlineData("zh-CN", "zh-Hans")]
+    [InlineData("zh-TW", "zh-Hant")]
+    [InlineData("tr", "tr")]
+    [InlineData("sv-SE", "en")]
+    public void ARegionalCultureResolvesToItsLanguage(string code, string expected) =>
+        Assert.Equal(expected, Localizer.Resolve(code).Name);
 }

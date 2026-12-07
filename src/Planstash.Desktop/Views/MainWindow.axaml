@@ -74,17 +74,17 @@
               <StackPanel Spacing="8">
                 <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
                   <Button Classes="tool" Click="AddFolder" HorizontalAlignment="Stretch">
-                    <StackPanel Orientation="Horizontal" Spacing="7">
-                      <Viewbox Width="14" Height="14">
+                    <DockPanel HorizontalSpacing="7" HorizontalAlignment="Center">
+                      <Viewbox DockPanel.Dock="Left" Width="14" Height="14">
                   <Canvas Width="16" Height="16">
                     <Path Data="M14.2,7.5 L14.2,5.3 L7.7,5.3 L6.2,3.5 L1.8,3.5 L1.8,13 L8.2,13 M12,9.8 L12,14.2 M9.8,12 L14.2,12" Stroke="{DynamicResource InkBrush}" StrokeThickness="1.5"
                           StrokeLineCap="Round" StrokeJoin="Round" />
                   </Canvas>
                 </Viewbox>
-                      <TextBlock Text="{l10n:Loc AddFolder}" />
-                    </StackPanel>
+                      <TextBlock Text="{l10n:Loc AddFolder}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                    </DockPanel>
                   </Button>
-                  <Button x:Name="ScanButton" Grid.Column="1" Classes="tool" Width="32" Click="ScanNow" IsEnabled="{Binding !IsScanning}"
+                  <Button x:Name="ScanButton" Grid.Column="1" Classes="tool" Width="32" Height="32" Padding="0" Click="ScanNow" IsEnabled="{Binding !IsScanning}"
                           ToolTip.Tip="{l10n:Loc ScanNow}" AutomationProperties.Name="{l10n:Loc ScanNow}">
                     <Viewbox Width="14" Height="14">
                   <Canvas Width="16" Height="16">
@@ -93,7 +93,7 @@
                   </Canvas>
                 </Viewbox>
                   </Button>
-                  <Button x:Name="SettingsButton" Grid.Column="2" Classes="tool" Width="32" Click="OpenSettings"
+                  <Button x:Name="SettingsButton" Grid.Column="2" Classes="tool" Width="32" Height="32" Padding="0" Click="OpenSettings"
                           ToolTip.Tip="{l10n:Loc Settings}" AutomationProperties.Name="{l10n:Loc Settings}">
                     <Viewbox Width="14" Height="14">
                   <Canvas Width="16" Height="16">

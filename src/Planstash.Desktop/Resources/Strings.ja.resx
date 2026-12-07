@@ -1,0 +1,601 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AddFolder" xml:space="preserve">
+    <value>フォルダを追加…</value>
+  </data>
+  <data name="ScanNow" xml:space="preserve">
+    <value>今すぐスキャン</value>
+  </data>
+  <data name="NewPlan" xml:space="preserve">
+    <value>新規プラン…</value>
+  </data>
+  <data name="AllRepositories" xml:space="preserve">
+    <value>すべてのリポジトリ</value>
+  </data>
+  <data name="SearchHint" xml:space="preserve">
+    <value>タイトル、リポジトリ、パス、本文を検索</value>
+  </data>
+  <data name="MissingFiles" xml:space="preserve">
+    <value>見つからないファイル</value>
+  </data>
+  <data name="NoteHint" xml:space="preserve">
+    <value>メモ（任意）</value>
+  </data>
+  <data name="OpenInEditor" xml:space="preserve">
+    <value>エディタで開く</value>
+  </data>
+  <data name="SaveAsMarkdown" xml:space="preserve">
+    <value>Markdown として保存…</value>
+  </data>
+  <data name="UseFileStatus" xml:space="preserve">
+    <value>ファイルのステータスを使う</value>
+  </data>
+  <data name="StatusHistory" xml:space="preserve">
+    <value>ステータス履歴</value>
+  </data>
+  <data name="AgentAccesses" xml:space="preserve">
+    <value>エージェントのアクセス</value>
+  </data>
+  <data name="MarkOpen" xml:space="preserve">
+    <value>選択項目を「未着手」にする</value>
+  </data>
+  <data name="MarkClosed" xml:space="preserve">
+    <value>選択項目を「完了」にする</value>
+  </data>
+  <data name="ChooseFolder" xml:space="preserve">
+    <value>リポジトリを含むフォルダを選択</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>タイトル</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="ShowWindow" xml:space="preserve">
+    <value>Planstash を表示</value>
+  </data>
+  <data name="Quit" xml:space="preserve">
+    <value>終了</value>
+  </data>
+  <data name="AllPlans" xml:space="preserve">
+    <value>すべてのプラン</value>
+  </data>
+  <data name="StatusLabel" xml:space="preserve">
+    <value>ステータス</value>
+  </data>
+  <data name="Repositories" xml:space="preserve">
+    <value>リポジトリ</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>書き出す…</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Repository" xml:space="preserve">
+    <value>リポジトリ</value>
+  </data>
+  <data name="MarkdownPlan" xml:space="preserve">
+    <value>プラン（Markdown）</value>
+  </data>
+  <data name="StoredInApp" xml:space="preserve">
+    <value>Planstash 内に保存されます。リポジトリには何も書き込みません。</value>
+  </data>
+  <data name="SelectPlan" xml:space="preserve">
+    <value>読むプランを選択してください。</value>
+  </data>
+  <data name="NoMatches" xml:space="preserve">
+    <value>この条件に一致するプランはありません。</value>
+  </data>
+  <data name="EmptyTitle" xml:space="preserve">
+    <value>プランを 1 つの一覧にまとめる</value>
+  </data>
+  <data name="EmptyBody" xml:space="preserve">
+    <value>リポジトリを含むフォルダを選択してください。Planstash は中の Markdown プランを見つけます。スキャンしたフォルダには一切書き込みません。</value>
+  </data>
+  <data name="ConnectAgent" xml:space="preserve">
+    <value>エージェントを接続（任意）</value>
+  </data>
+  <data name="ConnectAgentBody" xml:space="preserve">
+    <value>Claude と Codex はローカル MCP サーバー経由でプランを読み、更新できます。</value>
+  </data>
+  <data name="CopyConfig" xml:space="preserve">
+    <value>設定をコピー</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>一般</value>
+  </data>
+  <data name="Folders" xml:space="preserve">
+    <value>フォルダ</value>
+  </data>
+  <data name="Agents" xml:space="preserve">
+    <value>エージェント</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>外観</value>
+  </data>
+  <data name="SystemTheme" xml:space="preserve">
+    <value>システム</value>
+  </data>
+  <data name="LightTheme" xml:space="preserve">
+    <value>ライト</value>
+  </data>
+  <data name="DarkTheme" xml:space="preserve">
+    <value>ダーク</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="AutoScan" xml:space="preserve">
+    <value>自動スキャン</value>
+  </data>
+  <data name="AutoScanBody" xml:space="preserve">
+    <value>フォルダの変更を監視し、ウィンドウが前面に来たときに再スキャンします。</value>
+  </data>
+  <data name="Database" xml:space="preserve">
+    <value>カタログデータベース</value>
+  </data>
+  <data name="DatabaseHint" xml:space="preserve">
+    <value>別のファイルを使うには環境変数 PLANSTASH_DB を設定してください。</value>
+  </data>
+  <data name="ShowInFiles" xml:space="preserve">
+    <value>フォルダで表示</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="RemoveTitle" xml:space="preserve">
+    <value>このフォルダを削除しますか？</value>
+  </data>
+  <data name="RemoveBody" xml:space="preserve">
+    <value>このフォルダのファイルのプランは一覧から非表示になります。履歴は「アクティビティ」に残ります。フォルダを追加し直すと元に戻ります。ディスク上のファイルは変更されません。</value>
+  </data>
+  <data name="ScanRules" xml:space="preserve">
+    <value>スキャンルール</value>
+  </data>
+  <data name="ScanRulesFiles" xml:space="preserve">
+    <value>プラン用フォルダ内、または名前に「plan」を含む Markdown ファイルが対象です。README.md と AGENTS.md は対象外です。</value>
+  </data>
+  <data name="ScanRulesSkipped" xml:space="preserve">
+    <value>除外フォルダ: .git, node_modules, .venv, bin, obj, dist, build</value>
+  </data>
+  <data name="ScanRulesReadOnly" xml:space="preserve">
+    <value>スキャンしたフォルダには何も書き込みません。</value>
+  </data>
+  <data name="AgentTools" xml:space="preserve">
+    <value>エージェントが使えるツール</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>未着手</value>
+  </data>
+  <data name="InProgress" xml:space="preserve">
+    <value>進行中</value>
+  </data>
+  <data name="Closed" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="Cancelled" xml:space="preserve">
+    <value>中止</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>不明</value>
+  </data>
+  <data name="NoRepository" xml:space="preserve">
+    <value>リポジトリなし</value>
+  </data>
+  <data name="AppRecord" xml:space="preserve">
+    <value>Planstash に保存</value>
+  </data>
+  <data name="FileMissing" xml:space="preserve">
+    <value>ファイルが見つかりません</value>
+  </data>
+  <data name="SourceUnavailable" xml:space="preserve">
+    <value>ソースを利用できません</value>
+  </data>
+  <data name="FileUnreadable" xml:space="preserve">
+    <value>ファイルを読み込めません。</value>
+  </data>
+  <data name="You" xml:space="preserve">
+    <value>あなた</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>ファイル</value>
+  </data>
+  <data name="NoFileToOpen" xml:space="preserve">
+    <value>このプランには開けるファイルがありません。</value>
+  </data>
+  <data name="ChangedMeanwhile" xml:space="preserve">
+    <value>その間にプランが変更されたため、最新版を表示しています。</value>
+  </data>
+  <data name="PlansShown" xml:space="preserve">
+    <value>表示中のプラン: {0}</value>
+  </data>
+  <data name="FileStatusIs" xml:space="preserve">
+    <value>ファイル内のステータス: {0}</value>
+  </data>
+  <data name="LastScan" xml:space="preserve">
+    <value>最終スキャン {0}</value>
+  </data>
+  <data name="Warnings" xml:space="preserve">
+    <value>警告 {0} 件: {1}</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>{0} を作成しました</value>
+  </data>
+  <data name="ManyMarked" xml:space="preserve">
+    <value>{0} 件のプラン: {1}</value>
+  </data>
+  <data name="Added" xml:space="preserve">
+    <value>{0} が追加しました（{1}）</value>
+  </data>
+  <data name="ClosedBy" xml:space="preserve">
+    <value>{0} が完了にしました</value>
+  </data>
+  <data name="CancelledBy" xml:space="preserve">
+    <value>{0} が中止にしました</value>
+  </data>
+  <data name="Reopened" xml:space="preserve">
+    <value>{0} が再開しました（{1}）</value>
+  </data>
+  <data name="Changed" xml:space="preserve">
+    <value>{0} がステータスを変更しました（{1} → {2}）</value>
+  </data>
+  <data name="Read" xml:space="preserve">
+    <value>{0} が読みました</value>
+  </data>
+  <data name="HandoffNotes" xml:space="preserve">
+    <value>引き継ぎメモ</value>
+  </data>
+  <data name="ClaimActive" xml:space="preserve">
+    <value>{0} が作業中: {1} · {2} まで</value>
+  </data>
+  <data name="ClaimStale" xml:space="preserve">
+    <value>{0} の担当は {2} に期限切れ: {1}</value>
+  </data>
+  <data name="ReleaseClaim" xml:space="preserve">
+    <value>担当を解除</value>
+  </data>
+  <data name="ClaimBadge" xml:space="preserve">
+    <value>{0} 作業中</value>
+  </data>
+  <data name="ClaimBadgeStale" xml:space="preserve">
+    <value>{0} 停止？</value>
+  </data>
+  <data name="NoteHandoff" xml:space="preserve">
+    <value>引き継ぎ</value>
+  </data>
+  <data name="NoteProgress" xml:space="preserve">
+    <value>進捗</value>
+  </data>
+  <data name="NoteDecision" xml:space="preserve">
+    <value>決定</value>
+  </data>
+  <data name="NoteTakeover" xml:space="preserve">
+    <value>担当</value>
+  </data>
+  <data name="AgentInstructions" xml:space="preserve">
+    <value>AGENTS.md または CLAUDE.md に追加する行</value>
+  </data>
+  <data name="CopyInstructions" xml:space="preserve">
+    <value>行をコピー</value>
+  </data>
+  <data name="AgentConnections" xml:space="preserve">
+    <value>エージェントに Planstash を追加</value>
+  </data>
+  <data name="AgentConnected" xml:space="preserve">
+    <value>追加済み</value>
+  </data>
+  <data name="AgentNotConnected" xml:space="preserve">
+    <value>未追加</value>
+  </data>
+  <data name="AgentNotDetected" xml:space="preserve">
+    <value>このコンピュータに見つかりません</value>
+  </data>
+  <data name="AgentOtherCommand" xml:space="preserve">
+    <value>別のコマンドで追加済み</value>
+  </data>
+  <data name="AgentUnreadable" xml:space="preserve">
+    <value>設定ファイルを安全に編集できません。手動で設定してください</value>
+  </data>
+  <data name="AgentAdd" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="AgentUpdate" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="AgentAddTitle" xml:space="preserve">
+    <value>{0} に Planstash を追加しますか？</value>
+  </data>
+  <data name="AgentRemoveTitle" xml:space="preserve">
+    <value>{0} から Planstash を削除しますか？</value>
+  </data>
+  <data name="AgentChangeBody" xml:space="preserve">
+    <value>上記のファイルを変更します。隣にバックアップを作成し、他の設定は保持されます。</value>
+  </data>
+  <data name="AgentCommandBody" xml:space="preserve">
+    <value>Claude Code 自身のコマンドで変更します。</value>
+  </data>
+  <data name="AgentRestart" xml:space="preserve">
+    <value>変更を反映するには {0} を再起動してください。</value>
+  </data>
+  <data name="AgentNoBinary" xml:space="preserve">
+    <value>このビルドにはコマンドラインプログラムがありません。エージェントの追加にはパッケージ版アプリを使ってください。</value>
+  </data>
+  <data name="AgentManual" xml:space="preserve">
+    <value>手動で設定</value>
+  </data>
+  <data name="AgentLocalOnly" xml:space="preserve">
+    <value>Web やスマートフォンの ChatGPT・Gemini のチャットは、ローカルサーバーに接続できません。</value>
+  </data>
+  <data name="Activity" xml:space="preserve">
+    <value>アクティビティ</value>
+  </data>
+  <data name="Overview" xml:space="preserve">
+    <value>概要</value>
+  </data>
+  <data name="RecentActions" xml:space="preserve">
+    <value>最近の操作</value>
+  </data>
+  <data name="PeriodToday" xml:space="preserve">
+    <value>今日</value>
+  </data>
+  <data name="PeriodWeek" xml:space="preserve">
+    <value>7 日間</value>
+  </data>
+  <data name="PeriodMonth" xml:space="preserve">
+    <value>30 日間</value>
+  </data>
+  <data name="OpenedCount" xml:space="preserve">
+    <value>開始</value>
+  </data>
+  <data name="ClosedCount" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="StuckPlans" xml:space="preserve">
+    <value>停滞</value>
+  </data>
+  <data name="NothingStuck" xml:space="preserve">
+    <value>停滞しているものはありません。</value>
+  </data>
+  <data name="ByAgent" xml:space="preserve">
+    <value>エージェント別</value>
+  </data>
+  <data name="ActionsCount" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="DayTooltip" xml:space="preserve">
+    <value>{0}: 開始 {1}、完了 {2}</value>
+  </data>
+  <data name="StuckClaim" xml:space="preserve">
+    <value>担当の期限切れ、最終アクティビティ {0}</value>
+  </data>
+  <data name="StuckIdle" xml:space="preserve">
+    <value>進行中、{0} 以降動きなし</value>
+  </data>
+  <data name="AllAgents" xml:space="preserve">
+    <value>すべてのエージェント</value>
+  </data>
+  <data name="AllActions" xml:space="preserve">
+    <value>すべての操作</value>
+  </data>
+  <data name="KindStatus" xml:space="preserve">
+    <value>ステータス変更</value>
+  </data>
+  <data name="KindNote" xml:space="preserve">
+    <value>メモ</value>
+  </data>
+  <data name="KindClaim" xml:space="preserve">
+    <value>担当</value>
+  </data>
+  <data name="IncludeReads" xml:space="preserve">
+    <value>読み取りと検出ファイルを含める</value>
+  </data>
+  <data name="ShowMore" xml:space="preserve">
+    <value>さらに表示</value>
+  </data>
+  <data name="GoToPlan" xml:space="preserve">
+    <value>プランを開く</value>
+  </data>
+  <data name="ClaimedBy" xml:space="preserve">
+    <value>{0} が担当しました: {1}</value>
+  </data>
+  <data name="FoundFile" xml:space="preserve">
+    <value>フォルダで検出</value>
+  </data>
+  <data name="RemovedFolder" xml:space="preserve">
+    <value>フォルダ削除済み</value>
+  </data>
+  <data name="Backups" xml:space="preserve">
+    <value>バックアップ</value>
+  </data>
+  <data name="BackupNow" xml:space="preserve">
+    <value>今すぐバックアップ</value>
+  </data>
+  <data name="RestoreAction" xml:space="preserve">
+    <value>復元</value>
+  </data>
+  <data name="BackupsBody" xml:space="preserve">
+    <value>カタログのコピーです。Planstash に保存したプラン、ステータス、履歴、メモを含みます。リポジトリのファイルは含みません。毎日自動で作成されます。</value>
+  </data>
+  <data name="RestoreTitle" xml:space="preserve">
+    <value>このバックアップを復元しますか？</value>
+  </data>
+  <data name="RestoreBody" xml:space="preserve">
+    <value>カタログをこのコピーの状態に戻します。現在の内容は先にバックアップされます。エージェントの担当は解除されます。</value>
+  </data>
+  <data name="BackupManual" xml:space="preserve">
+    <value>手動</value>
+  </data>
+  <data name="BackupDaily" xml:space="preserve">
+    <value>毎日</value>
+  </data>
+  <data name="BackupPreMigrate" xml:space="preserve">
+    <value>アップグレード前</value>
+  </data>
+  <data name="BackupPreRestore" xml:space="preserve">
+    <value>復元前</value>
+  </data>
+  <data name="BackupCreated" xml:space="preserve">
+    <value>バックアップしました。</value>
+  </data>
+  <data name="BackupRestored" xml:space="preserve">
+    <value>復元しました。</value>
+  </data>
+  <data name="PreviewTitle" xml:space="preserve">
+    <value>追跡対象を選択</value>
+  </data>
+  <data name="PreviewBody" xml:space="preserve">
+    <value>チェックしたファイルがプランになります。よくある場所は最初からチェックされています。これらのフォルダには何も書き込みません。</value>
+  </data>
+  <data name="StartTracking" xml:space="preserve">
+    <value>追跡を開始</value>
+  </data>
+  <data name="LinkedCheckout" xml:space="preserve">
+    <value>worktree またはサブモジュール</value>
+  </data>
+  <data name="SelectedFiles" xml:space="preserve">
+    <value>{1} 件中 {0} 件のファイル</value>
+  </data>
+  <data name="FilesAndPatterns" xml:space="preserve">
+    <value>ファイルとパターン</value>
+  </data>
+  <data name="IncludePatterns" xml:space="preserve">
+    <value>追加で含める（1 行に 1 パターン）</value>
+  </data>
+  <data name="ExcludePatterns" xml:space="preserve">
+    <value>除外</value>
+  </data>
+  <data name="Rules" xml:space="preserve">
+    <value>ルール…</value>
+  </data>
+  <data name="Relations" xml:space="preserve">
+    <value>関連</value>
+  </data>
+  <data name="HighPriority" xml:space="preserve">
+    <value>優先度: 高</value>
+  </data>
+  <data name="GroupLabel" xml:space="preserve">
+    <value>グループ</value>
+  </data>
+  <data name="Groups" xml:space="preserve">
+    <value>グループ</value>
+  </data>
+  <data name="AllGroups" xml:space="preserve">
+    <value>すべてのグループ</value>
+  </data>
+  <data name="WaitsFor" xml:space="preserve">
+    <value>待機対象</value>
+  </data>
+  <data name="BlocksPlans" xml:space="preserve">
+    <value>これを待っているプラン</value>
+  </data>
+  <data name="AddDependency" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="DependencyHint" xml:space="preserve">
+    <value>待機するプランを検索</value>
+  </data>
+  <data name="BlockedBy" xml:space="preserve">
+    <value>ブロック中: {0} を待っています</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>ブロック中</value>
+  </data>
+  <data name="High" xml:space="preserve">
+    <value>高</value>
+  </data>
+  <data name="NoteChange" xml:space="preserve">
+    <value>変更</value>
+  </data>
+  <data name="OpenRelated" xml:space="preserve">
+    <value>開く</value>
+  </data>
+  <data name="LastActivity" xml:space="preserve">
+    <value>最終アクティビティ</value>
+  </data>
+  <data name="WorkingNow" xml:space="preserve">
+    <value>作業中</value>
+  </data>
+  <data name="Triage" xml:space="preserve">
+    <value>仕分け</value>
+  </data>
+  <data name="TriagePosition" xml:space="preserve">
+    <value>プラン {0} / {1}</value>
+  </data>
+  <data name="TriageDone" xml:space="preserve">
+    <value>仕分けるものはもうありません。</value>
+  </data>
+  <data name="Later" xml:space="preserve">
+    <value>後で</value>
+  </data>
+  <data name="StillOpen" xml:space="preserve">
+    <value>まだ未完了</value>
+  </data>
+  <data name="QuickNote" xml:space="preserve">
+    <value>クイックメモ</value>
+  </data>
+  <data name="QuickNoteHint" xml:space="preserve">
+    <value>1 行目がタイトルになります。Cmd/Ctrl+Enter で保存します。</value>
+  </data>
+  <data name="Updates" xml:space="preserve">
+    <value>アップデート</value>
+  </data>
+  <data name="UpdateCheckEvery" xml:space="preserve">
+    <value>新しいバージョンの確認</value>
+  </data>
+  <data name="UpdateOff" xml:space="preserve">
+    <value>しない</value>
+  </data>
+  <data name="UpdateStartup" xml:space="preserve">
+    <value>起動時</value>
+  </data>
+  <data name="UpdateDaily" xml:space="preserve">
+    <value>毎日</value>
+  </data>
+  <data name="UpdateWeekly" xml:space="preserve">
+    <value>毎週</value>
+  </data>
+  <data name="UpdatePrereleases" xml:space="preserve">
+    <value>プレリリースを含める</value>
+  </data>
+  <data name="UpdateCheckNow" xml:space="preserve">
+    <value>今すぐ確認</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>確認中…</value>
+  </data>
+  <data name="UpdateNone" xml:space="preserve">
+    <value>新しいバージョンはありません。</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>Planstash {0} が利用できます。</value>
+  </data>
+  <data name="UpdateOpen" xml:space="preserve">
+    <value>リリースページを開く</value>
+  </data>
+  <data name="UpdateSkip" xml:space="preserve">
+    <value>このバージョンをスキップ</value>
+  </data>
+  <data name="UpdatePrivacy" xml:space="preserve">
+    <value>確認時に GitHub へ問い合わせます。GitHub には IP アドレス、プログラム名とバージョンが伝わります。ダウンロードやインストールは行いません。</value>
+  </data>
+  <data name="RelinkPrompt" xml:space="preserve">
+    <value>ファイルが見つかりません。現在の場所:</value>
+  </data>
+  <data name="RelinkAction" xml:space="preserve">
+    <value>リンク</value>
+  </data>
+  <data name="AboutApp" xml:space="preserve">
+    <value>Planstash について</value>
+  </data>
+  <data name="AboutBody" xml:space="preserve">
+    <value>リポジトリの Markdown プランをローカルの一覧にまとめ、エージェントと共有します。</value>
+  </data>
+</root>

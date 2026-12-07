@@ -1,0 +1,601 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AddFolder" xml:space="preserve">
+    <value>加入資料夾…</value>
+  </data>
+  <data name="ScanNow" xml:space="preserve">
+    <value>立即掃描</value>
+  </data>
+  <data name="NewPlan" xml:space="preserve">
+    <value>新增計畫…</value>
+  </data>
+  <data name="AllRepositories" xml:space="preserve">
+    <value>所有儲存庫</value>
+  </data>
+  <data name="SearchHint" xml:space="preserve">
+    <value>搜尋標題、儲存庫、路徑或內文</value>
+  </data>
+  <data name="MissingFiles" xml:space="preserve">
+    <value>遺失的檔案</value>
+  </data>
+  <data name="NoteHint" xml:space="preserve">
+    <value>備註（選填）</value>
+  </data>
+  <data name="OpenInEditor" xml:space="preserve">
+    <value>在編輯器中開啟</value>
+  </data>
+  <data name="SaveAsMarkdown" xml:space="preserve">
+    <value>另存為 Markdown…</value>
+  </data>
+  <data name="UseFileStatus" xml:space="preserve">
+    <value>使用檔案中的狀態</value>
+  </data>
+  <data name="StatusHistory" xml:space="preserve">
+    <value>狀態紀錄</value>
+  </data>
+  <data name="AgentAccesses" xml:space="preserve">
+    <value>代理程式存取紀錄</value>
+  </data>
+  <data name="MarkOpen" xml:space="preserve">
+    <value>將所選標示為「待辦」</value>
+  </data>
+  <data name="MarkClosed" xml:space="preserve">
+    <value>將所選標示為「已完成」</value>
+  </data>
+  <data name="ChooseFolder" xml:space="preserve">
+    <value>選擇存放儲存庫的資料夾</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>標題</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>儲存</value>
+  </data>
+  <data name="ShowWindow" xml:space="preserve">
+    <value>顯示 Planstash</value>
+  </data>
+  <data name="Quit" xml:space="preserve">
+    <value>結束</value>
+  </data>
+  <data name="AllPlans" xml:space="preserve">
+    <value>所有計畫</value>
+  </data>
+  <data name="StatusLabel" xml:space="preserve">
+    <value>狀態</value>
+  </data>
+  <data name="Repositories" xml:space="preserve">
+    <value>儲存庫</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>匯出…</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Repository" xml:space="preserve">
+    <value>儲存庫</value>
+  </data>
+  <data name="MarkdownPlan" xml:space="preserve">
+    <value>計畫（Markdown）</value>
+  </data>
+  <data name="StoredInApp" xml:space="preserve">
+    <value>儲存於 Planstash，不會寫入儲存庫。</value>
+  </data>
+  <data name="SelectPlan" xml:space="preserve">
+    <value>選取一個計畫以閱讀。</value>
+  </data>
+  <data name="NoMatches" xml:space="preserve">
+    <value>沒有符合此篩選條件的計畫。</value>
+  </data>
+  <data name="EmptyTitle" xml:space="preserve">
+    <value>把你的計畫集中到一份清單</value>
+  </data>
+  <data name="EmptyBody" xml:space="preserve">
+    <value>選擇存放儲存庫的資料夾。Planstash 會找出其中的 Markdown 計畫，且絕不寫入掃描過的資料夾。</value>
+  </data>
+  <data name="ConnectAgent" xml:space="preserve">
+    <value>連接代理程式（選填）</value>
+  </data>
+  <data name="ConnectAgentBody" xml:space="preserve">
+    <value>Claude 與 Codex 可透過本機 MCP 伺服器讀取及更新你的計畫。</value>
+  </data>
+  <data name="CopyConfig" xml:space="preserve">
+    <value>複製設定</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>一般</value>
+  </data>
+  <data name="Folders" xml:space="preserve">
+    <value>資料夾</value>
+  </data>
+  <data name="Agents" xml:space="preserve">
+    <value>代理程式</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>外觀</value>
+  </data>
+  <data name="SystemTheme" xml:space="preserve">
+    <value>跟隨系統</value>
+  </data>
+  <data name="LightTheme" xml:space="preserve">
+    <value>淺色</value>
+  </data>
+  <data name="DarkTheme" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>語言</value>
+  </data>
+  <data name="AutoScan" xml:space="preserve">
+    <value>自動掃描</value>
+  </data>
+  <data name="AutoScanBody" xml:space="preserve">
+    <value>監看資料夾變更，並在視窗回到前景時重新掃描。</value>
+  </data>
+  <data name="Database" xml:space="preserve">
+    <value>目錄資料庫</value>
+  </data>
+  <data name="DatabaseHint" xml:space="preserve">
+    <value>設定環境變數 PLANSTASH_DB 以使用其他檔案。</value>
+  </data>
+  <data name="ShowInFiles" xml:space="preserve">
+    <value>在資料夾中顯示</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="RemoveTitle" xml:space="preserve">
+    <value>要移除此資料夾嗎？</value>
+  </data>
+  <data name="RemoveBody" xml:space="preserve">
+    <value>此資料夾中的檔案計畫會從清單中隱藏，其紀錄仍保留在「活動」中。重新加入資料夾即可復原。磁碟上的檔案不受影響。</value>
+  </data>
+  <data name="ScanRules" xml:space="preserve">
+    <value>掃描規則</value>
+  </data>
+  <data name="ScanRulesFiles" xml:space="preserve">
+    <value>計畫資料夾中的 Markdown 檔案，或檔名含「plan」者會納入。README.md 與 AGENTS.md 除外。</value>
+  </data>
+  <data name="ScanRulesSkipped" xml:space="preserve">
+    <value>略過的資料夾：.git, node_modules, .venv, bin, obj, dist, build</value>
+  </data>
+  <data name="ScanRulesReadOnly" xml:space="preserve">
+    <value>不會寫入任何掃描的資料夾。</value>
+  </data>
+  <data name="AgentTools" xml:space="preserve">
+    <value>代理程式可使用的工具</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>待辦</value>
+  </data>
+  <data name="InProgress" xml:space="preserve">
+    <value>進行中</value>
+  </data>
+  <data name="Closed" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="Cancelled" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>不明</value>
+  </data>
+  <data name="NoRepository" xml:space="preserve">
+    <value>無儲存庫</value>
+  </data>
+  <data name="AppRecord" xml:space="preserve">
+    <value>儲存於 Planstash</value>
+  </data>
+  <data name="FileMissing" xml:space="preserve">
+    <value>找不到檔案</value>
+  </data>
+  <data name="SourceUnavailable" xml:space="preserve">
+    <value>來源無法使用</value>
+  </data>
+  <data name="FileUnreadable" xml:space="preserve">
+    <value>無法讀取此檔案。</value>
+  </data>
+  <data name="You" xml:space="preserve">
+    <value>你</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>檔案</value>
+  </data>
+  <data name="NoFileToOpen" xml:space="preserve">
+    <value>此計畫沒有可開啟的檔案。</value>
+  </data>
+  <data name="ChangedMeanwhile" xml:space="preserve">
+    <value>計畫在此期間已變更，目前顯示最新版本。</value>
+  </data>
+  <data name="PlansShown" xml:space="preserve">
+    <value>顯示的計畫：{0}</value>
+  </data>
+  <data name="FileStatusIs" xml:space="preserve">
+    <value>檔案中的狀態：{0}</value>
+  </data>
+  <data name="LastScan" xml:space="preserve">
+    <value>上次掃描 {0}</value>
+  </data>
+  <data name="Warnings" xml:space="preserve">
+    <value>{0} 則警告：{1}</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>已建立 {0}</value>
+  </data>
+  <data name="ManyMarked" xml:space="preserve">
+    <value>{0} 個計畫：{1}</value>
+  </data>
+  <data name="Added" xml:space="preserve">
+    <value>{0} 加入了它（{1}）</value>
+  </data>
+  <data name="ClosedBy" xml:space="preserve">
+    <value>{0} 完成了它</value>
+  </data>
+  <data name="CancelledBy" xml:space="preserve">
+    <value>{0} 取消了它</value>
+  </data>
+  <data name="Reopened" xml:space="preserve">
+    <value>{0} 重新開啟了它（{1}）</value>
+  </data>
+  <data name="Changed" xml:space="preserve">
+    <value>{0} 變更了狀態（{1} → {2}）</value>
+  </data>
+  <data name="Read" xml:space="preserve">
+    <value>{0} 讀取了它</value>
+  </data>
+  <data name="HandoffNotes" xml:space="preserve">
+    <value>交接備註</value>
+  </data>
+  <data name="ClaimActive" xml:space="preserve">
+    <value>{0} 正在處理：{1} · 到 {2} 為止</value>
+  </data>
+  <data name="ClaimStale" xml:space="preserve">
+    <value>{0} 的認領已於 {2} 到期：{1}</value>
+  </data>
+  <data name="ReleaseClaim" xml:space="preserve">
+    <value>釋出</value>
+  </data>
+  <data name="ClaimBadge" xml:space="preserve">
+    <value>{0} 處理中</value>
+  </data>
+  <data name="ClaimBadgeStale" xml:space="preserve">
+    <value>{0} 已停止？</value>
+  </data>
+  <data name="NoteHandoff" xml:space="preserve">
+    <value>交接</value>
+  </data>
+  <data name="NoteProgress" xml:space="preserve">
+    <value>進度</value>
+  </data>
+  <data name="NoteDecision" xml:space="preserve">
+    <value>決定</value>
+  </data>
+  <data name="NoteTakeover" xml:space="preserve">
+    <value>歸屬</value>
+  </data>
+  <data name="AgentInstructions" xml:space="preserve">
+    <value>要加入 AGENTS.md 或 CLAUDE.md 的內容</value>
+  </data>
+  <data name="CopyInstructions" xml:space="preserve">
+    <value>複製內容</value>
+  </data>
+  <data name="AgentConnections" xml:space="preserve">
+    <value>將 Planstash 加入你的代理程式</value>
+  </data>
+  <data name="AgentConnected" xml:space="preserve">
+    <value>已加入</value>
+  </data>
+  <data name="AgentNotConnected" xml:space="preserve">
+    <value>未加入</value>
+  </data>
+  <data name="AgentNotDetected" xml:space="preserve">
+    <value>此電腦上找不到</value>
+  </data>
+  <data name="AgentOtherCommand" xml:space="preserve">
+    <value>已用其他指令加入</value>
+  </data>
+  <data name="AgentUnreadable" xml:space="preserve">
+    <value>無法安全編輯設定檔，請手動設定</value>
+  </data>
+  <data name="AgentAdd" xml:space="preserve">
+    <value>加入</value>
+  </data>
+  <data name="AgentUpdate" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="AgentAddTitle" xml:space="preserve">
+    <value>要將 Planstash 加入 {0} 嗎？</value>
+  </data>
+  <data name="AgentRemoveTitle" xml:space="preserve">
+    <value>要從 {0} 移除 Planstash 嗎？</value>
+  </data>
+  <data name="AgentChangeBody" xml:space="preserve">
+    <value>上述檔案將會變更。旁邊會建立備份，其他設定保持不變。</value>
+  </data>
+  <data name="AgentCommandBody" xml:space="preserve">
+    <value>由 Claude Code 本身的指令進行變更。</value>
+  </data>
+  <data name="AgentRestart" xml:space="preserve">
+    <value>重新啟動 {0} 以套用變更。</value>
+  </data>
+  <data name="AgentNoBinary" xml:space="preserve">
+    <value>此組建不含命令列程式。請使用封裝版應用程式加入代理程式。</value>
+  </data>
+  <data name="AgentManual" xml:space="preserve">
+    <value>手動設定</value>
+  </data>
+  <data name="AgentLocalOnly" xml:space="preserve">
+    <value>網頁或手機上的 ChatGPT 與 Gemini 對話無法連到本機伺服器。</value>
+  </data>
+  <data name="Activity" xml:space="preserve">
+    <value>活動</value>
+  </data>
+  <data name="Overview" xml:space="preserve">
+    <value>總覽</value>
+  </data>
+  <data name="RecentActions" xml:space="preserve">
+    <value>最近的操作</value>
+  </data>
+  <data name="PeriodToday" xml:space="preserve">
+    <value>今天</value>
+  </data>
+  <data name="PeriodWeek" xml:space="preserve">
+    <value>7 天</value>
+  </data>
+  <data name="PeriodMonth" xml:space="preserve">
+    <value>30 天</value>
+  </data>
+  <data name="OpenedCount" xml:space="preserve">
+    <value>已開始</value>
+  </data>
+  <data name="ClosedCount" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="StuckPlans" xml:space="preserve">
+    <value>停滯</value>
+  </data>
+  <data name="NothingStuck" xml:space="preserve">
+    <value>沒有停滯的計畫。</value>
+  </data>
+  <data name="ByAgent" xml:space="preserve">
+    <value>依代理程式</value>
+  </data>
+  <data name="ActionsCount" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="DayTooltip" xml:space="preserve">
+    <value>{0}：開始 {1}，完成 {2}</value>
+  </data>
+  <data name="StuckClaim" xml:space="preserve">
+    <value>認領已到期，最後活動 {0}</value>
+  </data>
+  <data name="StuckIdle" xml:space="preserve">
+    <value>進行中，自 {0} 起沒有動靜</value>
+  </data>
+  <data name="AllAgents" xml:space="preserve">
+    <value>所有代理程式</value>
+  </data>
+  <data name="AllActions" xml:space="preserve">
+    <value>所有操作</value>
+  </data>
+  <data name="KindStatus" xml:space="preserve">
+    <value>狀態變更</value>
+  </data>
+  <data name="KindNote" xml:space="preserve">
+    <value>備註</value>
+  </data>
+  <data name="KindClaim" xml:space="preserve">
+    <value>認領</value>
+  </data>
+  <data name="IncludeReads" xml:space="preserve">
+    <value>包含讀取紀錄與找到的檔案</value>
+  </data>
+  <data name="ShowMore" xml:space="preserve">
+    <value>顯示更多</value>
+  </data>
+  <data name="GoToPlan" xml:space="preserve">
+    <value>開啟計畫</value>
+  </data>
+  <data name="ClaimedBy" xml:space="preserve">
+    <value>{0} 認領了它：{1}</value>
+  </data>
+  <data name="FoundFile" xml:space="preserve">
+    <value>在資料夾中找到</value>
+  </data>
+  <data name="RemovedFolder" xml:space="preserve">
+    <value>資料夾已移除</value>
+  </data>
+  <data name="Backups" xml:space="preserve">
+    <value>備份</value>
+  </data>
+  <data name="BackupNow" xml:space="preserve">
+    <value>立即備份</value>
+  </data>
+  <data name="RestoreAction" xml:space="preserve">
+    <value>還原</value>
+  </data>
+  <data name="BackupsBody" xml:space="preserve">
+    <value>目錄副本：儲存於 Planstash 的計畫、狀態、紀錄與備註。不包含儲存庫檔案。每天自動備份一次。</value>
+  </data>
+  <data name="RestoreTitle" xml:space="preserve">
+    <value>要還原此備份嗎？</value>
+  </data>
+  <data name="RestoreBody" xml:space="preserve">
+    <value>目錄將回到此副本。目前內容會先備份。代理程式持有的認領將清除。</value>
+  </data>
+  <data name="BackupManual" xml:space="preserve">
+    <value>手動</value>
+  </data>
+  <data name="BackupDaily" xml:space="preserve">
+    <value>每日</value>
+  </data>
+  <data name="BackupPreMigrate" xml:space="preserve">
+    <value>升級前</value>
+  </data>
+  <data name="BackupPreRestore" xml:space="preserve">
+    <value>還原前</value>
+  </data>
+  <data name="BackupCreated" xml:space="preserve">
+    <value>備份完成。</value>
+  </data>
+  <data name="BackupRestored" xml:space="preserve">
+    <value>已還原。</value>
+  </data>
+  <data name="PreviewTitle" xml:space="preserve">
+    <value>選擇要追蹤的內容</value>
+  </data>
+  <data name="PreviewBody" xml:space="preserve">
+    <value>勾選的檔案會成為計畫。常見的計畫位置已預先勾選。不會寫入這些資料夾。</value>
+  </data>
+  <data name="StartTracking" xml:space="preserve">
+    <value>開始追蹤</value>
+  </data>
+  <data name="LinkedCheckout" xml:space="preserve">
+    <value>工作樹或子模組</value>
+  </data>
+  <data name="SelectedFiles" xml:space="preserve">
+    <value>{1} 個檔案中的 {0} 個</value>
+  </data>
+  <data name="FilesAndPatterns" xml:space="preserve">
+    <value>檔案與比對模式</value>
+  </data>
+  <data name="IncludePatterns" xml:space="preserve">
+    <value>另外納入（每行一個模式）</value>
+  </data>
+  <data name="ExcludePatterns" xml:space="preserve">
+    <value>排除</value>
+  </data>
+  <data name="Rules" xml:space="preserve">
+    <value>規則…</value>
+  </data>
+  <data name="Relations" xml:space="preserve">
+    <value>關聯</value>
+  </data>
+  <data name="HighPriority" xml:space="preserve">
+    <value>高優先順序</value>
+  </data>
+  <data name="GroupLabel" xml:space="preserve">
+    <value>群組</value>
+  </data>
+  <data name="Groups" xml:space="preserve">
+    <value>群組</value>
+  </data>
+  <data name="AllGroups" xml:space="preserve">
+    <value>所有群組</value>
+  </data>
+  <data name="WaitsFor" xml:space="preserve">
+    <value>等待</value>
+  </data>
+  <data name="BlocksPlans" xml:space="preserve">
+    <value>等待此計畫的計畫</value>
+  </data>
+  <data name="AddDependency" xml:space="preserve">
+    <value>加入</value>
+  </data>
+  <data name="DependencyHint" xml:space="preserve">
+    <value>搜尋要等待的計畫</value>
+  </data>
+  <data name="BlockedBy" xml:space="preserve">
+    <value>受阻：正在等待 {0}</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>受阻</value>
+  </data>
+  <data name="High" xml:space="preserve">
+    <value>高</value>
+  </data>
+  <data name="NoteChange" xml:space="preserve">
+    <value>變更</value>
+  </data>
+  <data name="OpenRelated" xml:space="preserve">
+    <value>開啟</value>
+  </data>
+  <data name="LastActivity" xml:space="preserve">
+    <value>最後活動</value>
+  </data>
+  <data name="WorkingNow" xml:space="preserve">
+    <value>正在處理</value>
+  </data>
+  <data name="Triage" xml:space="preserve">
+    <value>整理</value>
+  </data>
+  <data name="TriagePosition" xml:space="preserve">
+    <value>計畫 {0}/{1}</value>
+  </data>
+  <data name="TriageDone" xml:space="preserve">
+    <value>沒有需要整理的項目了。</value>
+  </data>
+  <data name="Later" xml:space="preserve">
+    <value>稍後</value>
+  </data>
+  <data name="StillOpen" xml:space="preserve">
+    <value>仍為待辦</value>
+  </data>
+  <data name="QuickNote" xml:space="preserve">
+    <value>快速記事</value>
+  </data>
+  <data name="QuickNoteHint" xml:space="preserve">
+    <value>第一行是標題。按 Cmd/Ctrl+Enter 儲存。</value>
+  </data>
+  <data name="Updates" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="UpdateCheckEvery" xml:space="preserve">
+    <value>檢查新版本</value>
+  </data>
+  <data name="UpdateOff" xml:space="preserve">
+    <value>永不</value>
+  </data>
+  <data name="UpdateStartup" xml:space="preserve">
+    <value>啟動時</value>
+  </data>
+  <data name="UpdateDaily" xml:space="preserve">
+    <value>每天</value>
+  </data>
+  <data name="UpdateWeekly" xml:space="preserve">
+    <value>每週</value>
+  </data>
+  <data name="UpdatePrereleases" xml:space="preserve">
+    <value>包含預先發行版本</value>
+  </data>
+  <data name="UpdateCheckNow" xml:space="preserve">
+    <value>立即檢查</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>檢查中…</value>
+  </data>
+  <data name="UpdateNone" xml:space="preserve">
+    <value>沒有找到更新的版本。</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>Planstash {0} 已可使用。</value>
+  </data>
+  <data name="UpdateOpen" xml:space="preserve">
+    <value>開啟發行頁面</value>
+  </data>
+  <data name="UpdateSkip" xml:space="preserve">
+    <value>略過此版本</value>
+  </data>
+  <data name="UpdatePrivacy" xml:space="preserve">
+    <value>檢查時會向 GitHub 查詢，GitHub 會看到你的 IP 位址以及程式名稱與版本。不會下載或安裝任何內容。</value>
+  </data>
+  <data name="RelinkPrompt" xml:space="preserve">
+    <value>找不到檔案。它目前位於：</value>
+  </data>
+  <data name="RelinkAction" xml:space="preserve">
+    <value>連結</value>
+  </data>
+  <data name="AboutApp" xml:space="preserve">
+    <value>關於 Planstash</value>
+  </data>
+  <data name="AboutBody" xml:space="preserve">
+    <value>將各儲存庫的 Markdown 計畫集中到一份本機清單，並與代理程式共享。</value>
+  </data>
+</root>
