@@ -26,6 +26,18 @@ public interface IPlanService
 
     PlanDetail GetPlan(string id);
 
+    /// <summary>
+    /// Files a lost plan could now be: plans of the same repository found on disk that nobody has worked with.
+    /// Empty unless the plan's file is missing.
+    /// </summary>
+    IReadOnlyList<PlanSummary> RelinkCandidates(string id);
+
+    /// <summary>
+    /// Says the lost plan <paramref name="id"/> is the file of <paramref name="foundId"/>. The lost plan keeps
+    /// its id, history and notes; the newly found record goes away.
+    /// </summary>
+    PlanSummary Relink(string id, string foundId, string actor = "user");
+
     PlanSummary SavePlan(string title, string markdown, long? repoId = null, string? requestId = null, string actor = "user");
 
     /// <summary>

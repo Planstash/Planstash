@@ -187,6 +187,43 @@ public sealed class CatalogTests : IDisposable
     }
 
     [Fact]
+    public void ALostPlanCanBeLinkedToItsRewrittenFileAndKeepsItsHistory()
+    {
+        var path = Put("PLAN.md", "# Before the move");
+        _catalog.Scans.Scan(_root);
+        var lost = _catalog.Plans.SetStatus(Only().Id, PlanStatus.InProgress, Only().Revision);
+        File.Delete(path);
+        Put("plans/after.md", "# After the move, edited too much to be recognised");
+        _catalog.Scans.Scan(_root);
+        var found = _catalog.Plans.AllPlans().Single(p => p.Availability == Availability.Ok);
+        Assert.Equal([found.Id], _catalog.Plans.RelinkCandidates(lost.Id).Select(p => p.Id));
+
+        var linked = _catalog.Plans.Relink(lost.Id, found.Id);
+
+        Assert.Equal((lost.Id, "plans/after.md", PlanStatus.InProgress, Availability.Ok),
+            (linked.Id, linked.Path, linked.Status, linked.Availability));
+        Assert.Equal(lost.Id, Only().Id);
+        _catalog.Scans.Scan(_root);
+        Assert.Equal(lost.Id, Only().Id);
+    }
+
+    [Fact]
+    public void AFileSomeoneAlreadyWorkedWithIsNotARelinkTarget()
+    {
+        var path = Put("PLAN.md", "# Lost");
+        Put("plans/other.md", "# Other");
+        _catalog.Scans.Scan(_root);
+        var lost = _catalog.Plans.AllPlans().Single(p => p.Title == "Lost");
+        var other = _catalog.Plans.AllPlans().Single(p => p.Title == "Other");
+        _catalog.Claims.AddNote(other.Id, "mine");
+        File.Delete(path);
+        _catalog.Scans.Scan(_root);
+
+        Assert.Empty(_catalog.Plans.RelinkCandidates(lost.Id));
+        Assert.Equal("invalid_input", Assert.Throws<PlanstashException>(() => _catalog.Plans.Relink(lost.Id, other.Id)).Code);
+    }
+
+    [Fact]
     public void AnUnreachableRootDoesNotLookLikeDeletion()
     {
         Put("PLAN.md", "# Offline");

@@ -586,4 +586,10 @@
   <data name="UpdatePrivacy" xml:space="preserve">
     <value>Kontrol GitHub'a sorulur; GitHub IP adresini ve programın adıyla sürümünü görür. Hiçbir şey indirilmez veya kurulmaz.</value>
   </data>
+  <data name="RelinkPrompt" xml:space="preserve">
+    <value>Dosya bulunamadı. Yeni yeri:</value>
+  </data>
+  <data name="RelinkAction" xml:space="preserve">
+    <value>Bağla</value>
+  </data>
 </root>

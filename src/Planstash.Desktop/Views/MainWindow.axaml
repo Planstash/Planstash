@@ -195,6 +195,19 @@
               </Border>
               <TextBox x:Name="NoteBox" Width="220" PlaceholderText="{l10n:Loc NoteHint}" Text="{Binding Note}" />
             </WrapPanel>
+            <Border IsVisible="{Binding IsLost}" Background="{DynamicResource WarnBackBrush}" CornerRadius="8" Padding="12,6">
+              <WrapPanel ItemSpacing="8" LineSpacing="6">
+                <TextBlock Text="{l10n:Loc RelinkPrompt}" Foreground="{DynamicResource WarnInkBrush}" FontSize="12" VerticalAlignment="Center" />
+                <ComboBox Width="320" ItemsSource="{Binding RelinkTargets}" SelectedItem="{Binding RelinkTarget}">
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:FilterOption">
+                      <TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" />
+                    </DataTemplate>
+                  </ComboBox.ItemTemplate>
+                </ComboBox>
+                <Button Content="{l10n:Loc RelinkAction}" Command="{Binding RelinkCommand}" FontSize="12" />
+              </WrapPanel>
+            </Border>
             <Border x:Name="ClaimBanner" IsVisible="{Binding ClaimText, Converter={x:Static ObjectConverters.IsNotNull}}"
                     Background="{DynamicResource SelectionBrush}" CornerRadius="8" Padding="12,4">
               <DockPanel>

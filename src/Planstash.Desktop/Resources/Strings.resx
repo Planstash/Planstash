@@ -586,4 +586,10 @@
   <data name="UpdatePrivacy" xml:space="preserve">
     <value>A check asks GitHub, which sees your IP address and the program name and version. Nothing is downloaded or installed.</value>
   </data>
+  <data name="RelinkPrompt" xml:space="preserve">
+    <value>File not found. It is now:</value>
+  </data>
+  <data name="RelinkAction" xml:space="preserve">
+    <value>Link</value>
+  </data>
 </root>

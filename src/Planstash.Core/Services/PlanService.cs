@@ -95,6 +95,60 @@ internal sealed class PlanService(CatalogDatabase database) : IPlanService
             Relations.DependenciesOf(db, key), Relations.DependentsOf(db, key));
     }
 
+    public IReadOnlyList<PlanSummary> RelinkCandidates(string id)
+    {
+        var key = PlanId.Parse(id);
+        using var db = database.Open();
+        var lost = PlanQueries.Find(db, key);
+        if (lost.Source != PlanSource.File || lost.Availability != Availability.Missing) return [];
+        return PlanQueries.Summaries(Untouched(db)
+            .Where(p => p.RepoId == lost.RepoId && p.Id != key)
+            .OrderByDescending(p => p.Id));
+    }
+
+    public PlanSummary Relink(string id, string foundId, string actor = "user")
+    {
+        var key = PlanId.Parse(id);
+        var foundKey = PlanId.Parse(foundId);
+        return database.Write(db =>
+        {
+            var lost = PlanQueries.Find(db, key);
+            if (lost.Source != PlanSource.File || lost.Availability != Availability.Missing)
+                throw Invalid($"{id} is not a plan with a missing file.");
+            var found = Untouched(db).FirstOrDefault(p => p.Id == foundKey && p.RepoId == lost.RepoId && p.Id != key)
+                ?? throw Invalid($"{foundId} is not an untouched file of the same repository.");
+
+            var plan = db.Plans.Single(p => p.Id == key);
+            var before = lost.Status;
+            // Reads of the file under its new record still happened.
+            db.Accesses.Where(a => a.PlanId == foundKey).ExecuteUpdate(s => s.SetProperty(a => a.PlanId, key));
+            db.Events.Where(e => e.PlanId == foundKey).ExecuteDelete();
+            db.Plans.Where(p => p.Id == foundKey).ExecuteDelete();
+
+            (plan.RelPath, plan.ContentHash, plan.Size, plan.Mtime) = (found.RelPath, found.ContentHash, found.Size, found.Mtime);
+            (plan.Title, plan.FileStatus) = (found.Title, found.FileStatus);
+            (plan.TasksDone, plan.TasksTotal) = (found.TasksDone, found.TasksTotal);
+            plan.Availability = Availability.Ok;
+            plan.UpdatedAt = ContextExtensions.Now();
+            if (plan.LocalStatus is not null && found.FileStatus is not null && found.FileStatus != plan.LocalSnapshot)
+                (plan.LocalStatus, plan.LocalSnapshot) = (null, null);
+            var after = plan.LocalStatus ?? plan.FileStatus ?? PlanStatus.Unknown;
+            if (before != after) db.AddEvent(key, before, after, "file", null);
+            plan.Revision++;
+            ClaimStore.AddNote(db, key, actor, null, NoteKind.Change, $"Linked to {plan.RelPath}.", null, null);
+            db.SaveChanges();
+            db.Touch();
+            return PlanQueries.Find(db, key);
+        });
+    }
+
+    // Found by a scan and never worked with: dropping such a record loses nothing a person or agent did.
+    private static IQueryable<PlanEntity> Untouched(PlanstashDbContext db) =>
+        PlanQueries.Visible(db).AsNoTracking().Where(p => p.Source == PlanSource.File && p.Availability == Availability.Ok
+            && p.LocalStatus == null && p.GroupId == null && p.Priority == PlanPriority.Normal
+            && p.Claim == null && !p.Notes.Any() && !db.ClaimLog.Any(c => c.PlanId == p.Id)
+            && !db.Links.Any(l => l.PlanId == p.Id || l.DependsOnId == p.Id));
+
     public PlanSummary SavePlan(string title, string markdown, long? repoId = null, string? requestId = null, string actor = "user")
     {
         if (string.IsNullOrWhiteSpace(title)) throw Invalid("title is required.");

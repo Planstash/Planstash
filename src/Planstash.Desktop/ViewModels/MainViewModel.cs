@@ -111,6 +111,9 @@ public sealed partial class MainViewModel : ObservableObject
     public ObservableCollection<LogLine> Notes { get; } = [];
 
     [ObservableProperty] public partial string? ClaimText { get; set; }
+    [ObservableProperty] public partial bool IsLost { get; set; }
+    [ObservableProperty] public partial FilterOption? RelinkTarget { get; set; }
+    public ObservableCollection<FilterOption> RelinkTargets { get; } = [];
     public ObservableCollection<string> Folders { get; } = [];
 
     [ObservableProperty] public partial RepoOption? SelectedRepo { get; set; }
@@ -233,6 +236,8 @@ public sealed partial class MainViewModel : ObservableObject
         Accesses.Clear();
         Notes.Clear();
         ClaimText = null;
+        IsLost = false;
+        RelinkTargets.Clear();
         if (Selected is null) Relations.Clear();
         HasSelection = Selected is not null;
         if (Selected is null)
@@ -262,6 +267,9 @@ public sealed partial class MainViewModel : ObservableObject
             foreach (var note in _claims.ListNotes(plan.Id)) Notes.Add(HistoryFormatter.Note(note));
             ClaimText = plan.Claim is { } claim ? HistoryFormatter.Claim(claim) : null;
             Relations.Show(detail, _all);
+            IsLost = plan.Source == PlanSource.File && plan.Availability == Availability.Missing;
+            foreach (var candidate in _plans.RelinkCandidates(plan.Id))
+                RelinkTargets.Add(new(candidate.Id, $"{candidate.Path} · {candidate.Title}"));
             ShowAccesses(detail.Accesses);
         });
     }
@@ -291,6 +299,16 @@ public sealed partial class MainViewModel : ObservableObject
             Message = Localizer.Format(Strings.ManyMarked, rows.Count, Localizer.Status(status));
         });
         Reload();
+    }
+
+    [RelayCommand]
+    private void Relink()
+    {
+        if (Selected is not { } row || RelinkTarget?.Value is not { } found) return;
+        Try(() => _plans.Relink(row.Plan.Id, found));
+        Reload();
+        // The plan has left the list of missing files.
+        Reveal(row.Plan.Id);
     }
 
     [RelayCommand]
