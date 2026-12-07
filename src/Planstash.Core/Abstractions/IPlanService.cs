@@ -1,3 +1,4 @@
+using System.Globalization;
 using Planstash.Core.Models;
 
 namespace Planstash.Core.Abstractions;
@@ -15,6 +16,12 @@ public interface IPlanService
 
     /// <summary>Every plan, newest id first. For the desktop list, which filters in memory.</summary>
     IReadOnlyList<PlanSummary> AllPlans();
+
+    /// <summary>
+    /// Ids of plans whose text contains <paramref name="query"/> (two characters or more). Files are read,
+    /// never written.
+    /// </summary>
+    IReadOnlySet<string> SearchContent(string query, CompareInfo? compare = null);
 
     PlanDetail GetPlan(string id);
 

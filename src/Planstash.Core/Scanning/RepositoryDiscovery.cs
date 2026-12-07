@@ -22,7 +22,9 @@ internal static class RepositoryDiscovery
             ? $"{path}: permission denied. Allow the app that starts Planstash under System Settings > Privacy & Security > Files and Folders."
             : $"{path}: {e.Message}";
 
-    public static void Discover(string directory, int depth, SortedSet<string> found, List<string> issues, CancellationToken cancellation)
+    public static void Discover(
+        string directory, int depth, SortedSet<string> found, SortedSet<string> linked, List<string> issues,
+        CancellationToken cancellation)
     {
         cancellation.ThrowIfCancellationRequested();
         var marker = Path.Combine(directory, ".git");
@@ -33,8 +35,7 @@ internal static class RepositoryDiscovery
         }
         if (File.Exists(marker))
         {
-            if (IsLinkedCheckout(marker)) issues.Add($"{directory}: worktree or submodule, not included by default.");
-            else found.Add(directory);
+            (IsLinkedCheckout(marker) ? linked : found).Add(directory);
             return;
         }
         if (depth >= ScanLimits.MaxDiscoveryDepth) return;
@@ -43,7 +44,7 @@ internal static class RepositoryDiscovery
         {
             foreach (var child in new DirectoryInfo(directory).EnumerateDirectories())
                 if (child.LinkTarget is null && !PlanCandidateRules.IsSkippedDirectory(child.Name))
-                    Discover(child.FullName, depth + 1, found, issues, cancellation);
+                    Discover(child.FullName, depth + 1, found, linked, issues, cancellation);
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {

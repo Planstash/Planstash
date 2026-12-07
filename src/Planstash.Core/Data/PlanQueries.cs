@@ -16,11 +16,11 @@ internal static class PlanQueries
         SELECT p.id, p.title, r.id, r.name, COALESCE(p.local_status, p.file_status, 'unknown'), p.file_status,
                p.source, p.rel_path, p.availability, p.revision, p.updated_at,
                k.actor, k.session_label, k.branch, k.worktree, k.head_commit, k.claimed_at, k.expires_at,
-               (SELECT MAX(at) FROM plan_notes n WHERE n.plan_id = p.id)
+               (SELECT MAX(at) FROM plan_notes n WHERE n.plan_id = p.id), p.tasks_done, p.tasks_total
         FROM plans p
         LEFT JOIN {ActiveRepos} r ON r.id = p.repo_id
         LEFT JOIN plan_claims k ON k.plan_id = p.id
-        WHERE (p.source <> 'file' OR r.id IS NOT NULL)
+        WHERE (p.source <> 'file' OR r.id IS NOT NULL) AND p.availability <> 'excluded'
         """;
 
     public static PlanSummary Find(SqliteConnection c, SqliteTransaction? tx, long id) =>
@@ -29,7 +29,7 @@ internal static class PlanQueries
 
     public static PlanSummary Map(SqliteDataReader r) => new(
         PlanId.Format(r.GetInt64(0)), r.GetString(1), r.Long(2), r.Text(3), r.GetString(4), r.Text(5),
-        r.GetString(6), r.Text(7), r.GetString(8), r.GetInt64(9), r.GetString(10), Claim(r), r.Text(18));
+        r.GetString(6), r.Text(7), r.GetString(8), r.GetInt64(9), r.GetString(10), Claim(r), r.Text(18), r.GetInt32(19), r.GetInt32(20));
 
     private static PlanClaim? Claim(SqliteDataReader r) => r.IsDBNull(11)
         ? null

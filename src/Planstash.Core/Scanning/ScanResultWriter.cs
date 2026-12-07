@@ -56,7 +56,8 @@ internal sealed class ScanResultWriter(SqliteDatabase db)
                 }
 
                 // A move keeps its ID only when exactly one lost record and one new file share the content.
-                var matches = gone.Where(k => repo.Reachable && k.Hash == file.Hash && k.Size > 0 && !IsUnder(repo.Unreadable, k.Path)).ToList();
+                var matches = gone.Where(k => repo.Reachable && k.Hash == file.Hash && k.Size > 0 && !IsUnder(repo.Unreadable, k.Path)
+                    && PathPattern.IsTracked(k.Path, repo.Rules)).ToList();
                 if (matches.Count == 1 && fresh.Count(f => f.Hash == file.Hash) == 1)
                 {
                     c.Execute("UPDATE plans SET rel_path = $p WHERE id = $id", tx, ("$p", file.Path), ("$id", matches[0].Id));
@@ -69,10 +70,12 @@ internal sealed class ScanResultWriter(SqliteDatabase db)
 
                 var document = file.Document!;
                 var id = c.Scalar<long>("""
-                    INSERT INTO plans (repo_id, source, title, rel_path, content_hash, size, mtime, file_status, updated_at)
-                    VALUES ($r, 'file', $t, $p, $h, $s, $m, $fs, $now) RETURNING id
+                    INSERT INTO plans (repo_id, source, title, rel_path, content_hash, size, mtime, file_status, updated_at,
+                        tasks_done, tasks_total)
+                    VALUES ($r, 'file', $t, $p, $h, $s, $m, $fs, $now, $done, $total) RETURNING id
                     """, tx, ("$r", repoId), ("$t", document.Title), ("$p", file.Path), ("$h", file.Hash), ("$s", file.Size),
-                    ("$m", file.Mtime), ("$fs", document.Status), ("$now", new DateTime(file.Mtime, DateTimeKind.Utc).ToString("O")));
+                    ("$m", file.Mtime), ("$fs", document.Status), ("$now", new DateTime(file.Mtime, DateTimeKind.Utc).ToString("O")),
+                    ("$done", document.TasksDone), ("$total", document.TasksTotal));
                 c.AddEvent(tx, id, null, document.Status ?? PlanStatus.Unknown, "file", null);
                 added++;
                 changes++;
@@ -80,8 +83,8 @@ internal sealed class ScanResultWriter(SqliteDatabase db)
 
             foreach (var old in gone.Where(k => !rebound.Contains(k.Id)))
             {
-                var availability = !repo.Reachable || rootError is not null || IsUnder(repo.Unreadable, old.Path)
-                    ? Availability.Unavailable
+                var availability = !PathPattern.IsTracked(old.Path, repo.Rules) ? Availability.Excluded
+                    : !repo.Reachable || rootError is not null || IsUnder(repo.Unreadable, old.Path) ? Availability.Unavailable
                     : Availability.Missing;
                 if (availability == old.Availability) continue;
                 c.Execute("UPDATE plans SET availability = $a WHERE id = $id", tx, ("$a", availability), ("$id", old.Id));
@@ -117,11 +120,14 @@ internal sealed class ScanResultWriter(SqliteDatabase db)
             connection.Execute("""
                 UPDATE plans SET title = $t, content_hash = $h, size = $s, mtime = $m, file_status = $fs,
                     local_status = $l, local_snapshot = CASE WHEN $l IS NULL THEN NULL ELSE local_snapshot END,
-                    availability = 'ok', revision = revision + $bump, updated_at = $now
+                    availability = 'ok', revision = revision + $bump, tasks_done = $done, tasks_total = $total,
+                    -- Reading an unchanged file again must not make old work look recent.
+                    updated_at = CASE WHEN content_hash IS $h THEN updated_at ELSE $now END
                 WHERE id = $id
                 """, transaction, ("$t", document.Title), ("$h", file.Hash), ("$s", file.Size), ("$m", file.Mtime),
                 ("$fs", document.Status), ("$l", local), ("$bump", statusChanged ? 1 : 0),
-                ("$now", new DateTime(file.Mtime, DateTimeKind.Utc).ToString("O")), ("$id", old.Id));
+                ("$now", new DateTime(file.Mtime, DateTimeKind.Utc).ToString("O")), ("$id", old.Id),
+                ("$done", document.TasksDone), ("$total", document.TasksTotal));
             if (statusChanged) connection.AddEvent(transaction, old.Id, before, after, "file", null);
             // Finished work is nobody's to hold.
             if (statusChanged && after is PlanStatus.Closed or PlanStatus.Cancelled)

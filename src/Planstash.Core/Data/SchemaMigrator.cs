@@ -1,11 +1,12 @@
 using Microsoft.Data.Sqlite;
+using Planstash.Core.Documents;
 
 namespace Planstash.Core.Data;
 
 /// <summary>Creates or upgrades the schema. Safe to run again, and on a copy of a catalog.</summary>
 internal static class SchemaMigrator
 {
-    public const int Version = 4;
+    public const int Version = 5;
 
     public static void Migrate(SqliteConnection connection)
     {
@@ -45,14 +46,36 @@ internal static class SchemaMigrator
             CREATE TABLE IF NOT EXISTS claim_log (
                 id INTEGER PRIMARY KEY, plan_id INTEGER NOT NULL REFERENCES plans(id), at TEXT NOT NULL,
                 actor TEXT NOT NULL, session_label TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS repo_rules (repo_path TEXT NOT NULL, kind TEXT NOT NULL, pattern TEXT NOT NULL,
+                PRIMARY KEY (repo_path, kind, pattern));
             CREATE TABLE IF NOT EXISTS scan_lease (root_id INTEGER PRIMARY KEY, owner TEXT NOT NULL, expires_at INTEGER NOT NULL);
             CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value INTEGER NOT NULL);
             INSERT OR IGNORE INTO meta VALUES ('change_seq', 0);
             """, tx: tx);
         // A removed folder is hidden, not deleted, so that its history stays.
-        if (connection.Scalar<long>("SELECT COUNT(*) FROM pragma_table_info('roots') WHERE name = 'removed_at'", tx) == 0)
-            connection.Execute("ALTER TABLE roots ADD COLUMN removed_at TEXT", tx: tx);
+        AddColumn(connection, tx, "roots", "removed_at", "TEXT");
+        if (AddColumn(connection, tx, "plans", "tasks_done", "INTEGER NOT NULL DEFAULT 0")
+            | AddColumn(connection, tx, "plans", "tasks_total", "INTEGER NOT NULL DEFAULT 0"))
+        {
+            // Files are read again at the next scan; bodies kept here are counted now.
+            connection.Execute("UPDATE plans SET mtime = NULL WHERE source = 'file'", tx: tx);
+            foreach (var (id, markdown) in connection.Query("SELECT id, markdown FROM plans WHERE source = 'app'",
+                         r => (r.GetInt64(0), r.Text(1) ?? ""), tx))
+            {
+                var document = PlanDocument.Parse(markdown, "");
+                connection.Execute("UPDATE plans SET tasks_done = $d, tasks_total = $t WHERE id = $id", tx,
+                    ("$d", document.TasksDone), ("$t", document.TasksTotal), ("$id", id));
+            }
+        }
         connection.Execute($"PRAGMA user_version = {Version}", tx: tx);
         tx.Commit();
+    }
+
+    private static bool AddColumn(SqliteConnection connection, SqliteTransaction tx, string table, string column, string type)
+    {
+        if (connection.Scalar<long>("SELECT COUNT(*) FROM pragma_table_info($t) WHERE name = $c", tx, ("$t", table), ("$c", column)) > 0)
+            return false;
+        connection.Execute($"ALTER TABLE {table} ADD COLUMN {column} {type}", tx);
+        return true;
     }
 }

@@ -71,6 +71,26 @@ internal sealed class ScanService(SqliteDatabase db) : IScanService
         return stale;
     }
 
+    public IReadOnlyList<RepositoryPreview> Preview(string root, CancellationToken cancellation = default)
+    {
+        root = Path.TrimEndingDirectorySeparator(Path.GetFullPath(root));
+        if (RepositoryDiscovery.ProbeDirectory(root) is { } error) throw new PlanstashException("invalid_input", error);
+
+        var paths = new SortedSet<string>(StringComparer.Ordinal);
+        var linked = new SortedSet<string>(StringComparer.Ordinal);
+        RepositoryDiscovery.Discover(root, 0, paths, linked, [], cancellation);
+        if (paths.Count == 0 && linked.Count == 0) paths.Add(root);
+
+        Dictionary<string, RepoRules> rules;
+        using (var c = db.Open()) rules = RuleRows.Load(c);
+        return paths.Concat(linked).Select(path =>
+        {
+            var isLinked = linked.Contains(path);
+            return new RepositoryPreview(path, Path.GetFileName(path), RepositoryWalker.Relative(root, path), isLinked,
+                rules.GetValueOrDefault(path, RepoRules.Default), RepositoryPreviewer.Files(path, cancellation));
+        }).ToList();
+    }
+
     private static ScanReport Incomplete(string root, string reason) => new(root, false, 0, 0, 0, 0, 0, 0, [reason]);
 
     private ScanReport ScanLeased(string root, long rootId, CancellationToken cancellation)
@@ -79,14 +99,26 @@ internal sealed class ScanService(SqliteDatabase db) : IScanService
         var known = LoadKnown(rootId);
         var rootError = RepositoryDiscovery.ProbeDirectory(root);
 
+        Dictionary<string, RepoRules> rules;
+        using (var c = db.Open()) rules = RuleRows.Load(c);
+        RepoRules RulesOf(string path) => rules.GetValueOrDefault(path, RepoRules.Default);
+
         var paths = new SortedSet<string>(StringComparer.Ordinal);
-        if (rootError is null) RepositoryDiscovery.Discover(root, 0, paths, issues, cancellation);
+        var linked = new SortedSet<string>(StringComparer.Ordinal);
+        if (rootError is null) RepositoryDiscovery.Discover(root, 0, paths, linked, issues, cancellation);
         // A folder without any Git working copy is tracked as a single folder source.
-        if (rootError is null && paths.Count == 0 && known.Count == 0) paths.Add(root);
+        if (rootError is null && paths.Count == 0 && linked.Count == 0 && known.Count == 0) paths.Add(root);
+        foreach (var path in linked)
+        {
+            if (RulesOf(path).TrackLinked) paths.Add(path);
+            else if (!RulesOf(path).Skip) issues.Add($"{path}: worktree or submodule, not included by default.");
+        }
+        // A skipped repository that was never tracked leaves no trace.
+        paths.RemoveWhere(path => RulesOf(path).Skip && !known.ContainsKey(path));
         paths.UnionWith(known.Keys);
 
         var repos = paths
-            .Select(path => RepositoryWalker.Walk(path, known.GetValueOrDefault(path) ?? [], issues, cancellation))
+            .Select(path => RepositoryWalker.Walk(path, known.GetValueOrDefault(path) ?? [], RulesOf(path), issues, cancellation))
             .ToList();
         if (rootError is not null) issues.Add(rootError);
         cancellation.ThrowIfCancellationRequested();

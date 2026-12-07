@@ -86,7 +86,7 @@ internal sealed class ActivityService(SqliteDatabase db) : IActivityService
     private static List<ActivityEntry> Query(SqliteConnection c, string where, string tail, params (string, object?)[] args) =>
         c.Query($"""
             SELECT f.at, f.actor, f.kind, f.plan_id, p.title, r.id, r.name, f.from_status, f.to_status, f.detail,
-                   p.source = 'file' AND r.id IS NULL
+                   p.source = 'file' AND (r.id IS NULL OR p.availability = 'excluded')
             FROM ({Feed}) f
             JOIN plans p ON p.id = f.plan_id
             LEFT JOIN {PlanQueries.ActiveRepos} r ON r.id = p.repo_id

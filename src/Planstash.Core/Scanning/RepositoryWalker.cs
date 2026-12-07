@@ -8,18 +8,19 @@ namespace Planstash.Core.Scanning;
 /// <summary>Reads the plan candidates of one repository.</summary>
 internal static class RepositoryWalker
 {
-    public static ScannedRepository Walk(string repo, List<KnownPlan> known, List<string> issues, CancellationToken cancellation)
+    public static ScannedRepository Walk(
+        string repo, List<KnownPlan> known, RepoRules rules, List<string> issues, CancellationToken cancellation)
     {
         var files = new List<FoundFile>();
         var unreadable = new List<string>();
         if (RepositoryDiscovery.ProbeDirectory(repo) is { } error)
         {
             issues.Add(error);
-            return new(repo, files, unreadable, Reachable: false);
+            return new(repo, files, unreadable, Reachable: false, rules);
         }
 
         var byPath = known.ToDictionary(k => k.Path, StringComparer.Ordinal);
-        var pending = new Stack<DirectoryInfo>([new DirectoryInfo(repo)]);
+        var pending = new Stack<DirectoryInfo>(rules.Skip ? [] : [new DirectoryInfo(repo)]);
         while (pending.TryPop(out var directory))
         {
             cancellation.ThrowIfCancellationRequested();
@@ -47,7 +48,7 @@ internal static class RepositoryWalker
                 }
 
                 var relative = Relative(repo, entry.FullName);
-                if (!PlanCandidateRules.IsPlanCandidate(relative)) continue;
+                if (!PathPattern.IsTracked(relative, rules)) continue;
                 var file = (FileInfo)entry;
                 try
                 {
@@ -76,7 +77,7 @@ internal static class RepositoryWalker
                 }
             }
         }
-        return new(repo, files, unreadable, Reachable: true);
+        return new(repo, files, unreadable, Reachable: true, rules);
     }
 
     public static string Relative(string repo, string path) => Path.GetRelativePath(repo, path).Replace('\\', '/');

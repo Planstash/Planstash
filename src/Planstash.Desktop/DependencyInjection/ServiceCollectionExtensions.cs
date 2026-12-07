@@ -31,6 +31,8 @@ public static class ServiceCollectionExtensions
             .AddSingleton<Func<IRootWatcher>>(provider => provider.GetRequiredService<IRootWatcher>)
             .AddSingleton<MainViewModel>()
             .AddSingleton<BackupsViewModel>()
+            .AddSingleton<Func<string, PreviewWindow>>(provider => root => new PreviewWindow(new PreviewViewModel(
+                provider.GetRequiredService<IScanService>(), provider.GetRequiredService<IScanRuleService>(), root)))
             .AddSingleton<Func<Action<string>, ActivityWindow>>(provider => openPlan => new ActivityWindow(
                 new ActivityViewModel(provider.GetRequiredService<IActivityService>()),
                 provider.GetRequiredService<IRepositoryService>(), openPlan))

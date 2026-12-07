@@ -13,4 +13,6 @@ public sealed record PlanSummary(
     long Revision,
     string UpdatedAt,
     PlanClaim? Claim,
-    string? LastNoteAt);
+    string? LastNoteAt,
+    int TasksDone,
+    int TasksTotal);

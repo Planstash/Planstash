@@ -20,6 +20,7 @@ public sealed partial class MainWindow : Window
     private readonly IAgentConfigProvider _agentConfig;
     private readonly AgentsViewModel _agents;
     private readonly BackupsViewModel _backups;
+    private readonly Func<string, PreviewWindow> _createPreview;
     private readonly Func<Action<string>, ActivityWindow> _createActivity;
     private ActivityWindow? _activity;
     private IRootWatcher? _watcher;
@@ -27,8 +28,10 @@ public sealed partial class MainWindow : Window
 
     public MainWindow(
         MainViewModel model, Func<IRootWatcher> createWatcher, IShellService shell, IAgentConfigProvider agentConfig,
-        AgentsViewModel agents, Func<Action<string>, ActivityWindow> createActivity, BackupsViewModel backups)
+        AgentsViewModel agents, Func<Action<string>, ActivityWindow> createActivity, BackupsViewModel backups,
+        Func<string, PreviewWindow> createPreview)
     {
+        _createPreview = createPreview;
         _backups = backups;
         _agents = agents;
         _createActivity = createActivity;
@@ -94,7 +97,7 @@ public sealed partial class MainWindow : Window
 
     private async void AddFolder(object? sender, RoutedEventArgs e) => await PickFolder(this);
 
-    /// <summary>Asks for a folder on behalf of <paramref name="owner"/> and starts tracking it.</summary>
+    /// <summary>Asks for a folder on behalf of <paramref name="owner"/>, previews it and starts tracking it.</summary>
     public async Task PickFolder(TopLevel owner)
     {
         var folders = await owner.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
@@ -103,6 +106,13 @@ public sealed partial class MainWindow : Window
             AllowMultiple = false,
         });
         if (folders.Count == 0 || folders[0].TryGetLocalPath() is not { } path) return;
+        await ReviewFolder(owner, path);
+    }
+
+    /// <summary>Shows what the folder holds and, on confirmation, scans it with the chosen rules.</summary>
+    public async Task ReviewFolder(TopLevel owner, string path)
+    {
+        if (owner is not Window window || !await _createPreview(path).ShowDialog<bool>(window)) return;
         await _model.ScanAsync([path]);
         _watcher?.Sync();
     }

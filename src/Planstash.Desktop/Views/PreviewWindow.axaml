@@ -1,0 +1,73 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Planstash.Desktop.ViewModels"
+        xmlns:l10n="using:Planstash.Desktop.Localization"
+        x:Class="Planstash.Desktop.Views.PreviewWindow"
+        x:DataType="vm:PreviewViewModel"
+        Title="{l10n:Loc PreviewTitle}" Width="760" Height="640" MinWidth="620" MinHeight="460" WindowStartupLocation="CenterOwner">
+
+  <DockPanel Margin="20,16">
+    <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,10">
+      <TextBlock Classes="mono" Text="{Binding Root}" TextTrimming="CharacterEllipsis" />
+      <TextBlock Classes="muted" Text="{l10n:Loc PreviewBody}" TextWrapping="Wrap" />
+    </StackPanel>
+
+    <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" Margin="0,10,0,0">
+      <TextBlock Text="{Binding Message}" TextWrapping="Wrap" VerticalAlignment="Center" />
+      <Button Grid.Column="1" Content="{l10n:Loc Cancel}" IsCancel="True" Click="Cancel" />
+      <Button Grid.Column="2" x:Name="TrackButton" Classes="primary" Content="{l10n:Loc StartTracking}" IsEnabled="{Binding CanSave}" Click="Confirm" />
+    </Grid>
+
+    <Panel>
+      <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsLoading}" Width="220" />
+      <ScrollViewer>
+        <ItemsControl x:Name="RepositoryList" ItemsSource="{Binding Repositories}" Margin="0,0,14,0">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:RepositoryPreviewRow">
+              <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,0,1" Padding="0,8">
+                <StackPanel>
+                  <DockPanel>
+                    <CheckBox DockPanel.Dock="Left" IsChecked="{Binding IsIncluded}" MinWidth="0" />
+                    <TextBlock DockPanel.Dock="Right" Classes="muted" Text="{Binding Summary}" VerticalAlignment="Center" />
+                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="8,0" VerticalAlignment="Center">
+                      <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                      <TextBlock Classes="muted" Text="{Binding Kind}" />
+                    </StackPanel>
+                  </DockPanel>
+                  <Expander Header="{l10n:Loc FilesAndPatterns}" HorizontalAlignment="Stretch" IsEnabled="{Binding IsIncluded}" Margin="28,4,0,0">
+                    <StackPanel Spacing="8">
+                      <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <StackPanel Spacing="4">
+                          <TextBlock Text="{l10n:Loc IncludePatterns}" FontSize="12" />
+                          <TextBox Text="{Binding IncludeText}" AcceptsReturn="True" Height="56" PlaceholderText="design/**/*.md" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Spacing="4">
+                          <TextBlock Text="{l10n:Loc ExcludePatterns}" FontSize="12" />
+                          <TextBox Text="{Binding ExcludeText}" AcceptsReturn="True" Height="56" PlaceholderText="docs/old/" />
+                        </StackPanel>
+                      </Grid>
+                      <ScrollViewer MaxHeight="240">
+                        <ItemsControl ItemsSource="{Binding Files}">
+                          <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:FilePreviewRow">
+                              <CheckBox IsChecked="{Binding IsSelected}" IsEnabled="{Binding CanSelect}" MinHeight="0">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                  <TextBlock Classes="mono" Text="{Binding Path}" />
+                                  <TextBlock Classes="muted" Text="{Binding Detail}" FontSize="11" />
+                                </StackPanel>
+                              </CheckBox>
+                            </DataTemplate>
+                          </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                      </ScrollViewer>
+                    </StackPanel>
+                  </Expander>
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </Panel>
+  </DockPanel>
+</Window>

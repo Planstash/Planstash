@@ -25,7 +25,7 @@ public sealed class PlanTools(
     public CallToolResult ListPlans(
         long? repo_id = null,
         [Description("Any of open, in_progress, closed, cancelled, unknown.")] string[]? status = null,
-        [Description("Searches title, repository name and path.")] string? query = null,
+        [Description("Searches title, repository name, path and the plan text.")] string? query = null,
         [Description("1-100, default 25.")] int limit = 25,
         string? cursor = null,
         [Description("Also list plans whose file no longer exists.")] bool include_missing = false,

@@ -1,8 +1,11 @@
+using System.Collections.Concurrent;
+using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 using Microsoft.Data.Sqlite;
 using Planstash.Core.Abstractions;
 using Planstash.Core.Data;
+using Planstash.Core.Documents;
 using Planstash.Core.Exceptions;
 using Planstash.Core.Files;
 using Planstash.Core.Models;
@@ -12,6 +15,34 @@ namespace Planstash.Core.Services;
 
 internal sealed class PlanService(SqliteDatabase db) : IPlanService
 {
+    private readonly ConcurrentDictionary<long, (string Hash, string Body)> _bodies = new();
+
+    public IReadOnlySet<string> SearchContent(string query, CompareInfo? compare = null)
+    {
+        var found = new HashSet<string>(StringComparer.Ordinal);
+        query = query.Trim();
+        if (query.Length < 2) return found;
+        compare ??= CultureInfo.InvariantCulture.CompareInfo;
+
+        using var c = db.Open();
+        var rows = c.Query("""
+            SELECT p.id, p.markdown, r.path, p.rel_path, p.content_hash FROM plans p
+            LEFT JOIN repos r ON r.id = p.repo_id WHERE p.availability = 'ok'
+            """, r => (Id: r.GetInt64(0), Stored: r.Text(1), Repo: r.Text(2), Path: r.Text(3), Hash: r.Text(4)));
+        foreach (var row in rows)
+        {
+            var body = row.Stored;
+            if (body is null && row is { Repo: not null, Path: not null, Hash: not null })
+            {
+                if (_bodies.TryGetValue(row.Id, out var cached) && cached.Hash == row.Hash) body = cached.Body;
+                else if (SafePath.TryRead(row.Repo, row.Path) is { } text) _bodies[row.Id] = (row.Hash, body = text);
+            }
+            if (body is not null && compare.IndexOf(body, query, CompareOptions.IgnoreCase) >= 0)
+                found.Add(PlanId.Format(row.Id));
+        }
+        return found;
+    }
+
     public PlanPage ListPlans(
         long? repoId = null,
         IReadOnlyCollection<string>? statuses = null,
@@ -28,11 +59,12 @@ internal sealed class PlanService(SqliteDatabase db) : IPlanService
 
         using var c = db.Open();
         CatalogRules.RequireInitialized(c);
+        var inText = SearchContent(query ?? "");
         var all = c.Query(PlanQueries.SelectPlans + " ORDER BY p.id DESC", PlanQueries.Map)
             .Where(p => (repoId is null || p.RepoId == repoId)
                 && (statuses is not { Count: > 0 } || statuses.Contains(p.Status))
                 && (includeMissing || p.Availability != Availability.Missing)
-                && CatalogRules.Matches(query, p.Title, p.Repo, p.Path))
+                && (CatalogRules.Matches(query, p.Title, p.Repo, p.Path) || inText.Contains(p.Id)))
             .ToList();
         var rest = all.Where(p => PlanId.Parse(p.Id) < after).ToList();
         var page = rest.Take(limit).ToList();
@@ -82,11 +114,13 @@ internal sealed class PlanService(SqliteDatabase db) : IPlanService
             if (repoId is not null && c.Scalar<long>("SELECT COUNT(*) FROM repos WHERE id = $id", tx, ("$id", repoId)) == 0)
                 throw new PlanstashException("not_found", $"No repository with id {repoId}. Call list_repositories.");
 
+            var counted = PlanDocument.Parse(markdown, title);
             var key = c.Scalar<long>("""
-                INSERT INTO plans (repo_id, source, title, markdown, local_status, updated_at, request_id, request_hash)
-                VALUES ($repo, 'app', $title, $markdown, 'open', $now, $request, $hash) RETURNING id
+                INSERT INTO plans (repo_id, source, title, markdown, local_status, updated_at, request_id, request_hash,
+                    tasks_done, tasks_total)
+                VALUES ($repo, 'app', $title, $markdown, 'open', $now, $request, $hash, $done, $total) RETURNING id
                 """, tx, ("$repo", repoId), ("$title", title.Trim()), ("$markdown", markdown), ("$now", SqlExtensions.Now()),
-                ("$request", requestId), ("$hash", hash));
+                ("$request", requestId), ("$hash", hash), ("$done", counted.TasksDone), ("$total", counted.TasksTotal));
             c.AddEvent(tx, key, null, PlanStatus.Open, actor, null);
             c.Touch(tx);
             return PlanQueries.Find(c, tx, key);

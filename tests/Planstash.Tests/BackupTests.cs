@@ -154,7 +154,7 @@ public sealed class BackupTests : IDisposable
         var old = Path.Combine(_temp, "old", "planstash.db");
         using (var first = new TestCatalog(old)) first.Plans.SavePlan("Before", "x");
         using (var connection = Connect(old))
-            Scalar(connection, "DROP TABLE claim_log; ALTER TABLE roots DROP COLUMN removed_at; PRAGMA user_version = 3");
+            Scalar(connection, "DROP TABLE claim_log; ALTER TABLE roots DROP COLUMN removed_at; ALTER TABLE plans DROP COLUMN tasks_done; ALTER TABLE plans DROP COLUMN tasks_total; PRAGMA user_version = 3");
 
         using var upgraded = new TestCatalog(old);
 

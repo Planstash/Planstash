@@ -128,6 +128,33 @@ public sealed class CatalogTests : IDisposable
     }
 
     [Fact]
+    public void CountsChecklistProgressOutsideCodeBlocks()
+    {
+        Put("PLAN.md", "# Steps\n- [x] one\n- [ ] two\n  1. [X] nested\n```\n- [ ] sample\n```\n[ ] not a list item");
+        _catalog.Scans.Scan(_root);
+        Assert.Equal((2, 3), (Only().TasksDone, Only().TasksTotal));
+
+        var saved = _catalog.Plans.SavePlan("Saved", "- [ ] a\n- [x] b");
+        Assert.Equal((1, 2), (saved.TasksDone, saved.TasksTotal));
+    }
+
+    [Fact]
+    public void SearchLooksInsideFilesAndSavedPlans()
+    {
+        var file = Put("PLAN.md", "# Title\nThe retry budget is here.");
+        _catalog.Scans.Scan(_root);
+        var saved = _catalog.Plans.SavePlan("Saved", "Another RETRY note");
+
+        Assert.Equal(2, _catalog.Plans.ListPlans(query: "retry").Total);
+        Assert.Equal([saved.Id], _catalog.Plans.SearchContent("another"));
+        Assert.Empty(_catalog.Plans.SearchContent("r"));
+
+        File.WriteAllText(file, "# Title\nChanged text, longer than before.");
+        _catalog.Scans.Scan(_root);
+        Assert.Single(_catalog.Plans.ListPlans(query: "retry").Plans);
+    }
+
+    [Fact]
     public void BrokenFrontMatterStaysVisibleAsUnknown()
     {
         Put("PLAN.md", "---\nstatus: done\n# Heading wins");

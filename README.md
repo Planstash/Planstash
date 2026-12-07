@@ -57,6 +57,12 @@ The catalog is stored in `~/Library/Application Support/Planstash/planstash.db` 
 
 The app's **Activity** window shows what was started and closed today, in 7 or 30 days, work that looks stuck, activity per agent, and a filterable list of recent actions. Removing a folder hides its plans but keeps their history. Agent names are self-reported.
 
+## Choosing what is tracked
+
+Adding a folder first shows its repositories and Markdown files; common plan locations are ticked. Per repository you can untick files, add include or exclude patterns (`*`, `**`, `?`; exclude wins) or leave it out. Worktrees and submodules start unticked. Reopen from **Settings > Folders > Rules**. A file the rules leave out is hidden with its history.
+
+The list shows checklist progress (`7/12`) and search also looks inside plan text. Files are only read.
+
 ## Backups
 
 The catalog (`planstash.db`) is copied to `backups/` next to it: daily, before a schema upgrade, before a restore, and when you ask. Daily keeps 7, before-restore 5, before-upgrade 3; manual copies are kept. Repository files and window preferences are not included. Restore in **Settings > Backups** or:

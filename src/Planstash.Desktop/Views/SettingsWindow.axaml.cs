@@ -134,6 +134,11 @@ public sealed partial class SettingsWindow : Window
 
     private async void AddFolder(object? sender, RoutedEventArgs e) => await _owner.PickFolder(this);
 
+    private async void EditRules(object? sender, RoutedEventArgs e)
+    {
+        if (sender is Button { Tag: string path }) await _owner.ReviewFolder(this, path);
+    }
+
     private async void RemoveFolder(object? sender, RoutedEventArgs e)
     {
         if (sender is Button { Tag: string path } && await Confirm(Strings.RemoveTitle, path, Strings.RemoveBody, Strings.Remove))

@@ -113,7 +113,11 @@
                       <TextBlock Classes="muted mono" Text="{Binding Id}" />
                       <TextBlock Grid.Column="1" Classes="muted" FontSize="11" Text="{Binding Repository}"
                                  TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
-                      <TextBlock Grid.Column="2" Classes="muted" FontSize="11" Text="{Binding Date}" />
+                      <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+                        <TextBlock Classes="muted mono" FontSize="11" Text="{Binding Progress}"
+                                   IsVisible="{Binding Progress, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                        <TextBlock Classes="muted" FontSize="11" Text="{Binding Date}" />
+                      </StackPanel>
                     </Grid>
                     <TextBlock Text="{Binding Claim}" IsVisible="{Binding Claim, Converter={x:Static ObjectConverters.IsNotNull}}"
                                Foreground="{DynamicResource AccentBrush}" FontSize="11" FontWeight="SemiBold" />

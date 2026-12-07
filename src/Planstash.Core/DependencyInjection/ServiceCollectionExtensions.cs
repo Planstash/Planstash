@@ -20,5 +20,6 @@ public static class ServiceCollectionExtensions
             .AddSingleton<IActivityService, ActivityService>()
             .AddSingleton<IBackupService, BackupService>()
             .AddSingleton<IScanService, ScanService>()
+            .AddSingleton<IScanRuleService, ScanRuleService>()
             .AddTransient<IRootWatcher, RootWatcher>();
 }

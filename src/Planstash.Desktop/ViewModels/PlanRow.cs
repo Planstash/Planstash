@@ -20,6 +20,9 @@ public sealed record PlanRow(PlanSummary Plan)
         ? Localizer.Format(claim.IsStale ? Strings.ClaimBadgeStale : Strings.ClaimBadge, HistoryFormatter.Actor(claim.Actor))
         : null;
 
+    /// <summary>Checklist progress, for plans that have one.</summary>
+    public string? Progress => Plan.TasksTotal > 0 ? $"{Plan.TasksDone}/{Plan.TasksTotal}" : null;
+
     public string? Warning => Plan.Availability switch
     {
         Availability.Missing => Strings.FileMissing,

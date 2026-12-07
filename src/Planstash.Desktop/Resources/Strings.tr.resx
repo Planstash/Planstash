@@ -17,7 +17,7 @@
     <value>Tüm repolar</value>
   </data>
   <data name="SearchHint" xml:space="preserve">
-    <value>Başlık, repo veya yol ara</value>
+    <value>Başlık, repo, yol veya metin ara</value>
   </data>
   <data name="MissingFiles" xml:space="preserve">
     <value>Kayıp dosyalar</value>
@@ -447,5 +447,32 @@
   </data>
   <data name="BackupRestored" xml:space="preserve">
     <value>Geri yüklendi.</value>
+  </data>
+  <data name="PreviewTitle" xml:space="preserve">
+    <value>Neyin izleneceğini seç</value>
+  </data>
+  <data name="PreviewBody" xml:space="preserve">
+    <value>İşaretli dosyalar plan olur. Sık kullanılan plan konumları önceden işaretli. Bu klasörlere hiçbir şey yazılmaz.</value>
+  </data>
+  <data name="StartTracking" xml:space="preserve">
+    <value>İzlemeyi başlat</value>
+  </data>
+  <data name="LinkedCheckout" xml:space="preserve">
+    <value>worktree veya submodule</value>
+  </data>
+  <data name="SelectedFiles" xml:space="preserve">
+    <value>{1} dosyadan {0} seçili</value>
+  </data>
+  <data name="FilesAndPatterns" xml:space="preserve">
+    <value>Dosyalar ve desenler</value>
+  </data>
+  <data name="IncludePatterns" xml:space="preserve">
+    <value>Ayrıca dahil et (satır başına bir desen)</value>
+  </data>
+  <data name="ExcludePatterns" xml:space="preserve">
+    <value>Hariç tut</value>
+  </data>
+  <data name="Rules" xml:space="preserve">
+    <value>Kurallar…</value>
   </data>
 </root>

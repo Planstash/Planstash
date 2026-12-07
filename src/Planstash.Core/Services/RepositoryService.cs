@@ -12,7 +12,7 @@ internal sealed class RepositoryService(SqliteDatabase db) : IRepositoryService
     {
         using var c = db.Open();
         CatalogRules.RequireInitialized(c);
-        return c.Query($"SELECT id, name, rel_path, path FROM {PlanQueries.ActiveRepos} ORDER BY name, path",
+        return c.Query($"SELECT id, name, rel_path, path FROM {PlanQueries.ActiveRepos} WHERE path NOT IN (SELECT repo_path FROM repo_rules WHERE kind = 'skip') ORDER BY name, path",
                 r => new RepositoryInfo(r.GetInt64(0), r.GetString(1), r.GetString(2), r.GetString(3)))
             .Where(r => CatalogRules.Matches(query, r.Name, r.RelativePath))
             .ToList();

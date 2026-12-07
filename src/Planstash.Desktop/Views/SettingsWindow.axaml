@@ -70,6 +70,7 @@
                 <ItemsControl.ItemTemplate>
                   <DataTemplate x:DataType="x:String">
                     <DockPanel Margin="0,3">
+                      <Button DockPanel.Dock="Right" Content="{l10n:Loc Rules}" Tag="{Binding}" Click="EditRules" FontSize="12" Margin="6,0,0,0" />
                       <Button DockPanel.Dock="Right" Content="{l10n:Loc Remove}"
                               Click="RemoveFolder" Tag="{Binding}" FontSize="12"
                               IsEnabled="{Binding !$parent[Window].((vm:MainViewModel)DataContext).IsScanning}" />

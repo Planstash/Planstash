@@ -185,10 +185,12 @@ public sealed partial class MainViewModel : ObservableObject
 
         var status = Counters.FirstOrDefault(c => c.IsSelected && c.Value != "")?.Value;
         var compare = Localizer.Instance.Culture.CompareInfo;
+        var inText = string.IsNullOrWhiteSpace(Search) ? null : _plans.SearchContent(Search, compare);
         var rows = scope.Where(p =>
                 (ShowMissing ? p.Availability == Availability.Missing : p.Availability != Availability.Missing)
                 && (status is null || p.Status == status)
                 && (string.IsNullOrWhiteSpace(Search)
+                    || inText!.Contains(p.Id)
                     || new[] { p.Title, p.Repo, p.Path }.Any(f => f is not null && compare.IndexOf(f, Search.Trim(), CompareOptions.IgnoreCase) >= 0)))
             .Select(p => new PlanRow(p))
             .ToList();

@@ -1,10 +1,16 @@
+using System.Text.RegularExpressions;
 using Planstash.Core.Models;
 
 namespace Planstash.Core.Documents;
 
-/// <summary>Title and status read from a Markdown plan. Only top-level front matter keys are read.</summary>
-public sealed record PlanDocument(string Title, string? Status)
+/// <summary>
+/// What is read from a Markdown plan: title, status (top-level front matter keys only) and checklist progress.
+/// </summary>
+public sealed partial record PlanDocument(string Title, string? Status, int TasksDone, int TasksTotal)
 {
+    [GeneratedRegex(@"^\s*(?:[-*+]|\d+[.)])\s+\[([ xX])\](?:\s|$)")]
+    private static partial Regex Task();
+
     public static PlanDocument Parse(string markdown, string fallbackTitle)
     {
         var lines = markdown.TrimStart('﻿').ReplaceLineEndings("\n").Split('\n');
@@ -40,7 +46,23 @@ public sealed record PlanDocument(string Title, string? Status)
             }
         }
 
-        return new(string.IsNullOrWhiteSpace(title) ? fallbackTitle : title, PlanStatus.FromSource(status));
+        var (done, total) = (0, 0);
+        var code = false;
+        foreach (var line in lines[body..])
+        {
+            var text = line.TrimStart();
+            if (text.StartsWith("```", StringComparison.Ordinal) || text.StartsWith("~~~", StringComparison.Ordinal))
+            {
+                code = !code;
+            }
+            else if (!code && Task().Match(line) is { Success: true } task)
+            {
+                total++;
+                if (task.Groups[1].Value != " ") done++;
+            }
+        }
+
+        return new(string.IsNullOrWhiteSpace(title) ? fallbackTitle : title, PlanStatus.FromSource(status), done, total);
     }
 
     private static string Scalar(string raw)
