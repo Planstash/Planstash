@@ -8,6 +8,7 @@ using Markdig.Extensions.Tables;
 using Markdig.Extensions.TaskLists;
 using Markdig.Syntax;
 using Markdig.Syntax.Inlines;
+using Planstash.Desktop.Resources;
 using MarkdownBlock = Markdig.Syntax.Block;
 using MarkdownInline = Markdig.Syntax.Inlines.Inline;
 
@@ -175,7 +176,7 @@ public sealed class MarkdownView : ContentControl
                         emphasis.DelimiterCount == 1 ? FontStyle.Italic : style);
                 break;
             case LinkInline link:
-                if (link.IsImage) target.Add(Run("[görsel] "));
+                if (link.IsImage) target.Add(Run(Strings.ImagePlaceholder + " "));
                 foreach (var child in link) Append(target, child, weight, style);
                 if (!link.IsImage && link.Url is { Length: > 0 }) target.Add(Run($" ({link.Url})"));
                 break;

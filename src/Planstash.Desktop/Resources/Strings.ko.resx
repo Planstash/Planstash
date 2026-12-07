@@ -598,4 +598,7 @@
   <data name="AboutBody" xml:space="preserve">
     <value>저장소의 Markdown 계획을 하나의 로컬 목록에 모아 에이전트와 공유합니다.</value>
   </data>
+  <data name="ImagePlaceholder" xml:space="preserve">
+    <value>[이미지]</value>
+  </data>
 </root>

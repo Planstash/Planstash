@@ -598,4 +598,7 @@
   <data name="AboutBody" xml:space="preserve">
     <value>Repolarındaki Markdown planları tek yerel listede, ajanlarınla paylaşımlı.</value>
   </data>
+  <data name="ImagePlaceholder" xml:space="preserve">
+    <value>[görsel]</value>
+  </data>
 </root>

@@ -598,4 +598,7 @@
   <data name="AboutBody" xml:space="preserve">
     <value>将各仓库的 Markdown 计划汇总到一个本地列表，并与代理共享。</value>
   </data>
+  <data name="ImagePlaceholder" xml:space="preserve">
+    <value>［图片］</value>
+  </data>
 </root>

@@ -598,4 +598,7 @@
   <data name="AboutBody" xml:space="preserve">
     <value>Les plans Markdown de vos dépôts dans une liste locale, partagée avec vos agents.</value>
   </data>
+  <data name="ImagePlaceholder" xml:space="preserve">
+    <value>[image]</value>
+  </data>
 </root>

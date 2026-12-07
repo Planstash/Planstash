@@ -598,4 +598,7 @@
   <data name="AboutBody" xml:space="preserve">
     <value>Планы Markdown из ваших репозиториев в одном локальном списке, общем с вашими агентами.</value>
   </data>
+  <data name="ImagePlaceholder" xml:space="preserve">
+    <value>[изображение]</value>
+  </data>
 </root>

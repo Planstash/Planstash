@@ -598,4 +598,7 @@
   <data name="AboutBody" xml:space="preserve">
     <value>將各儲存庫的 Markdown 計畫集中到一份本機清單，並與代理程式共享。</value>
   </data>
+  <data name="ImagePlaceholder" xml:space="preserve">
+    <value>［圖片］</value>
+  </data>
 </root>

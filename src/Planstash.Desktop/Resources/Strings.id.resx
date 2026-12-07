@@ -598,4 +598,7 @@
   <data name="AboutBody" xml:space="preserve">
     <value>Rencana Markdown dari repositori Anda dalam satu daftar lokal, dibagikan dengan agen Anda.</value>
   </data>
+  <data name="ImagePlaceholder" xml:space="preserve">
+    <value>[gambar]</value>
+  </data>
 </root>

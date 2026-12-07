@@ -598,4 +598,7 @@
   <data name="AboutBody" xml:space="preserve">
     <value>リポジトリの Markdown プランをローカルの一覧にまとめ、エージェントと共有します。</value>
   </data>
+  <data name="ImagePlaceholder" xml:space="preserve">
+    <value>［画像］</value>
+  </data>
 </root>

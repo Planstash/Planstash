@@ -598,4 +598,7 @@
   <data name="AboutBody" xml:space="preserve">
     <value>आपकी रिपॉज़िटरी के Markdown प्लान एक लोकल सूची में, आपके एजेंटों के साथ साझा।</value>
   </data>
+  <data name="ImagePlaceholder" xml:space="preserve">
+    <value>[चित्र]</value>
+  </data>
 </root>

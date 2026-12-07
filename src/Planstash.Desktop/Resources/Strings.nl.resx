@@ -598,4 +598,7 @@
   <data name="AboutBody" xml:space="preserve">
     <value>De Markdown-plannen van je repository’s in één lokale lijst, gedeeld met je agents.</value>
   </data>
+  <data name="ImagePlaceholder" xml:space="preserve">
+    <value>[afbeelding]</value>
+  </data>
 </root>

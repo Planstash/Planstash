@@ -598,4 +598,7 @@
   <data name="AboutBody" xml:space="preserve">
     <value>I piani Markdown dei tuoi repository in un elenco locale, condiviso con i tuoi agenti.</value>
   </data>
+  <data name="ImagePlaceholder" xml:space="preserve">
+    <value>[immagine]</value>
+  </data>
 </root>

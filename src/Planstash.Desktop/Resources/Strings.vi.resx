@@ -598,4 +598,7 @@
   <data name="AboutBody" xml:space="preserve">
     <value>Kế hoạch Markdown của các kho mã trong một danh sách cục bộ, dùng chung với các tác nhân.</value>
   </data>
+  <data name="ImagePlaceholder" xml:space="preserve">
+    <value>[hình ảnh]</value>
+  </data>
 </root>
