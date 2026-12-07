@@ -16,7 +16,10 @@ internal static class ConfigFile
         if (exists)
         {
             var stamp = DateTime.Now.ToString("yyyyMMdd-HHmmssfff", CultureInfo.InvariantCulture);
-            File.Copy(target, $"{target}.planstash-backup-{stamp}");
+            var backup = $"{target}.planstash-backup-{stamp}";
+            // Two changes in the same millisecond must not collide, and an older backup is never overwritten.
+            for (var i = 2; File.Exists(backup); i++) backup = $"{target}.planstash-backup-{stamp}-{i}";
+            File.Copy(target, backup);
         }
 
         var staged = target + ".planstash-tmp";
