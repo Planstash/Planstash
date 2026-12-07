@@ -1,0 +1,164 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Planstash.Desktop.ViewModels"
+        xmlns:l10n="using:Planstash.Desktop.Localization"
+        x:Class="Planstash.Desktop.Views.ActivityWindow"
+        x:DataType="vm:ActivityViewModel"
+        Title="{l10n:Loc Activity}" Width="900" Height="640" MinWidth="720" MinHeight="480" WindowStartupLocation="CenterOwner">
+
+  <Window.Styles>
+    <Style Selector="ComboBox">
+      <Setter Property="MinWidth" Value="140" />
+    </Style>
+  </Window.Styles>
+
+  <TabControl x:Name="Pages" Margin="16,8">
+    <TabItem Header="{l10n:Loc Overview}">
+      <ScrollViewer>
+        <StackPanel Spacing="16" Margin="4,8">
+          <ComboBox ItemsSource="{Binding Periods}" SelectedItem="{Binding Period}">
+            <ComboBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:FilterOption">
+                <TextBlock Text="{Binding Label}" />
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+
+          <UniformGrid Columns="4">
+            <StackPanel>
+              <TextBlock Text="{Binding Opened}" FontSize="28" FontWeight="Bold" />
+              <TextBlock Classes="muted" Text="{l10n:Loc OpenedCount}" />
+            </StackPanel>
+            <StackPanel>
+              <TextBlock Text="{Binding Closed}" FontSize="28" FontWeight="Bold" />
+              <TextBlock Classes="muted" Text="{l10n:Loc ClosedCount}" />
+            </StackPanel>
+            <StackPanel>
+              <TextBlock Text="{Binding InProgress}" FontSize="28" FontWeight="Bold" />
+              <TextBlock Classes="muted" Text="{l10n:Loc InProgress}" />
+            </StackPanel>
+            <StackPanel>
+              <TextBlock Text="{Binding StuckCount}" FontSize="28" FontWeight="Bold" />
+              <TextBlock Classes="muted" Text="{l10n:Loc StuckPlans}" />
+            </StackPanel>
+          </UniformGrid>
+
+          <Border Background="{DynamicResource SubtleBrush}" CornerRadius="8" Padding="12">
+            <StackPanel Spacing="8">
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                  <Border Width="10" Height="10" Background="{DynamicResource StatusOpenBrush}" />
+                  <TextBlock Classes="muted" Text="{l10n:Loc OpenedCount}" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                  <Border Width="10" Height="10" Background="{DynamicResource StatusClosedBrush}" />
+                  <TextBlock Classes="muted" Text="{l10n:Loc ClosedCount}" />
+                </StackPanel>
+              </StackPanel>
+              <ItemsControl x:Name="Chart" ItemsSource="{Binding Days}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <UniformGrid Rows="1" />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:DayBar">
+                    <StackPanel Background="Transparent" ToolTip.Tip="{Binding Tooltip}">
+                      <StackPanel Orientation="Horizontal" Height="90" Spacing="2" HorizontalAlignment="Center">
+                        <Border Width="6" Height="{Binding OpenedHeight}" VerticalAlignment="Bottom" Background="{DynamicResource StatusOpenBrush}" />
+                        <Border Width="6" Height="{Binding ClosedHeight}" VerticalAlignment="Bottom" Background="{DynamicResource StatusClosedBrush}" />
+                      </StackPanel>
+                      <TextBlock Classes="muted" Text="{Binding Day}" FontSize="10" HorizontalAlignment="Center" />
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </Border>
+
+          <Grid ColumnDefinitions="*,*" ColumnSpacing="24">
+            <StackPanel Spacing="6">
+              <TextBlock Text="{l10n:Loc StuckPlans}" FontWeight="SemiBold" />
+              <TextBlock Classes="muted" Text="{l10n:Loc NothingStuck}" IsVisible="{Binding !StuckCount}" />
+              <ItemsControl ItemsSource="{Binding Stuck}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:StuckRow">
+                    <Button Background="Transparent" Padding="0,4" HorizontalAlignment="Stretch" Click="OpenStuck">
+                      <StackPanel>
+                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Classes="muted" Text="{Binding Reason}" FontSize="11" />
+                      </StackPanel>
+                    </Button>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="6">
+              <TextBlock Text="{l10n:Loc ByAgent}" FontWeight="SemiBold" />
+              <Grid ColumnDefinitions="*,90,90">
+                <TextBlock Grid.Column="1" Classes="muted" Text="{l10n:Loc ActionsCount}" HorizontalAlignment="Right" />
+                <TextBlock Grid.Column="2" Classes="muted" Text="{l10n:Loc ClosedCount}" HorizontalAlignment="Right" />
+              </Grid>
+              <ItemsControl x:Name="ActorList" ItemsSource="{Binding Actors}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:ActorRow">
+                    <Grid ColumnDefinitions="*,90,90" Margin="0,2">
+                      <TextBlock Text="{Binding Name}" />
+                      <TextBlock Grid.Column="1" Text="{Binding Actions}" HorizontalAlignment="Right" />
+                      <TextBlock Grid.Column="2" Text="{Binding Closed}" HorizontalAlignment="Right" />
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </ScrollViewer>
+    </TabItem>
+
+    <TabItem Header="{l10n:Loc RecentActions}">
+      <DockPanel Margin="4,8">
+        <WrapPanel DockPanel.Dock="Top" ItemSpacing="8" LineSpacing="8" Margin="0,0,0,10">
+          <ComboBox ItemsSource="{Binding Agents}" SelectedItem="{Binding Agent}">
+            <ComboBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:FilterOption">
+                <TextBlock Text="{Binding Label}" />
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+          <ComboBox ItemsSource="{Binding Repos}" SelectedItem="{Binding Repo}">
+            <ComboBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:FilterOption">
+                <TextBlock Text="{Binding Label}" />
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+          <ComboBox ItemsSource="{Binding Kinds}" SelectedItem="{Binding Kind}">
+            <ComboBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:FilterOption">
+                <TextBlock Text="{Binding Label}" />
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+          <CheckBox IsChecked="{Binding IncludeReads}" Content="{l10n:Loc IncludeReads}" />
+        </WrapPanel>
+        <Button DockPanel.Dock="Bottom" Content="{l10n:Loc ShowMore}" Command="{Binding ShowMoreCommand}"
+                IsVisible="{Binding HasMore}" HorizontalAlignment="Center" Margin="0,8,0,0" />
+        <ListBox x:Name="FeedList" ItemsSource="{Binding Feed}" DoubleTapped="OpenSelected">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:FeedRow">
+              <Grid ColumnDefinitions="130,*,Auto" Margin="0,2">
+                <TextBlock Classes="muted" Text="{Binding Time}" />
+                <StackPanel Grid.Column="1" Margin="8,0">
+                  <TextBlock Text="{Binding What}" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Classes="muted" Text="{Binding Plan}" FontSize="11" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+                <Button Grid.Column="2" Content="{l10n:Loc GoToPlan}" IsVisible="{Binding CanOpen}" Click="OpenRow" FontSize="11" />
+              </Grid>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </DockPanel>
+    </TabItem>
+  </TabControl>
+</Window>

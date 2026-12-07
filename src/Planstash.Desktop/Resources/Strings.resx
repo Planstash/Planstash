@@ -155,7 +155,7 @@
     <value>Remove this folder?</value>
   </data>
   <data name="RemoveBody" xml:space="preserve">
-    <value>This folder's file plans leave the list together with their status history. Files on disk are not touched.</value>
+    <value>This folder's file plans are hidden from the list; their history stays under Activity. Adding the folder again brings them back. Files on disk are not touched.</value>
   </data>
   <data name="ScanRules" xml:space="preserve">
     <value>Scan rules</value>
@@ -333,5 +333,83 @@
   </data>
   <data name="AgentLocalOnly" xml:space="preserve">
     <value>ChatGPT and Gemini chats on the web or phone cannot reach a local server.</value>
+  </data>
+  <data name="Activity" xml:space="preserve">
+    <value>Activity</value>
+  </data>
+  <data name="Overview" xml:space="preserve">
+    <value>Overview</value>
+  </data>
+  <data name="RecentActions" xml:space="preserve">
+    <value>Recent actions</value>
+  </data>
+  <data name="PeriodToday" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="PeriodWeek" xml:space="preserve">
+    <value>7 days</value>
+  </data>
+  <data name="PeriodMonth" xml:space="preserve">
+    <value>30 days</value>
+  </data>
+  <data name="OpenedCount" xml:space="preserve">
+    <value>Started</value>
+  </data>
+  <data name="ClosedCount" xml:space="preserve">
+    <value>Closed</value>
+  </data>
+  <data name="StuckPlans" xml:space="preserve">
+    <value>Stuck</value>
+  </data>
+  <data name="NothingStuck" xml:space="preserve">
+    <value>Nothing looks stuck.</value>
+  </data>
+  <data name="ByAgent" xml:space="preserve">
+    <value>By agent</value>
+  </data>
+  <data name="ActionsCount" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="DayTooltip" xml:space="preserve">
+    <value>{0}: {1} started, {2} closed</value>
+  </data>
+  <data name="StuckClaim" xml:space="preserve">
+    <value>Claim expired, last activity {0}</value>
+  </data>
+  <data name="StuckIdle" xml:space="preserve">
+    <value>In progress, nothing since {0}</value>
+  </data>
+  <data name="AllAgents" xml:space="preserve">
+    <value>All agents</value>
+  </data>
+  <data name="AllActions" xml:space="preserve">
+    <value>All actions</value>
+  </data>
+  <data name="KindStatus" xml:space="preserve">
+    <value>Status changes</value>
+  </data>
+  <data name="KindNote" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="KindClaim" xml:space="preserve">
+    <value>Claims</value>
+  </data>
+  <data name="IncludeReads" xml:space="preserve">
+    <value>Include reads and found files</value>
+  </data>
+  <data name="ShowMore" xml:space="preserve">
+    <value>Show more</value>
+  </data>
+  <data name="GoToPlan" xml:space="preserve">
+    <value>Open plan</value>
+  </data>
+  <data name="ClaimedBy" xml:space="preserve">
+    <value>{0} took it on: {1}</value>
+  </data>
+  <data name="FoundFile" xml:space="preserve">
+    <value>Found in a folder</value>
+  </data>
+  <data name="RemovedFolder" xml:space="preserve">
+    <value>folder removed</value>
   </data>
 </root>

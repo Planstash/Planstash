@@ -19,14 +19,17 @@ public sealed partial class MainWindow : Window
     private readonly IShellService _shell;
     private readonly IAgentConfigProvider _agentConfig;
     private readonly AgentsViewModel _agents;
+    private readonly Func<Action<string>, ActivityWindow> _createActivity;
+    private ActivityWindow? _activity;
     private IRootWatcher? _watcher;
     private DateTime _lastScan = DateTime.MinValue;
 
     public MainWindow(
         MainViewModel model, Func<IRootWatcher> createWatcher, IShellService shell, IAgentConfigProvider agentConfig,
-        AgentsViewModel agents)
+        AgentsViewModel agents, Func<Action<string>, ActivityWindow> createActivity)
     {
         _agents = agents;
+        _createActivity = createActivity;
         _model = model;
         _createWatcher = createWatcher;
         _shell = shell;
@@ -112,6 +115,22 @@ public sealed partial class MainWindow : Window
     {
         if (OwnedWindows.OfType<SettingsWindow>().Any()) return;
         await new SettingsWindow(this, _model, _shell, _agentConfig, _agents).ShowDialog(this);
+    }
+
+    private void OpenActivity(object? sender, RoutedEventArgs e)
+    {
+        if (_activity is not null)
+        {
+            _activity.Activate();
+            return;
+        }
+        _activity = _createActivity(id =>
+        {
+            _model.Reveal(id);
+            Activate();
+        });
+        _activity.Closed += (_, _) => _activity = null;
+        _activity.Show(this);
     }
 
     private async void CopyConfig(object? sender, RoutedEventArgs e)

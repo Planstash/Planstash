@@ -7,16 +7,24 @@ namespace Planstash.Core.Data;
 /// <summary>The plan projection shared by the services.</summary>
 internal static class PlanQueries
 {
-    public const string SelectPlans = """
-        SELECT p.id, p.title, p.repo_id, r.name, COALESCE(p.local_status, p.file_status, 'unknown'), p.file_status,
+    /// <summary>Repositories of folders that are still tracked.</summary>
+    public const string ActiveRepos =
+        "(SELECT repos.* FROM repos JOIN roots ON roots.id = repos.root_id WHERE roots.removed_at IS NULL)";
+
+    /// <summary>Visible plans. Ends in a WHERE clause: callers extend it with AND.</summary>
+    public const string SelectPlans = $"""
+        SELECT p.id, p.title, r.id, r.name, COALESCE(p.local_status, p.file_status, 'unknown'), p.file_status,
                p.source, p.rel_path, p.availability, p.revision, p.updated_at,
                k.actor, k.session_label, k.branch, k.worktree, k.head_commit, k.claimed_at, k.expires_at,
                (SELECT MAX(at) FROM plan_notes n WHERE n.plan_id = p.id)
-        FROM plans p LEFT JOIN repos r ON r.id = p.repo_id LEFT JOIN plan_claims k ON k.plan_id = p.id
+        FROM plans p
+        LEFT JOIN {ActiveRepos} r ON r.id = p.repo_id
+        LEFT JOIN plan_claims k ON k.plan_id = p.id
+        WHERE (p.source <> 'file' OR r.id IS NOT NULL)
         """;
 
     public static PlanSummary Find(SqliteConnection c, SqliteTransaction? tx, long id) =>
-        c.Query(SelectPlans + " WHERE p.id = $id", Map, tx, ("$id", id)).SingleOrDefault()
+        c.Query(SelectPlans + " AND p.id = $id", Map, tx, ("$id", id)).SingleOrDefault()
         ?? throw new PlanstashException("not_found", $"No plan with id PL-{id}.");
 
     public static PlanSummary Map(SqliteDataReader r) => new(

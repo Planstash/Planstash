@@ -30,6 +30,9 @@ public static class ServiceCollectionExtensions
             .AddSingleton<ITrayService, TrayService>()
             .AddSingleton<Func<IRootWatcher>>(provider => provider.GetRequiredService<IRootWatcher>)
             .AddSingleton<MainViewModel>()
+            .AddSingleton<Func<Action<string>, ActivityWindow>>(provider => openPlan => new ActivityWindow(
+                new ActivityViewModel(provider.GetRequiredService<IActivityService>()),
+                provider.GetRequiredService<IRepositoryService>(), openPlan))
             .AddSingleton<MainWindow>();
 
     /// <summary>From the binary shipped next to the app to a fixed place in the user's application data.</summary>

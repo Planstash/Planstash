@@ -321,6 +321,18 @@ public sealed partial class MainViewModel : ObservableObject
         Message = Localizer.Format(Strings.Created, plan.Id);
     });
 
+    /// <summary>Clears the filters and selects a plan chosen elsewhere.</summary>
+    public void Reveal(string id)
+    {
+        Reload();
+        foreach (var counter in Counters) counter.IsSelected = counter == Counters[0];
+        Search = "";
+        ShowMissing = _all.Any(p => p.Id == id && p.Availability == Availability.Missing);
+        SelectedRepo = Repos[0];
+        ApplyFilter();
+        Selected = Rows.FirstOrDefault(r => r.Id == id);
+    }
+
     public string? SelectedSourceFile() => Selected is { } row ? _plans.SourceFile(row.Plan.Id) : null;
 
     private void Try(Action action)

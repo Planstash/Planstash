@@ -106,6 +106,25 @@ public sealed class CatalogTests : IDisposable
         Assert.Empty(_catalog.Repositories.Roots());
         Assert.True(File.Exists(file));
         Assert.True(_catalog.Repositories.ChangeSequence() > sequence);
+        Assert.Equal("not_found", Assert.Throws<PlanstashException>(() => _catalog.Plans.GetPlan(scanned.Id)).Code);
+
+        // Hidden, not deleted: adding the folder again restores the same record and the saved plan's link.
+        _catalog.Scans.Scan(_root);
+        Assert.NotEmpty(_catalog.Plans.GetPlan(scanned.Id).History);
+        Assert.Equal(scanned.RepoId, _catalog.Plans.GetPlan(saved.Id).Plan.RepoId);
+    }
+
+    [Fact]
+    public void ARemovedFoldersRepositoryCanBeFoundThroughAnotherFolder()
+    {
+        Put("PLAN.md", "# Shared");
+        _catalog.Scans.Scan(_root);
+        var id = Only().Id;
+        _catalog.Repositories.RemoveRoot(_root);
+
+        _catalog.Scans.Scan(_repo);
+
+        Assert.Equal(id, Only().Id);
     }
 
     [Fact]

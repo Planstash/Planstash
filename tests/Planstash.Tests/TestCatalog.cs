@@ -19,6 +19,8 @@ internal sealed class TestCatalog : IDisposable
 
     public IClaimService Claims => _services.GetRequiredService<IClaimService>();
 
+    public IActivityService Activity => _services.GetRequiredService<IActivityService>();
+
     /// <summary>Moves every claim's end into the past, instead of waiting for it.</summary>
     public void ExpireClaims()
     {

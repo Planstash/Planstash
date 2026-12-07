@@ -24,6 +24,11 @@ internal sealed class ScanResultWriter(SqliteDatabase db)
             var relative = RepositoryWalker.Relative(root, repo.Path);
             c.Execute("INSERT OR IGNORE INTO repos (root_id, path, rel_path, name) VALUES ($r, $p, $rel, $n)", tx,
                 ("$r", rootId), ("$p", repo.Path), ("$rel", relative), ("$n", Path.GetFileName(repo.Path)));
+            // A repository left behind by a removed folder is taken over by the folder that finds it now.
+            c.Execute("""
+                UPDATE repos SET root_id = $r, rel_path = $rel
+                WHERE path = $p AND root_id IN (SELECT id FROM roots WHERE removed_at IS NOT NULL)
+                """, tx, ("$r", rootId), ("$rel", relative), ("$p", repo.Path));
             var (repoId, owner) = c.Query("SELECT id, root_id FROM repos WHERE path = $p",
                 r => (r.GetInt64(0), r.GetInt64(1)), tx, ("$p", repo.Path))[0];
             if (owner != rootId) continue; // Already tracked through an overlapping root.

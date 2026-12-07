@@ -155,7 +155,7 @@
     <value>Klasör kaldırılsın mı?</value>
   </data>
   <data name="RemoveBody" xml:space="preserve">
-    <value>Bu klasördeki dosya planları, durum geçmişleriyle birlikte listeden silinir. Diskteki dosyalara dokunulmaz.</value>
+    <value>Bu klasördeki dosya planları listeden gizlenir; geçmişleri Etkinlik ekranında kalır. Klasörü yeniden eklersen geri gelirler. Diskteki dosyalara dokunulmaz.</value>
   </data>
   <data name="ScanRules" xml:space="preserve">
     <value>Tarama kuralları</value>
@@ -333,5 +333,83 @@
   </data>
   <data name="AgentLocalOnly" xml:space="preserve">
     <value>Web veya telefondaki ChatGPT ve Gemini sohbetleri yerel sunucuya bağlanamaz.</value>
+  </data>
+  <data name="Activity" xml:space="preserve">
+    <value>Etkinlik</value>
+  </data>
+  <data name="Overview" xml:space="preserve">
+    <value>Özet</value>
+  </data>
+  <data name="RecentActions" xml:space="preserve">
+    <value>Son işlemler</value>
+  </data>
+  <data name="PeriodToday" xml:space="preserve">
+    <value>Bugün</value>
+  </data>
+  <data name="PeriodWeek" xml:space="preserve">
+    <value>7 gün</value>
+  </data>
+  <data name="PeriodMonth" xml:space="preserve">
+    <value>30 gün</value>
+  </data>
+  <data name="OpenedCount" xml:space="preserve">
+    <value>Açılan</value>
+  </data>
+  <data name="ClosedCount" xml:space="preserve">
+    <value>Kapanan</value>
+  </data>
+  <data name="StuckPlans" xml:space="preserve">
+    <value>Takılan</value>
+  </data>
+  <data name="NothingStuck" xml:space="preserve">
+    <value>Takılmış görünen iş yok.</value>
+  </data>
+  <data name="ByAgent" xml:space="preserve">
+    <value>Ajana göre</value>
+  </data>
+  <data name="ActionsCount" xml:space="preserve">
+    <value>İşlem</value>
+  </data>
+  <data name="DayTooltip" xml:space="preserve">
+    <value>{0}: {1} açılan, {2} kapanan</value>
+  </data>
+  <data name="StuckClaim" xml:space="preserve">
+    <value>Sahiplik bayat, son hareket {0}</value>
+  </data>
+  <data name="StuckIdle" xml:space="preserve">
+    <value>Devam ediyor görünüyor, {0} sonrası hareket yok</value>
+  </data>
+  <data name="AllAgents" xml:space="preserve">
+    <value>Tüm ajanlar</value>
+  </data>
+  <data name="AllActions" xml:space="preserve">
+    <value>Tüm işlemler</value>
+  </data>
+  <data name="KindStatus" xml:space="preserve">
+    <value>Durum değişiklikleri</value>
+  </data>
+  <data name="KindNote" xml:space="preserve">
+    <value>Notlar</value>
+  </data>
+  <data name="KindClaim" xml:space="preserve">
+    <value>Üstlenmeler</value>
+  </data>
+  <data name="IncludeReads" xml:space="preserve">
+    <value>Okumaları ve bulunan dosyaları da göster</value>
+  </data>
+  <data name="ShowMore" xml:space="preserve">
+    <value>Daha fazla göster</value>
+  </data>
+  <data name="GoToPlan" xml:space="preserve">
+    <value>Plana git</value>
+  </data>
+  <data name="ClaimedBy" xml:space="preserve">
+    <value>{0} üstlendi: {1}</value>
+  </data>
+  <data name="FoundFile" xml:space="preserve">
+    <value>Klasörde bulundu</value>
+  </data>
+  <data name="RemovedFolder" xml:space="preserve">
+    <value>klasör kaldırılmış</value>
   </data>
 </root>

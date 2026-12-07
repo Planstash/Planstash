@@ -6,7 +6,7 @@ namespace Planstash.Core.Data;
 /// <summary>Connection factory and schema for the local SQLite catalog.</summary>
 internal sealed class SqliteDatabase
 {
-    private const int SchemaVersion = 3;
+    private const int SchemaVersion = 4;
     private readonly string _connectionString;
 
     public SqliteDatabase(string path)
@@ -66,10 +66,16 @@ internal sealed class SqliteDatabase
                 actor TEXT NOT NULL, session_label TEXT, kind TEXT NOT NULL, body TEXT NOT NULL,
                 branch TEXT, head_commit TEXT);
             CREATE INDEX IF NOT EXISTS plan_notes_plan ON plan_notes(plan_id, id);
+            CREATE TABLE IF NOT EXISTS claim_log (
+                id INTEGER PRIMARY KEY, plan_id INTEGER NOT NULL REFERENCES plans(id), at TEXT NOT NULL,
+                actor TEXT NOT NULL, session_label TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS scan_lease (root_id INTEGER PRIMARY KEY, owner TEXT NOT NULL, expires_at INTEGER NOT NULL);
             CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value INTEGER NOT NULL);
             INSERT OR IGNORE INTO meta VALUES ('change_seq', 0);
             """, tx: tx);
+        // A removed folder is hidden, not deleted, so that its history stays.
+        if (connection.Scalar<long>("SELECT COUNT(*) FROM pragma_table_info('roots') WHERE name = 'removed_at'", tx) == 0)
+            connection.Execute("ALTER TABLE roots ADD COLUMN removed_at TEXT", tx: tx);
         connection.Execute($"PRAGMA user_version = {SchemaVersion}", tx: tx);
         tx.Commit();
     }

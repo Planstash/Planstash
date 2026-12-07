@@ -22,6 +22,9 @@ internal sealed class ScanService(SqliteDatabase db) : IScanService
             if (c.Scalar<long>("SELECT COUNT(*) FROM roots WHERE path = $p", null, ("$p", root)) == 0 && !Directory.Exists(root))
                 throw new PlanstashException("invalid_input", $"Folder not found: {root}");
             c.Execute("INSERT OR IGNORE INTO roots (path) VALUES ($p)", null, ("$p", root));
+            // Adding a removed folder again brings its plans back.
+            if (c.Execute("UPDATE roots SET removed_at = NULL WHERE path = $p AND removed_at IS NOT NULL", null, ("$p", root)) > 0)
+                c.Execute("UPDATE meta SET value = value + 1 WHERE key = 'change_seq'");
             rootId = c.Scalar<long>("SELECT id FROM roots WHERE path = $p", null, ("$p", root));
 
             var now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
@@ -55,7 +58,7 @@ internal sealed class ScanService(SqliteDatabase db) : IScanService
     {
         List<(string Path, string? Attempt)> roots;
         using (var c = db.Open())
-            roots = c.Query("SELECT path, last_attempt_at FROM roots", r => (r.GetString(0), r.Text(1)));
+            roots = c.Query("SELECT path, last_attempt_at FROM roots WHERE removed_at IS NULL", r => (r.GetString(0), r.Text(1)));
 
         using var timeout = new CancellationTokenSource(budget);
         var stale = false;

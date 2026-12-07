@@ -53,6 +53,10 @@ The catalog is stored in `~/Library/Application Support/Planstash/planstash.db` 
 
 `list_plans` accepts `path`: an agent passes its working folder and gets the plans of the tracked repository containing it. A Git worktree counts as its main checkout.
 
+## Activity
+
+The app's **Activity** window shows what was started and closed today, in 7 or 30 days, work that looks stuck, activity per agent, and a filterable list of recent actions. Removing a folder hides its plans but keeps their history. Agent names are self-reported.
+
 ## Handing work from one agent to another
 
 An agent claims a plan (`claim_plan`), leaves notes (`add_plan_note`) and releases it with a handoff (`release_plan`). The next agent sees the claim and the last handoff first in `get_plan`. A claim expires after two hours without a note (adjustable), then shows as stale. The user can release any claim in the app.

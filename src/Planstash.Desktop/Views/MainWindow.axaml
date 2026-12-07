@@ -30,6 +30,7 @@
                 <TextBlock Text="{l10n:Loc MissingFiles}" />
               </DockPanel>
             </ToggleButton>
+            <Button x:Name="ActivityButton" Content="{l10n:Loc Activity}" Click="OpenActivity" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
             <Button Content="{l10n:Loc AddFolder}" Click="AddFolder" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
             <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
               <Button x:Name="ScanButton" Content="{l10n:Loc ScanNow}" Click="ScanNow" IsEnabled="{Binding !IsScanning}"

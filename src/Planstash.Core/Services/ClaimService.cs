@@ -47,6 +47,9 @@ internal sealed class ClaimService(SqliteDatabase db) : IClaimService
                 ("$worktree", request.Worktree), ("$head", request.HeadCommit), ("$now", SqlExtensions.Now()),
                 ("$until", Until(ttl)), ("$ttl", ttl));
 
+            if (!renews)
+                c.Execute("INSERT INTO claim_log (plan_id, at, actor, session_label) VALUES ($p, $at, $a, $l)", tx,
+                    ("$p", key), ("$at", SqlExtensions.Now()), ("$a", actor), ("$l", label));
             if (plan.Status != PlanStatus.InProgress) ChangeStatus(c, tx, key, plan.Status, PlanStatus.InProgress, actor, null);
             c.Touch(tx);
             return new ClaimResult(token, PlanQueries.Find(c, tx, key),
