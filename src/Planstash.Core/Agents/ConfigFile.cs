@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text;
 
-namespace Planstash.Desktop.Services.Agents;
+namespace Planstash.Core.Agents;
 
 /// <summary>Careful writes to another tool's settings: backed up, atomic, same permissions, links followed.</summary>
 internal static class ConfigFile

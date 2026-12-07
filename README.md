@@ -85,6 +85,14 @@ A plan can wait for others, also across repositories (a screen waiting for its A
 
 **Triage** walks through plans with no status, or open and untouched for 30 days, one at a time: still open, closed, cancelled or later. A quick note window opens from the tray icon or with Control+Option+N (Ctrl+Alt+N on Windows) while the app runs; its first line becomes a new plan's title.
 
+## Checking an installation
+
+```bash
+planstash doctor
+```
+
+It reports OK, WARN or FAIL for the catalog, the installed MCP binary, agent settings and tracked folders, with a suggestion, and changes nothing. `--fix` only refreshes the installed binary; `--json` for scripts. Exit code 1 means something failed. `planstash --version` prints the version, set once in `Directory.Build.props`, and the catalog schema.
+
 ## Backups
 
 The catalog (`planstash.db`) is copied to `backups/` next to it: daily, before a schema upgrade, before a restore, and when you ask. Daily keeps 7, before-restore 5, before-upgrade 3; manual copies are kept. Repository files and window preferences are not included. Restore in **Settings > Backups** or:

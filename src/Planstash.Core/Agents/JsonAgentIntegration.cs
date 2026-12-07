@@ -1,10 +1,10 @@
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using Planstash.Desktop.Abstractions;
-using Planstash.Desktop.Models;
+using Planstash.Core.Abstractions;
+using Planstash.Core.Models;
 
-namespace Planstash.Desktop.Services.Agents;
+namespace Planstash.Core.Agents;
 
 /// <summary>Tools that keep servers under "mcpServers" in a JSON file: Claude Desktop, Antigravity, Gemini CLI.</summary>
 public sealed class JsonAgentIntegration(string name, string configPath, Func<bool> detect) : IAgentIntegration

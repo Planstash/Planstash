@@ -1,6 +1,6 @@
-using Planstash.Desktop.Models;
+using Planstash.Core.Models;
 
-namespace Planstash.Desktop.Abstractions;
+namespace Planstash.Core.Abstractions;
 
 /// <summary>Registers the Planstash MCP server in one agent tool.</summary>
 public interface IAgentIntegration

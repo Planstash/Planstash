@@ -1,9 +1,9 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
-using Planstash.Desktop.Abstractions;
-using Planstash.Desktop.Models;
+using Planstash.Core.Abstractions;
+using Planstash.Core.Models;
 
-namespace Planstash.Desktop.Services.Agents;
+namespace Planstash.Core.Agents;
 
 /// <summary>
 /// Codex (CLI and the ChatGPT desktop app) keeps servers in a TOML file. Only the lines of the

@@ -1,8 +1,8 @@
 using System.Text.Json;
-using Planstash.Desktop.Abstractions;
-using Planstash.Desktop.Models;
+using Planstash.Core.Abstractions;
+using Planstash.Core.Models;
 
-namespace Planstash.Desktop.Services.Agents;
+namespace Planstash.Core.Agents;
 
 /// <summary>
 /// Claude Code rewrites its settings file while running, so changes go through its own command.

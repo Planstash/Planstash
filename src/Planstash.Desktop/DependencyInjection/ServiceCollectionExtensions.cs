@@ -1,10 +1,11 @@
 using Microsoft.Extensions.DependencyInjection;
 using Planstash.Core.Abstractions;
+using Planstash.Core.Agents;
+using Planstash.Core.Configuration;
 using Planstash.Core.DependencyInjection;
+using Planstash.Core.Models;
 using Planstash.Desktop.Abstractions;
-using Planstash.Desktop.Models;
 using Planstash.Desktop.Services;
-using Planstash.Desktop.Services.Agents;
 using Planstash.Desktop.Services.Hotkeys;
 using Planstash.Desktop.ViewModels;
 using Planstash.Desktop.Views;
@@ -47,8 +48,7 @@ public static class ServiceCollectionExtensions
     /// <summary>From the binary shipped next to the app to a fixed place in the user's application data.</summary>
     private static McpBinaryInstaller DefaultInstaller()
     {
-        var name = OperatingSystem.IsWindows() ? "planstash.exe" : "planstash";
-        var data = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData, Environment.SpecialFolderOption.Create);
-        return new(Path.Combine(AppContext.BaseDirectory, name), Path.Combine(data, "Planstash", "bin", name));
+        var installed = PlanstashPaths.InstalledBinary();
+        return new(Path.Combine(AppContext.BaseDirectory, Path.GetFileName(installed)), installed);
     }
 }

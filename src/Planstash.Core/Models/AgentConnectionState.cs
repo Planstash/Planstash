@@ -1,4 +1,4 @@
-namespace Planstash.Desktop.Models;
+namespace Planstash.Core.Models;
 
 public enum AgentConnectionState
 {

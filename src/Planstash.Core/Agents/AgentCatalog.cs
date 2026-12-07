@@ -1,7 +1,7 @@
-using Planstash.Desktop.Abstractions;
-using Planstash.Desktop.Models;
+using Planstash.Core.Abstractions;
+using Planstash.Core.Models;
 
-namespace Planstash.Desktop.Services.Agents;
+namespace Planstash.Core.Agents;
 
 /// <summary>The tools that can start a local MCP server. Web and mobile chats cannot.</summary>
 public static class AgentCatalog

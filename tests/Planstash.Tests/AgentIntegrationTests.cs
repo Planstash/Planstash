@@ -1,7 +1,8 @@
+using Planstash.Core.Abstractions;
+using Planstash.Core.Agents;
+using Planstash.Core.Models;
 using Planstash.Desktop.Abstractions;
-using Planstash.Desktop.Models;
 using Planstash.Desktop.Services;
-using Planstash.Desktop.Services.Agents;
 
 namespace Planstash.Tests;
 

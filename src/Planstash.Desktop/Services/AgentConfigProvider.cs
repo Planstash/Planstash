@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Planstash.Core.Abstractions;
 using Planstash.Desktop.Abstractions;
 
 namespace Planstash.Desktop.Services;

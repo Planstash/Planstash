@@ -1,4 +1,4 @@
-namespace Planstash.Desktop.Abstractions;
+namespace Planstash.Core.Abstractions;
 
 /// <summary>
 /// Keeps a copy of the command line binary at a path that survives app updates and moves, because

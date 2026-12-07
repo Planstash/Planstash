@@ -1,5 +1,6 @@
+using Planstash.Core.Abstractions;
+using Planstash.Core.Models;
 using Planstash.Desktop.Abstractions;
-using Planstash.Desktop.Models;
 using Planstash.Desktop.Resources;
 
 namespace Planstash.Desktop.ViewModels;

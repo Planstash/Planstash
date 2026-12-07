@@ -4,11 +4,11 @@ using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Planstash.Core.Agents;
 using Planstash.Core.Configuration;
 using Planstash.Desktop.Abstractions;
 using Planstash.Desktop.Localization;
 using Planstash.Desktop.Resources;
-using Planstash.Desktop.Services.Agents;
 using Planstash.Desktop.ViewModels;
 
 namespace Planstash.Desktop.Views;

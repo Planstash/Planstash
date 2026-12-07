@@ -1,8 +1,8 @@
 using System.ComponentModel;
 using System.Diagnostics;
-using Planstash.Desktop.Abstractions;
+using Planstash.Core.Abstractions;
 
-namespace Planstash.Desktop.Services;
+namespace Planstash.Core.Agents;
 
 public sealed class ProcessRunner : IProcessRunner
 {

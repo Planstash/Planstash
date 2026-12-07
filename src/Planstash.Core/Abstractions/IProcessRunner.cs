@@ -1,4 +1,4 @@
-namespace Planstash.Desktop.Abstractions;
+namespace Planstash.Core.Abstractions;
 
 public interface IProcessRunner
 {

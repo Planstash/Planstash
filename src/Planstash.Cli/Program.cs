@@ -1,8 +1,17 @@
 using Microsoft.Extensions.DependencyInjection;
 using Planstash.Cli.Commands;
 using Planstash.Core.Abstractions;
+using Planstash.Core.Configuration;
 using Planstash.Core.DependencyInjection;
 using Planstash.Core.Exceptions;
+
+if (args is ["--version"])
+{
+    Console.WriteLine(PlanstashVersion.Line);
+    return 0;
+}
+// The doctor must work when the catalog does not open, so it does not go through the services below.
+if (args is ["doctor", .. var doctorArgs]) return DoctorCommand.Run(doctorArgs);
 
 try
 {
@@ -32,6 +41,8 @@ try
             planstash set-status <PL-id> <status> [--note <text>]
             planstash backup create [--to <file>] | list | restore <file or name> [--yes]
             planstash mcp
+            planstash doctor [--fix] [--json]
+            planstash --version
             """);
     return code;
 }

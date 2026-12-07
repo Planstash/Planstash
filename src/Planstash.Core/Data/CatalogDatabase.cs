@@ -30,7 +30,12 @@ internal sealed class CatalogDatabase
 
     public string FilePath { get; }
 
-    public PlanstashDbContext Open() => new(_options);
+    public PlanstashDbContext Open()
+    {
+        // Another, newer installation may have upgraded the file since this process started.
+        SchemaUpgrader.VersionOf(FilePath);
+        return new(_options);
+    }
 
     /// <summary>
     /// Runs a change in one transaction. SQLite takes the write lock at its start, so what is read inside

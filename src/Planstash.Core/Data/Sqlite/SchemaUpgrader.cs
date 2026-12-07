@@ -27,7 +27,7 @@ internal static class SchemaUpgrader
         var version = connection.Scalar<long>("PRAGMA user_version");
         return version <= Version
             ? version
-            : throw new PlanstashException("upgrade_required", "The catalog was written by a newer Planstash. Update this installation.");
+            : throw new PlanstashException("upgrade_required", "The catalog was written by a newer Planstash. Update this installation and restart the agent.");
     }
 
     /// <summary>The caller makes sure only one process upgrades a file at a time.</summary>

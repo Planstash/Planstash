@@ -1,4 +1,4 @@
-namespace Planstash.Desktop.Models;
+namespace Planstash.Core.Models;
 
 /// <summary>Where agents keep their settings. Injected so that tests never touch the real files.</summary>
 public sealed record AgentLocations(string Home, string ApplicationData, string Applications, string? CodexHome, string? SearchPath)
