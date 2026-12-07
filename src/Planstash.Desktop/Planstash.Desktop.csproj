@@ -4,6 +4,8 @@
     <OutputType>WinExe</OutputType>
     <AssemblyName>PlanstashDesktop</AssemblyName>
     <NeutralLanguage>en</NeutralLanguage>
+    <!-- Source generated native calls for the system-wide shortcut. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <NoWarn>$(NoWarn);AVLN3001</NoWarn>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
   </PropertyGroup>

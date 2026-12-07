@@ -6,7 +6,7 @@ namespace Planstash.Desktop.Abstractions;
 public interface ITrayService : IDisposable
 {
     /// <summary>From now on, minimizing or closing <paramref name="window"/> hides it behind the icon.</summary>
-    void Attach(Window window, Action quit);
+    void Attach(Window window, Action quit, Action quickNote);
 
     void Restore();
 }

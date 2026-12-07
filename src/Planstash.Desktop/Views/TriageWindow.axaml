@@ -1,0 +1,33 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Planstash.Desktop.ViewModels"
+        xmlns:l10n="using:Planstash.Desktop.Localization"
+        xmlns:controls="using:Planstash.Desktop.Controls"
+        x:Class="Planstash.Desktop.Views.TriageWindow"
+        x:DataType="vm:TriageViewModel"
+        Title="{l10n:Loc Triage}" Width="760" Height="620" MinWidth="560" MinHeight="420" WindowStartupLocation="CenterOwner">
+
+  <DockPanel Margin="20,16">
+    <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,10">
+      <TextBlock Classes="muted" Text="{Binding Position}" />
+      <TextBlock Text="{Binding Title}" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" />
+      <TextBlock Classes="muted" Text="{Binding Details}" TextWrapping="Wrap" />
+    </StackPanel>
+
+    <StackPanel DockPanel.Dock="Bottom" Spacing="8" Margin="0,10,0,0">
+      <TextBlock Classes="muted" Text="{Binding Message}" />
+      <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" IsVisible="{Binding HasPlan}">
+        <Button Content="{l10n:Loc Later}" Command="{Binding LaterCommand}" />
+        <Button Content="{l10n:Loc Cancelled}" Command="{Binding MarkCommand}" CommandParameter="cancelled" />
+        <Button Content="{l10n:Loc Closed}" Command="{Binding MarkCommand}" CommandParameter="closed" />
+        <Button Classes="primary" Content="{l10n:Loc StillOpen}" Command="{Binding MarkCommand}" CommandParameter="open" />
+      </StackPanel>
+    </StackPanel>
+
+    <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1">
+      <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        <controls:MarkdownView Text="{Binding Markdown}" Margin="4,12" />
+      </ScrollViewer>
+    </Border>
+  </DockPanel>
+</Window>

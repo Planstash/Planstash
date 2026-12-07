@@ -523,4 +523,25 @@
   <data name="WorkingNow" xml:space="preserve">
     <value>Working now</value>
   </data>
+  <data name="Triage" xml:space="preserve">
+    <value>Triage</value>
+  </data>
+  <data name="TriagePosition" xml:space="preserve">
+    <value>Plan {0} of {1}</value>
+  </data>
+  <data name="TriageDone" xml:space="preserve">
+    <value>Nothing left to sort out.</value>
+  </data>
+  <data name="Later" xml:space="preserve">
+    <value>Later</value>
+  </data>
+  <data name="StillOpen" xml:space="preserve">
+    <value>Still open</value>
+  </data>
+  <data name="QuickNote" xml:space="preserve">
+    <value>Quick note</value>
+  </data>
+  <data name="QuickNoteHint" xml:space="preserve">
+    <value>The first line is the title. Cmd/Ctrl+Enter saves.</value>
+  </data>
 </root>

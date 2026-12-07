@@ -26,7 +26,26 @@ public sealed class App : Application
             ApplyTheme(model.Theme);
             var window = services.GetRequiredService<MainWindow>();
             var tray = services.GetRequiredService<ITrayService>();
-            tray.Attach(window, () => desktop.Shutdown());
+            QuickNoteWindow? note = null;
+            void QuickNote()
+            {
+                if (note is null)
+                {
+                    note = new QuickNoteWindow(services.GetRequiredService<IPlanService>());
+                    note.Closed += (_, _) => note = null;
+                    note.Show();
+                }
+                note.Activate();
+            }
+            tray.Attach(window, () => desktop.Shutdown(), QuickNote);
+            var hotkey = services.GetRequiredService<IGlobalHotkey>();
+            window.Opened += (_, _) =>
+            {
+                // Opened can be raised again after hiding to the tray.
+                hotkey.Dispose();
+                if (!hotkey.Register(window, QuickNote))
+                    Console.Error.WriteLine("The quick note shortcut could not be registered.");
+            };
             model.PropertyChanged += (_, e) =>
             {
                 if (e.PropertyName == nameof(MainViewModel.Theme)) ApplyTheme(model.Theme);

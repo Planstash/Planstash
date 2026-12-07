@@ -523,4 +523,25 @@
   <data name="WorkingNow" xml:space="preserve">
     <value>Üzerinde</value>
   </data>
+  <data name="Triage" xml:space="preserve">
+    <value>Ayıkla</value>
+  </data>
+  <data name="TriagePosition" xml:space="preserve">
+    <value>{1} plandan {0}.</value>
+  </data>
+  <data name="TriageDone" xml:space="preserve">
+    <value>Ayıklanacak plan kalmadı.</value>
+  </data>
+  <data name="Later" xml:space="preserve">
+    <value>Sonra</value>
+  </data>
+  <data name="StillOpen" xml:space="preserve">
+    <value>Hâlâ açık</value>
+  </data>
+  <data name="QuickNote" xml:space="preserve">
+    <value>Hızlı not</value>
+  </data>
+  <data name="QuickNoteHint" xml:space="preserve">
+    <value>İlk satır başlık olur. Cmd/Ctrl+Enter kaydeder.</value>
+  </data>
 </root>

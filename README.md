@@ -81,6 +81,10 @@ A plan can wait for others, also across repositories (a screen waiting for its A
 
 `get_plan` returns up to 20,000 characters (`offset` reads the rest) and leaves reads out unless asked. Reads are kept for 90 days; status history and notes are kept. The last five copies of each agent settings file are kept.
 
+## Triage and quick notes
+
+**Triage** walks through plans with no status, or open and untouched for 30 days, one at a time: still open, closed, cancelled or later. A quick note window opens from the tray icon or with Control+Option+N (Ctrl+Alt+N on Windows) while the app runs; its first line becomes a new plan's title.
+
 ## Backups
 
 The catalog (`planstash.db`) is copied to `backups/` next to it: daily, before a schema upgrade, before a restore, and when you ask. Daily keeps 7, before-restore 5, before-upgrade 3; manual copies are kept. Repository files and window preferences are not included. Restore in **Settings > Backups** or:

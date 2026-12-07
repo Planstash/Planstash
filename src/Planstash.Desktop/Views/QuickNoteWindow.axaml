@@ -1,0 +1,14 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l10n="using:Planstash.Desktop.Localization"
+        x:Class="Planstash.Desktop.Views.QuickNoteWindow"
+        Title="{l10n:Loc QuickNote}" Width="460" Height="240" CanResize="False" Topmost="True" WindowStartupLocation="CenterScreen">
+  <DockPanel Margin="16">
+    <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" Margin="0,10,0,0">
+      <TextBlock x:Name="Hint" Classes="muted" Text="{l10n:Loc QuickNoteHint}" VerticalAlignment="Center" TextWrapping="Wrap" />
+      <Button Grid.Column="1" Content="{l10n:Loc Cancel}" Click="Cancel" />
+      <Button Grid.Column="2" x:Name="SaveButton" Classes="primary" Content="{l10n:Loc Save}" IsEnabled="False" Click="Save" />
+    </Grid>
+    <TextBox x:Name="Body" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top" />
+  </DockPanel>
+</Window>

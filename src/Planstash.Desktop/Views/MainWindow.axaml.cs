@@ -21,6 +21,7 @@ public sealed partial class MainWindow : Window
     private readonly AgentsViewModel _agents;
     private readonly BackupsViewModel _backups;
     private readonly Func<string, PreviewWindow> _createPreview;
+    private readonly Func<TriageWindow> _createTriage;
     private readonly Func<Action<string>, Action<long?>, ActivityWindow> _createActivity;
     private ActivityWindow? _activity;
     private IRootWatcher? _watcher;
@@ -29,8 +30,9 @@ public sealed partial class MainWindow : Window
     public MainWindow(
         MainViewModel model, Func<IRootWatcher> createWatcher, IShellService shell, IAgentConfigProvider agentConfig,
         AgentsViewModel agents, Func<Action<string>, Action<long?>, ActivityWindow> createActivity, BackupsViewModel backups,
-        Func<string, PreviewWindow> createPreview)
+        Func<string, PreviewWindow> createPreview, Func<TriageWindow> createTriage)
     {
+        _createTriage = createTriage;
         _createPreview = createPreview;
         _backups = backups;
         _agents = agents;
@@ -134,6 +136,12 @@ public sealed partial class MainWindow : Window
     {
         if (OwnedWindows.OfType<SettingsWindow>().Any()) return;
         await new SettingsWindow(this, _model, _shell, _agentConfig, _agents, _backups).ShowDialog(this);
+    }
+
+    private async void OpenTriage(object? sender, RoutedEventArgs e)
+    {
+        await _createTriage().ShowDialog(this);
+        _model.ReloadIfChanged();
     }
 
     private void OpenActivity(object? sender, RoutedEventArgs e)

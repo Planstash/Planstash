@@ -17,18 +17,20 @@ public sealed class TrayService : ITrayService
     private Window? _window;
     private TrayIcon? _icon;
     private readonly NativeMenuItem _show = new();
+    private readonly NativeMenuItem _note = new();
     private readonly NativeMenuItem _quit = new();
 
-    public void Attach(Window window, Action quit)
+    public void Attach(Window window, Action quit, Action quickNote)
     {
         _window = window;
+        _note.Click += (_, _) => quickNote();
         _show.Click += (_, _) => Restore();
         _quit.Click += (_, _) => quit();
         _icon = new TrayIcon
         {
             Icon = Draw(),
             ToolTipText = "Planstash",
-            Menu = new NativeMenu { Items = { _show, _quit } },
+            Menu = new NativeMenu { Items = { _show, _note, _quit } },
         };
         // A template icon follows the light or dark menu bar.
         MacOSProperties.SetIsTemplateIcon(_icon, true);
@@ -58,6 +60,7 @@ public sealed class TrayService : ITrayService
     private void Translate()
     {
         _show.Header = Strings.ShowWindow;
+        _note.Header = $"{Strings.QuickNote}  {(OperatingSystem.IsMacOS() ? "⌃⌥N" : "Ctrl+Alt+N")}";
         _quit.Header = Strings.Quit;
     }
 

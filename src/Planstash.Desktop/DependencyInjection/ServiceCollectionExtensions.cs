@@ -5,6 +5,7 @@ using Planstash.Desktop.Abstractions;
 using Planstash.Desktop.Models;
 using Planstash.Desktop.Services;
 using Planstash.Desktop.Services.Agents;
+using Planstash.Desktop.Services.Hotkeys;
 using Planstash.Desktop.ViewModels;
 using Planstash.Desktop.Views;
 
@@ -28,6 +29,11 @@ public static class ServiceCollectionExtensions
             .AddSingleton<IAgentConfigProvider, AgentConfigProvider>()
             .AddSingleton<IShellService, ShellService>()
             .AddSingleton<ITrayService, TrayService>()
+            .AddSingleton<IGlobalHotkey>(_ => OperatingSystem.IsMacOS() ? new MacHotkey()
+                : OperatingSystem.IsWindows() ? new WindowsHotkey()
+                : new NoHotkey())
+            .AddSingleton<Func<TriageWindow>>(provider => () =>
+                new TriageWindow(new TriageViewModel(provider.GetRequiredService<IPlanService>())))
             .AddSingleton<Func<IRootWatcher>>(provider => provider.GetRequiredService<IRootWatcher>)
             .AddSingleton<MainViewModel>()
             .AddSingleton<BackupsViewModel>()
