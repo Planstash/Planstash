@@ -77,6 +77,10 @@ The list shows checklist progress (`7/12`) and search also looks inside plan tex
 
 A plan can wait for others, also across repositories (a screen waiting for its API). Until they are finished it shows as blocked; that is a warning, not a lock, and cycles are refused. `get_plan` carries what the finished work left behind (closing note, handoff, branch, commit). Plans can be marked high priority and grouped (`Payment flow 1/2`). Set them in the **Relations** tab or with `link_plans` and `set_plan_details`. Nothing is written into repositories.
 
+## Limits and retention
+
+`get_plan` returns up to 20,000 characters (`offset` reads the rest) and leaves reads out unless asked. Reads are kept for 90 days; status history and notes are kept. The last five copies of each agent settings file are kept.
+
 ## Backups
 
 The catalog (`planstash.db`) is copied to `backups/` next to it: daily, before a schema upgrade, before a restore, and when you ask. Daily keeps 7, before-restore 5, before-upgrade 3; manual copies are kept. Repository files and window preferences are not included. Restore in **Settings > Backups** or:

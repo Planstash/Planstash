@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Microsoft.Data.Sqlite;
 using ModelContextProtocol.Protocol;
 using Planstash.Core.Exceptions;
 
@@ -18,6 +19,13 @@ internal static class ToolResults
         try
         {
             return Result(action(), isError: false);
+        }
+        catch (Exception e) when (e is SqliteException { SqliteErrorCode: 5 or 6 }
+                                  || e.InnerException is SqliteException { SqliteErrorCode: 5 or 6 })
+        {
+            // A read can hit a lock too; writes already report it this way.
+            return Result(new { error = "busy", message = "The catalog is busy. Try again.", retryable = true, current_revision = (long?)null },
+                isError: true);
         }
         catch (PlanstashException e)
         {

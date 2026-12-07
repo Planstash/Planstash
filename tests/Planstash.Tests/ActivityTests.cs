@@ -54,6 +54,19 @@ public sealed class ActivityTests : IDisposable
     }
 
     [Fact]
+    public void OldReadsAreForgottenAndRecentOnesKept()
+    {
+        var plan = _catalog.Plans.SavePlan("Task", "x");
+        _catalog.Accesses.RecordAccess(plan.Id, "mcp:claude");
+
+        _catalog.Accesses.Prune(TimeSpan.FromDays(90));
+        Assert.Single(_catalog.Accesses.ListAccesses(plan.Id));
+
+        _catalog.Accesses.Prune(TimeSpan.FromDays(-1));
+        Assert.Empty(_catalog.Accesses.ListAccesses(plan.Id));
+    }
+
+    [Fact]
     public void AnAbandonedClaimShowsAsStuck()
     {
         var plan = _catalog.Plans.SavePlan("Task", "x");

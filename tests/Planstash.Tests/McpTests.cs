@@ -75,6 +75,22 @@ public sealed class McpTests : IDisposable
     }
 
     [Fact]
+    public async Task LongPlansAreReadInPartsAndReadsAreLeftOutByDefault()
+    {
+        await using var claude = await Connect("claude");
+        var id = (await Call(claude, "save_plan", new { title = "Long", markdown = "0123456789" })).GetProperty("id").GetString();
+
+        var first = await Call(claude, "get_plan", new { id, max_chars = 4, include_history = false });
+        Assert.Equal(("0123", 4), (first.GetProperty("markdown").GetString(), first.GetProperty("next_offset").GetInt32()));
+        Assert.Equal(JsonValueKind.Null, first.GetProperty("reads").ValueKind);
+        Assert.Equal(JsonValueKind.Null, first.GetProperty("history").ValueKind);
+
+        var rest = await Call(claude, "get_plan", new { id, offset = 4 });
+        Assert.Equal("456789", rest.GetProperty("markdown").GetString());
+        Assert.Equal(JsonValueKind.Null, rest.GetProperty("next_offset").ValueKind);
+    }
+
+    [Fact]
     public async Task TwoClientsShareOneCatalog()
     {
         await using var codex = await Connect("codex");
@@ -99,8 +115,8 @@ public sealed class McpTests : IDisposable
         Assert.Equal(2, detail.GetProperty("history").GetArrayLength());
 
         // Each content read is recorded with the client that made it; listing is not a read.
-        var again = await Call(claude, "get_plan", new { id });
+        var again = await Call(claude, "get_plan", new { id, include_reads = true });
         Assert.Equal(["mcp:claude", "mcp:codex"],
-            again.GetProperty("accesses").EnumerateArray().Select(a => a.GetProperty("actor").GetString()!));
+            again.GetProperty("reads").EnumerateArray().Select(a => a.GetProperty("actor").GetString()!));
     }
 }

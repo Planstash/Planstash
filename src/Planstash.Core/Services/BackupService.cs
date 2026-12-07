@@ -9,9 +9,10 @@ using Planstash.Core.Models;
 
 namespace Planstash.Core.Services;
 
-internal sealed class BackupService(CatalogDatabase db) : IBackupService
+internal sealed class BackupService(CatalogDatabase db, IAccessLog accessLog) : IBackupService
 {
     private static readonly TimeSpan RestoreWait = TimeSpan.FromSeconds(10);
+    private static readonly TimeSpan ReadRetention = TimeSpan.FromDays(90);
 
     private readonly BackupStore _store = new(db.FilePath);
 
@@ -46,7 +47,11 @@ internal sealed class BackupService(CatalogDatabase db) : IBackupService
             using var gate = _store.Lock(TimeSpan.Zero);
             var last = _store.List().FirstOrDefault(b => b.Reason == BackupReason.Daily);
             if (last is null || DateTime.UtcNow - last.CreatedAtUtc >= TimeSpan.FromDays(1))
+            {
                 _store.Create(BackupReason.Daily);
+                // Daily housekeeping runs right after a copy exists.
+                accessLog.Prune(ReadRetention);
+            }
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or SqliteException or PlanstashException)
         {

@@ -16,7 +16,10 @@ public interface IBackupService
     /// <summary>Newest first.</summary>
     IReadOnlyList<BackupInfo> List();
 
-    /// <summary>Makes a daily copy if the last one is older than a day. Never throws; meant for startup.</summary>
+    /// <summary>
+    /// Makes a daily copy if the last one is older than a day, then forgets reads older than 90 days.
+    /// Never throws; meant for startup.
+    /// </summary>
     void TryCreateDaily();
 
     /// <summary>

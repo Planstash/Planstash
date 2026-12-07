@@ -103,6 +103,15 @@ public sealed class AgentIntegrationTests : IDisposable
     }
 
     [Fact]
+    public void OnlyTheLastFiveSettingsBackupsAreKept()
+    {
+        var path = Put("config.json", "{}");
+        for (var i = 0; i < 8; i++) Json(path).Connect($"/bin/{i}");
+
+        Assert.Equal(5, Backups(path).Length);
+    }
+
+    [Fact]
     public void WritingKeepsTheFilePermissions()
     {
         if (OperatingSystem.IsWindows()) return;

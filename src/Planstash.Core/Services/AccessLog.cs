@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+using Microsoft.EntityFrameworkCore;
 using Planstash.Core.Abstractions;
 using Planstash.Core.Data;
 using Planstash.Core.Data.Entities;
@@ -26,6 +28,15 @@ internal sealed class AccessLog(CatalogDatabase database) : IAccessLog
     {
         using var db = database.Open();
         return Read(db, PlanId.Parse(id));
+    }
+
+    [SuppressMessage("Globalization", "CA1309:Use ordinal string comparison",
+        Justification = "Translated to SQL, where text compares by bytes.")]
+    public void Prune(TimeSpan age)
+    {
+        var limit = (DateTime.UtcNow - age).ToString("O");
+        using var db = database.Open();
+        db.Accesses.Where(a => string.Compare(a.At, limit) < 0).ExecuteDelete();
     }
 
     public static List<PlanAccess> Read(PlanstashDbContext db, long id) =>

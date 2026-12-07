@@ -9,4 +9,7 @@ public interface IAccessLog
     void RecordAccess(string id, string actor);
 
     IReadOnlyList<PlanAccess> ListAccesses(string id);
+
+    /// <summary>Forgets reads older than <paramref name="age"/>. Status history and notes are kept.</summary>
+    void Prune(TimeSpan age);
 }

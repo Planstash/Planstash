@@ -6,6 +6,17 @@ namespace Planstash.Desktop.Services.Agents;
 /// <summary>Careful writes to another tool's settings: backed up, atomic, same permissions, links followed.</summary>
 internal static class ConfigFile
 {
+    private const int KeptBackups = 5;
+
+    // Settings files can hold tokens, so old copies do not pile up.
+    private static void Prune(string target)
+    {
+        var backups = Directory.GetFiles(Path.GetDirectoryName(target)!, Path.GetFileName(target) + ".planstash-backup-*")
+            .Order(StringComparer.Ordinal)
+            .ToList();
+        foreach (var old in backups.Take(Math.Max(0, backups.Count - KeptBackups))) File.Delete(old);
+    }
+
     public static string Read(string path) => File.Exists(path) ? File.ReadAllText(path) : "";
 
     public static void Write(string path, string content)
@@ -20,6 +31,7 @@ internal static class ConfigFile
             // Two changes in the same millisecond must not collide, and an older backup is never overwritten.
             for (var i = 2; File.Exists(backup); i++) backup = $"{target}.planstash-backup-{stamp}-{i}";
             File.Copy(target, backup);
+            Prune(target);
         }
 
         var staged = target + ".planstash-tmp";
