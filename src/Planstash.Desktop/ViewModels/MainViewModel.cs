@@ -335,7 +335,7 @@ public sealed partial class MainViewModel : ObservableObject
         try
         {
             var targets = folders ?? _repositories.Roots();
-            var reports = await Task.Run(() => targets.Select(f => _scans.Scan(f)).ToList());
+            var reports = await Task.Run(() => targets.Select(f => folders is null ? _scans.Rescan(f) : _scans.Scan(f)).ToList());
             var issues = reports.SelectMany(r => r.Issues).ToList();
             ShowScan(issues);
         }

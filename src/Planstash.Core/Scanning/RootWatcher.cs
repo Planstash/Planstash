@@ -1,6 +1,4 @@
-using Microsoft.Data.Sqlite;
 using Planstash.Core.Abstractions;
-using Planstash.Core.Exceptions;
 using Planstash.Core.Models;
 
 namespace Planstash.Core.Scanning;
@@ -112,10 +110,9 @@ internal sealed class RootWatcher : IRootWatcher
         ScanReport report;
         try
         {
-            report = _scans.Scan(root);
+            report = _scans.Rescan(root);
         }
-        catch (Exception e) when (e is PlanstashException or IOException or UnauthorizedAccessException
-                                      or SqliteException)
+        catch (Exception e)
         {
             report = new(root, false, 0, 0, 0, 0, 0, 0, [e.Message]);
         }

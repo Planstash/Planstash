@@ -13,7 +13,13 @@ internal sealed class ScanService(CatalogDatabase database) : IScanService
 {
     private readonly ScanResultWriter _writer = new(database);
 
-    public ScanReport Scan(string root, CancellationToken cancellation)
+    private static readonly TimeSpan Lease = TimeSpan.FromSeconds(60);
+
+    public ScanReport Scan(string root, CancellationToken cancellation) => Scan(root, add: true, cancellation);
+
+    public ScanReport Rescan(string root, CancellationToken cancellation) => Scan(root, add: false, cancellation);
+
+    private ScanReport Scan(string root, bool add, CancellationToken cancellation)
     {
         root = Path.TrimEndingDirectorySeparator(Path.GetFullPath(root));
         var owner = Guid.NewGuid().ToString("N");
@@ -21,6 +27,7 @@ internal sealed class ScanService(CatalogDatabase database) : IScanService
         var (rootId, leased) = database.Write(db =>
         {
             var entity = db.Roots.FirstOrDefault(r => r.Path == root);
+            if (!add && (entity is null || entity.RemovedAt is not null)) return (0L, (bool?)null);
             if (entity is null)
             {
                 if (!Directory.Exists(root)) throw new PlanstashException("invalid_input", $"Folder not found: {root}");
@@ -39,11 +46,13 @@ internal sealed class ScanService(CatalogDatabase database) : IScanService
             var lease = db.ScanLeases.FirstOrDefault(l => l.RootId == entity.Id);
             if (lease is not null && lease.ExpiresAt >= now) return (entity.Id, false);
             if (lease is null) db.ScanLeases.Add(lease = new ScanLeaseEntity { RootId = entity.Id, Owner = owner });
-            (lease.Owner, lease.ExpiresAt) = (owner, now + 60);
+            (lease.Owner, lease.ExpiresAt) = (owner, now + (long)Lease.TotalSeconds);
             return (entity.Id, true);
         });
-        if (!leased) return Incomplete(root, "Another Planstash process is scanning this folder.");
+        if (leased is null) return new(root, true, 0, 0, 0, 0, 0, 0, []);
+        if (leased is false) return Incomplete(root, "Another Planstash process is scanning this folder.");
 
+        using var heartbeat = new Timer(_ => Renew(rootId, owner), null, Lease / 3, Lease / 3);
         try
         {
             return ScanLeased(root, rootId, cancellation);
@@ -58,8 +67,35 @@ internal sealed class ScanService(CatalogDatabase database) : IScanService
         }
         finally
         {
+            Release(rootId, owner);
+        }
+    }
+
+    private void Renew(long rootId, string owner)
+    {
+        try
+        {
+            var expires = DateTimeOffset.UtcNow.Add(Lease).ToUnixTimeSeconds();
+            using var db = database.Open();
+            db.ScanLeases.Where(l => l.RootId == rootId && l.Owner == owner)
+                .ExecuteUpdate(s => s.SetProperty(l => l.ExpiresAt, expires));
+        }
+        catch (Exception)
+        {
+            // Tried again at the next beat; this runs on a timer thread, where a throw ends the process.
+        }
+    }
+
+    private void Release(long rootId, string owner)
+    {
+        try
+        {
             using var db = database.Open();
             db.ScanLeases.Where(l => l.RootId == rootId && l.Owner == owner).ExecuteDelete();
+        }
+        catch (Exception e) when (CatalogDatabase.IsBusy(e))
+        {
+            // The lease expires on its own.
         }
     }
 
@@ -70,15 +106,15 @@ internal sealed class ScanService(CatalogDatabase database) : IScanService
             roots = db.Roots.Where(r => r.RemovedAt == null).Select(r => new { r.Path, r.LastAttemptAt })
                 .AsEnumerable().Select(r => (r.Path, r.LastAttemptAt)).ToList();
 
-        using var timeout = new CancellationTokenSource(budget);
-        var stale = false;
-        foreach (var (path, attempt) in roots)
-        {
-            if (attempt is not null
-                && DateTime.UtcNow - DateTime.Parse(attempt, null, DateTimeStyles.RoundtripKind) < maxAge) continue;
-            stale |= !Scan(path, timeout.Token).Completed;
-        }
-        return stale;
+        var due = roots
+            .Where(r => r.Attempt is null || DateTime.UtcNow - DateTime.Parse(r.Attempt, null, DateTimeStyles.RoundtripKind) >= maxAge)
+            .Select(r => r.Path)
+            .ToList();
+
+        // A scan that outlasts the budget is not cancelled: it finishes behind the caller, so that large folders
+        // are brought up to date too. Until then its lease makes the next calls return at once.
+        var scans = Task.Run(() => due.Aggregate(true, (all, path) => Rescan(path, CancellationToken.None).Completed && all));
+        return Task.WaitAny(new Task[] { scans }, (int)budget.TotalMilliseconds) < 0 || !scans.GetAwaiter().GetResult();
     }
 
     public IReadOnlyList<RepositoryPreview> Preview(string root, CancellationToken cancellation = default)

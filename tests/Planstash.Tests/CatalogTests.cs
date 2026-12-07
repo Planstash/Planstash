@@ -286,4 +286,28 @@ public sealed class CatalogTests : IDisposable
         Assert.Equal((3, 2, 1), (first.Total, first.Plans.Count, second.Plans.Count));
         Assert.Null(second.NextCursor);
     }
+
+    [Fact]
+    public void ABackgroundScanDoesNotBringARemovedFolderBack()
+    {
+        Put("PLAN.md", "# Gone");
+        _catalog.Scans.Scan(_root);
+        _catalog.Repositories.RemoveRoot(_root);
+
+        Assert.True(_catalog.Scans.Rescan(_root).Completed);
+
+        Assert.Empty(_catalog.Repositories.Roots());
+        Assert.Empty(_catalog.Plans.ListPlans().Plans);
+    }
+
+    [Fact]
+    public void ARefreshThatOutlastsItsBudgetStillFinishes()
+    {
+        _catalog.Scans.Scan(_root);
+        Put("PLAN.md", "# Late");
+
+        Assert.True(_catalog.Scans.Refresh(TimeSpan.Zero, TimeSpan.Zero));
+
+        Assert.True(SpinWait.SpinUntil(() => _catalog.Plans.ListPlans().Total == 1 && _catalog.Scans.Rescan(_root).Completed, TimeSpan.FromSeconds(10)));
+    }
 }
