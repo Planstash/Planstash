@@ -106,7 +106,14 @@
           <Button Content="{l10n:Loc CopyConfig}" Click="CopyConfig" FontSize="12" />
           <Border Height="1" Background="{DynamicResource LineBrush}" Margin="0,6" />
           <TextBlock Text="{l10n:Loc AgentTools}" FontWeight="SemiBold" />
-          <TextBlock Classes="muted mono" Text="list_repositories · list_plans · get_plan · save_plan · set_plan_status" />
+          <TextBlock Classes="muted mono" TextWrapping="Wrap"
+                     Text="list_repositories · list_plans · get_plan · save_plan · set_plan_status · claim_plan · add_plan_note · release_plan" />
+          <Border Height="1" Background="{DynamicResource LineBrush}" Margin="0,6" />
+          <TextBlock Text="{l10n:Loc AgentInstructions}" FontWeight="SemiBold" />
+          <Border Background="{DynamicResource SubtleBrush}" CornerRadius="8" Padding="12">
+            <SelectableTextBlock x:Name="InstructionsText" Classes="mono" TextWrapping="Wrap" />
+          </Border>
+          <Button Content="{l10n:Loc CopyInstructions}" Click="CopyInstructions" FontSize="12" />
         </StackPanel>
       </ScrollViewer>
     </TabItem>

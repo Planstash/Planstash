@@ -250,4 +250,40 @@
   <data name="Read" xml:space="preserve">
     <value>{0} read it</value>
   </data>
+  <data name="HandoffNotes" xml:space="preserve">
+    <value>Handoff notes</value>
+  </data>
+  <data name="ClaimActive" xml:space="preserve">
+    <value>{0} is working on this: {1} · until {2}</value>
+  </data>
+  <data name="ClaimStale" xml:space="preserve">
+    <value>Claim by {0} expired at {2}: {1}</value>
+  </data>
+  <data name="ReleaseClaim" xml:space="preserve">
+    <value>Release</value>
+  </data>
+  <data name="ClaimBadge" xml:space="preserve">
+    <value>{0} working</value>
+  </data>
+  <data name="ClaimBadgeStale" xml:space="preserve">
+    <value>{0} stopped?</value>
+  </data>
+  <data name="NoteHandoff" xml:space="preserve">
+    <value>Handoff</value>
+  </data>
+  <data name="NoteProgress" xml:space="preserve">
+    <value>Progress</value>
+  </data>
+  <data name="NoteDecision" xml:space="preserve">
+    <value>Decision</value>
+  </data>
+  <data name="NoteTakeover" xml:space="preserve">
+    <value>Ownership</value>
+  </data>
+  <data name="AgentInstructions" xml:space="preserve">
+    <value>Lines for AGENTS.md or CLAUDE.md</value>
+  </data>
+  <data name="CopyInstructions" xml:space="preserve">
+    <value>Copy lines</value>
+  </data>
 </root>

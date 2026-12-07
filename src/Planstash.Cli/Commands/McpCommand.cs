@@ -19,7 +19,7 @@ internal sealed class McpCommand : ICliCommand
         builder.Logging.AddConsole(o => o.LogToStandardErrorThreshold = LogLevel.Trace);
         builder.Logging.SetMinimumLevel(LogLevel.Warning);
         builder.Services.AddPlanstashCore();
-        builder.Services.AddMcpServer().WithStdioServerTransport().WithTools<PlanTools>();
+        builder.Services.AddMcpServer(o => o.ServerInstructions = ServerInstructions.Text).WithStdioServerTransport().WithTools<PlanTools>();
 
         var host = builder.Build();
         // Open the catalog now so that a problem with it is reported at startup, not on the first call.

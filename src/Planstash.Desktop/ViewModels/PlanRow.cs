@@ -1,5 +1,6 @@
 using System.Globalization;
 using Planstash.Core.Models;
+using Planstash.Desktop.Formatting;
 using Planstash.Desktop.Localization;
 using Planstash.Desktop.Resources;
 
@@ -13,6 +14,11 @@ public sealed record PlanRow(PlanSummary Plan)
     public string Status => Localizer.Status(Plan.Status);
     public string Repository => Plan.Repo ?? Strings.NoRepository;
     public string Date => DateTime.Parse(Plan.UpdatedAt, null, DateTimeStyles.RoundtripKind).ToLocalTime().ToString("d MMM", Strings.Culture);
+
+    /// <summary>Who holds the plan, for the list.</summary>
+    public string? Claim => Plan.Claim is { } claim
+        ? Localizer.Format(claim.IsStale ? Strings.ClaimBadgeStale : Strings.ClaimBadge, HistoryFormatter.Actor(claim.Actor))
+        : null;
 
     public string? Warning => Plan.Availability switch
     {

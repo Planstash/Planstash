@@ -114,6 +114,8 @@
                                  TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
                       <TextBlock Grid.Column="2" Classes="muted" FontSize="11" Text="{Binding Date}" />
                     </Grid>
+                    <TextBlock Text="{Binding Claim}" IsVisible="{Binding Claim, Converter={x:Static ObjectConverters.IsNotNull}}"
+                               Foreground="{DynamicResource AccentBrush}" FontSize="11" FontWeight="SemiBold" />
                     <TextBlock Text="{Binding Warning}" IsVisible="{Binding Warning, Converter={x:Static ObjectConverters.IsNotNull}}"
                                Foreground="{DynamicResource WarnInkBrush}" FontSize="11" />
                   </StackPanel>
@@ -160,6 +162,14 @@
               </Border>
               <TextBox x:Name="NoteBox" Width="220" PlaceholderText="{l10n:Loc NoteHint}" Text="{Binding Note}" />
             </WrapPanel>
+            <Border x:Name="ClaimBanner" IsVisible="{Binding ClaimText, Converter={x:Static ObjectConverters.IsNotNull}}"
+                    Background="{DynamicResource SelectionBrush}" CornerRadius="8" Padding="12,4">
+              <DockPanel>
+                <Button DockPanel.Dock="Right" Content="{l10n:Loc ReleaseClaim}" Command="{Binding ReleaseClaimCommand}"
+                        Background="Transparent" FontSize="12" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding ClaimText}" FontSize="12" VerticalAlignment="Center" TextWrapping="Wrap" />
+              </DockPanel>
+            </Border>
             <Border IsVisible="{Binding CanUseSourceStatus}" Background="{DynamicResource WarnBackBrush}" CornerRadius="8" Padding="12,4">
               <DockPanel>
                 <Button DockPanel.Dock="Right" Content="{l10n:Loc UseFileStatus}" Command="{Binding UseSourceStatusCommand}"
@@ -171,7 +181,7 @@
         </Border>
 
         <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0" Padding="12,0">
-          <TabControl x:Name="LogTabs" Height="148">
+          <TabControl x:Name="LogTabs" Height="176">
             <TabControl.Styles>
               <Style Selector="TabItem">
                 <Setter Property="FontSize" Value="12" />
@@ -179,6 +189,20 @@
                 <Setter Property="MinHeight" Value="32" />
               </Style>
             </TabControl.Styles>
+            <TabItem Header="{l10n:Loc HandoffNotes}">
+              <ScrollViewer>
+                <ItemsControl x:Name="NoteList" ItemsSource="{Binding Notes}" Margin="12,6">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:LogLine">
+                      <Grid ColumnDefinitions="140,*" Margin="0,3">
+                        <TextBlock Classes="muted" Text="{Binding Date}" />
+                        <SelectableTextBlock Grid.Column="1" Text="{Binding Text}" FontSize="12" FontWeight="Normal" TextWrapping="Wrap" />
+                      </Grid>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </ScrollViewer>
+            </TabItem>
             <TabItem Header="{l10n:Loc StatusHistory}">
               <ScrollViewer>
                 <ItemsControl x:Name="HistoryList" ItemsSource="{Binding History}" Margin="12,6">

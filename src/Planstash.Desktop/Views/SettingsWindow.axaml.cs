@@ -28,6 +28,7 @@ public sealed partial class SettingsWindow : Window
         InitializeComponent();
         DatabasePath.Text = Path.GetFullPath(PlanstashPaths.DefaultDatabasePath());
         AgentBox.SelectedIndex = 0;
+        InstructionsText.Text = agentConfig.Instructions();
         KeyDown += (_, e) =>
         {
             if (e.Key == Avalonia.Input.Key.Escape) Close();
@@ -46,6 +47,11 @@ public sealed partial class SettingsWindow : Window
     private async void CopyConfig(object? sender, RoutedEventArgs e)
     {
         if (Clipboard is { } clipboard) await clipboard.SetTextAsync(ConfigText.Text ?? "");
+    }
+
+    private async void CopyInstructions(object? sender, RoutedEventArgs e)
+    {
+        if (Clipboard is { } clipboard) await clipboard.SetTextAsync(InstructionsText.Text ?? "");
     }
 
     private void RevealDatabase(object? sender, RoutedEventArgs e)

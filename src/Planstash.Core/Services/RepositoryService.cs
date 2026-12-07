@@ -36,6 +36,8 @@ internal sealed class RepositoryService(SqliteDatabase db) : IRepositoryService
         const string files = $"(SELECT id FROM plans WHERE source = 'file' AND repo_id IN {repos})";
         c.Execute($"DELETE FROM events WHERE plan_id IN {files}", tx, ("$r", id));
         c.Execute($"DELETE FROM accesses WHERE plan_id IN {files}", tx, ("$r", id));
+        c.Execute($"DELETE FROM plan_claims WHERE plan_id IN {files}", tx, ("$r", id));
+        c.Execute($"DELETE FROM plan_notes WHERE plan_id IN {files}", tx, ("$r", id));
         c.Execute($"DELETE FROM plans WHERE source = 'file' AND repo_id IN {repos}", tx, ("$r", id));
         c.Execute($"UPDATE plans SET repo_id = NULL WHERE repo_id IN {repos}", tx, ("$r", id));
         c.Execute("DELETE FROM repos WHERE root_id = $r", tx, ("$r", id));

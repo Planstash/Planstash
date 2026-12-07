@@ -20,7 +20,12 @@ public interface IPlanService
 
     PlanSummary SavePlan(string title, string markdown, long? repoId = null, string? requestId = null, string actor = "user");
 
-    PlanSummary SetStatus(string id, string status, long expectedRevision, string? note = null, string actor = "user");
+    /// <summary>
+    /// An agent cannot change a plan another session holds without that claim's token. Closing or cancelling
+    /// ends the claim.
+    /// </summary>
+    PlanSummary SetStatus(
+        string id, string status, long expectedRevision, string? note = null, string actor = "user", string? claimToken = null);
 
     /// <summary>Drops the local choice of a file plan so that the file's own status applies again.</summary>
     PlanSummary UseSourceStatus(string id, string actor = "user");

@@ -31,6 +31,26 @@ public static class HistoryFormatter
         return new(Date(e.At), what + (e.Note is null ? "" : $": {e.Note}"));
     }
 
+    public static LogLine Note(PlanNote note)
+    {
+        var kind = note.Kind switch
+        {
+            NoteKind.Progress => Strings.NoteProgress,
+            NoteKind.Decision => Strings.NoteDecision,
+            NoteKind.Takeover => Strings.NoteTakeover,
+            _ => Strings.NoteHandoff,
+        };
+        var where = string.Join(" @ ", new[] { note.Branch, note.HeadCommit }.Where(v => !string.IsNullOrWhiteSpace(v)));
+        return new(Date(note.At), $"{Actor(note.Actor)} · {kind}{(where.Length == 0 ? "" : $" · {where}")}\n{note.Body}");
+    }
+
+    public static string Claim(PlanClaim claim)
+    {
+        var what = string.IsNullOrWhiteSpace(claim.Branch) ? claim.SessionLabel : $"{claim.SessionLabel} ({claim.Branch})";
+        var until = DateTime.Parse(claim.ExpiresAt, null, DateTimeStyles.RoundtripKind).ToLocalTime().ToString("HH:mm", Strings.Culture);
+        return Localizer.Format(claim.IsStale ? Strings.ClaimStale : Strings.ClaimActive, Actor(claim.Actor), what, until);
+    }
+
     public static string Date(string utc) =>
         DateTime.Parse(utc, null, DateTimeStyles.RoundtripKind).ToLocalTime().ToString("d MMM yyyy HH:mm", Strings.Culture);
 }

@@ -11,4 +11,6 @@ public sealed record PlanSummary(
     string? Path,
     string Availability,
     long Revision,
-    string UpdatedAt);
+    string UpdatedAt,
+    PlanClaim? Claim,
+    string? LastNoteAt);

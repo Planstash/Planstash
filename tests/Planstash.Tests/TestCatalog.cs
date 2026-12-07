@@ -1,3 +1,4 @@
+using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.DependencyInjection;
 using Planstash.Core.Abstractions;
 using Planstash.Core.DependencyInjection;
@@ -8,9 +9,25 @@ namespace Planstash.Tests;
 internal sealed class TestCatalog : IDisposable
 {
     private readonly ServiceProvider _services;
+    private readonly string _databasePath;
 
-    public TestCatalog(string databasePath) =>
+    public TestCatalog(string databasePath)
+    {
+        _databasePath = databasePath;
         _services = new ServiceCollection().AddPlanstashCore(databasePath).BuildServiceProvider();
+    }
+
+    public IClaimService Claims => _services.GetRequiredService<IClaimService>();
+
+    /// <summary>Moves every claim's end into the past, instead of waiting for it.</summary>
+    public void ExpireClaims()
+    {
+        using var connection = new SqliteConnection($"Data Source={_databasePath};Pooling=False");
+        connection.Open();
+        using var command = connection.CreateCommand();
+        command.CommandText = "UPDATE plan_claims SET expires_at = '2000-01-01T00:00:00.0000000Z'";
+        command.ExecuteNonQuery();
+    }
 
     public IPlanService Plans => _services.GetRequiredService<IPlanService>();
 

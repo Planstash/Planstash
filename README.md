@@ -49,6 +49,12 @@ planstash mcp
 
 The catalog is stored in `~/Library/Application Support/Planstash/planstash.db` (`%LOCALAPPDATA%\Planstash` on Windows). Set `PLANSTASH_DB` to use another file. Scanning never writes into a scanned folder.
 
+## Handing work from one agent to another
+
+An agent claims a plan (`claim_plan`), leaves notes (`add_plan_note`) and releases it with a handoff (`release_plan`). The next agent sees the claim and the last handoff first in `get_plan`. A claim expires after two hours without a note (adjustable), then shows as stale. The user can release any claim in the app.
+
+A claim is advisory: it guards writes to Planstash, not the files an agent edits. The server sends the routine as MCP instructions; the lines under Settings > Agents can be added to a repository's `AGENTS.md` or `CLAUDE.md`. Nothing is written into your repositories.
+
 ## Connect an agent
 
 Use the absolute path of the published binary.

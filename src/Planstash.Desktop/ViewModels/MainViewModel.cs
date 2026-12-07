@@ -19,6 +19,7 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly IRepositoryService _repositories;
     private readonly IAccessLog _accessLog;
     private readonly IScanService _scans;
+    private readonly IClaimService _claims;
     private IReadOnlyList<PlanSummary> _all = [];
     private long _sequence = -1;
     private bool _reloading;
@@ -27,8 +28,10 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly ISettingsStore? _settings;
 
     public MainViewModel(
-        IPlanService plans, IRepositoryService repositories, IAccessLog accessLog, IScanService scans, ISettingsStore? settings = null)
+        IPlanService plans, IRepositoryService repositories, IAccessLog accessLog, IScanService scans, IClaimService claims,
+        ISettingsStore? settings = null)
     {
+        _claims = claims;
         _plans = plans;
         _repositories = repositories;
         _accessLog = accessLog;
@@ -90,6 +93,9 @@ public sealed partial class MainViewModel : ObservableObject
     public ObservableCollection<PlanRow> Rows { get; } = [];
     public ObservableCollection<LogLine> History { get; } = [];
     public ObservableCollection<LogLine> Accesses { get; } = [];
+    public ObservableCollection<LogLine> Notes { get; } = [];
+
+    [ObservableProperty] public partial string? ClaimText { get; set; }
     public ObservableCollection<string> Folders { get; } = [];
 
     [ObservableProperty] public partial RepoOption? SelectedRepo { get; set; }
@@ -116,7 +122,10 @@ public sealed partial class MainViewModel : ObservableObject
     /// <summary>Reloads when any process, including an MCP server, has written to the catalog.</summary>
     public void ReloadIfChanged() => Try(() =>
     {
-        if (_repositories.ChangeSequence() != _sequence) Reload();
+        // A claim running out writes nothing, so it is watched by the clock.
+        var expired = _all.Any(p => p.Claim is { IsStale: false } claim
+            && string.CompareOrdinal(claim.ExpiresAt, DateTime.UtcNow.ToString("O", CultureInfo.InvariantCulture)) < 0);
+        if (_repositories.ChangeSequence() != _sequence || expired) Reload();
         // Reads do not bump the change sequence, so the open plan's list is refreshed on its own.
         else if (Selected is { } row) ShowAccesses(_accessLog.ListAccesses(row.Plan.Id));
     });
@@ -196,6 +205,8 @@ public sealed partial class MainViewModel : ObservableObject
     {
         History.Clear();
         Accesses.Clear();
+        Notes.Clear();
+        ClaimText = null;
         HasSelection = Selected is not null;
         if (Selected is null)
         {
@@ -221,6 +232,8 @@ public sealed partial class MainViewModel : ObservableObject
                 : $"{plan.Id}  ·  {plan.Repo}/{plan.Path}";
             FileStatusText = CanUseSourceStatus ? Localizer.Format(Strings.FileStatusIs, Localizer.Status(plan.SourceStatus!)) : null;
             foreach (var e in detail.History) History.Add(HistoryFormatter.Event(e));
+            foreach (var note in _claims.ListNotes(plan.Id)) Notes.Add(HistoryFormatter.Note(note));
+            ClaimText = plan.Claim is { } claim ? HistoryFormatter.Claim(claim) : null;
             ShowAccesses(detail.Accesses);
         });
     }
@@ -249,6 +262,14 @@ public sealed partial class MainViewModel : ObservableObject
             foreach (var row in rows) _plans.SetStatus(row.Plan.Id, status, row.Plan.Revision);
             Message = Localizer.Format(Strings.ManyMarked, rows.Count, Localizer.Status(status));
         });
+        Reload();
+    }
+
+    [RelayCommand]
+    private void ReleaseClaim()
+    {
+        if (Selected is not { } row) return;
+        Try(() => _claims.ForceRelease(row.Plan.Id));
         Reload();
     }
 

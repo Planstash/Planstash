@@ -118,6 +118,9 @@ internal sealed class ScanResultWriter(SqliteDatabase db)
                 ("$fs", document.Status), ("$l", local), ("$bump", statusChanged ? 1 : 0),
                 ("$now", new DateTime(file.Mtime, DateTimeKind.Utc).ToString("O")), ("$id", old.Id));
             if (statusChanged) connection.AddEvent(transaction, old.Id, before, after, "file", null);
+            // Finished work is nobody's to hold.
+            if (statusChanged && after is PlanStatus.Closed or PlanStatus.Cancelled)
+                ClaimStore.Release(connection, transaction, old.Id);
 
             var content = old.Hash != file.Hash;
             return (content, content || statusChanged || old.Availability != Availability.Ok);

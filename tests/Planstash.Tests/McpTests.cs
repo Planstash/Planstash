@@ -30,11 +30,35 @@ public sealed class McpTests : IDisposable
     }
 
     [Fact]
+    public async Task OneAgentContinuesWhereAnotherStopped()
+    {
+        await using var codex = await Connect("codex");
+        await using var claude = await Connect("claude");
+        Assert.Contains("claim_plan", claude.ServerInstructions);
+        var id = (await Call(codex, "save_plan", new { title = "Login", markdown = "# Login" })).GetProperty("id").GetString();
+
+        var claimed = await Call(codex, "claim_plan", new { id, session_label = "codex login", branch = "login" });
+        var token = claimed.GetProperty("claim_token").GetString();
+        var refused = await Call(claude, "claim_plan", new { id, session_label = "claude" }, expectError: true);
+        Assert.Equal("claimed", refused.GetProperty("error").GetString());
+        // The token is only ever given to the claimer.
+        var seen = await Call(claude, "get_plan", new { id });
+        Assert.DoesNotContain(token!, seen.GetRawText());
+        Assert.Equal("codex login", seen.GetProperty("resume").GetProperty("claim").GetProperty("session_label").GetString());
+
+        await Call(codex, "release_plan", new { id, claim_token = token, note = "form done, validation next" });
+
+        var resumed = await Call(claude, "get_plan", new { id });
+        Assert.Equal("form done, validation next", resumed.GetProperty("resume").GetProperty("last_handoff").GetProperty("body").GetString());
+        await Call(claude, "claim_plan", new { id, session_label = "claude" });
+    }
+
+    [Fact]
     public async Task TwoClientsShareOneCatalog()
     {
         await using var codex = await Connect("codex");
         await using var claude = await Connect("claude");
-        Assert.Equal(["get_plan", "list_plans", "list_repositories", "save_plan", "set_plan_status"],
+        Assert.Equal(["add_plan_note", "claim_plan", "get_plan", "list_plans", "list_repositories", "release_plan", "save_plan", "set_plan_status"],
             (await claude.ListToolsAsync()).Select(t => t.Name).Order());
 
         var saved = await Call(codex, "save_plan", new { title = "Research", markdown = "# Notes", request_id = "a" });

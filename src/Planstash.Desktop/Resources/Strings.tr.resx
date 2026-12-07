@@ -250,4 +250,40 @@
   <data name="Read" xml:space="preserve">
     <value>{0} okudu</value>
   </data>
+  <data name="HandoffNotes" xml:space="preserve">
+    <value>Devir notları</value>
+  </data>
+  <data name="ClaimActive" xml:space="preserve">
+    <value>{0} üzerinde çalışıyor: {1} · {2} saatine kadar</value>
+  </data>
+  <data name="ClaimStale" xml:space="preserve">
+    <value>{0} sahipliğinin süresi {2} saatinde doldu: {1}</value>
+  </data>
+  <data name="ReleaseClaim" xml:space="preserve">
+    <value>Sahipliği bırak</value>
+  </data>
+  <data name="ClaimBadge" xml:space="preserve">
+    <value>{0} çalışıyor</value>
+  </data>
+  <data name="ClaimBadgeStale" xml:space="preserve">
+    <value>{0} yarıda mı?</value>
+  </data>
+  <data name="NoteHandoff" xml:space="preserve">
+    <value>Devir</value>
+  </data>
+  <data name="NoteProgress" xml:space="preserve">
+    <value>İlerleme</value>
+  </data>
+  <data name="NoteDecision" xml:space="preserve">
+    <value>Karar</value>
+  </data>
+  <data name="NoteTakeover" xml:space="preserve">
+    <value>Sahiplik</value>
+  </data>
+  <data name="AgentInstructions" xml:space="preserve">
+    <value>AGENTS.md veya CLAUDE.md için satırlar</value>
+  </data>
+  <data name="CopyInstructions" xml:space="preserve">
+    <value>Satırları kopyala</value>
+  </data>
 </root>

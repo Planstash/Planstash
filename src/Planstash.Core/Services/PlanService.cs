@@ -58,7 +58,8 @@ internal sealed class PlanService(SqliteDatabase db) : IPlanService
         }
         var history = c.Query("SELECT at, from_status, to_status, actor, note FROM events WHERE plan_id = $id ORDER BY id DESC LIMIT 20",
             r => new PlanEvent(r.GetString(0), r.Text(1), r.GetString(2), r.GetString(3), r.Text(4)), null, ("$id", key));
-        return new(plan, stored, history, Accesses(c, key));
+        return new(plan, stored, history, Accesses(c, key), ClaimStore.Notes(c, null, key, 5),
+            ClaimStore.Notes(c, null, key, 1, NoteKind.Handoff).FirstOrDefault());
     }
 
     public PlanSummary SavePlan(string title, string markdown, long? repoId = null, string? requestId = null, string actor = "user")
@@ -92,7 +93,8 @@ internal sealed class PlanService(SqliteDatabase db) : IPlanService
         });
     }
 
-    public PlanSummary SetStatus(string id, string status, long expectedRevision, string? note = null, string actor = "user")
+    public PlanSummary SetStatus(
+        string id, string status, long expectedRevision, string? note = null, string actor = "user", string? claimToken = null)
     {
         if (!PlanStatus.Settable.Contains(status))
             throw Invalid($"status must be one of: {string.Join(", ", PlanStatus.Settable)}.");
@@ -102,6 +104,7 @@ internal sealed class PlanService(SqliteDatabase db) : IPlanService
         {
             var plan = PlanQueries.Find(c, tx, key);
             if (plan.Status == status) return plan;
+            ClaimStore.RequireOwnership(c, tx, key, claimToken, actor);
             if (plan.Revision != expectedRevision)
                 throw new PlanstashException("conflict", "The plan changed since it was read. Call get_plan and decide again.",
                     retryable: true, currentRevision: plan.Revision);
@@ -111,6 +114,7 @@ internal sealed class PlanService(SqliteDatabase db) : IPlanService
                 WHERE id = $id
                 """, tx, ("$status", status), ("$now", SqlExtensions.Now()), ("$id", key));
             c.AddEvent(tx, key, plan.Status, status, actor, note);
+            if (status != PlanStatus.InProgress) ClaimStore.Release(c, tx, key);
             c.Touch(tx);
             return PlanQueries.Find(c, tx, key);
         });

@@ -1,0 +1,97 @@
+using Planstash.Core.Exceptions;
+using Planstash.Core.Models;
+
+namespace Planstash.Tests;
+
+public sealed class ClaimTests : IDisposable
+{
+    private const string Codex = "mcp:codex";
+    private const string Claude = "mcp:claude";
+
+    private readonly string _temp = Directory.CreateTempSubdirectory("planstash-claim-").FullName;
+    private readonly TestCatalog _catalog;
+    private readonly string _id;
+
+    public ClaimTests()
+    {
+        _catalog = new TestCatalog(Path.Combine(_temp, "planstash.db"));
+        _id = _catalog.Plans.SavePlan("Login page", "# body").Id;
+    }
+
+    public void Dispose()
+    {
+        _catalog.Dispose();
+        Directory.Delete(_temp, recursive: true);
+    }
+
+    private static string Code(Action action) => Assert.Throws<PlanstashException>(action).Code;
+
+    private PlanDetail Detail() => _catalog.Plans.GetPlan(_id);
+
+    [Fact]
+    public void OneSessionHoldsAPlanUntilAnotherIsAskedToTakeOver()
+    {
+        var first = _catalog.Claims.Claim(_id, new("codex session", Branch: "login"), Codex);
+        Assert.Equal(PlanStatus.InProgress, first.Plan.Status);
+        Assert.Equal("login", first.Plan.Claim!.Branch);
+
+        Assert.Equal("claimed", Code(() => _catalog.Claims.Claim(_id, new("claude session"), Claude)));
+        // A second session of the same client is not the owner either.
+        Assert.Equal("claimed", Code(() => _catalog.Claims.Claim(_id, new("other codex"), Codex)));
+        Assert.Equal("claimed", Code(() => _catalog.Claims.AddNote(_id, "x", actor: Claude)));
+        Assert.Equal("claimed", Code(() => _catalog.Plans.SetStatus(_id, PlanStatus.Closed, first.Plan.Revision, actor: Claude)));
+
+        var renewed = _catalog.Claims.Claim(_id, new("codex session", Token: first.ClaimToken), Codex);
+        Assert.Equal(first.ClaimToken, renewed.ClaimToken);
+
+        var taken = _catalog.Claims.Claim(_id, new("claude session", Takeover: true), Claude);
+        Assert.NotEqual(first.ClaimToken, taken.ClaimToken);
+        Assert.Equal(NoteKind.Takeover, Detail().Notes[0].Kind);
+        Assert.Equal("claim_lost", Code(() => _catalog.Claims.Release(_id, first.ClaimToken, "late", actor: Codex)));
+    }
+
+    [Fact]
+    public void ReleaseHandsTheWorkToTheNextAgent()
+    {
+        var claim = _catalog.Claims.Claim(_id, new("codex session"), Codex);
+        _catalog.Claims.AddNote(_id, "form done", NoteKind.Progress, claim.ClaimToken, actor: Codex);
+        Assert.Equal("invalid_input", Code(() => _catalog.Claims.Release(_id, claim.ClaimToken, " ", actor: Codex)));
+
+        var released = _catalog.Claims.Release(_id, claim.ClaimToken, "form done, validation next", actor: Codex);
+
+        Assert.Null(released.Claim);
+        Assert.Equal(PlanStatus.InProgress, released.Status);
+        Assert.Equal("form done, validation next", _catalog.Claims.Claim(_id, new("claude session"), Claude).LastHandoff!.Body);
+    }
+
+    [Fact]
+    public void ClosingEndsTheClaimAndClosedPlansCannotBeClaimed()
+    {
+        var claim = _catalog.Claims.Claim(_id, new("codex session"), Codex);
+
+        var closed = _catalog.Plans.SetStatus(_id, PlanStatus.Closed, claim.Plan.Revision, actor: Codex, claimToken: claim.ClaimToken);
+
+        Assert.Null(closed.Claim);
+        Assert.Equal("invalid_input", Code(() => _catalog.Claims.Claim(_id, new("claude session"), Claude)));
+    }
+
+    [Fact]
+    public void TheUserCanAlwaysRelease()
+    {
+        _catalog.Claims.Claim(_id, new("codex session"), Codex);
+
+        Assert.Null(_catalog.Claims.ForceRelease(_id).Claim);
+        Assert.Equal("user", Detail().Notes[0].Actor);
+    }
+
+    [Fact]
+    public void AnExpiredClaimIsShownAsStaleAndCanBeReplaced()
+    {
+        _catalog.Claims.Claim(_id, new("codex session"), Codex);
+        _catalog.ExpireClaims();
+
+        Assert.True(Detail().Plan.Claim!.IsStale);
+        Assert.Equal(PlanStatus.InProgress, Detail().Plan.Status);
+        Assert.Equal("claude session", _catalog.Claims.Claim(_id, new("claude session"), Claude).Plan.Claim!.SessionLabel);
+    }
+}
