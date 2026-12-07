@@ -42,4 +42,4 @@ If the app hits an error it did not expect, it keeps running and shows the detai
 
 ## Updates
 
-The app asks GitHub's release API whether a newer version exists: daily by default, or at startup, weekly or never (**Settings > General**). It only tells you; nothing is downloaded. GitHub sees your IP address and a `planstash/<version>` User-Agent. `PLANSTASH_NO_UPDATE_CHECK=1` turns automatic checks off. While the repository is private the check finds nothing.
+The app asks GitHub's release API whether a newer version exists: daily by default, or at startup, weekly or never (**Settings > General**). It only tells you; nothing is downloaded. GitHub sees your IP address and a `planstash/<version>` User-Agent. `PLANSTASH_NO_UPDATE_CHECK=1` turns automatic checks off.
