@@ -98,7 +98,10 @@ public sealed class TrayService(HotkeyViewModel hotkey) : ITrayService
             var mark = (Geometry)Application.Current!.FindResource("LogoGeometry")!;
             // The mark spans 3.5..14.3 by 2..18 on its 20x20 grid.
             using (context.PushTransform(Matrix.CreateTranslation(1.1, 0) * Matrix.CreateScale(1.8, 1.8)))
+            {
                 context.DrawGeometry(brush, null, mark);
+                context.DrawGeometry(brush, null, (Geometry)Application.Current!.FindResource("LogoDotGeometry")!);
+            }
         }
         var stream = new MemoryStream();
         bitmap.Save(stream, new PngBitmapEncoderOptions());

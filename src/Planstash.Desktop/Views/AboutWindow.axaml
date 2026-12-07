@@ -7,6 +7,7 @@
     <Viewbox Width="48" Height="48">
       <Canvas Width="20" Height="20">
         <Path Data="{StaticResource LogoGeometry}" Fill="{DynamicResource AccentBrush}" />
+        <Path Data="{StaticResource LogoDotGeometry}" Fill="{DynamicResource LogoDotBrush}" />
       </Canvas>
     </Viewbox>
     <TextBlock Text="Planstash" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" />

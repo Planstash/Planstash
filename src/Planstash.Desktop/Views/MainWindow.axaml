@@ -27,6 +27,7 @@
             <Viewbox Width="20" Height="20">
               <Canvas Width="20" Height="20">
                 <Path Data="{StaticResource LogoGeometry}" Fill="{DynamicResource AccentBrush}" />
+                <Path Data="{StaticResource LogoDotGeometry}" Fill="{DynamicResource LogoDotBrush}" />
               </Canvas>
             </Viewbox>
             <TextBlock Text="Planstash" FontSize="15" FontWeight="Bold" VerticalAlignment="Center" />
@@ -399,6 +400,7 @@
         <Viewbox Width="56" Height="56">
           <Canvas Width="20" Height="20">
             <Path Data="{StaticResource LogoGeometry}" Fill="{DynamicResource AccentBrush}" />
+            <Path Data="{StaticResource LogoDotGeometry}" Fill="{DynamicResource LogoDotBrush}" />
           </Canvas>
         </Viewbox>
         <TextBlock Text="{l10n:Loc EmptyTitle}" FontSize="26" FontWeight="Bold" TextAlignment="Center" TextWrapping="Wrap" />
