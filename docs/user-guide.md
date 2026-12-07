@@ -1,0 +1,41 @@
+# User guide
+
+## The window
+
+Closing or minimizing keeps Planstash in the menu bar (macOS) or notification area (Windows); quit from that icon. While it runs it watches tracked folders for changes. **Settings** (⌘, or Ctrl+,) covers appearance, language, automatic scanning, tracked folders, agents, backups and update checks.
+
+## Choosing what is tracked
+
+Adding a folder first shows its repositories and Markdown files, with common plan locations ticked. Per repository you can untick files, add include or exclude patterns (`*`, `**`, `?`; exclude wins) or leave it out. Worktrees and submodules start unticked. Reopen this from **Settings > Folders > Rules…**. A file the rules leave out is hidden with its history.
+
+Removing a folder hides its plans and keeps their history. Adding it again brings them back.
+
+## Dependencies, priority and groups
+
+A plan can wait for others, also across repositories, for example a screen waiting for its API. Until they are finished it shows as blocked. That is a warning, not a lock, and cycles are refused. Plans can be marked high priority and grouped. Set these in the **Relations** tab, or let an agent use `link_plans` and `set_plan_details`.
+
+## Activity
+
+The **Activity** window shows each repository's standing (open, in progress, unknown, stuck, blocked, last activity, who is working); click a repository to filter the list. It also shows what was started and closed today or in 7 or 30 days, work that looks stuck, activity per agent and recent actions.
+
+## Triage and quick notes
+
+**Triage** walks through plans with no status, or open and untouched for 30 days, one at a time: still open, closed, cancelled or later.
+
+The quick note window opens from the tray icon, or with Control+Option+N (Ctrl+Alt+N on Windows) while the app runs. The first line becomes the new plan's title; Cmd/Ctrl+Enter saves.
+
+## Lost files
+
+A moved file with unchanged content keeps its plan. Otherwise the old plan shows under **Missing files**; select it and link it to the newly found file. It keeps its id, history and notes.
+
+## Backups
+
+The catalog is copied to `backups/` next to it: daily, before a schema upgrade, before a restore and when you ask. Planstash keeps 7 daily, 5 before-restore and 3 before-upgrade copies; manual copies are never removed. Repository files and window preferences are not included. Restore in **Settings > Backups** or with [`planstash backup`](cli.md#backup).
+
+## Agent settings files
+
+Before changing an agent's settings file Planstash shows the change and makes a backup; the last five copies are kept. A file it cannot edit safely is left alone. The command line binary is copied to `bin/` in the Planstash data folder and kept up to date when the app starts.
+
+## Updates
+
+The app asks GitHub's release API whether a newer version exists: daily by default, or at startup, weekly or never (**Settings > General**). It only tells you; nothing is downloaded. GitHub sees your IP address and a `planstash/<version>` User-Agent. `PLANSTASH_NO_UPDATE_CHECK=1` turns automatic checks off. While the repository is private the check finds nothing.

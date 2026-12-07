@@ -1,138 +1,148 @@
+<div align="center">
+
+<img src="src/Planstash.Desktop/Assets/icon.png" width="96" alt="Planstash icon">
+
 # Planstash
 
-One local list of the Markdown plans scattered across your repositories, shared with desktop agents over a local MCP server.
+**Every Markdown plan in your repositories, in one local list that your coding agents share.**
 
-Status: core, CLI, MCP and a first Avalonia desktop window. It watches tracked folders while open, stays in the menu bar / notification area when minimized or closed (quit from that icon), and speaks Chinese (Simplified and Traditional), Dutch, English, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Portuguese, Russian, Spanish, Turkish, Ukrainian and Vietnamese (to add a language, add `src/Planstash.Desktop/Resources/Strings.<code>.resx` and list it in `Localizer.Languages`). Settings (⌘, or Ctrl+,) cover appearance, language, automatic scanning, tracked folders and the agent configuration. No terminal UI or pre-tracking preview yet. The MVP plan lives in the `Plans` repository.
+[![CI](https://github.com/Planstash/Planstash/actions/workflows/ci.yml/badge.svg)](https://github.com/Planstash/Planstash/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![.NET 11](https://img.shields.io/badge/.NET-11-512BD4)
+![Platforms](https://img.shields.io/badge/platform-macOS%20%7C%20Windows-lightgrey)
 
-## Layout and conventions
+[Features](#features) · [Install](#install) · [Quick start](#quick-start) · [Agents](#connect-your-agents) · [CLI](docs/cli.md) · [MCP](docs/mcp.md) · [User guide](docs/user-guide.md)
 
-```
-src/Planstash.Core      Models, Abstractions (interfaces), Services, Scanning, Data, DependencyInjection
-src/Planstash.Cli       Commands, Mcp
-src/Planstash.Desktop   Views, ViewModels, Controls, Services, Abstractions, Localization, Resources
-tests/Planstash.Tests
-```
+</div>
 
-- One type per file; namespaces follow folders. Consumers depend on interfaces and are composed with `Microsoft.Extensions.DependencyInjection`.
-- Shared build settings are in `Directory.Build.props` (warnings are errors, .NET analyzers on), package versions in `Directory.Packages.props`, style in `.editorconfig`. Check style with `dotnet format --verify-no-changes`.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/main-dark.png">
+  <img src="docs/images/main-light.png" alt="The Planstash window: status and repository filters, the plan list, and a plan an agent is working on">
+</picture>
 
-Data access is Entity Framework Core over SQLite; only the SQLite provider is supported. Provider-specific code (backups, versioning) is under `Data/Sqlite` and `Backups`. A schema change is a migration:
+## Why
+
+Plans written with coding agents end up scattered across repositories, and the next session does not know what is done, what is in progress or where someone stopped. Planstash collects them into one catalog on your computer and gives agents a local [MCP](https://modelcontextprotocol.io) server to read them, claim them and hand them over.
+
+- **Local.** No account and no telemetry. The only network request is an optional [update check](docs/user-guide.md#updates).
+- **Read-only towards your code.** Nothing is ever written into a scanned folder.
+- **Agent neutral.** Work can move between Claude, Codex, Gemini and other MCP clients.
+
+## Features
+
+- **One list** with status, repository and group filters, full-text search and checklist progress.
+- **Handoffs:** an agent claims a plan, leaves progress notes and releases it with a note for the next one.
+- **Dependencies, priority and groups**, also across repositories.
+- **Activity** per repository and agent, including work that looks stuck.
+- **Triage** for old or unclassified plans, and a **quick note** shortcut.
+- **Backups**, daily and before every upgrade or restore.
+- **Desktop app, terminal UI, CLI and MCP server** over the same catalog.
+- **18 languages:** Chinese (Simplified, Traditional), Dutch, English, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Portuguese, Russian, Spanish, Turkish, Ukrainian, Vietnamese.
+
+| Activity | Triage |
+| --- | --- |
+| <img src="docs/images/activity.png" alt="Open, in progress, stuck and blocked plans per repository"> | <img src="docs/images/triage.png" alt="Triage shows one plan at a time"> |
+
+## Install
+
+| Platform | Release build | Notes |
+| --- | --- | --- |
+| macOS 14+ (Apple silicon) | `Planstash-v<version>-osx-arm64.zip` | Signed ad hoc unless the release says otherwise, so macOS warns on first launch. |
+| Windows (x64) | `Planstash-v<version>-win-x64.zip` | |
+
+Release archives are published on the [Releases](https://github.com/Planstash/Planstash/releases) page with `SHA256SUMS.txt`. If there is no release yet, build from source. Linux is not packaged or tested.
+
+### Build from source
+
+You need Git and the [.NET SDK](https://dotnet.microsoft.com/download) 11.0.100 or a later feature band.
 
 ```bash
-dotnet tool restore
+git clone https://github.com/Planstash/Planstash.git
 ```
 
 ```bash
-dotnet ef migrations add <Name> --project src/Planstash.Core --output-dir Data/Migrations
+cd Planstash
 ```
 
-## Build and test
-
-```bash
-dotnet test
-```
-
-```bash
-dotnet publish src/Planstash.Cli -c Release -r osx-arm64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o artifacts/osx-arm64
-```
-
-## Desktop app
+Run the desktop app:
 
 ```bash
 dotnet run --project src/Planstash.Desktop
 ```
 
-macOS bundle with the MCP binary inside (`artifacts/Planstash.app`):
+On macOS, build `artifacts/Planstash.app` with the command line binary inside:
 
 ```bash
 sh scripts/package-macos.sh
 ```
 
-## Use
-
-```
-planstash scan <folder>
-planstash list [--status <status>] [--query <text>]
-planstash set-status <PL-id> <status> [--note <text>]
-planstash tui
-planstash mcp
-```
-
-The catalog is stored in `~/Library/Application Support/Planstash/planstash.db` (`%LOCALAPPDATA%\Planstash` on Windows). Set `PLANSTASH_DB` to use another file. Scanning never writes into a scanned folder.
-
-## Finding the plans of the current project
-
-`list_plans` accepts `path`: an agent passes its working folder and gets the plans of the tracked repository containing it. A Git worktree counts as its main checkout.
-
-## Activity
-
-The app's **Activity** window opens on each repository's standing (open, in progress, stuck, blocked, last activity, who is working; click to filter the list), and also shows what was started and closed today, in 7 or 30 days, work that looks stuck, activity per agent, and a filterable list of recent actions. Removing a folder hides its plans but keeps their history. Agent names are self-reported.
-
-## Choosing what is tracked
-
-Adding a folder first shows its repositories and Markdown files; common plan locations are ticked. Per repository you can untick files, add include or exclude patterns (`*`, `**`, `?`; exclude wins) or leave it out. Worktrees and submodules start unticked. Reopen from **Settings > Folders > Rules**. A file the rules leave out is hidden with its history.
-
-The list shows checklist progress (`7/12`) and search also looks inside plan text. Files are only read.
-
-## Dependencies, priority and groups
-
-A plan can wait for others, also across repositories (a screen waiting for its API). Until they are finished it shows as blocked; that is a warning, not a lock, and cycles are refused. `get_plan` carries what the finished work left behind (closing note, handoff, branch, commit). Plans can be marked high priority and grouped (`Payment flow 1/2`). Set them in the **Relations** tab or with `link_plans` and `set_plan_details`. Nothing is written into repositories.
-
-## Limits and retention
-
-`get_plan` returns up to 20,000 characters (`offset` reads the rest) and leaves reads out unless asked. Reads are kept for 90 days; status history and notes are kept. The last five copies of each agent settings file are kept.
-
-## Triage and quick notes
-
-**Triage** walks through plans with no status, or open and untouched for 30 days, one at a time: still open, closed, cancelled or later. A quick note window opens from the tray icon or with Control+Option+N (Ctrl+Alt+N on Windows) while the app runs; its first line becomes a new plan's title.
-
-## Checking an installation
+Publish only the command line tool (use `win-x64` on Windows):
 
 ```bash
-planstash doctor
+dotnet publish src/Planstash.Cli -c Release -r osx-arm64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o artifacts/osx-arm64
 ```
 
-It reports OK, WARN or FAIL for the catalog, the installed MCP binary, agent settings and tracked folders, with a suggestion, and changes nothing. `--fix` only refreshes the installed binary; `--json` for scripts. Exit code 1 means something failed. `planstash --version` prints the version, set once in `Directory.Build.props`, and the catalog schema.
+## Quick start
 
-## Updates and releases
+1. Open Planstash and choose **Add folder…**: the folder that holds your repositories.
+2. Review what was found and choose **Start tracking**.
+3. Open **Settings > Agents** (⌘, or Ctrl+,) and add Planstash to your agent, then restart the agent.
+4. Ask the agent, inside one of those repositories: *"What plans are open here?"*
 
-The app asks GitHub's release API whether a newer version exists: daily by default, or at startup, weekly or never (**Settings > General**), and only tells you; nothing is downloaded. GitHub sees your IP address and a `planstash/<version>` User-Agent. `PLANSTASH_NO_UPDATE_CHECK=1` turns automatic checks off. `planstash doctor --online` checks once. While the repository is private the check finds nothing.
-
-To release: set `<Version>` in `Directory.Build.props`, then push a matching `v<version>` tag. The workflow builds macOS (arm64) and Windows (x64) archives with `SHA256SUMS.txt` and opens a **draft** release for you to publish. macOS builds are signed with a Developer ID only when the signing secrets exist; otherwise ad hoc.
-
-## Lost files
-
-A moved file with unchanged content keeps its plan. Otherwise the old plan shows under **Missing files**; select it and link it to the newly found file. It keeps its id, history and notes.
-
-## In the terminal
-
-`planstash tui` lists plans with the selected one beside them. Keys: `o` open, `p` in progress, `c` closed, `x` cancelled, `f` cycle the status filter, `/` search (titles and text), `r` reload, `q` quit.
-
-## Backups
-
-The catalog (`planstash.db`) is copied to `backups/` next to it: daily, before a schema upgrade, before a restore, and when you ask. Daily keeps 7, before-restore 5, before-upgrade 3; manual copies are kept. Repository files and window preferences are not included. Restore in **Settings > Backups** or:
+Or from the terminal. The `planstash` binary is `Planstash.app/Contents/MacOS/planstash` on macOS and `planstash.exe` in the Windows archive; add its folder to your `PATH`:
 
 ```bash
-planstash backup list
+planstash scan ~/code
 ```
 
 ```bash
-planstash backup restore <name>
+planstash list --status in_progress
 ```
 
-## Handing work from one agent to another
+```text
+PL-5    in_progress shop-api                 Payment endpoints
+PL-4    in_progress shop-api                 Rate limiting for public routes
+PL-1    in_progress mobile-app               Offline cart
+```
 
-An agent claims a plan (`claim_plan`), leaves notes (`add_plan_note`) and releases it with a handoff (`release_plan`). The next agent sees the claim and the last handoff first in `get_plan`. A claim expires after two hours without a note (adjustable), then shows as stale. The user can release any claim in the app.
+## Which files are plans
 
-A claim is advisory: it guards writes to Planstash, not the files an agent edits. The server sends the routine as MCP instructions; the lines under Settings > Agents can be added to a repository's `AGENTS.md` or `CLAUDE.md`. Nothing is written into your repositories.
+| Location in a repository | Included |
+| --- | --- |
+| `plans/`, `.planning/`, `.local-planning/` | every `.md` file |
+| repository root, `docs/`, `local-docs/` | `.md` files with the word `plan`, `plans`, `plani` or `planı` in the name |
 
-## Connect an agent
+`README.md`, `AGENTS.md`, files over 2 MiB and the folders `.git`, `node_modules`, `.venv`, `bin`, `obj`, `dist`, `build` are left out. Links are not followed. You can change this per repository with [include and exclude rules](docs/user-guide.md#choosing-what-is-tracked).
 
-In the app, **Settings > Agents** adds or removes Planstash in Codex (also used by the ChatGPT desktop app), Claude Desktop, Claude Code, Antigravity and Gemini CLI. It shows what will be written first, backs up the file, keeps other settings and leaves files it cannot edit safely alone. The command line binary is copied to `~/Library/Application Support/Planstash/bin` and kept up to date when the app starts. Web and phone chats cannot reach a local server.
+An optional front matter block sets the title and status:
 
-By hand:
+```markdown
+---
+title: Payment endpoints
+status: in_progress
+---
+```
 
-Use the absolute path of the published binary.
+| Status | Accepted values |
+| --- | --- |
+| Open | `open`, `todo` |
+| In progress | `in_progress`, `doing`, `wip` |
+| Closed | `closed`, `done`, `completed` |
+| Cancelled | `cancelled`, `canceled`, `abandoned` |
+
+Without a recognised value the status is *unknown*. A status you set in Planstash is kept in the catalog; the file is not changed.
+
+## Connect your agents
+
+**Settings > Agents** adds or removes Planstash in **Codex** (also used by the ChatGPT desktop app), **Claude Desktop**, **Claude Code**, **Antigravity** and **Gemini CLI**. It shows the change first, backs up the settings file and keeps your other settings. Web and phone chats cannot reach a local server.
+
+To set it up by hand, use the absolute path of the `planstash` binary.
+
+Claude Code:
+
+```bash
+claude mcp add --scope user planstash -- /absolute/path/to/planstash mcp
+```
 
 Claude Desktop, `claude_desktop_config.json`:
 
@@ -147,3 +157,43 @@ Codex, `~/.codex/config.toml`:
 command = "/absolute/path/to/planstash"
 args = ["mcp"]
 ```
+
+The tools are described in the [MCP reference](docs/mcp.md).
+
+## Data and configuration
+
+| What | macOS | Windows |
+| --- | --- | --- |
+| Catalog, preferences, backups | `~/Library/Application Support/Planstash/` | `%LOCALAPPDATA%\Planstash\` |
+| Installed MCP binary | `bin/` in the same folder | `bin\` in the same folder |
+
+| Environment variable | Effect |
+| --- | --- |
+| `PLANSTASH_DB` | Use another catalog file. |
+| `PLANSTASH_NO_UPDATE_CHECK=1` | Turn automatic update checks off. |
+| `CODEX_HOME` | Where the Codex settings are, if not `~/.codex`. |
+
+## Troubleshooting
+
+```bash
+planstash doctor
+```
+
+It checks the catalog, the installed binary, agent settings and tracked folders, suggests a fix and changes nothing. See [`doctor`](docs/cli.md#doctor).
+
+## Documentation
+
+- [User guide](docs/user-guide.md)
+- [Command line reference](docs/cli.md)
+- [MCP reference](docs/mcp.md)
+- [Contributing and development](CONTRIBUTING.md)
+- [Changelog](CHANGELOG.md)
+- [Security](SECURITY.md)
+
+## Contributing
+
+Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first, and report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
+
+## License
+
+[MIT](LICENSE) © 2026 Mehmet Can Kanpolat

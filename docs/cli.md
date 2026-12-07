@@ -1,0 +1,99 @@
+# Command line reference
+
+The `planstash` binary works on the same catalog as the desktop app. From a source checkout, replace `planstash` with `dotnet run --project src/Planstash.Cli --`.
+
+| Command | Purpose |
+| --- | --- |
+| [`scan <folder>`](#scan) | Track a folder and read its plans |
+| [`list`](#list) | List plans |
+| [`set-status`](#set-status) | Change a plan's status |
+| [`backup`](#backup) | Create, list and restore catalog backups |
+| [`tui`](#tui) | Interactive terminal list |
+| [`mcp`](#mcp) | Run the MCP server over stdio |
+| [`doctor`](#doctor) | Check an installation |
+| `--version` | Print the version and catalog schema |
+
+Exit codes: `0` success, `1` the command failed, `2` the arguments were not understood (the usage text is printed).
+
+## scan
+
+```text
+planstash scan <folder>
+```
+
+Finds the repositories under `<folder>` (up to 5 levels deep), reads their plan files and prints how many were added, updated, moved or missing. Problems go to standard error; the exit code is `1` if the scan did not complete. Nothing is written into the folder.
+
+## list
+
+```text
+planstash list [--status <status>] [--query <text>]
+```
+
+| Option | Value |
+| --- | --- |
+| `--status` | `open`, `in_progress`, `closed`, `cancelled` or `unknown` |
+| `--query` | Searches title, repository name, path and plan text |
+
+Columns: id, status, repository, title.
+
+## set-status
+
+```text
+planstash set-status <PL-id> <status> [--note <text>]
+```
+
+`<status>` is `open`, `in_progress`, `closed` or `cancelled`.
+
+```bash
+planstash set-status PL-5 closed --note "Shipped"
+```
+
+## backup
+
+```text
+planstash backup create [--to <file>]
+planstash backup list
+planstash backup restore <file or name> [--yes]
+```
+
+`restore` replaces the catalog after backing up the current one. It asks you to type `yes`; scripts must pass `--yes`.
+
+## tui
+
+```text
+planstash tui
+```
+
+Needs an interactive terminal.
+
+| Key | Action |
+| --- | --- |
+| `o` `p` `c` `x` | Set open, in progress, closed, cancelled |
+| `f` | Cycle the status filter |
+| `/` | Search titles and text |
+| `r` | Reload |
+| `q`, `Esc` | Quit |
+
+## mcp
+
+```text
+planstash mcp
+```
+
+Started by an MCP client, not by hand. Standard output carries only the protocol; diagnostics go to standard error. See the [MCP reference](mcp.md).
+
+## doctor
+
+```text
+planstash doctor [--fix] [--online] [--json]
+```
+
+Reports `OK`, `WARN` or `FAIL` for the catalog, the installed MCP binary, agent settings and tracked folders. It works even when the catalog does not open.
+
+| Option | Effect |
+| --- | --- |
+| `--fix` | Refreshes the installed binary, and nothing else. Run it from the `planstash` binary itself. |
+| `--online` | Also asks GitHub for a newer release. |
+| `--json` | Machine readable output. |
+
+Exit code `1` means at least one check failed; warnings do not change the exit code.
