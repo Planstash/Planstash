@@ -640,4 +640,13 @@
   <data name="ErrorClose" xml:space="preserve">
     <value>Kapat</value>
   </data>
+  <data name="TriageNoStatus" xml:space="preserve">
+    <value>Henüz durumu yok</value>
+  </data>
+  <data name="TriageStale" xml:space="preserve">
+    <value>Açık ve {0} günden uzun süredir dokunulmadı</value>
+  </data>
+  <data name="FeedEmpty" xml:space="preserve">
+    <value>Bu filtrelere uyan hareket yok.</value>
+  </data>
 </root>

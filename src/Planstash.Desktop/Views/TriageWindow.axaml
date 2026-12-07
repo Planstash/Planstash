@@ -5,29 +5,122 @@
         xmlns:controls="using:Planstash.Desktop.Controls"
         x:Class="Planstash.Desktop.Views.TriageWindow"
         x:DataType="vm:TriageViewModel"
-        Title="{l10n:Loc Triage}" Width="760" Height="620" MinWidth="560" MinHeight="420" WindowStartupLocation="CenterOwner">
+        Title="{l10n:Loc Triage}" Width="820" Height="680" MinWidth="620" MinHeight="460" WindowStartupLocation="CenterOwner">
 
-  <DockPanel Margin="20,16">
-    <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,10">
-      <TextBlock Classes="muted" Text="{Binding Position}" />
-      <TextBlock Text="{Binding Title}" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" />
-      <TextBlock Classes="muted" Text="{Binding Details}" TextWrapping="Wrap" />
-    </StackPanel>
+  <Window.Styles>
+    <Style Selector="Button.answer">
+      <Setter Property="Padding" Value="14,9" />
+      <Setter Property="CornerRadius" Value="9" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Button.answer:not(.primary) /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource ControlLineBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+    </Style>
+    <Style Selector="Button.answer:not(.primary):pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource SubtleBrush}" />
+    </Style>
+    <Style Selector="TextBlock.key">
+      <Setter Property="FontFamily" Value="{StaticResource MonoFont}" />
+      <Setter Property="FontSize" Value="10" />
+      <Setter Property="Opacity" Value="0.6" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+  </Window.Styles>
 
-    <StackPanel DockPanel.Dock="Bottom" Spacing="8" Margin="0,10,0,0">
-      <TextBlock Classes="muted" Text="{Binding Message}" />
-      <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" IsVisible="{Binding HasPlan}">
-        <Button Content="{l10n:Loc Later}" Command="{Binding LaterCommand}" />
-        <Button Content="{l10n:Loc Cancelled}" Command="{Binding MarkCommand}" CommandParameter="cancelled" />
-        <Button Content="{l10n:Loc Closed}" Command="{Binding MarkCommand}" CommandParameter="closed" />
-        <Button Classes="primary" Content="{l10n:Loc StillOpen}" Command="{Binding MarkCommand}" CommandParameter="open" />
+  <Panel Background="{DynamicResource SidebarBrush}">
+    <DockPanel Margin="20,16" IsVisible="{Binding HasPlan}">
+      <StackPanel DockPanel.Dock="Top" Spacing="8" Margin="0,0,0,12">
+        <TextBlock Classes="muted" Text="{Binding Position}" />
+        <ProgressBar Maximum="{Binding Total}" Value="{Binding Done}" MinWidth="0" MinHeight="6" Height="6" CornerRadius="3"
+                     Background="{DynamicResource LineBrush}" Foreground="{DynamicResource AccentFillBrush}" />
       </StackPanel>
-    </StackPanel>
 
-    <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1">
-      <ScrollViewer HorizontalScrollBarVisibility="Disabled">
-        <controls:MarkdownView Text="{Binding Markdown}" Margin="4,12" />
-      </ScrollViewer>
-    </Border>
-  </DockPanel>
+      <StackPanel DockPanel.Dock="Bottom" Spacing="8" Margin="0,12,0,0">
+        <TextBlock Classes="muted" Text="{Binding Message}" IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+        <UniformGrid Columns="4" ColumnSpacing="8">
+          <Button Classes="answer" Command="{Binding LaterCommand}">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <TextBlock Text="{l10n:Loc Later}" />
+              <TextBlock Classes="key" Text="L" />
+            </StackPanel>
+          </Button>
+          <Button Classes="answer" Command="{Binding MarkCommand}" CommandParameter="cancelled">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <controls:StatusDot Status="cancelled" VerticalAlignment="Center" />
+              <TextBlock Text="{l10n:Loc Cancelled}" />
+              <TextBlock Classes="key" Text="X" />
+            </StackPanel>
+          </Button>
+          <Button Classes="answer" Command="{Binding MarkCommand}" CommandParameter="closed">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <controls:StatusDot Status="closed" VerticalAlignment="Center" />
+              <TextBlock Text="{l10n:Loc Closed}" />
+              <TextBlock Classes="key" Text="C" />
+            </StackPanel>
+          </Button>
+          <Button Classes="answer primary" Command="{Binding MarkCommand}" CommandParameter="open">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <TextBlock Text="{l10n:Loc StillOpen}" />
+              <TextBlock Classes="key" Text="O" />
+            </StackPanel>
+          </Button>
+        </UniformGrid>
+      </StackPanel>
+
+      <Border Classes="card" Padding="0">
+        <DockPanel>
+          <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,0,1" Padding="20,16">
+            <StackPanel Spacing="10">
+              <Border Classes="chip warn" HorizontalAlignment="Left">
+                <TextBlock Text="{Binding Reason}" />
+              </Border>
+              <TextBlock Text="{Binding Title}" FontSize="20" FontWeight="Bold" TextWrapping="Wrap" />
+              <WrapPanel ItemSpacing="8" LineSpacing="6">
+                <Border Classes="chip">
+                  <StackPanel Orientation="Horizontal" Spacing="6">
+                    <controls:StatusDot Status="{Binding Status}" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding StatusText}" />
+                  </StackPanel>
+                </Border>
+                <Border Classes="chip">
+                  <TextBlock Text="{Binding Repository}" />
+                </Border>
+                <Border Classes="chip" IsVisible="{Binding Tasks, Converter={x:Static ObjectConverters.IsNotNull}}">
+                  <StackPanel Orientation="Horizontal" Spacing="4">
+                    <TextBlock Text="☑" />
+                    <TextBlock Text="{Binding Tasks}" />
+                  </StackPanel>
+                </Border>
+                <Border Classes="chip" ToolTip.Tip="{l10n:Loc LastActivity}">
+                  <TextBlock Text="{Binding Updated}" />
+                </Border>
+              </WrapPanel>
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Classes="muted mono" Text="{Binding PlanId}" />
+                <TextBlock Classes="muted mono" Text="{Binding FilePath}" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+          <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+            <controls:MarkdownView Text="{Binding Markdown}" Margin="20,16" />
+          </ScrollViewer>
+        </DockPanel>
+      </Border>
+    </DockPanel>
+
+    <StackPanel IsVisible="{Binding !HasPlan}" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="14">
+      <Border Width="64" Height="64" CornerRadius="32" Background="{DynamicResource SelectionBrush}" HorizontalAlignment="Center">
+        <Path Data="M0,9 L8,17 L24,1" Stroke="{DynamicResource StatusClosedBrush}" StrokeThickness="3.5" StrokeLineCap="Round" StrokeJoin="Round"
+              HorizontalAlignment="Center" VerticalAlignment="Center" />
+      </Border>
+      <TextBlock Text="{l10n:Loc TriageDone}" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Center" />
+      <TextBlock Classes="muted" Text="{Binding Message}" HorizontalAlignment="Center" />
+      <Button Content="{l10n:Loc ErrorClose}" Click="Dismiss" HorizontalAlignment="Center" />
+    </StackPanel>
+  </Panel>
 </Window>

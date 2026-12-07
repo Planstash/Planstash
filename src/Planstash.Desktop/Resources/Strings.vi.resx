@@ -640,4 +640,13 @@
   <data name="ErrorClose" xml:space="preserve">
     <value>Đóng</value>
   </data>
+  <data name="TriageNoStatus" xml:space="preserve">
+    <value>Chưa có trạng thái</value>
+  </data>
+  <data name="TriageStale" xml:space="preserve">
+    <value>Đang mở và không đụng tới hơn {0} ngày</value>
+  </data>
+  <data name="FeedEmpty" xml:space="preserve">
+    <value>Không có thao tác nào khớp bộ lọc.</value>
+  </data>
 </root>

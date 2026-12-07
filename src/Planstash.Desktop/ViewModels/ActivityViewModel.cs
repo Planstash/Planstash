@@ -12,7 +12,7 @@ namespace Planstash.Desktop.ViewModels;
 public sealed partial class ActivityViewModel(IActivityService activity) : ObservableObject
 {
     private const int PageSize = 50;
-    private const double ChartHeight = 90;
+    private const double ChartHeight = 120;
 
     private IReadOnlyList<ActivityEntry> _entries = [];
     private int _visible = PageSize;
@@ -38,6 +38,8 @@ public sealed partial class ActivityViewModel(IActivityService activity) : Obser
     [ObservableProperty] public partial int InProgress { get; set; }
     [ObservableProperty] public partial int StuckCount { get; set; }
     [ObservableProperty] public partial bool HasMore { get; set; }
+    [ObservableProperty] public partial bool HasNoFeed { get; set; }
+    [ObservableProperty] public partial int Peak { get; set; }
 
     partial void OnPeriodChanged(FilterOption? value) => Summarize();
     partial void OnAgentChanged(FilterOption? value) => Restart();
@@ -102,9 +104,13 @@ public sealed partial class ActivityViewModel(IActivityService activity) : Obser
             ChartHeight * d.Opened / top,
             ChartHeight * d.Closed / top)));
         // Several client names can stand for one agent.
-        Fill(Actors, summary.Actors.GroupBy(a => HistoryFormatter.Actor(a.Actor))
-            .Select(g => new ActorRow(g.Key, g.Sum(a => a.Actions), g.Sum(a => a.Closed)))
-            .OrderByDescending(a => a.Actions));
+        Peak = top;
+        var actors = summary.Actors.GroupBy(a => HistoryFormatter.Actor(a.Actor))
+            .Select(g => (Name: g.Key, Actions: g.Sum(a => a.Actions), Closed: g.Sum(a => a.Closed)))
+            .OrderByDescending(a => a.Actions)
+            .ToList();
+        var busiest = actors.Count == 0 ? 1 : actors[0].Actions;
+        Fill(Actors, actors.Select(a => new ActorRow(a.Name, a.Actions, a.Closed, busiest)));
         Fill(Stuck, summary.Stuck.Select(s => new StuckRow(s.Plan.Id, s.Plan.Title,
             Localizer.Format(s.HasStaleClaim ? Strings.StuckClaim : Strings.StuckIdle, HistoryFormatter.Date(s.LastActivityAt)))));
     }
@@ -117,11 +123,19 @@ public sealed partial class ActivityViewModel(IActivityService activity) : Obser
                 && (Repo?.Value is not { } repo || e.Repo == repo)
                 && (Kind?.Value is not { } kind || e.Kind == kind))
             .ToList();
-        Fill(Feed, matching.Take(_visible).Select(Row));
+        string? previous = null;
+        Fill(Feed, matching.Take(_visible).Select(e =>
+        {
+            var day = HistoryFormatter.Day(e.At);
+            var row = Row(e, day == previous ? null : day);
+            previous = day;
+            return row;
+        }).ToList());
+        HasNoFeed = matching.Count == 0;
         HasMore = matching.Count > _visible;
     }
 
-    private static FeedRow Row(ActivityEntry e)
+    private static FeedRow Row(ActivityEntry e, string? day)
     {
         var who = HistoryFormatter.Actor(e.Actor);
         var what = e.Kind switch
@@ -133,7 +147,7 @@ public sealed partial class ActivityViewModel(IActivityService activity) : Obser
             _ => Strings.FoundFile,
         };
         var plan = $"{e.PlanId} · {e.PlanTitle}{(e.Repo is null ? "" : $" · {e.Repo}")}{(e.IsHidden ? $" · {Strings.RemovedFolder}" : "")}";
-        return new(e.PlanId, HistoryFormatter.Date(e.At), what, plan, !e.IsHidden);
+        return new(e.PlanId, HistoryFormatter.Time(e.At), what, plan, !e.IsHidden, e.Kind, day);
     }
 
     private static void Fill<T>(ObservableCollection<T> target, IEnumerable<T> items)

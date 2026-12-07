@@ -640,4 +640,13 @@
   <data name="ErrorClose" xml:space="preserve">
     <value>关闭</value>
   </data>
+  <data name="TriageNoStatus" xml:space="preserve">
+    <value>尚无状态</value>
+  </data>
+  <data name="TriageStale" xml:space="preserve">
+    <value>待办且超过 {0} 天未改动</value>
+  </data>
+  <data name="FeedEmpty" xml:space="preserve">
+    <value>没有符合筛选条件的操作。</value>
+  </data>
 </root>

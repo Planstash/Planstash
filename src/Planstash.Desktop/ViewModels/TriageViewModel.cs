@@ -16,7 +16,6 @@ public sealed partial class TriageViewModel : ObservableObject
 
     private readonly IPlanService _plans;
     private readonly Queue<string> _queue;
-    private readonly int _total;
     private PlanSummary? _current;
 
     public TriageViewModel(IPlanService plans)
@@ -29,12 +28,21 @@ public sealed partial class TriageViewModel : ObservableObject
                 && (p.Status == PlanStatus.Unknown || p.Status == PlanStatus.Open && string.CompareOrdinal(p.UpdatedAt, limit) < 0))
             .OrderBy(p => p.UpdatedAt, StringComparer.Ordinal)
             .Select(p => p.Id));
-        _total = _queue.Count;
+        Total = _queue.Count;
         Next();
     }
 
     [ObservableProperty] public partial string Title { get; set; } = "";
-    [ObservableProperty] public partial string Details { get; set; } = "";
+    [ObservableProperty] public partial string PlanId { get; set; } = "";
+    [ObservableProperty] public partial string Repository { get; set; } = "";
+    [ObservableProperty] public partial string? FilePath { get; set; }
+    [ObservableProperty] public partial string Status { get; set; } = "";
+    [ObservableProperty] public partial string StatusText { get; set; } = "";
+    [ObservableProperty] public partial string Updated { get; set; } = "";
+    [ObservableProperty] public partial string? Tasks { get; set; }
+    [ObservableProperty] public partial string Reason { get; set; } = "";
+    [ObservableProperty] public partial int Total { get; set; }
+    [ObservableProperty] public partial int Done { get; set; }
     [ObservableProperty] public partial string Markdown { get; set; } = "";
     [ObservableProperty] public partial string Position { get; set; } = "";
     [ObservableProperty] public partial string Message { get; set; } = "";
@@ -71,13 +79,18 @@ public sealed partial class TriageViewModel : ObservableObject
             try
             {
                 var detail = _plans.GetPlan(id);
-                _current = detail.Plan;
-                Title = detail.Plan.Title;
-                Details = string.Join("  ·  ", new[]
-                {
-                    detail.Plan.Id, detail.Plan.Repo, detail.Plan.Path, Localizer.Status(detail.Plan.Status),
-                    HistoryFormatter.Date(detail.Plan.UpdatedAt),
-                }.OfType<string>());
+                var plan = _current = detail.Plan;
+                Title = plan.Title;
+                PlanId = plan.Id;
+                Repository = plan.Repo ?? Strings.NoRepository;
+                FilePath = plan.Path;
+                Status = plan.Status;
+                StatusText = Localizer.Status(plan.Status);
+                Updated = HistoryFormatter.Date(plan.UpdatedAt);
+                Tasks = plan.TasksTotal > 0 ? $"{plan.TasksDone}/{plan.TasksTotal}" : null;
+                Reason = plan.Status == PlanStatus.Unknown
+                    ? Strings.TriageNoStatus
+                    : Localizer.Format(Strings.TriageStale, (int)Old.TotalDays);
                 Markdown = detail.Markdown ?? $"*{Strings.FileUnreadable}*";
             }
             catch (PlanstashException)
@@ -86,7 +99,8 @@ public sealed partial class TriageViewModel : ObservableObject
             }
         }
         HasPlan = _current is not null;
-        Position = HasPlan ? Localizer.Format(Strings.TriagePosition, _total - _queue.Count, _total) : Strings.TriageDone;
-        if (!HasPlan) (Title, Details, Markdown) = ("", "", "");
+        Done = Total - _queue.Count - (HasPlan ? 1 : 0);
+        Position = HasPlan ? Localizer.Format(Strings.TriagePosition, Total - _queue.Count, Total) : Strings.TriageDone;
+        if (!HasPlan) (Title, Markdown) = ("", "");
     }
 }

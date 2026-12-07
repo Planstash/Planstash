@@ -20,5 +20,5 @@ public sealed record RepositoryStatusRow(RepositoryStatus Status)
 
     public string LastActivity => HistoryFormatter.Date(Status.LastActivityAt);
 
-    public string Holders => string.Join(", ", Status.Holders.Select(HistoryFormatter.Actor).Distinct());
+    public IReadOnlyList<string> Holders => Status.Holders.Select(HistoryFormatter.Actor).Distinct().ToList();
 }

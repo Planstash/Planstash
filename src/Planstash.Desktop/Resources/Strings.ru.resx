@@ -640,4 +640,13 @@
   <data name="ErrorClose" xml:space="preserve">
     <value>Закрыть</value>
   </data>
+  <data name="TriageNoStatus" xml:space="preserve">
+    <value>Статус не задан</value>
+  </data>
+  <data name="TriageStale" xml:space="preserve">
+    <value>Открыт и не менялся больше {0} дней</value>
+  </data>
+  <data name="FeedEmpty" xml:space="preserve">
+    <value>Нет действий, подходящих под фильтры.</value>
+  </data>
 </root>

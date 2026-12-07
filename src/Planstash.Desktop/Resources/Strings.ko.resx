@@ -640,4 +640,13 @@
   <data name="ErrorClose" xml:space="preserve">
     <value>닫기</value>
   </data>
+  <data name="TriageNoStatus" xml:space="preserve">
+    <value>아직 상태 없음</value>
+  </data>
+  <data name="TriageStale" xml:space="preserve">
+    <value>열린 채 {0}일 넘게 변화 없음</value>
+  </data>
+  <data name="FeedEmpty" xml:space="preserve">
+    <value>필터에 맞는 작업이 없습니다.</value>
+  </data>
 </root>

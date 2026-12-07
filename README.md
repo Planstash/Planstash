@@ -39,9 +39,11 @@ Plans written with coding agents end up scattered across repositories, and the n
 - **Desktop app, terminal UI, CLI and MCP server** over the same catalog.
 - **18 languages:** Chinese (Simplified, Traditional), Dutch, English, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Portuguese, Russian, Spanish, Turkish, Ukrainian, Vietnamese.
 
-| Activity | Triage |
+| Activity overview | Repositories |
 | --- | --- |
-| <img src="docs/images/activity.png" alt="Open, in progress, stuck and blocked plans per repository"> | <img src="docs/images/triage.png" alt="Triage shows one plan at a time"> |
+| <img src="docs/images/activity.png" alt="Activity overview: started and closed work, stuck plans and work per agent"> | <img src="docs/images/activity-repositories.png" alt="One card per repository with its status share, working agents and blocked plans"> |
+| **Recent actions** | **Triage** |
+| <img src="docs/images/activity-actions.png" alt="What agents and you did, grouped by day"> | <img src="docs/images/triage.png" alt="Triage shows one plan at a time with why it is asked about"> |
 
 ## Install
 

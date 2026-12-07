@@ -16,11 +16,11 @@ A plan can wait for others, also across repositories, for example a screen waiti
 
 ## Activity
 
-The **Activity** window shows each repository's standing (open, in progress, unknown, stuck, blocked, last activity, who is working); click a repository to filter the list. It also shows what was started and closed today or in 7 or 30 days, work that looks stuck, activity per agent and recent actions.
+The **Activity** window opens on what was started and closed today or in 7 or 30 days, work that looks stuck and activity per agent. **Repositories** shows each one's standing (open, in progress, unknown, stuck, blocked, last activity, who is working); click one to filter the list. **Recent actions** is a filterable history by day.
 
 ## Triage and quick notes
 
-**Triage** walks through plans with no status, or open and untouched for 30 days, one at a time: still open, closed, cancelled or later.
+**Triage** walks through plans with no status, or open and untouched for 30 days, one at a time: still open (`O`), closed (`C`), cancelled (`X`) or later (`L`).
 
 The quick note window opens from the tray icon, or with a system-wide shortcut while the app runs: Control+Option+N on macOS, Ctrl+Alt+N on Windows. Change it or turn it off in **Settings > General**. A shortcut needs two modifier keys, and one the system reports as taken is refused; macOS does not report every clash with other apps. The first line becomes the new plan's title; Cmd/Ctrl+Enter saves.
 

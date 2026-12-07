@@ -640,4 +640,13 @@
   <data name="ErrorClose" xml:space="preserve">
     <value>閉じる</value>
   </data>
+  <data name="TriageNoStatus" xml:space="preserve">
+    <value>ステータス未設定</value>
+  </data>
+  <data name="TriageStale" xml:space="preserve">
+    <value>未着手のまま {0} 日以上更新なし</value>
+  </data>
+  <data name="FeedEmpty" xml:space="preserve">
+    <value>条件に一致する操作はありません。</value>
+  </data>
 </root>

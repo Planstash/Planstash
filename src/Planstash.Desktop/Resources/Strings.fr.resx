@@ -640,4 +640,13 @@
   <data name="ErrorClose" xml:space="preserve">
     <value>Fermer</value>
   </data>
+  <data name="TriageNoStatus" xml:space="preserve">
+    <value>Pas encore de statut</value>
+  </data>
+  <data name="TriageStale" xml:space="preserve">
+    <value>Ouvert et inchangé depuis plus de {0} jours</value>
+  </data>
+  <data name="FeedEmpty" xml:space="preserve">
+    <value>Aucune action ne correspond à ces filtres.</value>
+  </data>
 </root>

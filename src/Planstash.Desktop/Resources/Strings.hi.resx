@@ -640,4 +640,13 @@
   <data name="ErrorClose" xml:space="preserve">
     <value>बंद करें</value>
   </data>
+  <data name="TriageNoStatus" xml:space="preserve">
+    <value>अभी कोई स्थिति नहीं</value>
+  </data>
+  <data name="TriageStale" xml:space="preserve">
+    <value>खुला है और {0} दिनों से अधिक से अछूता</value>
+  </data>
+  <data name="FeedEmpty" xml:space="preserve">
+    <value>इन फ़िल्टरों से कोई क्रिया मेल नहीं खाती।</value>
+  </data>
 </root>
