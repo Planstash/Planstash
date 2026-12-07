@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
@@ -22,10 +23,11 @@ public sealed partial class SettingsWindow : Window
     private readonly AgentsViewModel _agents;
     private readonly BackupsViewModel _backups;
     private readonly UpdatesViewModel _updates;
+    private readonly HotkeyViewModel _hotkey;
 
     public SettingsWindow(
         MainWindow owner, MainViewModel model, IShellService shell, IAgentConfigProvider agentConfig, AgentsViewModel agents,
-        BackupsViewModel backups, UpdatesViewModel updates)
+        BackupsViewModel backups, UpdatesViewModel updates, HotkeyViewModel hotkey)
     {
         _owner = owner;
         _model = model;
@@ -46,13 +48,19 @@ public sealed partial class SettingsWindow : Window
         _updates = updates;
         updates.Refresh();
         UpdatePanel.DataContext = updates;
+        _hotkey = hotkey;
+        hotkey.Refresh();
+        HotkeyPanel.DataContext = hotkey;
+        // Tunnelled, so that the keys are captured before a focused button acts on them.
+        AddHandler(KeyDownEvent, CaptureHotkey, RoutingStrategies.Tunnel);
+        Closed += (_, _) => hotkey.Cancel();
         DataContext = model;
         // Row texts are computed, so they are rebuilt when the language changes.
         Localizer.Instance.PropertyChanged += OnLanguageChanged;
         Closed += (_, _) => Localizer.Instance.PropertyChanged -= OnLanguageChanged;
         KeyDown += (_, e) =>
         {
-            if (e.Key == Avalonia.Input.Key.Escape) Close();
+            if (e.Key == Key.Escape) Close();
         };
     }
 
@@ -83,6 +91,15 @@ public sealed partial class SettingsWindow : Window
         _backups.Message = "";
         _backups.Refresh();
         _updates.Refresh();
+        _hotkey.Refresh();
+    }
+
+    private void CaptureHotkey(object? sender, KeyEventArgs e)
+    {
+        if (!_hotkey.IsCapturing) return;
+        e.Handled = true;
+        // On macOS a shortcut is registered by key position, so the position is what is captured.
+        _hotkey.Press(OperatingSystem.IsMacOS() ? e.PhysicalKey.ToQwertyKey() : e.Key, e.KeyModifiers);
     }
 
     private async void ConnectAgent(object? sender, RoutedEventArgs e)

@@ -601,4 +601,28 @@
   <data name="ImagePlaceholder" xml:space="preserve">
     <value>［圖片］</value>
   </data>
+  <data name="HotkeyLabel" xml:space="preserve">
+    <value>快速記事快速鍵</value>
+  </data>
+  <data name="HotkeyBody" xml:space="preserve">
+    <value>Planstash 執行時，可在任何應用程式中開啟快速記事。</value>
+  </data>
+  <data name="HotkeyPress" xml:space="preserve">
+    <value>請按下按鍵…（Esc 取消）</value>
+  </data>
+  <data name="HotkeyOff" xml:space="preserve">
+    <value>已關閉</value>
+  </data>
+  <data name="HotkeyReset" xml:space="preserve">
+    <value>使用預設值</value>
+  </data>
+  <data name="HotkeyTurnOff" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="HotkeyInvalid" xml:space="preserve">
+    <value>請使用兩個修飾鍵，加上字母、數字、F 鍵或空白鍵。</value>
+  </data>
+  <data name="HotkeyTaken" xml:space="preserve">
+    <value>此快速鍵已被使用，請換一個。</value>
+  </data>
 </root>

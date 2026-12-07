@@ -601,4 +601,28 @@
   <data name="ImagePlaceholder" xml:space="preserve">
     <value>[afbeelding]</value>
   </data>
+  <data name="HotkeyLabel" xml:space="preserve">
+    <value>Sneltoets voor snelle notitie</value>
+  </data>
+  <data name="HotkeyBody" xml:space="preserve">
+    <value>Opent de snelle notitie vanuit elke app zolang Planstash draait.</value>
+  </data>
+  <data name="HotkeyPress" xml:space="preserve">
+    <value>Druk de toetsen in… (Esc annuleert)</value>
+  </data>
+  <data name="HotkeyOff" xml:space="preserve">
+    <value>Uit</value>
+  </data>
+  <data name="HotkeyReset" xml:space="preserve">
+    <value>Standaard gebruiken</value>
+  </data>
+  <data name="HotkeyTurnOff" xml:space="preserve">
+    <value>Uitschakelen</value>
+  </data>
+  <data name="HotkeyInvalid" xml:space="preserve">
+    <value>Gebruik twee modificatietoetsen met een letter, cijfer, F-toets of spatie.</value>
+  </data>
+  <data name="HotkeyTaken" xml:space="preserve">
+    <value>Die sneltoets is in gebruik. Kies een andere.</value>
+  </data>
 </root>

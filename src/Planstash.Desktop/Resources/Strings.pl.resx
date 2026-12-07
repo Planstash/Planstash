@@ -601,4 +601,28 @@
   <data name="ImagePlaceholder" xml:space="preserve">
     <value>[obraz]</value>
   </data>
+  <data name="HotkeyLabel" xml:space="preserve">
+    <value>Skrót szybkiej notatki</value>
+  </data>
+  <data name="HotkeyBody" xml:space="preserve">
+    <value>Otwiera szybką notatkę z dowolnej aplikacji, gdy Planstash działa.</value>
+  </data>
+  <data name="HotkeyPress" xml:space="preserve">
+    <value>Naciśnij klawisze… (Esc anuluje)</value>
+  </data>
+  <data name="HotkeyOff" xml:space="preserve">
+    <value>Wyłączony</value>
+  </data>
+  <data name="HotkeyReset" xml:space="preserve">
+    <value>Użyj domyślnego</value>
+  </data>
+  <data name="HotkeyTurnOff" xml:space="preserve">
+    <value>Wyłącz</value>
+  </data>
+  <data name="HotkeyInvalid" xml:space="preserve">
+    <value>Użyj dwóch klawiszy modyfikujących z literą, cyfrą, klawiszem F lub spacją.</value>
+  </data>
+  <data name="HotkeyTaken" xml:space="preserve">
+    <value>Ten skrót jest zajęty. Wybierz inny.</value>
+  </data>
 </root>

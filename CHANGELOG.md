@@ -11,6 +11,6 @@ First version, 0.1.0.
 - Desktop app for macOS and Windows, command line, terminal UI and local MCP server over one SQLite catalog.
 - Folder tracking with preview, include and exclude rules and automatic rescanning.
 - Claims and handoff notes, dependencies, priority and groups.
-- Activity, triage and quick notes.
+- Activity, triage and quick notes, with a configurable system-wide shortcut.
 - Backups and restore, `planstash doctor` and update notifications.
 - Interface in 18 languages.

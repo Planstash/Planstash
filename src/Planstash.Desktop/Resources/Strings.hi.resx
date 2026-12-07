@@ -601,4 +601,28 @@
   <data name="ImagePlaceholder" xml:space="preserve">
     <value>[चित्र]</value>
   </data>
+  <data name="HotkeyLabel" xml:space="preserve">
+    <value>त्वरित नोट शॉर्टकट</value>
+  </data>
+  <data name="HotkeyBody" xml:space="preserve">
+    <value>Planstash चलते समय किसी भी ऐप से त्वरित नोट खोलता है।</value>
+  </data>
+  <data name="HotkeyPress" xml:space="preserve">
+    <value>कुंजियाँ दबाएँ… (Esc से रद्द)</value>
+  </data>
+  <data name="HotkeyOff" xml:space="preserve">
+    <value>बंद</value>
+  </data>
+  <data name="HotkeyReset" xml:space="preserve">
+    <value>डिफ़ॉल्ट उपयोग करें</value>
+  </data>
+  <data name="HotkeyTurnOff" xml:space="preserve">
+    <value>बंद करें</value>
+  </data>
+  <data name="HotkeyInvalid" xml:space="preserve">
+    <value>अक्षर, अंक, F कुंजी या Space के साथ दो मॉडिफ़ायर कुंजियाँ लगाएँ।</value>
+  </data>
+  <data name="HotkeyTaken" xml:space="preserve">
+    <value>यह शॉर्टकट उपयोग में है। दूसरा चुनें।</value>
+  </data>
 </root>

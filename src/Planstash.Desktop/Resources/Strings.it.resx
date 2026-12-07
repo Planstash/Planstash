@@ -601,4 +601,28 @@
   <data name="ImagePlaceholder" xml:space="preserve">
     <value>[immagine]</value>
   </data>
+  <data name="HotkeyLabel" xml:space="preserve">
+    <value>Scorciatoia per nota rapida</value>
+  </data>
+  <data name="HotkeyBody" xml:space="preserve">
+    <value>Apre la nota rapida da qualsiasi app mentre Planstash è in esecuzione.</value>
+  </data>
+  <data name="HotkeyPress" xml:space="preserve">
+    <value>Premi i tasti… (Esc annulla)</value>
+  </data>
+  <data name="HotkeyOff" xml:space="preserve">
+    <value>Disattivata</value>
+  </data>
+  <data name="HotkeyReset" xml:space="preserve">
+    <value>Usa predefinita</value>
+  </data>
+  <data name="HotkeyTurnOff" xml:space="preserve">
+    <value>Disattiva</value>
+  </data>
+  <data name="HotkeyInvalid" xml:space="preserve">
+    <value>Usa due tasti modificatori con una lettera, un numero, un tasto F o Spazio.</value>
+  </data>
+  <data name="HotkeyTaken" xml:space="preserve">
+    <value>Scorciatoia già in uso. Scegline un’altra.</value>
+  </data>
 </root>

@@ -601,4 +601,28 @@
   <data name="ImagePlaceholder" xml:space="preserve">
     <value>[hình ảnh]</value>
   </data>
+  <data name="HotkeyLabel" xml:space="preserve">
+    <value>Phím tắt ghi chú nhanh</value>
+  </data>
+  <data name="HotkeyBody" xml:space="preserve">
+    <value>Mở ghi chú nhanh từ mọi ứng dụng khi Planstash đang chạy.</value>
+  </data>
+  <data name="HotkeyPress" xml:space="preserve">
+    <value>Nhấn các phím… (Esc để hủy)</value>
+  </data>
+  <data name="HotkeyOff" xml:space="preserve">
+    <value>Tắt</value>
+  </data>
+  <data name="HotkeyReset" xml:space="preserve">
+    <value>Dùng mặc định</value>
+  </data>
+  <data name="HotkeyTurnOff" xml:space="preserve">
+    <value>Tắt phím tắt</value>
+  </data>
+  <data name="HotkeyInvalid" xml:space="preserve">
+    <value>Dùng hai phím bổ trợ cùng một chữ cái, số, phím F hoặc phím cách.</value>
+  </data>
+  <data name="HotkeyTaken" xml:space="preserve">
+    <value>Phím tắt đó đang được dùng. Hãy chọn phím khác.</value>
+  </data>
 </root>

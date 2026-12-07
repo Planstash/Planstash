@@ -601,4 +601,28 @@
   <data name="ImagePlaceholder" xml:space="preserve">
     <value>[image]</value>
   </data>
+  <data name="HotkeyLabel" xml:space="preserve">
+    <value>Quick note shortcut</value>
+  </data>
+  <data name="HotkeyBody" xml:space="preserve">
+    <value>Opens the quick note from any app while Planstash is running.</value>
+  </data>
+  <data name="HotkeyPress" xml:space="preserve">
+    <value>Press the keys… (Esc cancels)</value>
+  </data>
+  <data name="HotkeyOff" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="HotkeyReset" xml:space="preserve">
+    <value>Use default</value>
+  </data>
+  <data name="HotkeyTurnOff" xml:space="preserve">
+    <value>Turn off</value>
+  </data>
+  <data name="HotkeyInvalid" xml:space="preserve">
+    <value>Use two modifier keys with a letter, number, F key or Space.</value>
+  </data>
+  <data name="HotkeyTaken" xml:space="preserve">
+    <value>That shortcut is in use. Choose another.</value>
+  </data>
 </root>

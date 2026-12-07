@@ -22,7 +22,7 @@ The **Activity** window shows each repository's standing (open, in progress, unk
 
 **Triage** walks through plans with no status, or open and untouched for 30 days, one at a time: still open, closed, cancelled or later.
 
-The quick note window opens from the tray icon, or with Control+Option+N (Ctrl+Alt+N on Windows) while the app runs. The first line becomes the new plan's title; Cmd/Ctrl+Enter saves.
+The quick note window opens from the tray icon, or with a system-wide shortcut while the app runs: Control+Option+N on macOS, Ctrl+Alt+N on Windows. Change it or turn it off in **Settings > General**. A shortcut needs two modifier keys, and one the system reports as taken is refused; macOS does not report every clash with other apps. The first line becomes the new plan's title; Cmd/Ctrl+Enter saves.
 
 ## Lost files
 

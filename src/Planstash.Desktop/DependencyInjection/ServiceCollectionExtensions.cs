@@ -39,6 +39,7 @@ public static class ServiceCollectionExtensions
             .AddSingleton<Func<IRootWatcher>>(provider => provider.GetRequiredService<IRootWatcher>)
             .AddSingleton<MainViewModel>()
             .AddSingleton<BackupsViewModel>()
+            .AddSingleton<HotkeyViewModel>()
             .AddSingleton<IUpdateChecker>(_ => GitHubUpdateChecker.Create())
             .AddSingleton<UpdatesViewModel>()
             .AddSingleton<Func<string, PreviewWindow>>(provider => root => new PreviewWindow(new PreviewViewModel(

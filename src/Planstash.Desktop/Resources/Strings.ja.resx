@@ -601,4 +601,28 @@
   <data name="ImagePlaceholder" xml:space="preserve">
     <value>［画像］</value>
   </data>
+  <data name="HotkeyLabel" xml:space="preserve">
+    <value>クイックメモのショートカット</value>
+  </data>
+  <data name="HotkeyBody" xml:space="preserve">
+    <value>Planstash の実行中、どのアプリからでもクイックメモを開けます。</value>
+  </data>
+  <data name="HotkeyPress" xml:space="preserve">
+    <value>キーを押してください…（Esc で取消）</value>
+  </data>
+  <data name="HotkeyOff" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="HotkeyReset" xml:space="preserve">
+    <value>デフォルトに戻す</value>
+  </data>
+  <data name="HotkeyTurnOff" xml:space="preserve">
+    <value>オフにする</value>
+  </data>
+  <data name="HotkeyInvalid" xml:space="preserve">
+    <value>修飾キー 2 つと、英字・数字・F キー・スペースを組み合わせてください。</value>
+  </data>
+  <data name="HotkeyTaken" xml:space="preserve">
+    <value>このショートカットは使用中です。別のものを選んでください。</value>
+  </data>
 </root>

@@ -601,4 +601,28 @@
   <data name="ImagePlaceholder" xml:space="preserve">
     <value>［图片］</value>
   </data>
+  <data name="HotkeyLabel" xml:space="preserve">
+    <value>快速记录快捷键</value>
+  </data>
+  <data name="HotkeyBody" xml:space="preserve">
+    <value>Planstash 运行时，可在任何应用中打开快速记录。</value>
+  </data>
+  <data name="HotkeyPress" xml:space="preserve">
+    <value>请按下按键…（Esc 取消）</value>
+  </data>
+  <data name="HotkeyOff" xml:space="preserve">
+    <value>已关闭</value>
+  </data>
+  <data name="HotkeyReset" xml:space="preserve">
+    <value>使用默认值</value>
+  </data>
+  <data name="HotkeyTurnOff" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="HotkeyInvalid" xml:space="preserve">
+    <value>请使用两个修饰键，加上字母、数字、F 键或空格。</value>
+  </data>
+  <data name="HotkeyTaken" xml:space="preserve">
+    <value>该快捷键已被占用，请换一个。</value>
+  </data>
 </root>

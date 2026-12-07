@@ -601,4 +601,28 @@
   <data name="ImagePlaceholder" xml:space="preserve">
     <value>[image]</value>
   </data>
+  <data name="HotkeyLabel" xml:space="preserve">
+    <value>Raccourci de note rapide</value>
+  </data>
+  <data name="HotkeyBody" xml:space="preserve">
+    <value>Ouvre la note rapide depuis n’importe quelle application tant que Planstash est lancé.</value>
+  </data>
+  <data name="HotkeyPress" xml:space="preserve">
+    <value>Appuyez sur les touches… (Échap annule)</value>
+  </data>
+  <data name="HotkeyOff" xml:space="preserve">
+    <value>Désactivé</value>
+  </data>
+  <data name="HotkeyReset" xml:space="preserve">
+    <value>Valeur par défaut</value>
+  </data>
+  <data name="HotkeyTurnOff" xml:space="preserve">
+    <value>Désactiver</value>
+  </data>
+  <data name="HotkeyInvalid" xml:space="preserve">
+    <value>Utilisez deux touches de modification avec une lettre, un chiffre, une touche F ou Espace.</value>
+  </data>
+  <data name="HotkeyTaken" xml:space="preserve">
+    <value>Ce raccourci est déjà utilisé. Choisissez-en un autre.</value>
+  </data>
 </root>

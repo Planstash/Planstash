@@ -601,4 +601,28 @@
   <data name="ImagePlaceholder" xml:space="preserve">
     <value>[görsel]</value>
   </data>
+  <data name="HotkeyLabel" xml:space="preserve">
+    <value>Hızlı not kısayolu</value>
+  </data>
+  <data name="HotkeyBody" xml:space="preserve">
+    <value>Planstash çalışırken her uygulamadan hızlı notu açar.</value>
+  </data>
+  <data name="HotkeyPress" xml:space="preserve">
+    <value>Tuşlara bas… (Esc vazgeçer)</value>
+  </data>
+  <data name="HotkeyOff" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="HotkeyReset" xml:space="preserve">
+    <value>Varsayılanı kullan</value>
+  </data>
+  <data name="HotkeyTurnOff" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="HotkeyInvalid" xml:space="preserve">
+    <value>Harf, rakam, F tuşu veya boşlukla birlikte iki değiştirici tuş kullan.</value>
+  </data>
+  <data name="HotkeyTaken" xml:space="preserve">
+    <value>Bu kısayol kullanımda. Başka bir tane seç.</value>
+  </data>
 </root>

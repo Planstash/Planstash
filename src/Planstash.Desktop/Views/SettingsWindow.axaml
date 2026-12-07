@@ -49,6 +49,18 @@
             </StackPanel>
           </DockPanel>
           <Border Height="1" Background="{DynamicResource LineBrush}" />
+          <StackPanel x:Name="HotkeyPanel" x:DataType="vm:HotkeyViewModel" IsVisible="{Binding IsSupported}" Spacing="8">
+            <TextBlock Text="{l10n:Loc HotkeyLabel}" FontWeight="SemiBold" />
+            <TextBlock Classes="muted" Text="{l10n:Loc HotkeyBody}" TextWrapping="Wrap" />
+            <WrapPanel ItemSpacing="8" LineSpacing="8">
+              <Button x:Name="HotkeyButton" Content="{Binding Text}" Command="{Binding ChangeCommand}" MinWidth="110" FontSize="12" />
+              <Button Content="{l10n:Loc HotkeyReset}" Command="{Binding ResetCommand}" FontSize="12" />
+              <Button Content="{l10n:Loc HotkeyTurnOff}" Command="{Binding TurnOffCommand}" FontSize="12" />
+            </WrapPanel>
+            <TextBlock Text="{Binding Message}" FontSize="12" TextWrapping="Wrap"
+                       IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          </StackPanel>
+          <Border Height="1" Background="{DynamicResource LineBrush}" IsVisible="{Binding #HotkeyPanel.IsVisible}" />
           <StackPanel x:Name="UpdatePanel" x:DataType="vm:UpdatesViewModel" Spacing="8">
             <DockPanel>
               <ComboBox DockPanel.Dock="Right" Width="160" ItemsSource="{Binding Intervals}" SelectedItem="{Binding Interval}">

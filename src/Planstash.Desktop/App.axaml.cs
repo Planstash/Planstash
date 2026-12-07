@@ -78,12 +78,12 @@ public sealed class App : Application
             }
             tray.Attach(window, () => desktop.Shutdown(), QuickNote);
             var hotkey = services.GetRequiredService<IGlobalHotkey>();
+            var shortcut = services.GetRequiredService<HotkeyViewModel>();
             window.Opened += (_, _) =>
             {
                 // Opened can be raised again after hiding to the tray.
-                hotkey.Dispose();
-                if (!hotkey.Register(window, QuickNote))
-                    Console.Error.WriteLine("The quick note shortcut could not be registered.");
+                hotkey.Attach(window);
+                shortcut.Start(QuickNote);
             };
             model.PropertyChanged += (_, e) =>
             {

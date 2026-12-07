@@ -601,4 +601,28 @@
   <data name="ImagePlaceholder" xml:space="preserve">
     <value>[изображение]</value>
   </data>
+  <data name="HotkeyLabel" xml:space="preserve">
+    <value>Сочетание для быстрой заметки</value>
+  </data>
+  <data name="HotkeyBody" xml:space="preserve">
+    <value>Открывает быструю заметку из любого приложения, пока Planstash запущен.</value>
+  </data>
+  <data name="HotkeyPress" xml:space="preserve">
+    <value>Нажмите клавиши… (Esc — отмена)</value>
+  </data>
+  <data name="HotkeyOff" xml:space="preserve">
+    <value>Выключено</value>
+  </data>
+  <data name="HotkeyReset" xml:space="preserve">
+    <value>По умолчанию</value>
+  </data>
+  <data name="HotkeyTurnOff" xml:space="preserve">
+    <value>Выключить</value>
+  </data>
+  <data name="HotkeyInvalid" xml:space="preserve">
+    <value>Используйте две клавиши-модификатора с буквой, цифрой, клавишей F или пробелом.</value>
+  </data>
+  <data name="HotkeyTaken" xml:space="preserve">
+    <value>Это сочетание занято. Выберите другое.</value>
+  </data>
 </root>

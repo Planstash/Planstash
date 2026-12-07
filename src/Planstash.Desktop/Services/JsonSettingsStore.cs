@@ -9,7 +9,8 @@ public sealed class JsonSettingsStore(string path) : ISettingsStore
 {
     private sealed record Data(
         string? Language = null, string? Theme = null, bool? AutoScan = null, string? UpdateInterval = null,
-        bool? IncludePrereleases = null, string? SkippedVersion = null, DateTime? LastUpdateCheckUtc = null);
+        bool? IncludePrereleases = null, string? SkippedVersion = null, DateTime? LastUpdateCheckUtc = null,
+        string? Hotkey = null);
 
     public string? Language
     {
@@ -27,6 +28,12 @@ public sealed class JsonSettingsStore(string path) : ISettingsStore
     {
         get => Load().AutoScan ?? true;
         set => Save(Load() with { AutoScan = value });
+    }
+
+    public string? Hotkey
+    {
+        get => Load().Hotkey;
+        set => Save(Load() with { Hotkey = value });
     }
 
     public string UpdateInterval

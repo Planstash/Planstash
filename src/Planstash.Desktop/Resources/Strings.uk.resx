@@ -601,4 +601,28 @@
   <data name="ImagePlaceholder" xml:space="preserve">
     <value>[зображення]</value>
   </data>
+  <data name="HotkeyLabel" xml:space="preserve">
+    <value>Скорочення для швидкої нотатки</value>
+  </data>
+  <data name="HotkeyBody" xml:space="preserve">
+    <value>Відкриває швидку нотатку з будь-якої програми, поки Planstash працює.</value>
+  </data>
+  <data name="HotkeyPress" xml:space="preserve">
+    <value>Натисніть клавіші… (Esc — скасувати)</value>
+  </data>
+  <data name="HotkeyOff" xml:space="preserve">
+    <value>Вимкнено</value>
+  </data>
+  <data name="HotkeyReset" xml:space="preserve">
+    <value>Типове</value>
+  </data>
+  <data name="HotkeyTurnOff" xml:space="preserve">
+    <value>Вимкнути</value>
+  </data>
+  <data name="HotkeyInvalid" xml:space="preserve">
+    <value>Використайте дві клавіші-модифікатори з літерою, цифрою, клавішею F або пробілом.</value>
+  </data>
+  <data name="HotkeyTaken" xml:space="preserve">
+    <value>Це скорочення зайняте. Виберіть інше.</value>
+  </data>
 </root>

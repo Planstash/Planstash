@@ -601,4 +601,28 @@
   <data name="ImagePlaceholder" xml:space="preserve">
     <value>[gambar]</value>
   </data>
+  <data name="HotkeyLabel" xml:space="preserve">
+    <value>Pintasan catatan cepat</value>
+  </data>
+  <data name="HotkeyBody" xml:space="preserve">
+    <value>Membuka catatan cepat dari aplikasi mana pun selama Planstash berjalan.</value>
+  </data>
+  <data name="HotkeyPress" xml:space="preserve">
+    <value>Tekan tombolnya… (Esc membatalkan)</value>
+  </data>
+  <data name="HotkeyOff" xml:space="preserve">
+    <value>Nonaktif</value>
+  </data>
+  <data name="HotkeyReset" xml:space="preserve">
+    <value>Pakai bawaan</value>
+  </data>
+  <data name="HotkeyTurnOff" xml:space="preserve">
+    <value>Nonaktifkan</value>
+  </data>
+  <data name="HotkeyInvalid" xml:space="preserve">
+    <value>Gunakan dua tombol pengubah dengan huruf, angka, tombol F, atau Spasi.</value>
+  </data>
+  <data name="HotkeyTaken" xml:space="preserve">
+    <value>Pintasan itu sudah dipakai. Pilih yang lain.</value>
+  </data>
 </root>
