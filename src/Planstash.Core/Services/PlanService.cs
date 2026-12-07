@@ -137,6 +137,37 @@ internal sealed class PlanService(CatalogDatabase database) : IPlanService
         });
     }
 
+    public PlanSummary UpdatePlan(
+        string id, string markdown, long expectedRevision, string? title = null, string actor = "user", string? claimToken = null)
+    {
+        var key = PlanId.Parse(id);
+        if (title is not null && string.IsNullOrWhiteSpace(title)) throw Invalid("title cannot be empty.");
+        if (Encoding.UTF8.GetByteCount(markdown) > ScanLimits.MaxFileBytes) throw Invalid("markdown is larger than 2 MiB.");
+
+        return database.Write(db =>
+        {
+            var plan = PlanQueries.Find(db, key);
+            if (plan.Source != PlanSource.App) throw Invalid($"{id} is a file plan. Edit {plan.Path} instead.");
+            ClaimStore.RequireOwnership(db, key, claimToken, actor);
+            var entity = db.Plans.Single(p => p.Id == key);
+            var next = title?.Trim() ?? entity.Title;
+            if (entity.Markdown == markdown && entity.Title == next) return plan;
+            if (plan.Revision != expectedRevision)
+                throw new PlanstashException("conflict", "The plan changed since it was read. Call get_plan and decide again.",
+                    retryable: true, currentRevision: plan.Revision);
+
+            var counted = PlanDocument.Parse(markdown, next);
+            (entity.Title, entity.Markdown) = (next, markdown);
+            (entity.TasksDone, entity.TasksTotal) = (counted.TasksDone, counted.TasksTotal);
+            entity.Revision++;
+            entity.UpdatedAt = ContextExtensions.Now();
+            ClaimStore.AddNote(db, key, actor, null, NoteKind.Change, "Text updated.", null, null);
+            db.SaveChanges();
+            db.Touch();
+            return PlanQueries.Find(db, key);
+        });
+    }
+
     public PlanSummary SetStatus(
         string id, string status, long expectedRevision, string? note = null, string actor = "user", string? claimToken = null)
     {

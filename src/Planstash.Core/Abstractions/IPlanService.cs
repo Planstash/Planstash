@@ -29,6 +29,13 @@ public interface IPlanService
     PlanSummary SavePlan(string title, string markdown, long? repoId = null, string? requestId = null, string actor = "user");
 
     /// <summary>
+    /// Replaces the text, and optionally the title, of a plan saved in Planstash; file plans are edited in
+    /// their file. The revision rises, so two writers cannot silently overwrite each other.
+    /// </summary>
+    PlanSummary UpdatePlan(
+        string id, string markdown, long expectedRevision, string? title = null, string actor = "user", string? claimToken = null);
+
+    /// <summary>
     /// An agent cannot change a plan another session holds without that claim's token. Closing or cancelling
     /// ends the claim.
     /// </summary>

@@ -10,7 +10,9 @@ public interface IClaimService
 {
     /// <summary>
     /// Takes a plan, or renews a claim when the token matches. A live claim of another session is only
-    /// replaced with <see cref="ClaimRequest.Takeover"/>; an expired one is replaced freely.
+    /// replaced with <see cref="ClaimRequest.Takeover"/>; an expired one is replaced freely. A session that lost
+    /// its token gets a new one with <see cref="ClaimRequest.Resume"/>, if the claim was made by the same client
+    /// in the same worktree.
     /// </summary>
     ClaimResult Claim(string id, ClaimRequest request, string actor);
 

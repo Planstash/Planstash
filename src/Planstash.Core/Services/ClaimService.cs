@@ -27,7 +27,10 @@ internal sealed class ClaimService(CatalogDatabase database) : IClaimService
 
             var claim = db.Claims.FirstOrDefault(k => k.PlanId == key);
             var renews = claim is not null && claim.Token == request.Token;
-            if (claim is not null && !renews && !ClaimStore.IsExpired(claim.ExpiresAt))
+            // Two sessions of one client in one folder would collide anyway, so that pair identifies "me".
+            var resumes = claim is not null && !renews && request.Resume && !string.IsNullOrWhiteSpace(request.Worktree)
+                && claim.Actor == actor && claim.Worktree == request.Worktree;
+            if (claim is not null && !renews && !resumes && !ClaimStore.IsExpired(claim.ExpiresAt))
             {
                 if (!request.Takeover) throw ClaimStore.Claimed(claim.Actor, claim.SessionLabel, claim.ExpiresAt);
                 ClaimStore.AddNote(db, key, actor, label, NoteKind.Takeover,

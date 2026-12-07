@@ -80,7 +80,7 @@ public sealed class McpTests : IDisposable
         await using var codex = await Connect("codex");
         await using var claude = await Connect("claude");
         Assert.Equal(["add_plan_note", "claim_plan", "get_plan", "link_plans", "list_plans", "list_repositories", "release_plan", "save_plan",
-            "set_plan_details", "set_plan_status"],
+            "set_plan_details", "set_plan_status", "update_plan"],
             (await claude.ListToolsAsync()).Select(t => t.Name).Order());
 
         var saved = await Call(codex, "save_plan", new { title = "Research", markdown = "# Notes", request_id = "a" });

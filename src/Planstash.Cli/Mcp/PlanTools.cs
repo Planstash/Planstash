@@ -96,9 +96,21 @@ public sealed class PlanTools(
         string? head_commit = null,
         [Description("How long the claim lasts without a note, 5-480. Default 120.")] int ttl_minutes = 120,
         [Description("Replace another session's live claim. Only when the user asks.")] bool takeover = false,
-        [Description("Pass your token to renew your own claim.")] string? claim_token = null) =>
+        [Description("Pass your token to renew your own claim.")] string? claim_token = null,
+        [Description("You claimed this plan but lost the token (e.g. after context compaction): get a new one. Needs the same worktree.")] bool resume = false) =>
         ToolResults.Run(() => claims.Claim(
-            id, new ClaimRequest(session_label, branch, worktree, head_commit, ttl_minutes, takeover, claim_token), Actor(server)));
+            id, new ClaimRequest(session_label, branch, worktree, head_commit, ttl_minutes, takeover, claim_token, resume), Actor(server)));
+
+    [McpServerTool(Name = "update_plan", Destructive = false)]
+    [Description("Replace the text of a plan that was saved in Planstash (not a file plan). Read it first and pass its revision.")]
+    public CallToolResult UpdatePlan(
+        McpServer server,
+        string id,
+        [Description("The complete new text.")] string markdown,
+        long expected_revision,
+        string? title = null,
+        [Description("Required when you hold the plan.")] string? claim_token = null) =>
+        ToolResults.Run(() => plans.UpdatePlan(id, markdown, expected_revision, title, Actor(server), claim_token));
 
     [McpServerTool(Name = "add_plan_note", Destructive = false)]
     [Description("Leave a note for the next session: what was done, where it stopped, what is next. Extends your claim.")]

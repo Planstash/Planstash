@@ -8,4 +8,5 @@ public sealed record ClaimRequest(
     string? HeadCommit = null,
     int TtlMinutes = 120,
     bool Takeover = false,
-    string? Token = null);
+    string? Token = null,
+    bool Resume = false);

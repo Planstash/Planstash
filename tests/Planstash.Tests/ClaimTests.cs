@@ -76,6 +76,32 @@ public sealed class ClaimTests : IDisposable
     }
 
     [Fact]
+    public void ASessionThatLostItsTokenGetsANewOneInTheSameWorktree()
+    {
+        var first = _catalog.Claims.Claim(_id, new("codex", Worktree: "/code/app"), Codex);
+
+        Assert.Equal("claimed", Code(() => _catalog.Claims.Claim(_id, new("claude", Worktree: "/code/app", Resume: true), Claude)));
+        Assert.Equal("claimed", Code(() => _catalog.Claims.Claim(_id, new("codex", Worktree: "/other", Resume: true), Codex)));
+        var again = _catalog.Claims.Claim(_id, new("codex", Worktree: "/code/app", Resume: true), Codex);
+
+        Assert.NotEqual(first.ClaimToken, again.ClaimToken);
+        Assert.Equal("claim_lost", Code(() => _catalog.Claims.Release(_id, first.ClaimToken, "old", actor: Codex)));
+    }
+
+    [Fact]
+    public void SavedPlansCanBeRewrittenWithTheirRevision()
+    {
+        var claim = _catalog.Claims.Claim(_id, new("codex"), Codex);
+
+        Assert.Equal("claimed", Code(() => _catalog.Plans.UpdatePlan(_id, "- [x] a", claim.Plan.Revision, actor: Claude)));
+        var updated = _catalog.Plans.UpdatePlan(_id, "- [x] a\n- [ ] b", claim.Plan.Revision, actor: Codex, claimToken: claim.ClaimToken);
+
+        Assert.Equal((1, 2), (updated.TasksDone, updated.TasksTotal));
+        Assert.Equal("conflict", Code(() => _catalog.Plans.UpdatePlan(_id, "other", claim.Plan.Revision, actor: Codex, claimToken: claim.ClaimToken)));
+        Assert.StartsWith("- [x] a", Detail().Markdown);
+    }
+
+    [Fact]
     public void TheUserCanAlwaysRelease()
     {
         _catalog.Claims.Claim(_id, new("codex session"), Codex);

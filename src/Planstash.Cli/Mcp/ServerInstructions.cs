@@ -10,7 +10,8 @@ internal static class ServerInstructions
 
         When the user asks you to work on a plan:
         1. Call get_plan and read "resume": who holds it and the last handoff note.
-        2. Call claim_plan before you start. Keep the claim_token. If the plan is claimed by another session,
+        2. Call claim_plan before you start, with your worktree path. Keep the claim_token; if you lose it, claim
+           again with resume. If the plan is claimed by another session,
            tell the user; take it over only if they ask.
         3. After each meaningful step, call add_plan_note with kind "progress" and your claim_token.
         4. When you stop for any reason, call release_plan with a note: what was done, where you stopped,
