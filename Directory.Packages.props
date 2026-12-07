@@ -17,6 +17,7 @@
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
     <PackageVersion Include="Microsoft.Extensions.Hosting" Version="11.0.0" />
     <PackageVersion Include="ModelContextProtocol" Version="2.4.1" />
+    <PackageVersion Include="Terminal.Gui" Version="2.6.0" />
   </ItemGroup>
 
   <ItemGroup>

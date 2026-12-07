@@ -54,6 +54,7 @@ sh scripts/package-macos.sh
 planstash scan <folder>
 planstash list [--status <status>] [--query <text>]
 planstash set-status <PL-id> <status> [--note <text>]
+planstash tui
 planstash mcp
 ```
 
@@ -102,6 +103,10 @@ To release: set `<Version>` in `Directory.Build.props`, then push a matching `v<
 ## Lost files
 
 A moved file with unchanged content keeps its plan. Otherwise the old plan shows under **Missing files**; select it and link it to the newly found file. It keeps its id, history and notes.
+
+## In the terminal
+
+`planstash tui` lists plans with the selected one beside them. Keys: `o` open, `p` in progress, `c` closed, `x` cancelled, `f` cycle the status filter, `/` search (titles and text), `r` reload, `q` quit.
 
 ## Backups
 
