@@ -7,7 +7,9 @@ namespace Planstash.Desktop.Services;
 /// <summary>Preferences in a JSON file next to the catalog.</summary>
 public sealed class JsonSettingsStore(string path) : ISettingsStore
 {
-    private sealed record Data(string? Language = null, string? Theme = null, bool? AutoScan = null);
+    private sealed record Data(
+        string? Language = null, string? Theme = null, bool? AutoScan = null, string? UpdateInterval = null,
+        bool? IncludePrereleases = null, string? SkippedVersion = null, DateTime? LastUpdateCheckUtc = null);
 
     public string? Language
     {
@@ -25,6 +27,30 @@ public sealed class JsonSettingsStore(string path) : ISettingsStore
     {
         get => Load().AutoScan ?? true;
         set => Save(Load() with { AutoScan = value });
+    }
+
+    public string UpdateInterval
+    {
+        get => Load().UpdateInterval ?? Planstash.Core.Models.UpdateInterval.Daily;
+        set => Save(Load() with { UpdateInterval = value });
+    }
+
+    public bool IncludePrereleases
+    {
+        get => Load().IncludePrereleases ?? false;
+        set => Save(Load() with { IncludePrereleases = value });
+    }
+
+    public string? SkippedVersion
+    {
+        get => Load().SkippedVersion;
+        set => Save(Load() with { SkippedVersion = value });
+    }
+
+    public DateTime? LastUpdateCheckUtc
+    {
+        get => Load().LastUpdateCheckUtc;
+        set => Save(Load() with { LastUpdateCheckUtc = value });
     }
 
     private Data Load()

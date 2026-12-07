@@ -49,6 +49,26 @@
             </StackPanel>
           </DockPanel>
           <Border Height="1" Background="{DynamicResource LineBrush}" />
+          <StackPanel x:Name="UpdatePanel" x:DataType="vm:UpdatesViewModel" Spacing="8">
+            <DockPanel>
+              <ComboBox DockPanel.Dock="Right" Width="160" ItemsSource="{Binding Intervals}" SelectedItem="{Binding Interval}">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate x:DataType="vm:FilterOption">
+                    <TextBlock Text="{Binding Label}" />
+                  </DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+              <TextBlock Text="{l10n:Loc UpdateCheckEvery}" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </DockPanel>
+            <CheckBox Content="{l10n:Loc UpdatePrereleases}" IsChecked="{Binding IncludePrereleases}" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button Content="{l10n:Loc UpdateCheckNow}" Command="{Binding CheckNowCommand}" FontSize="12" />
+              <TextBlock Classes="muted mono" Text="{Binding Version}" VerticalAlignment="Center" />
+              <TextBlock Text="{Binding Result}" VerticalAlignment="Center" FontSize="12" />
+            </StackPanel>
+            <TextBlock Classes="muted" Text="{l10n:Loc UpdatePrivacy}" TextWrapping="Wrap" />
+          </StackPanel>
+          <Border Height="1" Background="{DynamicResource LineBrush}" />
           <StackPanel Spacing="8">
             <TextBlock Text="{l10n:Loc Database}" FontWeight="SemiBold" />
             <Border Background="{DynamicResource SubtleBrush}" CornerRadius="8" Padding="12,10">

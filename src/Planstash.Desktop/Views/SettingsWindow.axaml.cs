@@ -21,10 +21,11 @@ public sealed partial class SettingsWindow : Window
     private readonly IAgentConfigProvider _agentConfig;
     private readonly AgentsViewModel _agents;
     private readonly BackupsViewModel _backups;
+    private readonly UpdatesViewModel _updates;
 
     public SettingsWindow(
         MainWindow owner, MainViewModel model, IShellService shell, IAgentConfigProvider agentConfig, AgentsViewModel agents,
-        BackupsViewModel backups)
+        BackupsViewModel backups, UpdatesViewModel updates)
     {
         _owner = owner;
         _model = model;
@@ -43,6 +44,9 @@ public sealed partial class SettingsWindow : Window
         backups.Message = "";
         backups.Refresh();
         BackupPanel.DataContext = backups;
+        _updates = updates;
+        updates.Refresh();
+        UpdatePanel.DataContext = updates;
         // Row texts are computed, so they are rebuilt when the language changes.
         Localizer.Instance.PropertyChanged += OnLanguageChanged;
         Closed += (_, _) => Localizer.Instance.PropertyChanged -= OnLanguageChanged;
@@ -78,6 +82,7 @@ public sealed partial class SettingsWindow : Window
         _agents.Refresh();
         _backups.Message = "";
         _backups.Refresh();
+        _updates.Refresh();
     }
 
     private async void ConnectAgent(object? sender, RoutedEventArgs e)

@@ -93,6 +93,12 @@ planstash doctor
 
 It reports OK, WARN or FAIL for the catalog, the installed MCP binary, agent settings and tracked folders, with a suggestion, and changes nothing. `--fix` only refreshes the installed binary; `--json` for scripts. Exit code 1 means something failed. `planstash --version` prints the version, set once in `Directory.Build.props`, and the catalog schema.
 
+## Updates and releases
+
+The app asks GitHub's release API whether a newer version exists: daily by default, or at startup, weekly or never (**Settings > General**), and only tells you; nothing is downloaded. GitHub sees your IP address and a `planstash/<version>` User-Agent. `PLANSTASH_NO_UPDATE_CHECK=1` turns automatic checks off. `planstash doctor --online` checks once. While the repository is private the check finds nothing.
+
+To release: set `<Version>` in `Directory.Build.props`, then push a matching `v<version>` tag. The workflow builds macOS (arm64) and Windows (x64) archives with `SHA256SUMS.txt` and opens a **draft** release for you to publish. macOS builds are signed with a Developer ID only when the signing secrets exist; otherwise ad hoc.
+
 ## Backups
 
 The catalog (`planstash.db`) is copied to `backups/` next to it: daily, before a schema upgrade, before a restore, and when you ask. Daily keeps 7, before-restore 5, before-upgrade 3; manual copies are kept. Repository files and window preferences are not included. Restore in **Settings > Backups** or:

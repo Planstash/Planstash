@@ -5,6 +5,7 @@ using Planstash.Core.Agents;
 using Planstash.Core.Configuration;
 using Planstash.Core.Diagnostics;
 using Planstash.Core.Models;
+using Planstash.Core.Updates;
 
 namespace Planstash.Cli.Commands;
 
@@ -20,9 +21,9 @@ internal static class DoctorCommand
 
     public static int Run(string[] args)
     {
-        if (args.Except(["--fix", "--json"]).Any())
+        if (args.Except(["--fix", "--json", "--online"]).Any())
         {
-            Console.Error.WriteLine("planstash doctor [--fix] [--json]");
+            Console.Error.WriteLine("planstash doctor [--fix] [--online] [--json]");
             return 2;
         }
 
@@ -37,7 +38,15 @@ internal static class DoctorCommand
         if (args.Contains("--fix") && self.Length > 0) installer.RefreshIfInstalled();
 
         var checks = new Doctor(PlanstashPaths.DefaultDatabasePath(), installer,
-            AgentCatalog.Create(AgentLocations.Current(), processes), processes, VersionOf).Run();
+            AgentCatalog.Create(AgentLocations.Current(), processes), processes, VersionOf).Run().ToList();
+        // The only check that leaves this computer, so it is asked for explicitly.
+        if (args.Contains("--online"))
+        {
+            var update = GitHubUpdateChecker.Create().CheckAsync(includePrereleases: false).GetAwaiter().GetResult();
+            checks.Add(update is null
+                ? new("update", CheckLevel.Ok, "No newer release found.")
+                : new("update", CheckLevel.Warn, $"Planstash {update.Version} is available.", update.Url));
+        }
         if (args.Contains("--json"))
         {
             Console.WriteLine(JsonSerializer.Serialize(checks, Json));

@@ -544,4 +544,46 @@
   <data name="QuickNoteHint" xml:space="preserve">
     <value>The first line is the title. Cmd/Ctrl+Enter saves.</value>
   </data>
+  <data name="Updates" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="UpdateCheckEvery" xml:space="preserve">
+    <value>Check for a new version</value>
+  </data>
+  <data name="UpdateOff" xml:space="preserve">
+    <value>Never</value>
+  </data>
+  <data name="UpdateStartup" xml:space="preserve">
+    <value>At startup</value>
+  </data>
+  <data name="UpdateDaily" xml:space="preserve">
+    <value>Daily</value>
+  </data>
+  <data name="UpdateWeekly" xml:space="preserve">
+    <value>Weekly</value>
+  </data>
+  <data name="UpdatePrereleases" xml:space="preserve">
+    <value>Include pre-releases</value>
+  </data>
+  <data name="UpdateCheckNow" xml:space="preserve">
+    <value>Check now</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Checking…</value>
+  </data>
+  <data name="UpdateNone" xml:space="preserve">
+    <value>No newer version found.</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>Planstash {0} is available.</value>
+  </data>
+  <data name="UpdateOpen" xml:space="preserve">
+    <value>Open release page</value>
+  </data>
+  <data name="UpdateSkip" xml:space="preserve">
+    <value>Skip this version</value>
+  </data>
+  <data name="UpdatePrivacy" xml:space="preserve">
+    <value>A check asks GitHub, which sees your IP address and the program name and version. Nothing is downloaded or installed.</value>
+  </data>
 </root>

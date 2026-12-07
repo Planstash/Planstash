@@ -15,7 +15,7 @@
   <TabControl x:Name="Pages" Margin="16,8">
     <TabItem Header="{l10n:Loc Repositories}">
       <DockPanel Margin="4,8">
-        <Grid DockPanel.Dock="Top" ColumnDefinitions="*,70,90,90,70,70,130,110" Margin="12,0,26,4">
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="*,60,110,115,60,55,130,90" Margin="12,0,26,4">
           <TextBlock Classes="muted" Text="{l10n:Loc Repository}" />
           <TextBlock Grid.Column="1" Classes="muted" Text="{l10n:Loc Open}" HorizontalAlignment="Right" />
           <TextBlock Grid.Column="2" Classes="muted" Text="{l10n:Loc InProgress}" HorizontalAlignment="Right" />
@@ -30,7 +30,7 @@
             <ItemsControl.ItemTemplate>
               <DataTemplate x:DataType="vm:RepositoryStatusRow">
                 <Button Background="Transparent" Padding="12,6" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Click="OpenRepository">
-                  <Grid ColumnDefinitions="*,70,90,90,70,70,130,110">
+                  <Grid ColumnDefinitions="*,60,110,115,60,55,130,90">
                     <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
                     <TextBlock Grid.Column="1" Text="{Binding Open}" HorizontalAlignment="Right" />
                     <TextBlock Grid.Column="2" Text="{Binding InProgress}" HorizontalAlignment="Right" />

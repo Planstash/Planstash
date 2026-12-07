@@ -22,6 +22,7 @@ public sealed partial class MainWindow : Window
     private readonly BackupsViewModel _backups;
     private readonly Func<string, PreviewWindow> _createPreview;
     private readonly Func<TriageWindow> _createTriage;
+    private readonly UpdatesViewModel _updates;
     private readonly Func<Action<string>, Action<long?>, ActivityWindow> _createActivity;
     private ActivityWindow? _activity;
     private IRootWatcher? _watcher;
@@ -30,8 +31,9 @@ public sealed partial class MainWindow : Window
     public MainWindow(
         MainViewModel model, Func<IRootWatcher> createWatcher, IShellService shell, IAgentConfigProvider agentConfig,
         AgentsViewModel agents, Func<Action<string>, Action<long?>, ActivityWindow> createActivity, BackupsViewModel backups,
-        Func<string, PreviewWindow> createPreview, Func<TriageWindow> createTriage)
+        Func<string, PreviewWindow> createPreview, Func<TriageWindow> createTriage, UpdatesViewModel updates)
     {
+        _updates = updates;
         _createTriage = createTriage;
         _createPreview = createPreview;
         _backups = backups;
@@ -43,6 +45,24 @@ public sealed partial class MainWindow : Window
         _agentConfig = agentConfig;
         DataContext = model;
         InitializeComponent();
+        UpdateBanner.DataContext = updates;
+        // The banner shows only when there is something to say.
+        UpdateBanner.IsVisible = updates.Banner is not null;
+        updates.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(UpdatesViewModel.Banner)) UpdateBanner.IsVisible = updates.Banner is not null;
+        };
+        var firstCheck = true;
+        var checks = new DispatcherTimer(TimeSpan.FromHours(1), DispatcherPriority.Background,
+            async (_, _) => await updates.CheckIfDueAsync(atStartup: false));
+        checks.Start();
+        Opened += async (_, _) =>
+        {
+            if (!firstCheck) return;
+            firstCheck = false;
+            await updates.CheckIfDueAsync(atStartup: true);
+        };
+        Closed += (_, _) => checks.Stop();
 
         _poll = new DispatcherTimer(TimeSpan.FromSeconds(2), DispatcherPriority.Background, (_, _) => _model.ReloadIfChanged());
         _poll.Start();
@@ -135,7 +155,12 @@ public sealed partial class MainWindow : Window
     private async void OpenSettings(object? sender, RoutedEventArgs e)
     {
         if (OwnedWindows.OfType<SettingsWindow>().Any()) return;
-        await new SettingsWindow(this, _model, _shell, _agentConfig, _agents, _backups).ShowDialog(this);
+        await new SettingsWindow(this, _model, _shell, _agentConfig, _agents, _backups, _updates).ShowDialog(this);
+    }
+
+    private void OpenRelease(object? sender, RoutedEventArgs e)
+    {
+        if (_updates.Available is { } update) _shell.OpenUrl(new Uri(update.Url));
     }
 
     private async void OpenTriage(object? sender, RoutedEventArgs e)

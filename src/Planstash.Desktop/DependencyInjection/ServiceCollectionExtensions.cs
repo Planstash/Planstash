@@ -4,6 +4,7 @@ using Planstash.Core.Agents;
 using Planstash.Core.Configuration;
 using Planstash.Core.DependencyInjection;
 using Planstash.Core.Models;
+using Planstash.Core.Updates;
 using Planstash.Desktop.Abstractions;
 using Planstash.Desktop.Services;
 using Planstash.Desktop.Services.Hotkeys;
@@ -38,6 +39,8 @@ public static class ServiceCollectionExtensions
             .AddSingleton<Func<IRootWatcher>>(provider => provider.GetRequiredService<IRootWatcher>)
             .AddSingleton<MainViewModel>()
             .AddSingleton<BackupsViewModel>()
+            .AddSingleton<IUpdateChecker>(_ => GitHubUpdateChecker.Create())
+            .AddSingleton<UpdatesViewModel>()
             .AddSingleton<Func<string, PreviewWindow>>(provider => root => new PreviewWindow(new PreviewViewModel(
                 provider.GetRequiredService<IScanService>(), provider.GetRequiredService<IScanRuleService>(), root)))
             .AddSingleton<Func<Action<string>, Action<long?>, ActivityWindow>>(provider => (openPlan, openRepository) =>

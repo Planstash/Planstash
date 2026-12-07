@@ -7,6 +7,16 @@
         x:DataType="vm:MainViewModel"
         Title="Planstash" Width="1280" Height="800" MinWidth="960" MinHeight="600">
 
+  <DockPanel>
+    <Border x:Name="UpdateBanner" DockPanel.Dock="Top" x:DataType="vm:UpdatesViewModel" Background="{DynamicResource SelectionBrush}" Padding="16,6">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+          <Button Content="{l10n:Loc UpdateOpen}" Click="OpenRelease" FontSize="12" />
+          <Button Content="{l10n:Loc UpdateSkip}" Command="{Binding SkipCommand}" FontSize="12" />
+        </StackPanel>
+        <TextBlock Text="{Binding Banner}" VerticalAlignment="Center" />
+      </DockPanel>
+    </Border>
   <Panel>
     <Grid ColumnDefinitions="224,360,4,*" IsVisible="{Binding !IsEmpty}">
 
@@ -341,4 +351,5 @@
       </StackPanel>
     </ScrollViewer>
   </Panel>
+  </DockPanel>
 </Window>

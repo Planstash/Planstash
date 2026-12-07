@@ -41,7 +41,7 @@ try
             planstash set-status <PL-id> <status> [--note <text>]
             planstash backup create [--to <file>] | list | restore <file or name> [--yes]
             planstash mcp
-            planstash doctor [--fix] [--json]
+            planstash doctor [--fix] [--online] [--json]
             planstash --version
             """);
     return code;

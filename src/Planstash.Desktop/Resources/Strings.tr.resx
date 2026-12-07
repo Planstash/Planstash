@@ -544,4 +544,46 @@
   <data name="QuickNoteHint" xml:space="preserve">
     <value>İlk satır başlık olur. Cmd/Ctrl+Enter kaydeder.</value>
   </data>
+  <data name="Updates" xml:space="preserve">
+    <value>Güncellemeler</value>
+  </data>
+  <data name="UpdateCheckEvery" xml:space="preserve">
+    <value>Yeni sürüm kontrolü</value>
+  </data>
+  <data name="UpdateOff" xml:space="preserve">
+    <value>Kapalı</value>
+  </data>
+  <data name="UpdateStartup" xml:space="preserve">
+    <value>Açılışta</value>
+  </data>
+  <data name="UpdateDaily" xml:space="preserve">
+    <value>Günlük</value>
+  </data>
+  <data name="UpdateWeekly" xml:space="preserve">
+    <value>Haftalık</value>
+  </data>
+  <data name="UpdatePrereleases" xml:space="preserve">
+    <value>Ön sürümleri de göster</value>
+  </data>
+  <data name="UpdateCheckNow" xml:space="preserve">
+    <value>Şimdi kontrol et</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Kontrol ediliyor…</value>
+  </data>
+  <data name="UpdateNone" xml:space="preserve">
+    <value>Daha yeni bir sürüm bulunamadı.</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>Planstash {0} yayımlandı.</value>
+  </data>
+  <data name="UpdateOpen" xml:space="preserve">
+    <value>Sürüm sayfasını aç</value>
+  </data>
+  <data name="UpdateSkip" xml:space="preserve">
+    <value>Bu sürümü atla</value>
+  </data>
+  <data name="UpdatePrivacy" xml:space="preserve">
+    <value>Kontrol GitHub'a sorulur; GitHub IP adresini ve programın adıyla sürümünü görür. Hiçbir şey indirilmez veya kurulmaz.</value>
+  </data>
 </root>

@@ -9,4 +9,13 @@ public interface ISettingsStore
     string? Theme { get; set; }
 
     bool AutoScan { get; set; }
+
+    /// <summary>One of off, startup, daily (default) or weekly.</summary>
+    string UpdateInterval { get; set; }
+
+    bool IncludePrereleases { get; set; }
+
+    string? SkippedVersion { get; set; }
+
+    DateTime? LastUpdateCheckUtc { get; set; }
 }
