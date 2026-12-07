@@ -24,6 +24,9 @@ public sealed class CatalogTests : IDisposable
     public void Dispose()
     {
         _catalog.Dispose();
+        // Git writes its objects read-only, which Windows refuses to delete.
+        foreach (var file in Directory.EnumerateFiles(_temp, "*", SearchOption.AllDirectories))
+            File.SetAttributes(file, FileAttributes.Normal);
         Directory.Delete(_temp, recursive: true);
     }
 

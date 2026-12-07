@@ -40,9 +40,12 @@ public sealed class RepositoryLookupTests : IDisposable
         Assert.Equal("app", _catalog.Repositories.FindRepository(worktree).Name);
     }
 
-    [Theory]
-    [InlineData("relative/folder", "invalid_input")]
-    [InlineData("/nowhere/at/all", "not_found")]
-    public void RefusesFoldersItDoesNotTrack(string path, string code) =>
-        Assert.Equal(code, Assert.Throws<PlanstashException>(() => _catalog.Repositories.FindRepository(path)).Code);
+    private string Code(string path) => Assert.Throws<PlanstashException>(() => _catalog.Repositories.FindRepository(path)).Code;
+
+    [Fact]
+    public void RefusesFoldersItDoesNotTrack()
+    {
+        Assert.Equal("invalid_input", Code("relative/folder"));
+        Assert.Equal("not_found", Code(Path.Combine(_temp, "nowhere", "at", "all")));
+    }
 }
