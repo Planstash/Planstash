@@ -15,6 +15,8 @@ internal sealed partial class WindowsHotkey : IGlobalHotkey
     private const uint HotKeyMessage = 0x0312;
 
     private IntPtr _window;
+    private Action? _pressed;
+    private bool _hooked;
 
     [LibraryImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
@@ -27,15 +29,20 @@ internal sealed partial class WindowsHotkey : IGlobalHotkey
     public bool Register(Window window, Action pressed)
     {
         if (window.TryGetPlatformHandle()?.Handle is not { } handle) return false;
-        Win32Properties.AddWndProcHookCallback(window, (IntPtr _, uint message, IntPtr w, IntPtr _, ref bool handled) =>
+        _pressed = pressed;
+        if (!_hooked)
         {
-            if (message == HotKeyMessage && w == Id)
+            Win32Properties.AddWndProcHookCallback(window, (IntPtr _, uint message, IntPtr w, IntPtr _, ref bool handled) =>
             {
-                Dispatcher.UIThread.Post(pressed);
-                handled = true;
-            }
-            return IntPtr.Zero;
-        });
+                if (message == HotKeyMessage && w == Id)
+                {
+                    Dispatcher.UIThread.Post(_pressed);
+                    handled = true;
+                }
+                return IntPtr.Zero;
+            });
+            _hooked = true;
+        }
         _window = handle;
         return RegisterHotKey(handle, Id, Control | Alt, 'N');
     }

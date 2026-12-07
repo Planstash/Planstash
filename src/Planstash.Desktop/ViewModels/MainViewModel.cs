@@ -1,8 +1,10 @@
 using System.Collections.ObjectModel;
+using System.Data.Common;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.EntityFrameworkCore;
 using Planstash.Core.Abstractions;
 using Planstash.Core.Exceptions;
 using Planstash.Core.Models;
@@ -157,12 +159,32 @@ public sealed partial class MainViewModel : ObservableObject
         foreach (var line in lines) Accesses.Add(line);
     }
 
-    public void Reload()
+    public event Action? RowsReplacing;
+
+    public event Action? RowsReplaced;
+
+    public void Reload() => Try(Load);
+
+    private void Load()
     {
         _sequence = _repositories.ChangeSequence();
         _all = _plans.AllPlans();
 
         _reloading = true;
+        try
+        {
+            LoadFilters();
+        }
+        finally
+        {
+            _reloading = false;
+        }
+
+        ApplyFilter();
+    }
+
+    private void LoadFilters()
+    {
         var repo = SelectedRepo?.Id;
         var roots = _repositories.Roots();
         if (!roots.SequenceEqual(Folders))
@@ -188,9 +210,6 @@ public sealed partial class MainViewModel : ObservableObject
         Groups.Add(new(null, Strings.AllGroups, ""));
         foreach (var g in groups) Groups.Add(new(g.Name, g.Name, $"{g.Done}/{g.Total}"));
         SelectedGroup = Groups.FirstOrDefault(g => g.Name == group) ?? Groups[0];
-        _reloading = false;
-
-        ApplyFilter();
     }
 
     [RelayCommand]
@@ -223,10 +242,12 @@ public sealed partial class MainViewModel : ObservableObject
             .Select(p => new PlanRow(p))
             .ToList();
 
+        RowsReplacing?.Invoke();
         var selected = Selected?.Plan.Id;
         Rows.Clear();
         foreach (var row in rows) Rows.Add(row);
         Selected = Rows.FirstOrDefault(r => r.Plan.Id == selected);
+        RowsReplaced?.Invoke();
         Summary = Localizer.Format(Strings.PlansShown, rows.Count);
         HasNoRows = rows.Count == 0;
     }
@@ -294,11 +315,16 @@ public sealed partial class MainViewModel : ObservableObject
     /// <summary>Marks several plans at once, for older files that carry no status.</summary>
     public void SetMany(IReadOnlyList<PlanRow> rows, string status)
     {
-        Try(() =>
-        {
-            foreach (var row in rows) _plans.SetStatus(row.Plan.Id, status, row.Plan.Revision);
-            Message = Localizer.Format(Strings.ManyMarked, rows.Count, Localizer.Status(status));
-        });
+        Message = "";
+        var done = 0;
+        foreach (var row in rows)
+            Try(() =>
+            {
+                _plans.SetStatus(row.Plan.Id, status, row.Plan.Revision);
+                done++;
+            });
+        var marked = Localizer.Format(Strings.ManyMarked, done, Localizer.Status(status));
+        Message = done == rows.Count ? marked : $"{marked}  ·  {Message}";
         Reload();
     }
 
@@ -339,7 +365,7 @@ public sealed partial class MainViewModel : ObservableObject
             var issues = reports.SelectMany(r => r.Issues).ToList();
             ShowScan(issues);
         }
-        catch (PlanstashException e)
+        catch (Exception e) when (IsCatalogError(e))
         {
             Message = e.Message;
         }
@@ -386,8 +412,8 @@ public sealed partial class MainViewModel : ObservableObject
         foreach (var counter in Counters) counter.IsSelected = counter == Counters[0];
         Search = "";
         ShowMissing = false;
-        SelectedGroup = Groups[0];
-        SelectedRepo = Repos.FirstOrDefault(r => r.Id == repoId) ?? Repos[0];
+        SelectedGroup = Groups.FirstOrDefault();
+        SelectedRepo = Repos.FirstOrDefault(r => r.Id == repoId) ?? Repos.FirstOrDefault();
         ApplyFilter();
     }
 
@@ -398,8 +424,8 @@ public sealed partial class MainViewModel : ObservableObject
         foreach (var counter in Counters) counter.IsSelected = counter == Counters[0];
         Search = "";
         ShowMissing = _all.Any(p => p.Id == id && p.Availability == Availability.Missing);
-        SelectedRepo = Repos[0];
-        SelectedGroup = Groups[0];
+        SelectedRepo = Repos.FirstOrDefault();
+        SelectedGroup = Groups.FirstOrDefault();
         ApplyFilter();
         Selected = Rows.FirstOrDefault(r => r.Id == id);
     }
@@ -412,9 +438,12 @@ public sealed partial class MainViewModel : ObservableObject
         {
             action();
         }
-        catch (PlanstashException e)
+        catch (Exception e) when (IsCatalogError(e))
         {
-            Message = e.Code == "conflict" ? Strings.ChangedMeanwhile : e.Message;
+            Message = e is PlanstashException { Code: "conflict" } ? Strings.ChangedMeanwhile : e.Message;
         }
     }
+
+    internal static bool IsCatalogError(Exception e) =>
+        e is PlanstashException or DbException or DbUpdateException or IOException or UnauthorizedAccessException;
 }

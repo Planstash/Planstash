@@ -33,8 +33,17 @@ public sealed partial class PreviewViewModel(IScanService scans, IScanRuleServic
         IsLoading = false;
     }
 
-    public void Save()
+    public bool Save()
     {
-        foreach (var repository in Repositories) rules.Save(repository.Path, repository.ToRules());
+        try
+        {
+            foreach (var repository in Repositories) rules.Save(repository.Path, repository.ToRules());
+            return true;
+        }
+        catch (Exception e) when (MainViewModel.IsCatalogError(e))
+        {
+            Message = e.Message;
+            return false;
+        }
     }
 }

@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Styling;
+using Avalonia.Threading;
 using Microsoft.Extensions.DependencyInjection;
 using Planstash.Core.Abstractions;
 using Planstash.Desktop.Abstractions;
@@ -56,6 +57,12 @@ public sealed class App : Application
             _ = Task.Run(services.GetRequiredService<IBackupService>().TryCreateDaily);
             var model = services.GetRequiredService<MainViewModel>();
             ApplyTheme(model.Theme);
+            Dispatcher.UIThread.UnhandledException += (_, e) =>
+            {
+                Console.Error.WriteLine(e.Exception);
+                model.Message = e.Exception.Message;
+                e.Handled = true;
+            };
             var window = services.GetRequiredService<MainWindow>();
             var tray = services.GetRequiredService<ITrayService>();
             QuickNoteWindow? note = null;

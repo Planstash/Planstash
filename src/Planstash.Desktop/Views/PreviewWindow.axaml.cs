@@ -21,7 +21,6 @@ public sealed partial class PreviewWindow : Window
 
     private void Confirm(object? sender, RoutedEventArgs e)
     {
-        _model.Save();
-        Close(true);
+        if (_model.Save()) Close(true);
     }
 }

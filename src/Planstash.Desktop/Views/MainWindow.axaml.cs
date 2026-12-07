@@ -64,6 +64,14 @@ public sealed partial class MainWindow : Window
         };
         Closed += (_, _) => checks.Stop();
 
+        var marked = new HashSet<string>();
+        model.RowsReplacing += () => marked = PlanList.SelectedItems!.OfType<PlanRow>().Select(r => r.Id).ToHashSet();
+        model.RowsReplaced += () =>
+        {
+            foreach (var row in model.Rows.Where(r => marked.Contains(r.Id) && !PlanList.SelectedItems!.Contains(r)))
+                PlanList.SelectedItems!.Add(row);
+        };
+
         _poll = new DispatcherTimer(TimeSpan.FromSeconds(2), DispatcherPriority.Background, (_, _) => _model.ReloadIfChanged());
         _poll.Start();
         WatchFolders();
