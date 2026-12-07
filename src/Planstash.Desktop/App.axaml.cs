@@ -8,6 +8,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Planstash.Core.Abstractions;
 using Planstash.Desktop.Abstractions;
 using Planstash.Desktop.DependencyInjection;
+using Planstash.Desktop.Formatting;
 using Planstash.Desktop.Localization;
 using Planstash.Desktop.Resources;
 using Planstash.Desktop.ViewModels;
@@ -57,11 +58,17 @@ public sealed class App : Application
             _ = Task.Run(services.GetRequiredService<IBackupService>().TryCreateDaily);
             var model = services.GetRequiredService<MainViewModel>();
             ApplyTheme(model.Theme);
+            ErrorWindow? failure = null;
             Dispatcher.UIThread.UnhandledException += (_, e) =>
             {
                 Console.Error.WriteLine(e.Exception);
                 model.Message = e.Exception.Message;
                 e.Handled = true;
+                // One at a time: an error that repeats must not bury the screen in windows.
+                if (failure is not null) return;
+                failure = new ErrorWindow(new ErrorReport(e.Exception), services.GetRequiredService<IShellService>());
+                failure.Closed += (_, _) => failure = null;
+                failure.Show();
             };
             var window = services.GetRequiredService<MainWindow>();
             var tray = services.GetRequiredService<ITrayService>();

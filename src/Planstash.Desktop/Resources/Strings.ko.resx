@@ -625,4 +625,19 @@
   <data name="HotkeyTaken" xml:space="preserve">
     <value>이미 사용 중인 단축키입니다. 다른 것을 선택하세요.</value>
   </data>
+  <data name="ErrorTitle" xml:space="preserve">
+    <value>문제가 발생했습니다</value>
+  </data>
+  <data name="ErrorBody" xml:space="preserve">
+    <value>Planstash에서 예기치 않은 오류가 발생했지만 계속 실행 중입니다. GitHub에 보고할 수 있습니다. 먼저 내용을 확인하세요. 파일이나 폴더 이름이 포함될 수 있습니다.</value>
+  </data>
+  <data name="ErrorReportIssue" xml:space="preserve">
+    <value>GitHub 이슈 열기</value>
+  </data>
+  <data name="ErrorCopy" xml:space="preserve">
+    <value>복사</value>
+  </data>
+  <data name="ErrorClose" xml:space="preserve">
+    <value>닫기</value>
+  </data>
 </root>

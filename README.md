@@ -24,7 +24,7 @@
 
 Plans written with coding agents end up scattered across repositories, and the next session does not know what is done, what is in progress or where someone stopped. Planstash collects them into one catalog on your computer and gives agents a local [MCP](https://modelcontextprotocol.io) server to read them, claim them and hand them over.
 
-- **Local.** No account and no telemetry. The only network request is an optional [update check](docs/user-guide.md#updates).
+- **Local.** No account and no telemetry. The only request it makes on its own is an optional [update check](docs/user-guide.md#updates).
 - **Read-only towards your code.** Nothing is ever written into a scanned folder.
 - **Agent neutral.** Work can move between Claude, Codex, Gemini and other MCP clients.
 

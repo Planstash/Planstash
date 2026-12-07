@@ -36,6 +36,10 @@ The catalog is copied to `backups/` next to it: daily, before a schema upgrade, 
 
 Before changing an agent's settings file Planstash shows the change and makes a backup; the last five copies are kept. A file it cannot edit safely is left alone. The command line binary is copied to `bin/` in the Planstash data folder and kept up to date when the app starts.
 
+## Unexpected errors
+
+If the app hits an error it did not expect, it keeps running and shows the details. **Open GitHub issue** opens a prefilled issue in your browser; nothing is sent until you choose it, and nothing is posted until you submit it. Your home folder is written as `~`, but other file and folder names can appear, so read the text first.
+
 ## Updates
 
 The app asks GitHub's release API whether a newer version exists: daily by default, or at startup, weekly or never (**Settings > General**). It only tells you; nothing is downloaded. GitHub sees your IP address and a `planstash/<version>` User-Agent. `PLANSTASH_NO_UPDATE_CHECK=1` turns automatic checks off. While the repository is private the check finds nothing.

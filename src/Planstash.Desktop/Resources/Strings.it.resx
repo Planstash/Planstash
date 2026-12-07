@@ -625,4 +625,19 @@
   <data name="HotkeyTaken" xml:space="preserve">
     <value>Scorciatoia già in uso. Scegline un’altra.</value>
   </data>
+  <data name="ErrorTitle" xml:space="preserve">
+    <value>Qualcosa è andato storto</value>
+  </data>
+  <data name="ErrorBody" xml:space="preserve">
+    <value>Planstash ha avuto un errore imprevisto e continua a funzionare. Puoi segnalarlo su GitHub. Leggi prima il testo: può contenere nomi di file o cartelle.</value>
+  </data>
+  <data name="ErrorReportIssue" xml:space="preserve">
+    <value>Apri issue su GitHub</value>
+  </data>
+  <data name="ErrorCopy" xml:space="preserve">
+    <value>Copia</value>
+  </data>
+  <data name="ErrorClose" xml:space="preserve">
+    <value>Chiudi</value>
+  </data>
 </root>

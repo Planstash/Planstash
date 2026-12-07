@@ -14,3 +14,4 @@ First version, 0.1.0.
 - Activity, triage and quick notes, with a configurable system-wide shortcut.
 - Backups and restore, `planstash doctor` and update notifications.
 - Interface in 18 languages.
+- Unexpected errors can be reported as a prefilled GitHub issue.

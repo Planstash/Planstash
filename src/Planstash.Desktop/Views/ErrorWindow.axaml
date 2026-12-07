@@ -1,0 +1,16 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l10n="using:Planstash.Desktop.Localization"
+        x:Class="Planstash.Desktop.Views.ErrorWindow"
+        Title="{l10n:Loc ErrorTitle}" Width="640" Height="440" WindowStartupLocation="CenterScreen">
+  <DockPanel Margin="20">
+    <TextBlock DockPanel.Dock="Top" Text="{l10n:Loc ErrorBody}" TextWrapping="Wrap" Margin="0,0,0,12" />
+    <WrapPanel DockPanel.Dock="Bottom" HorizontalAlignment="Right" ItemSpacing="8" LineSpacing="8" Margin="0,12,0,0">
+      <Button Content="{l10n:Loc ErrorCopy}" Click="Copy" />
+      <Button Content="{l10n:Loc ErrorClose}" Click="Dismiss" />
+      <Button Classes="primary" Content="{l10n:Loc ErrorReportIssue}" Click="OpenIssue" />
+    </WrapPanel>
+    <TextBox x:Name="Details" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" FontSize="11"
+             FontFamily="Menlo, Consolas, monospace" />
+  </DockPanel>
+</Window>

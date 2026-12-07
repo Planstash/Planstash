@@ -625,4 +625,19 @@
   <data name="HotkeyTaken" xml:space="preserve">
     <value>Phím tắt đó đang được dùng. Hãy chọn phím khác.</value>
   </data>
+  <data name="ErrorTitle" xml:space="preserve">
+    <value>Đã xảy ra lỗi</value>
+  </data>
+  <data name="ErrorBody" xml:space="preserve">
+    <value>Planstash gặp lỗi không mong đợi và vẫn đang chạy. Bạn có thể báo lỗi trên GitHub. Hãy đọc nội dung trước: có thể có tên tệp hoặc thư mục.</value>
+  </data>
+  <data name="ErrorReportIssue" xml:space="preserve">
+    <value>Mở issue trên GitHub</value>
+  </data>
+  <data name="ErrorCopy" xml:space="preserve">
+    <value>Sao chép</value>
+  </data>
+  <data name="ErrorClose" xml:space="preserve">
+    <value>Đóng</value>
+  </data>
 </root>

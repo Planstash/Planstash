@@ -625,4 +625,19 @@
   <data name="HotkeyTaken" xml:space="preserve">
     <value>このショートカットは使用中です。別のものを選んでください。</value>
   </data>
+  <data name="ErrorTitle" xml:space="preserve">
+    <value>問題が発生しました</value>
+  </data>
+  <data name="ErrorBody" xml:space="preserve">
+    <value>Planstash で予期しないエラーが発生しましたが、実行は継続しています。GitHub で報告できます。先に内容を確認してください。ファイル名やフォルダ名が含まれる場合があります。</value>
+  </data>
+  <data name="ErrorReportIssue" xml:space="preserve">
+    <value>GitHub で Issue を作成</value>
+  </data>
+  <data name="ErrorCopy" xml:space="preserve">
+    <value>コピー</value>
+  </data>
+  <data name="ErrorClose" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
 </root>
