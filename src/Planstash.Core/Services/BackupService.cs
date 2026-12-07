@@ -2,13 +2,14 @@ using Microsoft.Data.Sqlite;
 using Planstash.Core.Abstractions;
 using Planstash.Core.Backups;
 using Planstash.Core.Data;
+using Planstash.Core.Data.Sqlite;
 using Planstash.Core.Exceptions;
 using Planstash.Core.Files;
 using Planstash.Core.Models;
 
 namespace Planstash.Core.Services;
 
-internal sealed class BackupService(SqliteDatabase db) : IBackupService
+internal sealed class BackupService(CatalogDatabase db) : IBackupService
 {
     private static readonly TimeSpan RestoreWait = TimeSpan.FromSeconds(10);
 
@@ -27,8 +28,8 @@ internal sealed class BackupService(SqliteDatabase db) : IBackupService
         var target = Path.GetFullPath(targetPath);
         if (File.Exists(target)) throw Invalid($"{target} already exists.");
         if (!Directory.Exists(Path.GetDirectoryName(target))) throw Invalid($"The folder of {target} does not exist.");
-        using (var c = db.Open())
-            if (c.Query("SELECT path FROM roots WHERE removed_at IS NULL", r => r.GetString(0))
+        using (var context = db.Open())
+            if (context.Roots.Where(r => r.RemovedAt == null).Select(r => r.Path).AsEnumerable()
                     .Any(root => WorkingDirectory.IsInside(target, root)))
                 throw Invalid("A backup is not written into a tracked folder: it could end up in a repository.");
         _store.CopyTo(target);
@@ -65,17 +66,17 @@ internal sealed class BackupService(SqliteDatabase db) : IBackupService
             BackupStore.Restrict(staged);
             BackupStore.Verify(staged);
 
+            // The copy is brought to the current schema before anything of it is used.
+            SchemaUpgrader.Upgrade(staged);
+
             long sequence, lastPlan;
-            using (var live = db.Open())
+            using (var live = Connect(db.FilePath))
             {
                 sequence = live.Scalar<long>("SELECT value FROM meta WHERE key = 'change_seq'");
                 lastPlan = live.Scalar<long>("SELECT seq FROM sqlite_sequence WHERE name = 'plans'");
             }
 
-            using var copy = new SqliteConnection(
-                new SqliteConnectionStringBuilder { DataSource = staged, Pooling = false }.ToString());
-            copy.Open();
-            SchemaMigrator.Migrate(copy);
+            using var copy = Connect(staged);
             copy.Execute("DELETE FROM plan_claims; DELETE FROM scan_lease;");
             // Open windows notice the change, and ids given out since the backup are never used again.
             copy.Execute("UPDATE meta SET value = max(value, $s) + 1 WHERE key = 'change_seq'", null, ("$s", sequence));
@@ -100,7 +101,7 @@ internal sealed class BackupService(SqliteDatabase db) : IBackupService
         {
             try
             {
-                using var live = db.Open();
+                using var live = Connect(db.FilePath);
                 source.BackupDatabase(live);
                 live.Execute("PRAGMA journal_mode = WAL");
                 return;
@@ -113,6 +114,14 @@ internal sealed class BackupService(SqliteDatabase db) : IBackupService
                 Thread.Sleep(200);
             }
         }
+    }
+
+    private static SqliteConnection Connect(string path)
+    {
+        var connection = new SqliteConnection(
+            new SqliteConnectionStringBuilder { DataSource = path, DefaultTimeout = 5, Pooling = false }.ToString());
+        connection.Open();
+        return connection;
     }
 
     private string Resolve(string nameOrPath)

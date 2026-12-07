@@ -1,18 +1,16 @@
 using System.Security.Cryptography;
-using Microsoft.Data.Sqlite;
 using Planstash.Core.Abstractions;
 using Planstash.Core.Data;
+using Planstash.Core.Data.Entities;
 using Planstash.Core.Exceptions;
 using Planstash.Core.Models;
 
 namespace Planstash.Core.Services;
 
-internal sealed class ClaimService(SqliteDatabase db) : IClaimService
+internal sealed class ClaimService(CatalogDatabase database) : IClaimService
 {
     private const int MaxNoteLength = 4000;
     private const int MaxLabelLength = 120;
-
-    private sealed record Holder(string Token, string Actor, string Label, string ExpiresAt, int TtlMinutes);
 
     public ClaimResult Claim(string id, ClaimRequest request, string actor)
     {
@@ -21,39 +19,49 @@ internal sealed class ClaimService(SqliteDatabase db) : IClaimService
         if (label.Length is 0 or > MaxLabelLength) throw Invalid($"session_label is required, at most {MaxLabelLength} characters.");
         var ttl = Math.Clamp(request.TtlMinutes, 5, 480);
 
-        return db.Write((c, tx) =>
+        return database.Write(db =>
         {
-            var plan = PlanQueries.Find(c, tx, key);
+            var plan = PlanQueries.Find(db, key);
             if (plan.Status is PlanStatus.Closed or PlanStatus.Cancelled)
                 throw Invalid($"{id} is {plan.Status}. Set it to open first if the work resumes.");
 
-            var holder = Find(c, tx, key);
-            var renews = holder is not null && holder.Token == request.Token;
-            if (holder is not null && !renews && !ClaimStore.IsExpired(holder.ExpiresAt))
+            var claim = db.Claims.FirstOrDefault(k => k.PlanId == key);
+            var renews = claim is not null && claim.Token == request.Token;
+            if (claim is not null && !renews && !ClaimStore.IsExpired(claim.ExpiresAt))
             {
-                if (!request.Takeover) throw ClaimStore.Claimed(holder.Actor, holder.Label, holder.ExpiresAt);
-                ClaimStore.AddNote(c, tx, key, actor, label, NoteKind.Takeover,
-                    $"Took over from {holder.Label} ({holder.Actor}).", request.Branch, request.HeadCommit);
+                if (!request.Takeover) throw ClaimStore.Claimed(claim.Actor, claim.SessionLabel, claim.ExpiresAt);
+                ClaimStore.AddNote(db, key, actor, label, NoteKind.Takeover,
+                    $"Took over from {claim.SessionLabel} ({claim.Actor}).", request.Branch, request.HeadCommit);
             }
 
-            var token = renews ? holder!.Token : Convert.ToHexString(RandomNumberGenerator.GetBytes(12));
-            c.Execute("""
-                INSERT INTO plan_claims (plan_id, token, actor, session_label, branch, worktree, head_commit, claimed_at, expires_at, ttl_minutes)
-                VALUES ($p, $token, $actor, $label, $branch, $worktree, $head, $now, $until, $ttl)
-                ON CONFLICT (plan_id) DO UPDATE SET token = $token, actor = $actor, session_label = $label, branch = $branch,
-                    worktree = $worktree, head_commit = $head, expires_at = $until, ttl_minutes = $ttl,
-                    claimed_at = CASE WHEN token = $token THEN claimed_at ELSE $now END
-                """, tx, ("$p", key), ("$token", token), ("$actor", actor), ("$label", label), ("$branch", request.Branch),
-                ("$worktree", request.Worktree), ("$head", request.HeadCommit), ("$now", SqlExtensions.Now()),
-                ("$until", Until(ttl)), ("$ttl", ttl));
+            var token = renews ? claim!.Token : Convert.ToHexString(RandomNumberGenerator.GetBytes(12));
+            if (claim is null)
+            {
+                claim = new ClaimEntity
+                {
+                    PlanId = key,
+                    Token = token,
+                    Actor = actor,
+                    SessionLabel = label,
+                    ClaimedAt = ContextExtensions.Now(),
+                    ExpiresAt = Until(ttl),
+                };
+                db.Claims.Add(claim);
+            }
+            else if (!renews)
+            {
+                claim.ClaimedAt = ContextExtensions.Now();
+            }
+            (claim.Token, claim.Actor, claim.SessionLabel) = (token, actor, label);
+            (claim.Branch, claim.Worktree, claim.HeadCommit) = (request.Branch, request.Worktree, request.HeadCommit);
+            (claim.ExpiresAt, claim.TtlMinutes) = (Until(ttl), ttl);
 
             if (!renews)
-                c.Execute("INSERT INTO claim_log (plan_id, at, actor, session_label) VALUES ($p, $at, $a, $l)", tx,
-                    ("$p", key), ("$at", SqlExtensions.Now()), ("$a", actor), ("$l", label));
-            if (plan.Status != PlanStatus.InProgress) ChangeStatus(c, tx, key, plan.Status, PlanStatus.InProgress, actor, null);
-            c.Touch(tx);
-            return new ClaimResult(token, PlanQueries.Find(c, tx, key),
-                ClaimStore.Notes(c, tx, key, 1, NoteKind.Handoff).FirstOrDefault());
+                db.ClaimLog.Add(new ClaimLogEntity { PlanId = key, At = ContextExtensions.Now(), Actor = actor, SessionLabel = label });
+            if (plan.Status != PlanStatus.InProgress) ChangeStatus(db, key, plan.Status, PlanStatus.InProgress, actor);
+            db.SaveChanges();
+            db.Touch();
+            return new ClaimResult(token, PlanQueries.Find(db, key), ClaimStore.Notes(db, key, 1, NoteKind.Handoff).FirstOrDefault());
         });
     }
 
@@ -65,19 +73,21 @@ internal sealed class ClaimService(SqliteDatabase db) : IClaimService
         RequireNote(body);
         if (!NoteKind.Writable.Contains(kind)) throw Invalid($"kind must be one of: {string.Join(", ", NoteKind.Writable)}.");
 
-        return db.Write((c, tx) =>
+        return database.Write(db =>
         {
-            PlanQueries.Find(c, tx, key);
-            ClaimStore.RequireOwnership(c, tx, key, claimToken, actor);
-            var holder = Find(c, tx, key);
-            var owns = holder is not null && holder.Token == claimToken;
+            PlanQueries.Find(db, key);
+            ClaimStore.RequireOwnership(db, key, claimToken, actor);
+            var claim = db.Claims.FirstOrDefault(k => k.PlanId == key);
+            var owns = claim is not null && claim.Token == claimToken;
             if (owns)
-                c.Execute("""
-                    UPDATE plan_claims SET expires_at = $until, branch = COALESCE($branch, branch),
-                        head_commit = COALESCE($head, head_commit) WHERE plan_id = $p
-                    """, tx, ("$until", Until(holder!.TtlMinutes)), ("$branch", branch), ("$head", headCommit), ("$p", key));
-            var note = ClaimStore.AddNote(c, tx, key, actor, owns ? holder!.Label : null, kind, body.Trim(), branch, headCommit);
-            c.Touch(tx);
+            {
+                claim!.ExpiresAt = Until(claim.TtlMinutes);
+                claim.Branch = branch ?? claim.Branch;
+                claim.HeadCommit = headCommit ?? claim.HeadCommit;
+            }
+            var note = ClaimStore.AddNote(db, key, actor, owns ? claim!.SessionLabel : null, kind, body.Trim(), branch, headCommit);
+            db.SaveChanges();
+            db.Touch();
             return note;
         });
     }
@@ -89,58 +99,55 @@ internal sealed class ClaimService(SqliteDatabase db) : IClaimService
         if (status is not null && !PlanStatus.Settable.Contains(status))
             throw Invalid($"status must be one of: {string.Join(", ", PlanStatus.Settable)}.");
 
-        return db.Write((c, tx) =>
+        return database.Write(db =>
         {
-            var plan = PlanQueries.Find(c, tx, key);
-            var holder = Find(c, tx, key);
-            if (holder is null || holder.Token != claimToken)
+            var plan = PlanQueries.Find(db, key);
+            var claim = db.Claims.FirstOrDefault(k => k.PlanId == key);
+            if (claim is null || claim.Token != claimToken)
                 throw new PlanstashException("claim_lost",
                     "This session no longer holds the plan. Call get_plan; leave a note with add_plan_note if nobody holds it.");
 
-            ClaimStore.AddNote(c, tx, key, actor, holder.Label, NoteKind.Handoff, note.Trim(), null, null);
-            ClaimStore.Release(c, tx, key);
-            if (status is not null && status != plan.Status) ChangeStatus(c, tx, key, plan.Status, status, actor, null);
-            c.Touch(tx);
-            return PlanQueries.Find(c, tx, key);
+            ClaimStore.AddNote(db, key, actor, claim.SessionLabel, NoteKind.Handoff, note.Trim(), null, null);
+            db.Claims.Remove(claim);
+            if (status is not null && status != plan.Status) ChangeStatus(db, key, plan.Status, status, actor);
+            db.SaveChanges();
+            db.Touch();
+            return PlanQueries.Find(db, key);
         });
     }
 
     public PlanSummary ForceRelease(string id)
     {
         var key = PlanId.Parse(id);
-        return db.Write((c, tx) =>
+        return database.Write(db =>
         {
-            if (Find(c, tx, key) is { } holder)
+            if (db.Claims.FirstOrDefault(k => k.PlanId == key) is { } claim)
             {
-                ClaimStore.AddNote(c, tx, key, "user", null, NoteKind.Takeover,
-                    $"Released the claim of {holder.Label} ({holder.Actor}).", null, null);
-                ClaimStore.Release(c, tx, key);
-                c.Touch(tx);
+                ClaimStore.AddNote(db, key, "user", null, NoteKind.Takeover,
+                    $"Released the claim of {claim.SessionLabel} ({claim.Actor}).", null, null);
+                db.Claims.Remove(claim);
+                db.SaveChanges();
+                db.Touch();
             }
-            return PlanQueries.Find(c, tx, key);
+            return PlanQueries.Find(db, key);
         });
     }
 
     public IReadOnlyList<PlanNote> ListNotes(string id, int limit = 20)
     {
-        using var c = db.Open();
-        return ClaimStore.Notes(c, null, PlanId.Parse(id), limit);
+        using var db = database.Open();
+        return ClaimStore.Notes(db, PlanId.Parse(id), limit);
     }
 
-    private static Holder? Find(SqliteConnection c, SqliteTransaction tx, long plan) =>
-        c.Query("SELECT token, actor, session_label, expires_at, ttl_minutes FROM plan_claims WHERE plan_id = $p",
-            r => new Holder(r.GetString(0), r.GetString(1), r.GetString(2), r.GetString(3), r.GetInt32(4)), tx, ("$p", plan))
-            .FirstOrDefault();
-
     // Same bookkeeping as a status set by hand: a local choice over what the file says.
-    private static void ChangeStatus(
-        SqliteConnection c, SqliteTransaction tx, long plan, string from, string to, string actor, string? note)
+    private static void ChangeStatus(PlanstashDbContext db, long plan, string from, string to, string actor)
     {
-        c.Execute("""
-            UPDATE plans SET local_status = $status, local_snapshot = file_status, revision = revision + 1, updated_at = $now
-            WHERE id = $id
-            """, tx, ("$status", to), ("$now", SqlExtensions.Now()), ("$id", plan));
-        c.AddEvent(tx, plan, from, to, actor, note);
+        var entity = db.Plans.Single(p => p.Id == plan);
+        entity.LocalStatus = to;
+        entity.LocalSnapshot = entity.FileStatus;
+        entity.Revision++;
+        entity.UpdatedAt = ContextExtensions.Now();
+        db.AddEvent(plan, from, to, actor, null);
     }
 
     private static string Until(int minutes) => DateTime.UtcNow.AddMinutes(minutes).ToString("O");

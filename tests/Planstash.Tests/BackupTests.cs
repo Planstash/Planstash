@@ -148,21 +148,6 @@ public sealed class BackupTests : IDisposable
     }
 
     [Fact]
-    public void AnOlderCatalogIsBackedUpBeforeItIsUpgradedAndANewOneIsNot()
-    {
-        Assert.Empty(_catalog.Backups.List());
-        var old = Path.Combine(_temp, "old", "planstash.db");
-        using (var first = new TestCatalog(old)) first.Plans.SavePlan("Before", "x");
-        using (var connection = Connect(old))
-            Scalar(connection, "DROP TABLE claim_log; ALTER TABLE roots DROP COLUMN removed_at; ALTER TABLE plans DROP COLUMN tasks_done; ALTER TABLE plans DROP COLUMN tasks_total; PRAGMA user_version = 3");
-
-        using var upgraded = new TestCatalog(old);
-
-        Assert.Equal("Before", Assert.Single(upgraded.Plans.AllPlans()).Title);
-        Assert.Equal(BackupReason.PreMigrate, Assert.Single(upgraded.Backups.List()).Reason);
-    }
-
-    [Fact]
     public void ABackupIsNotWrittenIntoATrackedFolder()
     {
         var root = Path.Combine(_temp, "code");

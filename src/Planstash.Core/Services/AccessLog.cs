@@ -1,33 +1,35 @@
-using Microsoft.Data.Sqlite;
 using Planstash.Core.Abstractions;
 using Planstash.Core.Data;
+using Planstash.Core.Data.Entities;
 using Planstash.Core.Models;
 
 namespace Planstash.Core.Services;
 
-internal sealed class AccessLog(SqliteDatabase db) : IAccessLog
+internal sealed class AccessLog(CatalogDatabase database) : IAccessLog
 {
     public void RecordAccess(string id, string actor)
     {
         var key = PlanId.Parse(id);
         try
         {
-            using var c = db.Open();
-            c.Execute("INSERT INTO accesses (plan_id, at, actor) SELECT id, $at, $a FROM plans WHERE id = $id", null,
-                ("$at", SqlExtensions.Now()), ("$a", actor), ("$id", key));
+            using var db = database.Open();
+            if (!db.Plans.Any(p => p.Id == key)) return;
+            db.Accesses.Add(new AccessEntity { PlanId = key, At = ContextExtensions.Now(), Actor = actor });
+            db.SaveChanges();
         }
-        catch (SqliteException e) when (e.SqliteErrorCode is 5 or 6)
+        catch (Exception e) when (CatalogDatabase.IsBusy(e))
         {
         }
     }
 
     public IReadOnlyList<PlanAccess> ListAccesses(string id)
     {
-        using var c = db.Open();
-        return Read(c, PlanId.Parse(id));
+        using var db = database.Open();
+        return Read(db, PlanId.Parse(id));
     }
 
-    public static List<PlanAccess> Read(SqliteConnection c, long id) =>
-        c.Query("SELECT at, actor FROM accesses WHERE plan_id = $id ORDER BY id DESC LIMIT 50",
-            r => new PlanAccess(r.GetString(0), r.GetString(1)), null, ("$id", id));
+    public static List<PlanAccess> Read(PlanstashDbContext db, long id) =>
+        db.Accesses.Where(a => a.PlanId == id).OrderByDescending(a => a.Id).Take(50)
+            .Select(a => new PlanAccess(a.At, a.Actor))
+            .ToList();
 }

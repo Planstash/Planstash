@@ -1,4 +1,3 @@
-using Microsoft.Data.Sqlite;
 using Planstash.Core.Models;
 
 namespace Planstash.Core.Data;
@@ -6,24 +5,23 @@ namespace Planstash.Core.Data;
 /// <summary>Reads both ends of a plan's dependencies. Hidden plans are not part of them.</summary>
 internal static class Relations
 {
-    public static List<RelatedPlan> DependenciesOf(SqliteConnection c, long plan) =>
-        Load(c, "SELECT depends_on_id FROM plan_links WHERE plan_id = $p", plan);
+    public static List<RelatedPlan> DependenciesOf(PlanstashDbContext db, long plan) =>
+        Load(db, db.Links.Where(l => l.PlanId == plan).Select(l => l.DependsOnId).ToList());
 
-    public static List<RelatedPlan> DependentsOf(SqliteConnection c, long plan) =>
-        Load(c, "SELECT plan_id FROM plan_links WHERE depends_on_id = $p", plan);
+    public static List<RelatedPlan> DependentsOf(PlanstashDbContext db, long plan) =>
+        Load(db, db.Links.Where(l => l.DependsOnId == plan).Select(l => l.PlanId).ToList());
 
-    private static List<RelatedPlan> Load(SqliteConnection c, string ids, long plan) =>
-        c.Query(PlanQueries.SelectPlans + $" AND p.id IN ({ids}) ORDER BY p.id", PlanQueries.Map, null, ("$p", plan))
+    private static List<RelatedPlan> Load(PlanstashDbContext db, List<long> ids) =>
+        PlanQueries.Summaries(PlanQueries.Visible(db).Where(p => ids.Contains(p.Id)).OrderBy(p => p.Id))
             .Select(p =>
             {
                 var key = PlanId.Parse(p.Id);
                 var closing = p.Status == PlanStatus.Closed
-                    ? c.Scalar<string>(
-                        "SELECT note FROM events WHERE plan_id = $id AND to_status = 'closed' ORDER BY id DESC LIMIT 1",
-                        null, ("$id", key))
+                    ? db.Events.Where(e => e.PlanId == key && e.ToStatus == "closed")
+                        .OrderByDescending(e => e.Id).Select(e => e.Note).FirstOrDefault()
                     : null;
                 return new RelatedPlan(p.Id, p.Title, p.Repo, p.Status, closing,
-                    ClaimStore.Notes(c, null, key, 1, NoteKind.Handoff).FirstOrDefault());
+                    ClaimStore.Notes(db, key, 1, NoteKind.Handoff).FirstOrDefault());
             })
             .ToList();
 }

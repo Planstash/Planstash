@@ -1,7 +1,8 @@
 using Microsoft.Data.Sqlite;
 
-namespace Planstash.Core.Data;
+namespace Planstash.Core.Data.Sqlite;
 
+/// <summary>Raw SQLite access, for what is specific to the provider: pragmas and backups.</summary>
 internal static class SqlExtensions
 {
     public static SqliteCommand Command(this SqliteConnection connection, string sql, SqliteTransaction? tx, params (string, object?)[] args)
@@ -37,13 +38,4 @@ internal static class SqlExtensions
     public static string? Text(this SqliteDataReader r, int i) => r.IsDBNull(i) ? null : r.GetString(i);
 
     public static long? Long(this SqliteDataReader r, int i) => r.IsDBNull(i) ? null : r.GetInt64(i);
-
-    public static string Now() => DateTime.UtcNow.ToString("O");
-
-    public static void Touch(this SqliteConnection c, SqliteTransaction tx) =>
-        c.Execute("UPDATE meta SET value = value + 1 WHERE key = 'change_seq'", tx);
-
-    public static void AddEvent(this SqliteConnection c, SqliteTransaction tx, long plan, string? from, string to, string actor, string? note) =>
-        c.Execute("INSERT INTO events (plan_id, at, from_status, to_status, actor, note) VALUES ($p, $at, $f, $t, $a, $n)", tx,
-            ("$p", plan), ("$at", Now()), ("$f", from), ("$t", to), ("$a", actor), ("$n", note));
 }

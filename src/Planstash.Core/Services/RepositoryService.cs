@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using Planstash.Core.Abstractions;
 using Planstash.Core.Data;
 using Planstash.Core.Exceptions;
@@ -6,14 +7,17 @@ using Planstash.Core.Models;
 
 namespace Planstash.Core.Services;
 
-internal sealed class RepositoryService(SqliteDatabase db) : IRepositoryService
+internal sealed class RepositoryService(CatalogDatabase database) : IRepositoryService
 {
     public IReadOnlyList<RepositoryInfo> ListRepositories(string? query = null)
     {
-        using var c = db.Open();
-        CatalogRules.RequireInitialized(c);
-        return c.Query($"SELECT id, name, rel_path, path FROM {PlanQueries.ActiveRepos} WHERE path NOT IN (SELECT repo_path FROM repo_rules WHERE kind = 'skip') ORDER BY name, path",
-                r => new RepositoryInfo(r.GetInt64(0), r.GetString(1), r.GetString(2), r.GetString(3)))
+        using var db = database.Open();
+        CatalogRules.RequireInitialized(db);
+        return PlanQueries.ActiveRepos(db)
+            .Where(r => !db.RepoRules.Any(x => x.RepoPath == r.Path && x.Kind == RuleRows.Skip))
+            .OrderBy(r => r.Name).ThenBy(r => r.Path)
+            .Select(r => new RepositoryInfo(r.Id, r.Name, r.RelPath, r.Path))
+            .AsEnumerable()
             .Where(r => CatalogRules.Matches(query, r.Name, r.RelativePath))
             .ToList();
     }
@@ -38,45 +42,45 @@ internal sealed class RepositoryService(SqliteDatabase db) : IRepositoryService
 
     public IReadOnlyList<string> Roots()
     {
-        using var c = db.Open();
-        return c.Query("SELECT path FROM roots WHERE removed_at IS NULL ORDER BY path", r => r.GetString(0));
+        using var db = database.Open();
+        return db.Roots.Where(r => r.RemovedAt == null).OrderBy(r => r.Path).Select(r => r.Path).ToList();
     }
 
-    public void RemoveRoot(string path) => db.Write((c, tx) =>
+    public void RemoveRoot(string path) => database.Write(db =>
     {
-        var id = c.Scalar<long?>("SELECT id FROM roots WHERE path = $p AND removed_at IS NULL", tx, ("$p", path));
-        if (id is null) return false;
+        var root = db.Roots.FirstOrDefault(r => r.Path == path && r.RemovedAt == null);
+        if (root is null) return false;
         // A running scan would write its results back under the removed folder.
-        if (c.Scalar<long>("SELECT COUNT(*) FROM scan_lease WHERE root_id = $r AND expires_at >= $now", tx,
-                ("$r", id), ("$now", DateTimeOffset.UtcNow.ToUnixTimeSeconds())) > 0)
+        var now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+        if (db.ScanLeases.Any(l => l.RootId == root.Id && l.ExpiresAt >= now))
             throw new PlanstashException("busy", "This folder is being scanned. Try again.", retryable: true);
 
         // Claims end; plans, notes and history stay and return if the folder is added again.
-        c.Execute("""
-            DELETE FROM plan_claims WHERE plan_id IN
-                (SELECT p.id FROM plans p JOIN repos ON repos.id = p.repo_id WHERE p.source = 'file' AND repos.root_id = $r)
-            """, tx, ("$r", id));
-        c.Execute("DELETE FROM scan_lease WHERE root_id = $r", tx, ("$r", id));
-        c.Execute("UPDATE roots SET removed_at = $now WHERE id = $r", tx, ("$now", SqlExtensions.Now()), ("$r", id));
-        c.Touch(tx);
+        var plans = db.Plans.Where(p => p.Source == PlanSource.File && p.Repo!.RootId == root.Id).Select(p => p.Id);
+        db.Claims.Where(k => plans.Contains(k.PlanId)).ExecuteDelete();
+        db.ScanLeases.Where(l => l.RootId == root.Id).ExecuteDelete();
+        root.RemovedAt = ContextExtensions.Now();
+        db.Touch();
         return true;
     });
 
     public string? LastScanAt()
     {
-        using var c = db.Open();
-        return c.Scalar<string>("SELECT MIN(last_success_at) FROM roots WHERE removed_at IS NULL");
+        using var db = database.Open();
+        return db.Roots.Where(r => r.RemovedAt == null).Min(r => r.LastSuccessAt);
     }
 
     public IReadOnlyList<string> ScanErrors()
     {
-        using var c = db.Open();
-        return c.Query("SELECT path || ': ' || last_error FROM roots WHERE last_error IS NOT NULL AND removed_at IS NULL", r => r.GetString(0));
+        using var db = database.Open();
+        return db.Roots.Where(r => r.RemovedAt == null && r.LastError != null)
+            .Select(r => r.Path + ": " + r.LastError)
+            .ToList();
     }
 
     public long ChangeSequence()
     {
-        using var c = db.Open();
-        return c.Scalar<long>("SELECT value FROM meta WHERE key = 'change_seq'");
+        using var db = database.Open();
+        return db.Meta.Where(m => m.Key == PlanstashDbContext.ChangeSequence).Select(m => m.Value).Single();
     }
 }

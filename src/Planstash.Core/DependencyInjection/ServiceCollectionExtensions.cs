@@ -12,7 +12,7 @@ public static class ServiceCollectionExtensions
     /// <summary>Registers the catalog services over one SQLite file.</summary>
     public static IServiceCollection AddPlanstashCore(this IServiceCollection services, string? databasePath = null) =>
         services
-            .AddSingleton(_ => new SqliteDatabase(databasePath ?? PlanstashPaths.DefaultDatabasePath()))
+            .AddSingleton(_ => new CatalogDatabase(databasePath ?? PlanstashPaths.DefaultDatabasePath()))
             .AddSingleton<IPlanService, PlanService>()
             .AddSingleton<IRepositoryService, RepositoryService>()
             .AddSingleton<IAccessLog, AccessLog>()

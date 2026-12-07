@@ -1,29 +1,22 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
-using Microsoft.Data.Sqlite;
 using Planstash.Core.Abstractions;
 using Planstash.Core.Data;
 using Planstash.Core.Models;
 
 namespace Planstash.Core.Services;
 
-internal sealed class ActivityService(SqliteDatabase db) : IActivityService
+internal sealed class ActivityService(CatalogDatabase database) : IActivityService
 {
     private static readonly TimeSpan StuckAfter = TimeSpan.FromDays(7);
 
-    // Every kind of record in one shape: at, actor, kind, plan, from, to, detail.
-    private const string Feed = """
-        SELECT at, actor, CASE WHEN from_status IS NULL AND actor = 'file' THEN 'found' ELSE 'status' END AS kind,
-               plan_id, from_status, to_status, note AS detail FROM events
-        UNION ALL SELECT at, actor, 'note', plan_id, NULL, kind, body FROM plan_notes
-        UNION ALL SELECT at, actor, 'claim', plan_id, NULL, NULL, session_label FROM claim_log
-        UNION ALL SELECT at, actor, 'read', plan_id, NULL, NULL, NULL FROM accesses
-        """;
+    /// <summary>One record of any kind, before it is joined with its plan.</summary>
+    private sealed record Item(string At, string Actor, string Kind, long PlanId, string? From, string? To, string? Detail);
 
     public IReadOnlyList<ActivityEntry> Recent(bool includeReadsAndFound = false, int limit = 500)
     {
-        using var c = db.Open();
-        return Query(c, includeReadsAndFound ? "1 = 1" : "f.kind NOT IN ('read', 'found')", "LIMIT $limit",
-            ("$limit", Math.Clamp(limit, 1, 5000)));
+        using var db = database.Open();
+        return Join(db, Items(db, since: null, includeReadsAndFound, Math.Clamp(limit, 1, 5000)));
     }
 
     public ActivitySummary Summarize(int days)
@@ -35,8 +28,8 @@ internal sealed class ActivityService(SqliteDatabase db) : IActivityService
         var since = seriesStart.ToDateTime(TimeOnly.MinValue, DateTimeKind.Local).ToUniversalTime()
             .ToString("O", CultureInfo.InvariantCulture);
 
-        using var c = db.Open();
-        var entries = Query(c, "f.kind NOT IN ('read', 'found') AND f.at >= $since", "", ("$since", since))
+        using var db = database.Open();
+        var entries = Join(db, Items(db, since, includeReadsAndFound: false, limit: int.MaxValue))
             .Select(e => (Entry: e, Day: DateOnly.FromDateTime(Time(e.At).ToLocalTime())))
             .ToList();
         var inPeriod = entries.Where(e => e.Day >= periodStart).Select(e => e.Entry).ToList();
@@ -51,11 +44,59 @@ internal sealed class ActivityService(SqliteDatabase db) : IActivityService
             .OrderByDescending(a => a.Actions)
             .ToList();
 
-        var current = c.Query(PlanQueries.SelectPlans, PlanQueries.Map)
+        var current = PlanQueries.Summaries(PlanQueries.Visible(db))
             .Where(p => p.Availability != Availability.Missing)
             .ToList();
         return new(inPeriod.Count(IsOpening), inPeriod.Count(IsClosing),
             current.Count(p => p.Status == PlanStatus.InProgress), Stuck(current), actors, daily);
+    }
+
+    // Each kind is read newest first up to the limit, then they are merged.
+    [SuppressMessage("Globalization", "CA1309:Use ordinal string comparison",
+        Justification = "Translated to SQL, where text compares by bytes; an overload with StringComparison cannot be translated.")]
+    private static List<Item> Items(PlanstashDbContext db, string? since, bool includeReadsAndFound, int limit)
+    {
+        var events = db.Events.Where(e => since == null || string.Compare(e.At, since) >= 0);
+        if (!includeReadsAndFound) events = events.Where(e => e.FromStatus != null || e.Actor != "file");
+        var items = events.OrderByDescending(e => e.At).Take(limit)
+            .Select(e => new { e.At, e.Actor, e.PlanId, e.FromStatus, e.ToStatus, e.Note })
+            .AsEnumerable()
+            .Select(e => new Item(e.At, e.Actor,
+                e.FromStatus is null && e.Actor == "file" ? ActivityKind.Found : ActivityKind.Status,
+                e.PlanId, e.FromStatus, e.ToStatus, e.Note))
+            .ToList();
+        items.AddRange(db.Notes.Where(n => since == null || string.Compare(n.At, since) >= 0)
+            .OrderByDescending(n => n.At).Take(limit)
+            .Select(n => new Item(n.At, n.Actor, ActivityKind.Note, n.PlanId, null, n.Kind, n.Body)));
+        items.AddRange(db.ClaimLog.Where(k => since == null || string.Compare(k.At, since) >= 0)
+            .OrderByDescending(k => k.At).Take(limit)
+            .Select(k => new Item(k.At, k.Actor, ActivityKind.Claim, k.PlanId, null, null, k.SessionLabel)));
+        if (includeReadsAndFound)
+            items.AddRange(db.Accesses.Where(a => since == null || string.Compare(a.At, since) >= 0)
+                .OrderByDescending(a => a.At).Take(limit)
+                .Select(a => new Item(a.At, a.Actor, ActivityKind.Read, a.PlanId, null, null, null)));
+        return items.OrderByDescending(i => i.At, StringComparer.Ordinal).Take(limit).ToList();
+    }
+
+    private static List<ActivityEntry> Join(PlanstashDbContext db, List<Item> items)
+    {
+        var ids = items.Select(i => i.PlanId).Distinct().ToList();
+        var plans = db.Plans.Where(p => ids.Contains(p.Id))
+            .Select(p => new
+            {
+                p.Id,
+                p.Title,
+                RepoId = p.Repo != null && p.Repo.Root.RemovedAt == null ? p.RepoId : null,
+                Repo = p.Repo != null && p.Repo.Root.RemovedAt == null ? p.Repo.Name : null,
+                IsHidden = p.Source == "file" && (p.Repo == null || p.Repo.Root.RemovedAt != null || p.Availability == "excluded"),
+            })
+            .ToDictionary(p => p.Id);
+        return items.Select(i =>
+        {
+            var plan = plans[i.PlanId];
+            return new ActivityEntry(i.At, i.Actor, i.Kind, PlanId.Format(i.PlanId), plan.Title, plan.RepoId, plan.Repo,
+                i.From, i.To, i.Detail, plan.IsHidden);
+        }).ToList();
     }
 
     // Started: a plan created by a person or agent, or reopened, or first given an open status.
@@ -82,17 +123,4 @@ internal sealed class ActivityService(SqliteDatabase db) : IActivityService
     }
 
     private static DateTime Time(string utc) => DateTime.Parse(utc, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind);
-
-    private static List<ActivityEntry> Query(SqliteConnection c, string where, string tail, params (string, object?)[] args) =>
-        c.Query($"""
-            SELECT f.at, f.actor, f.kind, f.plan_id, p.title, r.id, r.name, f.from_status, f.to_status, f.detail,
-                   p.source = 'file' AND (r.id IS NULL OR p.availability = 'excluded')
-            FROM ({Feed}) f
-            JOIN plans p ON p.id = f.plan_id
-            LEFT JOIN {PlanQueries.ActiveRepos} r ON r.id = p.repo_id
-            WHERE {where} ORDER BY f.at DESC {tail}
-            """,
-            r => new ActivityEntry(r.GetString(0), r.GetString(1), r.GetString(2), PlanId.Format(r.GetInt64(3)), r.GetString(4),
-                r.Long(5), r.Text(6), r.Text(7), r.Text(8), r.Text(9), r.GetInt64(10) != 0),
-            null, args);
 }

@@ -1,142 +1,167 @@
-using Microsoft.Data.Sqlite;
 using Planstash.Core.Data;
+using Planstash.Core.Data.Entities;
 using Planstash.Core.Models;
 
 namespace Planstash.Core.Scanning;
 
 /// <summary>Reconciles what was found on disk with the catalog, in one short transaction.</summary>
-internal sealed class ScanResultWriter(SqliteDatabase db)
+internal sealed class ScanResultWriter(CatalogDatabase database)
 {
+    private sealed class Counts
+    {
+        public int Added;
+        public int Updated;
+        public int Moved;
+        public int Missing;
+        public int Changes;
+    }
+
     public ScanReport Apply(string root, long rootId, List<ScannedRepository> repos, string? rootError, List<string> issues)
     {
-        int added = 0, updated = 0, moved = 0, missing = 0, changes = 0;
-        using var c = db.Open();
-        using var tx = c.BeginTransaction();
-        // Reload inside the write transaction so a status set during the walk is not overwritten.
-        var current = c.Query("""
-            SELECT p.id, p.local_status, p.local_snapshot FROM plans p JOIN repos r ON r.id = p.repo_id
-            WHERE r.root_id = $r AND p.source = 'file'
-            """, r => (Id: r.GetInt64(0), Local: r.Text(1), Snapshot: r.Text(2)), tx, ("$r", rootId))
-            .ToDictionary(x => x.Id);
-
-        foreach (var repo in repos)
+        var counts = database.Write(db =>
         {
-            var relative = RepositoryWalker.Relative(root, repo.Path);
-            c.Execute("INSERT OR IGNORE INTO repos (root_id, path, rel_path, name) VALUES ($r, $p, $rel, $n)", tx,
-                ("$r", rootId), ("$p", repo.Path), ("$rel", relative), ("$n", Path.GetFileName(repo.Path)));
-            // A repository left behind by a removed folder is taken over by the folder that finds it now.
-            c.Execute("""
-                UPDATE repos SET root_id = $r, rel_path = $rel
-                WHERE path = $p AND root_id IN (SELECT id FROM roots WHERE removed_at IS NOT NULL)
-                """, tx, ("$r", rootId), ("$rel", relative), ("$p", repo.Path));
-            var (repoId, owner) = c.Query("SELECT id, root_id FROM repos WHERE path = $p",
-                r => (r.GetInt64(0), r.GetInt64(1)), tx, ("$p", repo.Path))[0];
-            if (owner != rootId) continue; // Already tracked through an overlapping root.
-
-            var known = c.Query("""
-                SELECT id, rel_path, content_hash, size, mtime, title, file_status, local_status, local_snapshot, availability
-                FROM plans WHERE repo_id = $r AND source = 'file'
-                """, r => new KnownPlan(r.GetInt64(0), r.GetString(1), r.Text(2), r.Long(3), r.Long(4), r.GetString(5),
-                    r.Text(6), r.Text(7), r.Text(8), r.GetString(9)), tx, ("$r", repoId))
-                .ToDictionary(k => k.Path, StringComparer.Ordinal);
-
-            var seen = repo.Files.Select(f => f.Path).ToHashSet(StringComparer.Ordinal);
-            var gone = known.Values.Where(k => !seen.Contains(k.Path)).ToList();
-            var fresh = repo.Files.Where(f => !known.ContainsKey(f.Path)).ToList();
-            var rebound = new HashSet<long>();
-
-            foreach (var file in repo.Files)
+            var result = new Counts();
+            foreach (var repo in repos)
             {
-                if (known.TryGetValue(file.Path, out var old))
-                {
-                    var change = Update(c, tx, old, file);
-                    updated += change.Content ? 1 : 0;
-                    changes += change.Any ? 1 : 0;
-                    continue;
-                }
-
-                // A move keeps its ID only when exactly one lost record and one new file share the content.
-                var matches = gone.Where(k => repo.Reachable && k.Hash == file.Hash && k.Size > 0 && !IsUnder(repo.Unreadable, k.Path)
-                    && PathPattern.IsTracked(k.Path, repo.Rules)).ToList();
-                if (matches.Count == 1 && fresh.Count(f => f.Hash == file.Hash) == 1)
-                {
-                    c.Execute("UPDATE plans SET rel_path = $p WHERE id = $id", tx, ("$p", file.Path), ("$id", matches[0].Id));
-                    Update(c, tx, matches[0], file);
-                    rebound.Add(matches[0].Id);
-                    moved++;
-                    changes++;
-                    continue;
-                }
-
-                var document = file.Document!;
-                var id = c.Scalar<long>("""
-                    INSERT INTO plans (repo_id, source, title, rel_path, content_hash, size, mtime, file_status, updated_at,
-                        tasks_done, tasks_total)
-                    VALUES ($r, 'file', $t, $p, $h, $s, $m, $fs, $now, $done, $total) RETURNING id
-                    """, tx, ("$r", repoId), ("$t", document.Title), ("$p", file.Path), ("$h", file.Hash), ("$s", file.Size),
-                    ("$m", file.Mtime), ("$fs", document.Status), ("$now", new DateTime(file.Mtime, DateTimeKind.Utc).ToString("O")),
-                    ("$done", document.TasksDone), ("$total", document.TasksTotal));
-                c.AddEvent(tx, id, null, document.Status ?? PlanStatus.Unknown, "file", null);
-                added++;
-                changes++;
+                if (Owned(db, root, rootId, repo.Path) is { } entity) Reconcile(db, entity, repo, rootError, result);
             }
 
-            foreach (var old in gone.Where(k => !rebound.Contains(k.Id)))
-            {
-                var availability = !PathPattern.IsTracked(old.Path, repo.Rules) ? Availability.Excluded
-                    : !repo.Reachable || rootError is not null || IsUnder(repo.Unreadable, old.Path) ? Availability.Unavailable
-                    : Availability.Missing;
-                if (availability == old.Availability) continue;
-                c.Execute("UPDATE plans SET availability = $a WHERE id = $id", tx, ("$a", availability), ("$id", old.Id));
-                missing += availability == Availability.Missing ? 1 : 0;
-                changes++;
-            }
-        }
-
-        var now = SqlExtensions.Now();
-        c.Execute("""
-            UPDATE roots SET last_attempt_at = $now, last_error = $e,
-                last_success_at = CASE WHEN $e IS NULL THEN $now ELSE last_success_at END
-            WHERE id = $id
-            """, tx, ("$now", now), ("$e", rootError), ("$id", rootId));
-        if (changes > 0) c.Touch(tx);
-        tx.Commit();
+            var now = ContextExtensions.Now();
+            var tracked = db.Roots.Single(r => r.Id == rootId);
+            tracked.LastAttemptAt = now;
+            tracked.LastError = rootError;
+            if (rootError is null) tracked.LastSuccessAt = now;
+            db.SaveChanges();
+            if (result.Changes > 0) db.Touch();
+            return result;
+        });
 
         return new(root, rootError is null, repos.Count(r => r.Reachable), repos.Sum(r => r.Files.Count),
-            added, updated, moved, missing, issues);
-
-        (bool Content, bool Any) Update(SqliteConnection connection, SqliteTransaction transaction, KnownPlan old, FoundFile file)
-        {
-            if (file.Document is not { } document)
-                return (false, false);
-
-            var (_, local, snapshot) = current.GetValueOrDefault(old.Id);
-            var before = local ?? old.FileStatus ?? PlanStatus.Unknown;
-            // A new recognised value in the file supersedes an older local choice.
-            if (local is not null && document.Status is not null && document.Status != snapshot) local = null;
-            var after = local ?? document.Status ?? PlanStatus.Unknown;
-            var statusChanged = before != after;
-
-            connection.Execute("""
-                UPDATE plans SET title = $t, content_hash = $h, size = $s, mtime = $m, file_status = $fs,
-                    local_status = $l, local_snapshot = CASE WHEN $l IS NULL THEN NULL ELSE local_snapshot END,
-                    availability = 'ok', revision = revision + $bump, tasks_done = $done, tasks_total = $total,
-                    -- Reading an unchanged file again must not make old work look recent.
-                    updated_at = CASE WHEN content_hash IS $h THEN updated_at ELSE $now END
-                WHERE id = $id
-                """, transaction, ("$t", document.Title), ("$h", file.Hash), ("$s", file.Size), ("$m", file.Mtime),
-                ("$fs", document.Status), ("$l", local), ("$bump", statusChanged ? 1 : 0),
-                ("$now", new DateTime(file.Mtime, DateTimeKind.Utc).ToString("O")), ("$id", old.Id),
-                ("$done", document.TasksDone), ("$total", document.TasksTotal));
-            if (statusChanged) connection.AddEvent(transaction, old.Id, before, after, "file", null);
-            // Finished work is nobody's to hold.
-            if (statusChanged && after is PlanStatus.Closed or PlanStatus.Cancelled)
-                ClaimStore.Release(connection, transaction, old.Id);
-
-            var content = old.Hash != file.Hash;
-            return (content, content || statusChanged || old.Availability != Availability.Ok);
-        }
+            counts.Added, counts.Updated, counts.Moved, counts.Missing, issues);
     }
+
+    // Null when the repository is already tracked through an overlapping root.
+    private static RepoEntity? Owned(PlanstashDbContext db, string root, long rootId, string path)
+    {
+        var relative = RepositoryWalker.Relative(root, path);
+        var repo = db.Repos.FirstOrDefault(r => r.Path == path);
+        if (repo is null)
+        {
+            db.Repos.Add(repo = new RepoEntity { RootId = rootId, Path = path, RelPath = relative, Name = Path.GetFileName(path) });
+            db.SaveChanges();
+        }
+        else if (repo.RootId != rootId && db.Roots.Any(r => r.Id == repo.RootId && r.RemovedAt != null))
+        {
+            // A repository left behind by a removed folder is taken over by the folder that finds it now.
+            repo.RootId = rootId;
+            repo.RelPath = relative;
+            db.SaveChanges();
+        }
+        return repo.RootId == rootId ? repo : null;
+    }
+
+    private static void Reconcile(PlanstashDbContext db, RepoEntity repository, ScannedRepository repo, string? rootError, Counts counts)
+    {
+        // Read inside the write transaction, so a status set during the walk is not overwritten.
+        var entities = db.Plans.Where(p => p.RepoId == repository.Id && p.Source == PlanSource.File).ToList();
+        var byPath = entities.ToDictionary(p => p.RelPath!, StringComparer.Ordinal);
+        var seen = repo.Files.Select(f => f.Path).ToHashSet(StringComparer.Ordinal);
+        var gone = entities.Where(p => !seen.Contains(p.RelPath!)).ToList();
+        var fresh = repo.Files.Where(f => !byPath.ContainsKey(f.Path)).ToList();
+        var rebound = new HashSet<long>();
+
+        foreach (var file in repo.Files)
+        {
+            if (byPath.TryGetValue(file.Path, out var known))
+            {
+                var change = Update(db, known, file);
+                counts.Updated += change.Content ? 1 : 0;
+                counts.Changes += change.Any ? 1 : 0;
+                continue;
+            }
+
+            // A move keeps its ID only when exactly one lost record and one new file share the content.
+            var matches = gone.Where(p => repo.Reachable && p.ContentHash == file.Hash && p.Size > 0
+                && !IsUnder(repo.Unreadable, p.RelPath!) && PathPattern.IsTracked(p.RelPath!, repo.Rules)).ToList();
+            if (matches.Count == 1 && fresh.Count(f => f.Hash == file.Hash) == 1)
+            {
+                matches[0].RelPath = file.Path;
+                Update(db, matches[0], file);
+                db.SaveChanges();
+                rebound.Add(matches[0].Id);
+                counts.Moved++;
+                counts.Changes++;
+                continue;
+            }
+
+            var document = file.Document!;
+            var plan = new PlanEntity
+            {
+                RepoId = repository.Id,
+                Source = PlanSource.File,
+                Title = document.Title,
+                RelPath = file.Path,
+                ContentHash = file.Hash,
+                Size = file.Size,
+                Mtime = file.Mtime,
+                FileStatus = document.Status,
+                UpdatedAt = Modified(file),
+                TasksDone = document.TasksDone,
+                TasksTotal = document.TasksTotal,
+            };
+            db.Plans.Add(plan);
+            db.SaveChanges();
+            db.AddEvent(plan.Id, null, document.Status ?? PlanStatus.Unknown, "file", null);
+            counts.Added++;
+            counts.Changes++;
+        }
+
+        foreach (var plan in gone.Where(p => !rebound.Contains(p.Id)))
+        {
+            var availability = !PathPattern.IsTracked(plan.RelPath!, repo.Rules) ? Availability.Excluded
+                : !repo.Reachable || rootError is not null || IsUnder(repo.Unreadable, plan.RelPath!) ? Availability.Unavailable
+                : Availability.Missing;
+            if (availability == plan.Availability) continue;
+            plan.Availability = availability;
+            counts.Missing += availability == Availability.Missing ? 1 : 0;
+            counts.Changes++;
+        }
+        db.SaveChanges();
+    }
+
+    private static (bool Content, bool Any) Update(PlanstashDbContext db, PlanEntity plan, FoundFile file)
+    {
+        // A null document means the file did not change since the last scan.
+        if (file.Document is not { } document) return (false, false);
+
+        var before = plan.LocalStatus ?? plan.FileStatus ?? PlanStatus.Unknown;
+        // A new recognised value in the file supersedes an older local choice.
+        if (plan.LocalStatus is not null && document.Status is not null && document.Status != plan.LocalSnapshot)
+            plan.LocalStatus = null;
+        if (plan.LocalStatus is null) plan.LocalSnapshot = null;
+        var after = plan.LocalStatus ?? document.Status ?? PlanStatus.Unknown;
+        var statusChanged = before != after;
+        var content = plan.ContentHash != file.Hash;
+        var reappeared = plan.Availability != Availability.Ok;
+
+        // Reading an unchanged file again must not make old work look recent.
+        if (content) plan.UpdatedAt = Modified(file);
+        plan.Title = document.Title;
+        (plan.ContentHash, plan.Size, plan.Mtime) = (file.Hash, file.Size, file.Mtime);
+        plan.FileStatus = document.Status;
+        (plan.TasksDone, plan.TasksTotal) = (document.TasksDone, document.TasksTotal);
+        plan.Availability = Availability.Ok;
+        if (statusChanged)
+        {
+            plan.Revision++;
+            db.AddEvent(plan.Id, before, after, "file", null);
+            // Finished work is nobody's to hold.
+            if (after is PlanStatus.Closed or PlanStatus.Cancelled) ClaimStore.Release(db, plan.Id);
+        }
+        return (content, content || statusChanged || reappeared);
+    }
+
+    private static string Modified(FoundFile file) => new DateTime(file.Mtime, DateTimeKind.Utc).ToString("O");
 
     private static bool IsUnder(List<string> unreadable, string path) =>
         unreadable.Any(u => u == "./" || (u.EndsWith('/') ? path.StartsWith(u, StringComparison.Ordinal) : path == u));

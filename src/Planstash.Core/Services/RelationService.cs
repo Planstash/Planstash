@@ -1,73 +1,75 @@
-using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
 using Planstash.Core.Abstractions;
 using Planstash.Core.Data;
+using Planstash.Core.Data.Entities;
 using Planstash.Core.Exceptions;
 using Planstash.Core.Models;
 
 namespace Planstash.Core.Services;
 
-internal sealed class RelationService(SqliteDatabase db) : IRelationService
+internal sealed class RelationService(CatalogDatabase database) : IRelationService
 {
     private const int MaxGroupName = 80;
 
-    public PlanSummary AddDependency(string id, string dependsOn, string actor = "user") => Change(id, actor, (c, tx, key) =>
+    public PlanSummary AddDependency(string id, string dependsOn, string actor = "user") => Change(id, actor, (db, key) =>
     {
         var other = PlanId.Parse(dependsOn);
-        PlanQueries.Find(c, tx, other);
+        PlanQueries.Find(db, other);
         if (other == key) throw Invalid("A plan cannot depend on itself.");
-        // Following what the other plan waits for must never lead back here.
-        var cycle = c.Scalar<long>("""
-            WITH RECURSIVE waits(id) AS (
-                SELECT $other
-                UNION SELECT l.depends_on_id FROM plan_links l JOIN waits w ON l.plan_id = w.id)
-            SELECT COUNT(*) FROM waits WHERE id = $plan
-            """, tx, ("$other", other), ("$plan", key));
-        if (cycle > 0) throw Invalid($"{dependsOn} already waits for {id}; that would be a cycle.");
-        var added = c.Execute("INSERT OR IGNORE INTO plan_links (plan_id, depends_on_id) VALUES ($p, $d)", tx,
-            ("$p", key), ("$d", other));
-        return added > 0 ? $"Now waits for {PlanId.Format(other)}." : null;
+        if (Waits(db, other, key)) throw Invalid($"{dependsOn} already waits for {id}; that would be a cycle.");
+        if (db.Links.Any(l => l.PlanId == key && l.DependsOnId == other)) return null;
+        db.Links.Add(new LinkEntity { PlanId = key, DependsOnId = other });
+        return $"Now waits for {PlanId.Format(other)}.";
     });
 
-    public PlanSummary RemoveDependency(string id, string dependsOn, string actor = "user") => Change(id, actor, (c, tx, key) =>
+    public PlanSummary RemoveDependency(string id, string dependsOn, string actor = "user") => Change(id, actor, (db, key) =>
     {
         var other = PlanId.Parse(dependsOn);
-        var removed = c.Execute("DELETE FROM plan_links WHERE plan_id = $p AND depends_on_id = $d", tx, ("$p", key), ("$d", other));
+        var removed = db.Links.Where(l => l.PlanId == key && l.DependsOnId == other).ExecuteDelete();
         return removed > 0 ? $"No longer waits for {PlanId.Format(other)}." : null;
     });
 
     public PlanSummary SetPriority(string id, string priority, string actor = "user")
     {
         if (!PlanPriority.All.Contains(priority)) throw Invalid($"priority must be one of: {string.Join(", ", PlanPriority.All)}.");
-        return Change(id, actor, (c, tx, key) =>
-            c.Execute("UPDATE plans SET priority = $v WHERE id = $p AND priority <> $v", tx, ("$v", priority), ("$p", key)) > 0
-                ? $"Priority: {priority}."
-                : null);
+        return Change(id, actor, (db, key) =>
+        {
+            var plan = db.Plans.Single(p => p.Id == key);
+            if (plan.Priority == priority) return null;
+            plan.Priority = priority;
+            return $"Priority: {priority}.";
+        });
     }
 
     public PlanSummary SetGroup(string id, string? group, string actor = "user")
     {
         var name = group?.Trim() ?? "";
         if (name.Length > MaxGroupName) throw Invalid($"A group name is at most {MaxGroupName} characters.");
-        return Change(id, actor, (c, tx, key) =>
+        return Change(id, actor, (db, key) =>
         {
-            long? groupId = null;
+            GroupEntity? target = null;
             if (name.Length > 0)
             {
-                c.Execute("INSERT OR IGNORE INTO plan_groups (name) VALUES ($n)", tx, ("$n", name));
-                groupId = c.Scalar<long>("SELECT id FROM plan_groups WHERE name = $n", tx, ("$n", name));
+                // The column compares without case, so "payment flow" finds "Payment flow".
+                target = db.Groups.FirstOrDefault(g => g.Name == name);
+                if (target is null)
+                {
+                    db.Groups.Add(target = new GroupEntity { Name = name });
+                    db.SaveChanges();
+                }
             }
-            var changed = c.Execute("UPDATE plans SET group_id = $g WHERE id = $p AND group_id IS NOT $g", tx,
-                ("$g", groupId), ("$p", key));
-            return changed == 0 ? null : name.Length > 0 ? $"Group: {name}." : "Removed from its group.";
+            var plan = db.Plans.Single(p => p.Id == key);
+            if (plan.GroupId == target?.Id) return null;
+            plan.GroupId = target?.Id;
+            return target is null ? "Removed from its group." : $"Group: {name}.";
         });
     }
 
     public IReadOnlyList<PlanGroup> ListGroups()
     {
-        using var c = db.Open();
-        var ids = c.Query("SELECT name, id FROM plan_groups", r => (Name: r.GetString(0), Id: r.GetInt64(1)))
-            .ToDictionary(x => x.Name, x => x.Id, StringComparer.OrdinalIgnoreCase);
-        return c.Query(PlanQueries.SelectPlans, PlanQueries.Map)
+        using var db = database.Open();
+        var ids = db.Groups.AsNoTracking().ToDictionary(g => g.Name, g => g.Id, StringComparer.OrdinalIgnoreCase);
+        return PlanQueries.Summaries(PlanQueries.Visible(db))
             .Where(p => p.Group is not null)
             .GroupBy(p => p.Group!, StringComparer.OrdinalIgnoreCase)
             .Select(g => new PlanGroup(ids[g.Key], g.Key,
@@ -76,19 +78,35 @@ internal sealed class RelationService(SqliteDatabase db) : IRelationService
             .ToList();
     }
 
+    // Following what <paramref name="from"/> waits for: does it lead to <paramref name="target"/>?
+    private static bool Waits(PlanstashDbContext db, long from, long target)
+    {
+        var links = db.Links.AsNoTracking().ToList().ToLookup(l => l.PlanId, l => l.DependsOnId);
+        var pending = new Stack<long>([from]);
+        var seen = new HashSet<long>();
+        while (pending.TryPop(out var current))
+        {
+            if (current == target) return true;
+            if (!seen.Add(current)) continue;
+            foreach (var next in links[current]) pending.Push(next);
+        }
+        return false;
+    }
+
     // A change that did something is noted on the plan, so that history says who arranged it.
-    private PlanSummary Change(string id, string actor, Func<SqliteConnection, SqliteTransaction, long, string?> action)
+    private PlanSummary Change(string id, string actor, Func<PlanstashDbContext, long, string?> action)
     {
         var key = PlanId.Parse(id);
-        return db.Write((c, tx) =>
+        return database.Write(db =>
         {
-            PlanQueries.Find(c, tx, key);
-            if (action(c, tx, key) is { } what)
+            PlanQueries.Find(db, key);
+            if (action(db, key) is { } what)
             {
-                ClaimStore.AddNote(c, tx, key, actor, null, NoteKind.Change, what, null, null);
-                c.Touch(tx);
+                ClaimStore.AddNote(db, key, actor, null, NoteKind.Change, what, null, null);
+                db.SaveChanges();
+                db.Touch();
             }
-            return PlanQueries.Find(c, tx, key);
+            return PlanQueries.Find(db, key);
         });
     }
 

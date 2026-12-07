@@ -16,6 +16,16 @@ tests/Planstash.Tests
 - One type per file; namespaces follow folders. Consumers depend on interfaces and are composed with `Microsoft.Extensions.DependencyInjection`.
 - Shared build settings are in `Directory.Build.props` (warnings are errors, .NET analyzers on), package versions in `Directory.Packages.props`, style in `.editorconfig`. Check style with `dotnet format --verify-no-changes`.
 
+Data access is Entity Framework Core over SQLite; only the SQLite provider is supported. Provider-specific code (backups, versioning) is under `Data/Sqlite` and `Backups`. A schema change is a migration:
+
+```bash
+dotnet tool restore
+```
+
+```bash
+dotnet ef migrations add <Name> --project src/Planstash.Core --output-dir Data/Migrations
+```
+
 ## Build and test
 
 ```bash
