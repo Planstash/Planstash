@@ -32,25 +32,81 @@
             <TextBlock Text="Planstash" FontSize="15" FontWeight="Bold" VerticalAlignment="Center" />
           </StackPanel>
 
-          <StackPanel DockPanel.Dock="Bottom" Spacing="6" Margin="0,8,0,0">
-            <ToggleButton Classes="missing" IsChecked="{Binding ShowMissing}" HorizontalAlignment="Stretch"
-                          HorizontalContentAlignment="Stretch" Background="Transparent" Padding="8,6">
-              <DockPanel>
-                <TextBlock DockPanel.Dock="Right" Text="{Binding MissingCount}" Opacity="0.7" />
-                <TextBlock Text="{l10n:Loc MissingFiles}" />
-              </DockPanel>
+          <StackPanel DockPanel.Dock="Bottom" Spacing="2" Margin="0,8,0,0">
+            <ToggleButton Classes="nav" IsChecked="{Binding ShowMissing}">
+              <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="9">
+                <Viewbox Width="13" Height="13">
+                  <Canvas Width="16" Height="16">
+                    <Path Data="M3.5,1.8 L9.5,1.8 L12.5,4.8 L12.5,14.2 L3.5,14.2 Z M8,6.5 L8,9.5 M8,11.8 L8,11.9" Stroke="{DynamicResource MutedBrush}" StrokeThickness="1.5"
+                          StrokeLineCap="Round" StrokeJoin="Round" />
+                  </Canvas>
+                </Viewbox>
+                <TextBlock Grid.Column="1" Text="{l10n:Loc MissingFiles}" />
+                <Border Grid.Column="2" Classes="badge" Classes.warn="{Binding !!MissingCount}">
+                  <TextBlock Text="{Binding MissingCount}" />
+                </Border>
+              </Grid>
             </ToggleButton>
-            <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
-              <Button x:Name="ActivityButton" Content="{l10n:Loc Activity}" Click="OpenActivity" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" FontSize="12" />
-              <Button x:Name="TriageButton" Grid.Column="1" Content="{l10n:Loc Triage}" Click="OpenTriage" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" FontSize="12" />
-            </Grid>
-            <Button Content="{l10n:Loc AddFolder}" Click="AddFolder" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
-            <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
-              <Button x:Name="ScanButton" Content="{l10n:Loc ScanNow}" Click="ScanNow" IsEnabled="{Binding !IsScanning}"
-                      HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" FontSize="12" />
-              <Button x:Name="SettingsButton" Grid.Column="1" Content="{l10n:Loc Settings}" Click="OpenSettings"
-                      HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" FontSize="12" />
-            </Grid>
+            <Button x:Name="ActivityButton" Classes="nav" Click="OpenActivity">
+              <Grid ColumnDefinitions="Auto,*" ColumnSpacing="9">
+                <Viewbox Width="13" Height="13">
+                  <Canvas Width="16" Height="16">
+                    <Path Data="M1.5,8 L4.5,8 L6.5,3 L9.5,13 L11.5,8 L14.5,8" Stroke="{DynamicResource MutedBrush}" StrokeThickness="1.5"
+                          StrokeLineCap="Round" StrokeJoin="Round" />
+                  </Canvas>
+                </Viewbox>
+                <TextBlock Grid.Column="1" Text="{l10n:Loc Activity}" />
+              </Grid>
+            </Button>
+            <Button x:Name="TriageButton" Classes="nav" Click="OpenTriage">
+              <Grid ColumnDefinitions="Auto,*" ColumnSpacing="9">
+                <Viewbox Width="13" Height="13">
+                  <Canvas Width="16" Height="16">
+                    <Path Data="M2,4 L3.2,5.2 L5.5,2.8 M8,4 L14,4 M2,11.5 L3.2,12.7 L5.5,10.3 M8,11.5 L14,11.5" Stroke="{DynamicResource MutedBrush}" StrokeThickness="1.5"
+                          StrokeLineCap="Round" StrokeJoin="Round" />
+                  </Canvas>
+                </Viewbox>
+                <TextBlock Grid.Column="1" Text="{l10n:Loc Triage}" />
+              </Grid>
+            </Button>
+
+            <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0" Margin="-12,8,-12,0" Padding="12,12,12,0">
+              <StackPanel Spacing="8">
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+                  <Button Classes="tool" Click="AddFolder" HorizontalAlignment="Stretch">
+                    <StackPanel Orientation="Horizontal" Spacing="7">
+                      <Viewbox Width="14" Height="14">
+                  <Canvas Width="16" Height="16">
+                    <Path Data="M14.2,7.5 L14.2,5.3 L7.7,5.3 L6.2,3.5 L1.8,3.5 L1.8,13 L8.2,13 M12,9.8 L12,14.2 M9.8,12 L14.2,12" Stroke="{DynamicResource InkBrush}" StrokeThickness="1.5"
+                          StrokeLineCap="Round" StrokeJoin="Round" />
+                  </Canvas>
+                </Viewbox>
+                      <TextBlock Text="{l10n:Loc AddFolder}" />
+                    </StackPanel>
+                  </Button>
+                  <Button x:Name="ScanButton" Grid.Column="1" Classes="tool" Width="32" Click="ScanNow" IsEnabled="{Binding !IsScanning}"
+                          ToolTip.Tip="{l10n:Loc ScanNow}" AutomationProperties.Name="{l10n:Loc ScanNow}">
+                    <Viewbox Width="14" Height="14">
+                  <Canvas Width="16" Height="16">
+                    <Path Data="M13.5,8 A5.5,5.5 0 1 1 11.8,4 M12.2,1.5 L12.2,4.3 L9.4,4.3" Stroke="{DynamicResource InkBrush}" StrokeThickness="1.5"
+                          StrokeLineCap="Round" StrokeJoin="Round" />
+                  </Canvas>
+                </Viewbox>
+                  </Button>
+                  <Button x:Name="SettingsButton" Grid.Column="2" Classes="tool" Width="32" Click="OpenSettings"
+                          ToolTip.Tip="{l10n:Loc Settings}" AutomationProperties.Name="{l10n:Loc Settings}">
+                    <Viewbox Width="14" Height="14">
+                  <Canvas Width="16" Height="16">
+                    <Path Data="M2,4.5 L8,4.5 M12,4.5 L14,4.5 M2,11.5 L4,11.5 M8,11.5 L14,11.5 M12,4.5 A2,2 0 1 1 8,4.5 A2,2 0 1 1 12,4.5 M8,11.5 A2,2 0 1 1 4,11.5 A2,2 0 1 1 8,11.5" Stroke="{DynamicResource InkBrush}" StrokeThickness="1.5"
+                          StrokeLineCap="Round" StrokeJoin="Round" />
+                  </Canvas>
+                </Viewbox>
+                  </Button>
+                </Grid>
+                <TextBlock Classes="muted" FontSize="11" Margin="2,0" Text="{Binding LastScanText}"
+                           IsVisible="{Binding LastScanText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+              </StackPanel>
+            </Border>
           </StackPanel>
 
           <ScrollViewer HorizontalScrollBarVisibility="Disabled">

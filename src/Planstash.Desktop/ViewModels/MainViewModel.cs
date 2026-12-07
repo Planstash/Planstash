@@ -72,6 +72,7 @@ public sealed partial class MainViewModel : ObservableObject
 
     private void Translate()
     {
+        UpdateLastScanText();
         foreach (var counter in Counters) counter.Label = counter.Value == "" ? Strings.AllPlans : Localizer.Status(counter.Value);
         StatusChoices = PlanStatus.Settable.Select(v => new StatusChoice(v, Localizer.Status(v))).ToList();
         ThemeOptions = [new(null, Strings.SystemTheme), new("light", Strings.LightTheme), new("dark", Strings.DarkTheme)];
@@ -349,9 +350,20 @@ public sealed partial class MainViewModel : ObservableObject
         ReloadIfChanged();
     }
 
-    public void ShowScan(IReadOnlyList<string> issues) =>
-        Message = Localizer.Format(Strings.LastScan, DateTime.Now.ToString("HH:mm", Strings.Culture))
-            + (issues.Count == 0 ? "" : $"  ·  {Localizer.Format(Strings.Warnings, issues.Count, issues[0])}");
+    private DateTime? _scannedAt;
+
+    [ObservableProperty] public partial string LastScanText { get; set; } = "";
+
+    public void ShowScan(IReadOnlyList<string> issues)
+    {
+        _scannedAt = DateTime.Now;
+        UpdateLastScanText();
+        Message = issues.Count == 0 ? "" : Localizer.Format(Strings.Warnings, issues.Count, issues[0]);
+    }
+
+    private void UpdateLastScanText() => LastScanText = _scannedAt is { } at
+        ? Localizer.Format(Strings.LastScan, at.ToString("HH:mm", Strings.Culture))
+        : "";
 
     public void RemoveFolder(string path)
     {

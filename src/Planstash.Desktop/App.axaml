@@ -13,6 +13,7 @@
           <SolidColorBrush x:Key="TrackBrush" Color="#ECEEF2" />
           <SolidColorBrush x:Key="RaisedBrush" Color="#FFFFFF" />
           <SolidColorBrush x:Key="LineBrush" Color="#E1E3E9" />
+          <SolidColorBrush x:Key="ControlLineBrush" Color="#CFD3DC" />
           <SolidColorBrush x:Key="InkBrush" Color="#181B22" />
           <SolidColorBrush x:Key="MutedBrush" Color="#525969" />
           <SolidColorBrush x:Key="AccentBrush" Color="#3D46C2" />
@@ -33,6 +34,7 @@
           <SolidColorBrush x:Key="TrackBrush" Color="#22252E" />
           <SolidColorBrush x:Key="RaisedBrush" Color="#363B48" />
           <SolidColorBrush x:Key="LineBrush" Color="#2C303A" />
+          <SolidColorBrush x:Key="ControlLineBrush" Color="#3A3F4B" />
           <SolidColorBrush x:Key="InkBrush" Color="#E8EAF0" />
           <SolidColorBrush x:Key="MutedBrush" Color="#A2A9BA" />
           <SolidColorBrush x:Key="AccentBrush" Color="#9AA2FF" />
@@ -110,6 +112,68 @@
     </Style>
     <Style Selector="Button.nav.selected">
       <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+
+    <!-- Sidebar footer: the missing-files count and the folder tools -->
+    <Style Selector="ToggleButton.nav">
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="Padding" Value="8,6" />
+      <Setter Property="CornerRadius" Value="7" />
+    </Style>
+    <Style Selector="ToggleButton.nav /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+    </Style>
+    <Style Selector="ToggleButton.nav:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource LineBrush}" />
+    </Style>
+    <Style Selector="ToggleButton.nav:checked /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+    </Style>
+    <Style Selector="Border.badge">
+      <Setter Property="MinWidth" Value="18" />
+      <Setter Property="Height" Value="18" />
+      <Setter Property="Padding" Value="5,0" />
+      <Setter Property="CornerRadius" Value="9" />
+    </Style>
+    <Style Selector="Border.badge TextBlock">
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.badge.warn">
+      <Setter Property="Background" Value="{DynamicResource WarnBackBrush}" />
+    </Style>
+    <Style Selector="Border.badge.warn TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource WarnInkBrush}" />
+    </Style>
+
+    <Style Selector="Button.tool">
+      <Setter Property="Height" Value="32" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="CornerRadius" Value="7" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="FontWeight" Value="Medium" />
+    </Style>
+    <Style Selector="Button.tool /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource ControlLineBrush}" />
+    </Style>
+    <Style Selector="Button.tool:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource SubtleBrush}" />
+    </Style>
+    <Style Selector="Button.tool:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource TrackBrush}" />
+    </Style>
+    <Style Selector="Button.tool:disabled">
+      <Setter Property="Opacity" Value="0.45" />
     </Style>
 
     <!-- Segmented status control -->
