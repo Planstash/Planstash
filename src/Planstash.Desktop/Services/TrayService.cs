@@ -8,11 +8,12 @@ using Avalonia.Threading;
 using Planstash.Desktop.Abstractions;
 using Planstash.Desktop.Localization;
 using Planstash.Desktop.Resources;
+using Planstash.Desktop.ViewModels;
 
 namespace Planstash.Desktop.Services;
 
 /// <summary>Minimizing or closing hides the window behind a menu bar (macOS) or notification area (Windows) icon.</summary>
-public sealed class TrayService : ITrayService
+public sealed class TrayService(HotkeyViewModel hotkey) : ITrayService
 {
     private Window? _window;
     private TrayIcon? _icon;
@@ -37,6 +38,7 @@ public sealed class TrayService : ITrayService
         _icon.Clicked += (_, _) => Restore();
         Translate();
         Localizer.Instance.PropertyChanged += OnLanguageChanged;
+        hotkey.PropertyChanged += OnShortcutChanged;
 
         window.PropertyChanged += (_, e) =>
         {
@@ -57,18 +59,28 @@ public sealed class TrayService : ITrayService
         if (e.PropertyName == nameof(Localizer.Culture)) Translate();
     }
 
+    private void OnShortcutChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(HotkeyViewModel.Shortcut)) Translate();
+    }
+
     private void Translate()
     {
         _show.Header = Strings.ShowWindow;
-        _note.Header = $"{Strings.QuickNote}  {(OperatingSystem.IsMacOS() ? "⌃⌥N" : "Ctrl+Alt+N")}";
+        _note.Header = $"{Strings.QuickNote}  {hotkey.Shortcut}".TrimEnd();
         _quit.Header = Strings.Quit;
     }
 
-    private void HideWindow() => _window?.Hide();
+    private void HideWindow()
+    {
+        _window?.Hide();
+        if (OperatingSystem.IsMacOS()) MacDock.SetVisible(false);
+    }
 
     public void Restore()
     {
         if (_window is null) return;
+        if (OperatingSystem.IsMacOS()) MacDock.SetVisible(true);
         _window.Show();
         _window.WindowState = WindowState.Normal;
         _window.Activate();
@@ -96,6 +108,7 @@ public sealed class TrayService : ITrayService
     public void Dispose()
     {
         Localizer.Instance.PropertyChanged -= OnLanguageChanged;
+        hotkey.PropertyChanged -= OnShortcutChanged;
         _icon?.Dispose();
     }
 }

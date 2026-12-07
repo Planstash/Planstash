@@ -2,7 +2,7 @@
 
 ## The window
 
-Closing or minimizing keeps Planstash in the menu bar (macOS) or notification area (Windows); quit from that icon. While it runs it watches tracked folders for changes. **Settings** (⌘, or Ctrl+,) covers appearance, language, automatic scanning, tracked folders, agents, backups and update checks.
+Closing or minimizing keeps Planstash running behind its menu bar (macOS) or notification area (Windows) icon, and removes it from the Dock or taskbar. Open it again or quit from that icon. While it runs it watches tracked folders for changes. **Settings** (⌘, or Ctrl+,) covers appearance, language, automatic scanning, tracked folders, agents, backups and update checks.
 
 ## Choosing what is tracked
 

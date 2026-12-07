@@ -21,6 +21,9 @@ public sealed partial class HotkeyViewModel(IGlobalHotkey hotkey, ISettingsStore
 
     [ObservableProperty] public partial string Text { get; set; } = "";
 
+    /// <summary>The shortcut in use, empty when turned off or unsupported.</summary>
+    [ObservableProperty] public partial string Shortcut { get; set; } = "";
+
     [ObservableProperty] public partial bool IsCapturing { get; set; }
 
     [ObservableProperty] public partial string Message { get; set; } = "";
@@ -34,6 +37,7 @@ public sealed partial class HotkeyViewModel(IGlobalHotkey hotkey, ISettingsStore
 
     public void Refresh()
     {
+        Shortcut = IsSupported && Saved() is { } saved ? Display(saved) : "";
         Text = IsCapturing ? Strings.HotkeyPress : Saved() is { } gesture ? Display(gesture) : Strings.HotkeyOff;
     }
 
