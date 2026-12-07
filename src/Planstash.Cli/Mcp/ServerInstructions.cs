@@ -6,6 +6,8 @@ internal static class ServerInstructions
     public const string Text = """
         Planstash holds the user's plans and is shared by several coding agents, so work can move between them.
 
+        To see the plans of the project you are in, call list_plans with "path" set to your working folder.
+
         When the user asks you to work on a plan:
         1. Call get_plan and read "resume": who holds it and the last handoff note.
         2. Call claim_plan before you start. Keep the claim_token. If the plan is claimed by another session,

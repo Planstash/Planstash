@@ -7,6 +7,12 @@ public interface IRepositoryService
 {
     IReadOnlyList<RepositoryInfo> ListRepositories(string? query = null);
 
+    /// <summary>
+    /// The tracked repository containing <paramref name="path"/>, the innermost one if nested. A folder in a Git
+    /// worktree resolves to its main working copy.
+    /// </summary>
+    RepositoryInfo FindRepository(string path);
+
     IReadOnlyList<string> Roots();
 
     /// <summary>

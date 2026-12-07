@@ -49,6 +49,10 @@ planstash mcp
 
 The catalog is stored in `~/Library/Application Support/Planstash/planstash.db` (`%LOCALAPPDATA%\Planstash` on Windows). Set `PLANSTASH_DB` to use another file. Scanning never writes into a scanned folder.
 
+## Finding the plans of the current project
+
+`list_plans` accepts `path`: an agent passes its working folder and gets the plans of the tracked repository containing it. A Git worktree counts as its main checkout.
+
 ## Handing work from one agent to another
 
 An agent claims a plan (`claim_plan`), leaves notes (`add_plan_note`) and releases it with a handoff (`release_plan`). The next agent sees the claim and the last handoff first in `get_plan`. A claim expires after two hours without a note (adjustable), then shows as stale. The user can release any claim in the app.

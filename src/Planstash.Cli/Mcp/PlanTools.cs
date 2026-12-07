@@ -2,6 +2,7 @@ using System.ComponentModel;
 using ModelContextProtocol.Protocol;
 using ModelContextProtocol.Server;
 using Planstash.Core.Abstractions;
+using Planstash.Core.Exceptions;
 using Planstash.Core.Models;
 
 namespace Planstash.Cli.Mcp;
@@ -27,13 +28,18 @@ public sealed class PlanTools(
         [Description("Searches title, repository name and path.")] string? query = null,
         [Description("1-100, default 25.")] int limit = 25,
         string? cursor = null,
-        [Description("Also list plans whose file no longer exists.")] bool include_missing = false) =>
+        [Description("Also list plans whose file no longer exists.")] bool include_missing = false,
+        [Description("Your working folder (absolute). Lists the plans of the repository containing it; do not combine with repo_id.")] string? path = null) =>
         ToolResults.Run(() =>
         {
             var stale = Refresh();
-            var page = plans.ListPlans(repo_id, status, query, limit, cursor, include_missing);
+            var repository = path is null ? null : repositories.FindRepository(path);
+            if (repository is not null && repo_id is not null && repo_id != repository.Id)
+                throw new PlanstashException("invalid_input", "Pass either path or repo_id, not both.");
+            var page = plans.ListPlans(repository?.Id ?? repo_id, status, query, limit, cursor, include_missing);
             return new
             {
+                repository,
                 page.Plans,
                 page.Total,
                 page.NextCursor,
