@@ -349,6 +349,18 @@ public sealed partial class MainViewModel : ObservableObject
         Message = Localizer.Format(Strings.Created, plan.Id);
     });
 
+    /// <summary>Filters the list to one repository; null shows every repository.</summary>
+    public void ShowRepository(long? repoId)
+    {
+        Reload();
+        foreach (var counter in Counters) counter.IsSelected = counter == Counters[0];
+        Search = "";
+        ShowMissing = false;
+        SelectedGroup = Groups[0];
+        SelectedRepo = Repos.FirstOrDefault(r => r.Id == repoId) ?? Repos[0];
+        ApplyFilter();
+    }
+
     /// <summary>Clears the filters and selects a plan chosen elsewhere.</summary>
     public void Reveal(string id)
     {

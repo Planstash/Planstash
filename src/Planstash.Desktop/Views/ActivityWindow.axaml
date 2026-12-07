@@ -13,6 +13,41 @@
   </Window.Styles>
 
   <TabControl x:Name="Pages" Margin="16,8">
+    <TabItem Header="{l10n:Loc Repositories}">
+      <DockPanel Margin="4,8">
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="*,70,90,90,70,70,130,110" Margin="12,0,26,4">
+          <TextBlock Classes="muted" Text="{l10n:Loc Repository}" />
+          <TextBlock Grid.Column="1" Classes="muted" Text="{l10n:Loc Open}" HorizontalAlignment="Right" />
+          <TextBlock Grid.Column="2" Classes="muted" Text="{l10n:Loc InProgress}" HorizontalAlignment="Right" />
+          <TextBlock Grid.Column="3" Classes="muted" Text="{l10n:Loc Unknown}" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" />
+          <TextBlock Grid.Column="4" Classes="muted" Text="{l10n:Loc StuckPlans}" HorizontalAlignment="Right" />
+          <TextBlock Grid.Column="5" Classes="muted" Text="{l10n:Loc Blocked}" HorizontalAlignment="Right" />
+          <TextBlock Grid.Column="6" Classes="muted" Text="{l10n:Loc LastActivity}" HorizontalAlignment="Right" />
+          <TextBlock Grid.Column="7" Classes="muted" Text="{l10n:Loc WorkingNow}" HorizontalAlignment="Right" />
+        </Grid>
+        <ScrollViewer>
+          <ItemsControl x:Name="RepositoryList" ItemsSource="{Binding Repositories}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:RepositoryStatusRow">
+                <Button Background="Transparent" Padding="12,6" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Click="OpenRepository">
+                  <Grid ColumnDefinitions="*,70,90,90,70,70,130,110">
+                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Grid.Column="1" Text="{Binding Open}" HorizontalAlignment="Right" />
+                    <TextBlock Grid.Column="2" Text="{Binding InProgress}" HorizontalAlignment="Right" />
+                    <TextBlock Grid.Column="3" Text="{Binding Unknown}" HorizontalAlignment="Right" />
+                    <TextBlock Grid.Column="4" Text="{Binding Stuck}" HorizontalAlignment="Right" />
+                    <TextBlock Grid.Column="5" Text="{Binding Blocked}" HorizontalAlignment="Right" />
+                    <TextBlock Grid.Column="6" Classes="muted" Text="{Binding LastActivity}" HorizontalAlignment="Right" />
+                    <TextBlock Grid.Column="7" Text="{Binding Holders}" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" />
+                  </Grid>
+                </Button>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </DockPanel>
+    </TabItem>
+
     <TabItem Header="{l10n:Loc Overview}">
       <ScrollViewer>
         <StackPanel Spacing="16" Margin="4,8">

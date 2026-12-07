@@ -517,4 +517,10 @@
   <data name="OpenRelated" xml:space="preserve">
     <value>Aç</value>
   </data>
+  <data name="LastActivity" xml:space="preserve">
+    <value>Son hareket</value>
+  </data>
+  <data name="WorkingNow" xml:space="preserve">
+    <value>Üzerinde</value>
+  </data>
 </root>

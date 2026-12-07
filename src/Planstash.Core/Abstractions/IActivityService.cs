@@ -16,4 +16,7 @@ public interface IActivityService
     /// covers at least a week so there is something to compare with.
     /// </summary>
     ActivitySummary Summarize(int days);
+
+    /// <summary>Every repository with plans, the ones needing attention first.</summary>
+    IReadOnlyList<RepositoryStatus> Repositories();
 }

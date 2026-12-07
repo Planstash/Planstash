@@ -33,9 +33,9 @@ public static class ServiceCollectionExtensions
             .AddSingleton<BackupsViewModel>()
             .AddSingleton<Func<string, PreviewWindow>>(provider => root => new PreviewWindow(new PreviewViewModel(
                 provider.GetRequiredService<IScanService>(), provider.GetRequiredService<IScanRuleService>(), root)))
-            .AddSingleton<Func<Action<string>, ActivityWindow>>(provider => openPlan => new ActivityWindow(
-                new ActivityViewModel(provider.GetRequiredService<IActivityService>()),
-                provider.GetRequiredService<IRepositoryService>(), openPlan))
+            .AddSingleton<Func<Action<string>, Action<long?>, ActivityWindow>>(provider => (openPlan, openRepository) =>
+                new ActivityWindow(new ActivityViewModel(provider.GetRequiredService<IActivityService>()),
+                    provider.GetRequiredService<IRepositoryService>(), openPlan, openRepository))
             .AddSingleton<MainWindow>();
 
     /// <summary>From the binary shipped next to the app to a fixed place in the user's application data.</summary>

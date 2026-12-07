@@ -18,6 +18,7 @@ public sealed partial class ActivityViewModel(IActivityService activity) : Obser
     private int _visible = PageSize;
     private bool _loading;
 
+    public ObservableCollection<RepositoryStatusRow> Repositories { get; } = [];
     public ObservableCollection<FilterOption> Periods { get; } = [];
     public ObservableCollection<DayBar> Days { get; } = [];
     public ObservableCollection<ActorRow> Actors { get; } = [];
@@ -70,6 +71,7 @@ public sealed partial class ActivityViewModel(IActivityService activity) : Obser
         Kind = Kinds.FirstOrDefault(o => o.Value == kind) ?? Kinds[0];
         _loading = false;
 
+        Fill(Repositories, activity.Repositories().Select(r => new RepositoryStatusRow(r)));
         Summarize();
         Filter();
     }

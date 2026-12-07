@@ -21,14 +21,14 @@ public sealed partial class MainWindow : Window
     private readonly AgentsViewModel _agents;
     private readonly BackupsViewModel _backups;
     private readonly Func<string, PreviewWindow> _createPreview;
-    private readonly Func<Action<string>, ActivityWindow> _createActivity;
+    private readonly Func<Action<string>, Action<long?>, ActivityWindow> _createActivity;
     private ActivityWindow? _activity;
     private IRootWatcher? _watcher;
     private DateTime _lastScan = DateTime.MinValue;
 
     public MainWindow(
         MainViewModel model, Func<IRootWatcher> createWatcher, IShellService shell, IAgentConfigProvider agentConfig,
-        AgentsViewModel agents, Func<Action<string>, ActivityWindow> createActivity, BackupsViewModel backups,
+        AgentsViewModel agents, Func<Action<string>, Action<long?>, ActivityWindow> createActivity, BackupsViewModel backups,
         Func<string, PreviewWindow> createPreview)
     {
         _createPreview = createPreview;
@@ -143,11 +143,17 @@ public sealed partial class MainWindow : Window
             _activity.Activate();
             return;
         }
-        _activity = _createActivity(id =>
-        {
-            _model.Reveal(id);
-            Activate();
-        });
+        _activity = _createActivity(
+            id =>
+            {
+                _model.Reveal(id);
+                Activate();
+            },
+            repository =>
+            {
+                _model.ShowRepository(repository);
+                Activate();
+            });
         _activity.Closed += (_, _) => _activity = null;
         _activity.Show(this);
     }

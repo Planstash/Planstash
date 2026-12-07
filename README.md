@@ -65,7 +65,7 @@ The catalog is stored in `~/Library/Application Support/Planstash/planstash.db` 
 
 ## Activity
 
-The app's **Activity** window shows what was started and closed today, in 7 or 30 days, work that looks stuck, activity per agent, and a filterable list of recent actions. Removing a folder hides its plans but keeps their history. Agent names are self-reported.
+The app's **Activity** window opens on each repository's standing (open, in progress, stuck, blocked, last activity, who is working; click to filter the list), and also shows what was started and closed today, in 7 or 30 days, work that looks stuck, activity per agent, and a filterable list of recent actions. Removing a folder hides its plans but keeps their history. Agent names are self-reported.
 
 ## Choosing what is tracked
 

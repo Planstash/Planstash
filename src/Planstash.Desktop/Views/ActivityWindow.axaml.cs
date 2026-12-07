@@ -13,10 +13,13 @@ public sealed partial class ActivityWindow : Window
 {
     private readonly ActivityViewModel _model;
     private readonly Action<string> _openPlan;
+    private readonly Action<long?> _openRepository;
     private long _sequence;
 
-    public ActivityWindow(ActivityViewModel model, IRepositoryService repositories, Action<string> openPlan)
+    public ActivityWindow(
+        ActivityViewModel model, IRepositoryService repositories, Action<string> openPlan, Action<long?> openRepository)
     {
+        _openRepository = openRepository;
         _model = model;
         _openPlan = openPlan;
         DataContext = model;
@@ -48,6 +51,11 @@ public sealed partial class ActivityWindow : Window
     private void OnLanguageChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName == nameof(Localizer.Culture)) _model.Refresh();
+    }
+
+    private void OpenRepository(object? sender, RoutedEventArgs e)
+    {
+        if (sender is Button { DataContext: RepositoryStatusRow row }) _openRepository(row.Status.RepoId);
     }
 
     private void OpenStuck(object? sender, RoutedEventArgs e)

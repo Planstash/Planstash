@@ -67,6 +67,22 @@ public sealed class ActivityTests : IDisposable
     }
 
     [Fact]
+    public void EachRepositoryReportsWhereItStands()
+    {
+        var api = _catalog.Plans.SavePlan("Api", "x");
+        var web = _catalog.Plans.SavePlan("Web", "x");
+        _catalog.Relations.AddDependency(web.Id, api.Id);
+        _catalog.Claims.Claim(api.Id, new("session"), "mcp:codex");
+
+        var statuses = _catalog.Activity.Repositories();
+
+        var loose = statuses.Single(r => r.RepoId is null);
+        Assert.Equal((1, 1, 1), (loose.Open, loose.InProgress, loose.Blocked));
+        Assert.Equal(["mcp:codex"], loose.Holders);
+        Assert.Contains(statuses, r => r.Repo == "notes");
+    }
+
+    [Fact]
     public void AnAbandonedClaimShowsAsStuck()
     {
         var plan = _catalog.Plans.SavePlan("Task", "x");

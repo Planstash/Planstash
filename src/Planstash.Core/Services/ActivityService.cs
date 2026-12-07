@@ -51,6 +51,28 @@ internal sealed class ActivityService(CatalogDatabase database) : IActivityServi
             current.Count(p => p.Status == PlanStatus.InProgress), Stuck(current), actors, daily);
     }
 
+    public IReadOnlyList<RepositoryStatus> Repositories()
+    {
+        using var db = database.Open();
+        var plans = PlanQueries.Summaries(PlanQueries.Visible(db))
+            .Where(p => p.Availability != Availability.Missing)
+            .ToList();
+        var stuck = Stuck(plans).Select(s => s.Plan.Id).ToHashSet(StringComparer.Ordinal);
+        return plans.GroupBy(p => (p.RepoId, p.Repo))
+            .Select(g => new RepositoryStatus(g.Key.RepoId, g.Key.Repo,
+                g.Count(p => p.Status == PlanStatus.Open),
+                g.Count(p => p.Status == PlanStatus.InProgress),
+                g.Count(p => p.Status == PlanStatus.Unknown),
+                g.Count(p => stuck.Contains(p.Id)),
+                g.Count(p => p.BlockedBy.Count > 0),
+                g.Max(p => string.CompareOrdinal(p.LastNoteAt, p.UpdatedAt) > 0 ? p.LastNoteAt! : p.UpdatedAt)!,
+                g.Where(p => p.Claim is { IsStale: false }).Select(p => p.Claim!.Actor).Distinct().ToList()))
+            .OrderByDescending(r => r.Stuck + r.Blocked)
+            .ThenByDescending(r => r.InProgress)
+            .ThenByDescending(r => r.LastActivityAt, StringComparer.Ordinal)
+            .ToList();
+    }
+
     // Each kind is read newest first up to the limit, then they are merged.
     [SuppressMessage("Globalization", "CA1309:Use ordinal string comparison",
         Justification = "Translated to SQL, where text compares by bytes; an overload with StringComparison cannot be translated.")]
