@@ -1,0 +1,128 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:app="using:Planstash.Desktop"
+        x:Class="Planstash.Desktop.MainWindow"
+        x:DataType="app:MainViewModel"
+        Title="Planstash" Width="1200" Height="760" MinWidth="880" MinHeight="520">
+
+  <DockPanel Margin="12">
+
+    <!-- Counters and actions -->
+    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+        <Button Content="{Binding T.AddFolder}" Click="AddFolder" />
+        <Button x:Name="ScanButton" Content="{Binding T.ScanNow}" Click="ScanNow" IsEnabled="{Binding !IsScanning}" />
+        <Button Content="{Binding T.NewPlan}" Click="NewPlan" />
+        <ComboBox x:Name="LanguageBox" ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}">
+          <ComboBox.ItemTemplate>
+            <DataTemplate x:DataType="app:Strings">
+              <TextBlock Text="{Binding Name}" />
+            </DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+      </StackPanel>
+      <ItemsControl ItemsSource="{Binding Counters}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Orientation="Horizontal" Spacing="8" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="app:Counter">
+            <ToggleButton IsChecked="{Binding IsSelected, Mode=OneWay}"
+                          Command="{Binding $parent[Window].((app:MainViewModel)DataContext).ToggleStatusCommand}"
+                          CommandParameter="{Binding}"
+                          MinWidth="104" Padding="10,6">
+              <StackPanel>
+                <TextBlock Text="{Binding Count}" FontSize="20" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Label}" FontSize="12" />
+              </StackPanel>
+            </ToggleButton>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </DockPanel>
+
+    <!-- Filters -->
+    <Grid DockPanel.Dock="Top" ColumnDefinitions="220,*,Auto" Margin="0,0,0,10">
+      <ComboBox ItemsSource="{Binding Repos}" SelectedItem="{Binding SelectedRepo}" HorizontalAlignment="Stretch">
+        <ComboBox.ItemTemplate>
+          <DataTemplate x:DataType="app:RepoOption">
+            <TextBlock Text="{Binding Label}" />
+          </DataTemplate>
+        </ComboBox.ItemTemplate>
+      </ComboBox>
+      <TextBox Grid.Column="1" Margin="8,0" PlaceholderText="{Binding T.SearchHint}" Text="{Binding Search}" />
+      <CheckBox Grid.Column="2" Content="{Binding T.MissingFiles}" IsChecked="{Binding ShowMissing}" />
+    </Grid>
+
+    <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+      <TextBlock DockPanel.Dock="Right" Text="{Binding Summary}" Opacity="0.7" />
+      <TextBlock Text="{Binding Message}" Opacity="0.7" TextTrimming="CharacterEllipsis" />
+    </DockPanel>
+
+    <Grid ColumnDefinitions="420,6,*">
+      <ListBox x:Name="PlanList" ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}" SelectionMode="Multiple">
+        <ListBox.ContextMenu>
+          <ContextMenu>
+            <MenuItem Header="{Binding T.MarkOpen}" Tag="open" Click="MarkSelected" />
+            <MenuItem Header="{Binding T.MarkClosed}" Tag="closed" Click="MarkSelected" />
+          </ContextMenu>
+        </ListBox.ContextMenu>
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="app:PlanRow">
+            <StackPanel Margin="0,4" Spacing="2">
+              <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Text="{Binding Status}" FontSize="12" Opacity="0.8" Margin="8,0,0,0" />
+                <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+              </DockPanel>
+              <TextBlock Text="{Binding Details}" FontSize="12" Opacity="0.65" TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+
+      <GridSplitter Grid.Column="1" />
+
+      <DockPanel Grid.Column="2" Margin="6,0,0,0" IsVisible="{Binding HasSelection}">
+        <StackPanel DockPanel.Dock="Top" Spacing="8" Margin="0,0,0,8">
+          <TextBlock Text="{Binding SourceInfo}" Opacity="0.7" TextWrapping="Wrap" />
+          <Grid ColumnDefinitions="180,*,Auto">
+            <ComboBox ItemsSource="{Binding StatusOptions}" SelectedItem="{Binding NewStatus}"
+                      PlaceholderText="{Binding T.ChooseStatus}" HorizontalAlignment="Stretch">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="app:StatusOption">
+                  <TextBlock Text="{Binding Label}" />
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <TextBox Grid.Column="1" Margin="8,0" PlaceholderText="{Binding T.NoteHint}" Text="{Binding Note}" />
+            <Button Grid.Column="2" Content="{Binding T.Apply}" Command="{Binding ApplyStatusCommand}" />
+          </Grid>
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="{Binding T.OpenInEditor}" Click="OpenSource" />
+            <Button Content="{Binding T.SaveAsMarkdown}" Click="Export" />
+            <Button Content="{Binding T.UseFileStatus}" Command="{Binding UseSourceStatusCommand}"
+                    IsVisible="{Binding CanUseSourceStatus}" />
+          </StackPanel>
+        </StackPanel>
+
+        <Expander x:Name="AccessPanel" DockPanel.Dock="Bottom" Header="{Binding T.AgentAccesses}" HorizontalAlignment="Stretch">
+          <ScrollViewer MaxHeight="150">
+            <ItemsControl ItemsSource="{Binding Accesses}" />
+          </ScrollViewer>
+        </Expander>
+
+        <Expander x:Name="HistoryPanel" DockPanel.Dock="Bottom" Header="{Binding T.StatusHistory}" Margin="0,0,0,4" HorizontalAlignment="Stretch">
+          <ScrollViewer MaxHeight="150">
+            <ItemsControl ItemsSource="{Binding History}" />
+          </ScrollViewer>
+        </Expander>
+
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+          <app:MarkdownView Text="{Binding Markdown}" Margin="0,0,12,12" />
+        </ScrollViewer>
+      </DockPanel>
+    </Grid>
+  </DockPanel>
+</Window>

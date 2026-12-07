@@ -1,0 +1,43 @@
+using Planstash.Core;
+
+namespace Planstash.Tests;
+
+public sealed class WatcherTests : IDisposable
+{
+    private readonly string _temp = Directory.CreateTempSubdirectory("planstash-watch-").FullName;
+
+    public void Dispose() => Directory.Delete(_temp, recursive: true);
+
+    private static async Task Eventually(Func<bool> condition)
+    {
+        var deadline = DateTime.UtcNow.AddSeconds(10);
+        while (!condition())
+        {
+            Assert.True(DateTime.UtcNow < deadline, "The change did not reach the catalog.");
+            await Task.Delay(100);
+        }
+    }
+
+    [Fact]
+    public async Task AddingEditingAndDeletingAFileReachesTheCatalog()
+    {
+        var root = Path.Combine(_temp, "notes");
+        Directory.CreateDirectory(root);
+        var catalog = new Catalog(Path.Combine(_temp, "db", "planstash.db"));
+        catalog.Scan(root);
+        using var watcher = new RootWatcher(catalog);
+        watcher.Sync();
+        var plan = Path.Combine(root, "PLAN.md");
+
+        File.WriteAllText(plan, "# First");
+        await Eventually(() => catalog.AllPlans() is [{ Title: "First" }]);
+
+        // Editors often write a temporary file and move it over the original.
+        File.WriteAllText(plan + ".tmp", "# Second");
+        File.Move(plan + ".tmp", plan, overwrite: true);
+        await Eventually(() => catalog.AllPlans() is [{ Title: "Second", Id: "PL-1" }]);
+
+        File.Delete(plan);
+        await Eventually(() => catalog.AllPlans() is [{ Availability: Availability.Missing }]);
+    }
+}

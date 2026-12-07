@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Planstash.Cli/Planstash.Cli.csproj" />
+    <Project Path="src/Planstash.Core/Planstash.Core.csproj" />
+    <Project Path="src/Planstash.Desktop/Planstash.Desktop.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Planstash.Tests/Planstash.Tests.csproj" />
+  </Folder>
+</Solution>

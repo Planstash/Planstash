@@ -1,0 +1,177 @@
+using System.Diagnostics;
+using System.Text;
+using Planstash.Core;
+
+namespace Planstash.Tests;
+
+public sealed class CatalogTests : IDisposable
+{
+    private readonly string _temp = Directory.CreateTempSubdirectory("planstash-test-").FullName;
+    private readonly string _root;
+    private readonly string _repo;
+    private readonly Catalog _catalog;
+
+    public CatalogTests()
+    {
+        _root = Path.Combine(_temp, "kod klasörü");
+        _repo = Path.Combine(_root, "app");
+        Directory.CreateDirectory(_repo);
+        Git(_repo, "init", "-q");
+        _catalog = new Catalog(Path.Combine(_temp, "db", "planstash.db"));
+    }
+
+    public void Dispose() => Directory.Delete(_temp, recursive: true);
+
+    private static string Git(string directory, params string[] args)
+    {
+        var start = new ProcessStartInfo("git", args) { WorkingDirectory = directory, RedirectStandardOutput = true };
+        using var process = Process.Start(start)!;
+        var output = process.StandardOutput.ReadToEnd();
+        process.WaitForExit();
+        Assert.Equal(0, process.ExitCode);
+        return output;
+    }
+
+    private string Put(string relative, string content, string? repo = null)
+    {
+        var path = Path.Combine(repo ?? _repo, relative);
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        File.WriteAllText(path, content, new UTF8Encoding(encoderShouldEmitUTF8Identifier: true));
+        return path;
+    }
+
+    private PlanSummary Only() => Assert.Single(_catalog.ListPlans(includeMissing: true).Plans);
+
+    [Fact]
+    public void FindsTrackedUntrackedAndIgnoredPlansWithoutTouchingTheRepository()
+    {
+        Put(".gitignore", ".local-planning/\n");
+        Put("PLAN.md", "# Tracked");
+        Git(_repo, "add", ".gitignore", "PLAN.md");
+        Put("docs/gelistirme-plani.md", "# Untracked");
+        Put(".local-planning/queue.md", "# Ignored");
+        Put("README.md", "# Not a plan");
+        Put("docs/explanation.md", "# Not a plan either");
+        Put("node_modules/x/PLAN.md", "# Dependency");
+        var before = Git(_repo, "status", "--porcelain", "--ignored");
+
+        var report = _catalog.Scan(_root);
+
+        Assert.True(report.Completed);
+        Assert.Equal(["Ignored", "Tracked", "Untracked"], _catalog.ListPlans().Plans.Select(p => p.Title).Order());
+        Assert.Equal(before, Git(_repo, "status", "--porcelain", "--ignored"));
+        Assert.Equal(0, _catalog.Scan(_root).Added);
+    }
+
+    [Fact]
+    public void LocalStatusHoldsUntilTheFileStatesSomethingNew()
+    {
+        Put("PLAN.md", "---\ntitle: Review\nstatus: open\n---\nbody");
+        _catalog.Scan(_root);
+        var plan = Only();
+
+        var closed = _catalog.SetStatus(plan.Id, PlanStatus.Closed, plan.Revision);
+        Put("PLAN.md", "---\ntitle: Review\nstatus: open\n---\nedited body");
+        _catalog.Scan(_root);
+        Assert.Equal(PlanStatus.Closed, Only().Status);
+        Assert.Equal(closed.Revision, Only().Revision);
+
+        Put("PLAN.md", "---\ntitle: Review\nstatus: wip\n---\nedited body");
+        _catalog.Scan(_root);
+        Assert.Equal(PlanStatus.InProgress, Only().Status);
+        Assert.Equal("file", _catalog.GetPlan(plan.Id).History[0].Actor);
+    }
+
+    [Fact]
+    public void BrokenFrontMatterStaysVisibleAsUnknown()
+    {
+        Put("PLAN.md", "---\nstatus: done\n# Heading wins");
+        _catalog.Scan(_root);
+
+        Assert.Equal("Heading wins", Only().Title);
+        Assert.Equal(PlanStatus.Unknown, Only().Status);
+    }
+
+    [Fact]
+    public void MoveKeepsTheIdAndDeleteKeepsTheHistory()
+    {
+        var path = Put("PLAN.md", "# Movable");
+        _catalog.Scan(_root);
+        var id = Only().Id;
+
+        Directory.CreateDirectory(Path.Combine(_repo, "plans"));
+        File.Move(path, Path.Combine(_repo, "plans", "moved.md"));
+        Assert.Equal(1, _catalog.Scan(_root).Moved);
+        Assert.Equal((id, "plans/moved.md"), (Only().Id, Only().Path));
+
+        File.Delete(Path.Combine(_repo, "plans", "moved.md"));
+        _catalog.Scan(_root);
+        Assert.Equal(Availability.Missing, Only().Availability);
+        Assert.Empty(_catalog.ListPlans().Plans);
+        Assert.NotEmpty(_catalog.GetPlan(id).History);
+    }
+
+    [Fact]
+    public void AnUnreachableRootDoesNotLookLikeDeletion()
+    {
+        Put("PLAN.md", "# Offline");
+        _catalog.Scan(_root);
+
+        Directory.Move(_root, _root + "-away");
+        Assert.False(_catalog.Scan(_root).Completed);
+        Assert.Equal(Availability.Unavailable, Only().Availability);
+
+        Directory.Move(_root + "-away", _root);
+        _catalog.Scan(_root);
+        Assert.Equal(Availability.Ok, Only().Availability);
+    }
+
+    [Fact]
+    public void AFolderWithoutGitIsItsOwnSource()
+    {
+        var folder = Path.Combine(_temp, "notes");
+        Put("PLAN.md", "# Loose", folder);
+
+        _catalog.Scan(folder);
+
+        Assert.Equal("notes", Only().Repo);
+    }
+
+    [Fact]
+    public void LinkedFilesAreNotFollowed()
+    {
+        var outside = Put("secret.md", "# Outside", Path.Combine(_temp, "outside"));
+        File.CreateSymbolicLink(Path.Combine(_repo, "PLAN.md"), outside);
+
+        _catalog.Scan(_root);
+
+        Assert.Empty(_catalog.ListPlans().Plans);
+    }
+
+    [Fact]
+    public void SaveIsIdempotentAndStaleWritesConflict()
+    {
+        var first = _catalog.SavePlan("Research", "# body", requestId: "r1");
+        Assert.Equal(first.Id, _catalog.SavePlan("Research", "# body", requestId: "r1").Id);
+        Assert.Equal("conflict", Assert.Throws<PlanstashException>(() => _catalog.SavePlan("Research", "other", requestId: "r1")).Code);
+
+        var closed = _catalog.SetStatus(first.Id, PlanStatus.Closed, first.Revision);
+        // Same target is a no-op even with an old revision; a different one conflicts.
+        Assert.Equal(closed.Revision, _catalog.SetStatus(first.Id, PlanStatus.Closed, first.Revision).Revision);
+        var conflict = Assert.Throws<PlanstashException>(() => _catalog.SetStatus(first.Id, PlanStatus.Open, first.Revision));
+        Assert.Equal(("conflict", closed.Revision), (conflict.Code, conflict.CurrentRevision));
+        Assert.Equal(2, _catalog.GetPlan(first.Id).History.Count);
+    }
+
+    [Fact]
+    public void ListsInPages()
+    {
+        for (var i = 0; i < 3; i++) _catalog.SavePlan($"Plan {i}", "x");
+
+        var first = _catalog.ListPlans(limit: 2);
+        var second = _catalog.ListPlans(limit: 2, cursor: first.NextCursor);
+
+        Assert.Equal((3, 2, 1), (first.Total, first.Plans.Count, second.Plans.Count));
+        Assert.Null(second.NextCursor);
+    }
+}
