@@ -11,6 +11,7 @@ using Planstash.Desktop.DependencyInjection;
 using Planstash.Desktop.Formatting;
 using Planstash.Desktop.Localization;
 using Planstash.Desktop.Resources;
+using Planstash.Desktop.Services;
 using Planstash.Desktop.ViewModels;
 using Planstash.Desktop.Views;
 
@@ -19,6 +20,8 @@ namespace Planstash.Desktop;
 public sealed class App : Application
 {
     private AboutWindow? _about;
+
+    internal static SingleInstance? Instance { get; set; }
 
     public override void Initialize()
     {
@@ -85,12 +88,15 @@ public sealed class App : Application
             tray.Attach(window, () => desktop.Shutdown(), QuickNote);
             var hotkey = services.GetRequiredService<IGlobalHotkey>();
             var shortcut = services.GetRequiredService<HotkeyViewModel>();
-            window.Opened += (_, _) =>
+            void RegisterShortcut()
             {
-                // Opened can be raised again after hiding to the tray.
                 hotkey.Attach(window);
                 shortcut.Start(QuickNote);
-            };
+            }
+            // Opened can be raised again after hiding to the tray.
+            window.Opened += (_, _) => RegisterShortcut();
+            Instance?.Listen(() => Dispatcher.UIThread.Post(tray.Restore));
+            services.GetRequiredService<AutoStartViewModel>().Repair();
             model.PropertyChanged += (_, e) =>
             {
                 if (e.PropertyName == nameof(MainViewModel.Theme)) ApplyTheme(model.Theme);
@@ -102,7 +108,17 @@ public sealed class App : Application
                 {
                     if (e.Kind == ActivationKind.Reopen) tray.Restore();
                 };
-            desktop.MainWindow = window;
+            // The window is often hidden, so closing another one must not end the app.
+            desktop.ShutdownMode = ShutdownMode.OnExplicitShutdown;
+            if (desktop.Args?.Contains(IAutoStart.HiddenArgument) == true)
+            {
+                RegisterShortcut();
+                Dispatcher.UIThread.Post(async () => await window.StartHidden());
+            }
+            else
+            {
+                desktop.MainWindow = window;
+            }
         }
         base.OnFrameworkInitializationCompleted();
     }

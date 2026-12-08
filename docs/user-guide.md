@@ -4,6 +4,8 @@
 
 Closing or minimizing keeps Planstash running behind its menu bar (macOS) or notification area (Windows) icon, and removes it from the Dock or taskbar. Open it again or quit from that icon. While it runs it watches tracked folders for changes. **Settings** (⌘, or Ctrl+,) covers appearance, language, automatic scanning, tracked folders, agents, backups and update checks.
 
+**Settings > General > Start at login** starts Planstash with your session, behind that icon and without a window. It is off by default and needs the installed app. Opening Planstash while it is running shows its window.
+
 ## Choosing what is tracked
 
 Adding a folder first shows its repositories and Markdown files, with common plan locations ticked. Per repository you can untick files, add include or exclude patterns (`*`, `**`, `?`; exclude wins) or leave it out. Worktrees and submodules start unticked. Reopen this from **Settings > Folders > Rules…**. A file the rules leave out is hidden with its history.

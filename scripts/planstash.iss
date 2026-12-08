@@ -30,6 +30,9 @@ Name: "addtopath"; Description: "Add the planstash command to PATH"
 [Files]
 Source: "..\out\*"; DestDir: "{app}"; Excludes: "*.pdb"; Flags: ignoreversion recursesubdirs createallsubdirs
 
+[Registry]
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "Planstash"; Flags: dontcreatekey uninsdeletevalue
+
 [Icons]
 Name: "{autoprograms}\Planstash"; Filename: "{app}\PlanstashDesktop.exe"
 Name: "{autodesktop}\Planstash"; Filename: "{app}\PlanstashDesktop.exe"; Tasks: desktopicon

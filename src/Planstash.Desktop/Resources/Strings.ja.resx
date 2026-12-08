@@ -679,4 +679,13 @@
   <data name="ShowAllPlans" xml:space="preserve">
     <value>すべてのプランに戻る</value>
   </data>
+  <data name="StartAtLogin" xml:space="preserve">
+    <value>ログイン時に起動</value>
+  </data>
+  <data name="StartAtLoginBody" xml:space="preserve">
+    <value>Planstash はウィンドウを開かず、メニューバーまたは通知領域のアイコンとして起動します。</value>
+  </data>
+  <data name="StartAtLoginUnavailable" xml:space="preserve">
+    <value>インストール版アプリで利用できます。</value>
+  </data>
 </root>

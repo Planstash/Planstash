@@ -679,4 +679,13 @@
   <data name="ShowAllPlans" xml:space="preserve">
     <value>返回所有計畫</value>
   </data>
+  <data name="StartAtLogin" xml:space="preserve">
+    <value>登入時啟動</value>
+  </data>
+  <data name="StartAtLoginBody" xml:space="preserve">
+    <value>Planstash 啟動時不開啟視窗，只顯示選單列或通知區域圖示。</value>
+  </data>
+  <data name="StartAtLoginUnavailable" xml:space="preserve">
+    <value>僅限已安裝的應用程式。</value>
+  </data>
 </root>

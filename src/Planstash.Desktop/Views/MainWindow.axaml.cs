@@ -15,6 +15,7 @@ public sealed partial class MainWindow : Window
 {
     private readonly HotkeyViewModel _hotkey;
     private readonly CommandLineViewModel _commandLine;
+    private readonly AutoStartViewModel _autoStart;
     private readonly MainViewModel _model;
     private readonly DispatcherTimer _poll;
     private readonly Func<IRootWatcher> _createWatcher;
@@ -34,10 +35,11 @@ public sealed partial class MainWindow : Window
         MainViewModel model, Func<IRootWatcher> createWatcher, IShellService shell, IAgentConfigProvider agentConfig,
         AgentsViewModel agents, Func<Action<string>, Action<long?>, ActivityWindow> createActivity, BackupsViewModel backups,
         Func<string, PreviewWindow> createPreview, Func<TriageWindow> createTriage, UpdatesViewModel updates,
-        HotkeyViewModel hotkey, CommandLineViewModel commandLine)
+        HotkeyViewModel hotkey, CommandLineViewModel commandLine, AutoStartViewModel autoStart)
     {
         _hotkey = hotkey;
         _commandLine = commandLine;
+        _autoStart = autoStart;
         _updates = updates;
         _createTriage = createTriage;
         _createPreview = createPreview;
@@ -57,16 +59,10 @@ public sealed partial class MainWindow : Window
         {
             if (e.PropertyName == nameof(UpdatesViewModel.Banner)) UpdateBanner.IsVisible = updates.Banner is not null;
         };
-        var firstCheck = true;
         var checks = new DispatcherTimer(TimeSpan.FromHours(1), DispatcherPriority.Background,
             async (_, _) => await updates.CheckIfDueAsync(atStartup: false));
         checks.Start();
-        Opened += async (_, _) =>
-        {
-            if (!firstCheck) return;
-            firstCheck = false;
-            await updates.CheckIfDueAsync(atStartup: true);
-        };
+        Opened += async (_, _) => await CheckForUpdateOnce();
         Closed += (_, _) => checks.Stop();
 
         var marked = new HashSet<string>();
@@ -99,6 +95,22 @@ public sealed partial class MainWindow : Window
             _poll.Stop();
             _watcher?.Dispose();
         };
+    }
+
+    private bool _checkedForUpdate;
+
+    private async Task CheckForUpdateOnce()
+    {
+        if (_checkedForUpdate) return;
+        _checkedForUpdate = true;
+        await _updates.CheckIfDueAsync(atStartup: true);
+    }
+
+    /// <summary>What opening the window would have started, when the app begins behind the tray icon.</summary>
+    public async Task StartHidden()
+    {
+        await RescanIfStale();
+        await CheckForUpdateOnce();
     }
 
     private void WatchFolders()
@@ -168,7 +180,7 @@ public sealed partial class MainWindow : Window
     private async void OpenSettings(object? sender, RoutedEventArgs e)
     {
         if (OwnedWindows.OfType<SettingsWindow>().Any()) return;
-        await new SettingsWindow(this, _model, _shell, _agentConfig, _agents, _backups, _updates, _hotkey, _commandLine).ShowDialog(this);
+        await new SettingsWindow(this, _model, _shell, _agentConfig, _agents, _backups, _updates, _hotkey, _commandLine, _autoStart).ShowDialog(this);
     }
 
     private void OpenRelease(object? sender, RoutedEventArgs e)

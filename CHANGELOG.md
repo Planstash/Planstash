@@ -4,6 +4,11 @@ Notable changes are listed here. The format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+### Added
+
+- Start at login, hidden behind the tray icon (macOS and Windows).
+- Opening the app again shows the running one instead of starting a second copy.
+
 ## [0.1.1] - 2026-12-08
 
 ### Changed

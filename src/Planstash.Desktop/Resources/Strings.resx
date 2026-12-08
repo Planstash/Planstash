@@ -679,4 +679,13 @@
   <data name="ShowAllPlans" xml:space="preserve">
     <value>Back to all plans</value>
   </data>
+  <data name="StartAtLogin" xml:space="preserve">
+    <value>Start at login</value>
+  </data>
+  <data name="StartAtLoginBody" xml:space="preserve">
+    <value>Planstash starts behind its menu bar or notification area icon, without opening a window.</value>
+  </data>
+  <data name="StartAtLoginUnavailable" xml:space="preserve">
+    <value>Available in the installed app.</value>
+  </data>
 </root>

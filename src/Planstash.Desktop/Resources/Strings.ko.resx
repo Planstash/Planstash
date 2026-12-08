@@ -679,4 +679,13 @@
   <data name="ShowAllPlans" xml:space="preserve">
     <value>모든 계획으로 돌아가기</value>
   </data>
+  <data name="StartAtLogin" xml:space="preserve">
+    <value>로그인할 때 시작</value>
+  </data>
+  <data name="StartAtLoginBody" xml:space="preserve">
+    <value>Planstash는 창을 열지 않고 메뉴 막대나 알림 영역 아이콘으로 시작합니다.</value>
+  </data>
+  <data name="StartAtLoginUnavailable" xml:space="preserve">
+    <value>설치된 앱에서 사용할 수 있습니다.</value>
+  </data>
 </root>

@@ -36,6 +36,7 @@ Plans written with coding agents end up scattered across repositories, and the n
 - **Activity** per repository and agent, including work that looks stuck.
 - **Triage** for old or unclassified plans, and a **quick note** shortcut.
 - **Backups**, daily and before every upgrade or restore.
+- **Starts at login** if you want, quietly in the menu bar or notification area.
 - **Desktop app, terminal UI, CLI and MCP server** over the same catalog.
 - **18 languages:** Chinese (Simplified, Traditional), Dutch, English, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Portuguese, Russian, Spanish, Turkish, Ukrainian, Vietnamese.
 

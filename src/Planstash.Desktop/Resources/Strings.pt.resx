@@ -679,4 +679,13 @@
   <data name="ShowAllPlans" xml:space="preserve">
     <value>Voltar a todos os planos</value>
   </data>
+  <data name="StartAtLogin" xml:space="preserve">
+    <value>Iniciar ao entrar</value>
+  </data>
+  <data name="StartAtLoginBody" xml:space="preserve">
+    <value>O Planstash inicia sem janela, apenas com o ícone na barra de menus ou na área de notificação.</value>
+  </data>
+  <data name="StartAtLoginUnavailable" xml:space="preserve">
+    <value>Disponível no aplicativo instalado.</value>
+  </data>
 </root>

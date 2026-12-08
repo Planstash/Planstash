@@ -679,4 +679,13 @@
   <data name="ShowAllPlans" xml:space="preserve">
     <value>Ко всем планам</value>
   </data>
+  <data name="StartAtLogin" xml:space="preserve">
+    <value>Запускать при входе</value>
+  </data>
+  <data name="StartAtLoginBody" xml:space="preserve">
+    <value>Planstash запускается без окна, со значком в строке меню или области уведомлений.</value>
+  </data>
+  <data name="StartAtLoginUnavailable" xml:space="preserve">
+    <value>Доступно в установленном приложении.</value>
+  </data>
 </root>

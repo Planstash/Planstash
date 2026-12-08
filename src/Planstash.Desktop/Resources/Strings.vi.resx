@@ -679,4 +679,13 @@
   <data name="ShowAllPlans" xml:space="preserve">
     <value>Quay lại tất cả kế hoạch</value>
   </data>
+  <data name="StartAtLogin" xml:space="preserve">
+    <value>Khởi động khi đăng nhập</value>
+  </data>
+  <data name="StartAtLoginBody" xml:space="preserve">
+    <value>Planstash khởi động không mở cửa sổ, chỉ có biểu tượng trên thanh menu hoặc khay thông báo.</value>
+  </data>
+  <data name="StartAtLoginUnavailable" xml:space="preserve">
+    <value>Chỉ có trong ứng dụng đã cài đặt.</value>
+  </data>
 </root>

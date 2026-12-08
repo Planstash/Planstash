@@ -7,6 +7,7 @@ using Planstash.Core.Models;
 using Planstash.Core.Updates;
 using Planstash.Desktop.Abstractions;
 using Planstash.Desktop.Services;
+using Planstash.Desktop.Services.AutoStart;
 using Planstash.Desktop.Services.Hotkeys;
 using Planstash.Desktop.ViewModels;
 using Planstash.Desktop.Views;
@@ -40,6 +41,8 @@ public static class ServiceCollectionExtensions
             .AddSingleton<MainViewModel>()
             .AddSingleton<BackupsViewModel>()
             .AddSingleton<HotkeyViewModel>()
+            .AddSingleton(_ => CreateAutoStart())
+            .AddSingleton<AutoStartViewModel>()
             .AddSingleton<ICommandLineLink>(provider => new CommandLineLink(provider.GetRequiredService<IMcpBinaryInstaller>(),
                 new ProcessRunner(TimeSpan.FromMinutes(5)), "/usr/local/bin/planstash"))
             .AddSingleton(provider => new CommandLineViewModel(provider.GetRequiredService<ICommandLineLink>(),
@@ -52,6 +55,15 @@ public static class ServiceCollectionExtensions
                 new ActivityWindow(new ActivityViewModel(provider.GetRequiredService<IActivityService>()),
                     provider.GetRequiredService<IRepositoryService>(), openPlan, openRepository))
             .AddSingleton<MainWindow>();
+
+    private static IAutoStart CreateAutoStart()
+    {
+        var executable = Environment.ProcessPath ?? "";
+        if (OperatingSystem.IsWindows()) return new WindowsAutoStart(executable);
+        if (!OperatingSystem.IsMacOS()) return new NoAutoStart();
+        var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        return new MacAutoStart(Path.Combine(home, "Library", "LaunchAgents", "app.planstash.desktop.plist"), executable);
+    }
 
     /// <summary>From the binary shipped next to the app to a fixed place in the user's application data.</summary>
     private static McpBinaryInstaller DefaultInstaller()
