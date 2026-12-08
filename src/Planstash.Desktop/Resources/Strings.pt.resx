@@ -673,4 +673,10 @@
   <data name="NoReads" xml:space="preserve">
     <value>Nenhum agente leu este plano ainda.</value>
   </data>
+  <data name="MissingOnly" xml:space="preserve">
+    <value>Mostrando apenas planos com arquivo ausente</value>
+  </data>
+  <data name="ShowAllPlans" xml:space="preserve">
+    <value>Voltar a todos os planos</value>
+  </data>
 </root>

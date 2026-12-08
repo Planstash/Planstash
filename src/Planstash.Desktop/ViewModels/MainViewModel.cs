@@ -216,10 +216,14 @@ public sealed partial class MainViewModel : ObservableObject
     private void ToggleStatus(Counter counter)
     {
         // Choosing the active filter again returns to every status.
-        var next = counter.IsSelected ? Counters[0] : counter;
+        var next = counter.IsSelected && !ShowMissing ? Counters[0] : counter;
         foreach (var c in Counters) c.IsSelected = c == next;
-        ApplyFilter();
+        if (ShowMissing) ShowMissing = false;
+        else ApplyFilter();
     }
+
+    [RelayCommand]
+    private void LeaveMissing() => ShowMissing = false;
 
     private void ApplyFilter()
     {
@@ -229,6 +233,11 @@ public sealed partial class MainViewModel : ObservableObject
         foreach (var counter in Counters)
             counter.Count = scope.Count(p => (counter.Value == "" || p.Status == counter.Value) && p.Availability != Availability.Missing);
         MissingCount = scope.Count(p => p.Availability == Availability.Missing);
+        if (ShowMissing && MissingCount == 0)
+        {
+            ShowMissing = false;
+            return;
+        }
 
         var status = Counters.FirstOrDefault(c => c.IsSelected && c.Value != "")?.Value;
         var compare = Localizer.Instance.Culture.CompareInfo;

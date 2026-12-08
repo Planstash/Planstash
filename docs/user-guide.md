@@ -26,7 +26,7 @@ The quick note window opens from the tray icon, or with a system-wide shortcut w
 
 ## Lost files
 
-A moved file with unchanged content keeps its plan. Otherwise the old plan shows under **Missing files**; select it and link it to the newly found file. It keeps its id, history and notes.
+A moved file with unchanged content keeps its plan. Otherwise a **Missing files** entry appears in the sidebar; it lists only those plans. Select one and link it to the newly found file. It keeps its id, history and notes.
 
 ## Backups
 

@@ -673,4 +673,10 @@
   <data name="NoReads" xml:space="preserve">
     <value>尚無代理程式讀取過此計畫。</value>
   </data>
+  <data name="MissingOnly" xml:space="preserve">
+    <value>僅顯示檔案遺失的計畫</value>
+  </data>
+  <data name="ShowAllPlans" xml:space="preserve">
+    <value>返回所有計畫</value>
+  </data>
 </root>

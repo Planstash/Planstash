@@ -673,4 +673,10 @@
   <data name="NoReads" xml:space="preserve">
     <value>Цей план ще не читав жоден агент.</value>
   </data>
+  <data name="MissingOnly" xml:space="preserve">
+    <value>Показано лише плани зі зниклим файлом</value>
+  </data>
+  <data name="ShowAllPlans" xml:space="preserve">
+    <value>До всіх планів</value>
+  </data>
 </root>

@@ -673,4 +673,10 @@
   <data name="NoReads" xml:space="preserve">
     <value>Chưa tác nhân nào đọc kế hoạch này.</value>
   </data>
+  <data name="MissingOnly" xml:space="preserve">
+    <value>Chỉ hiện kế hoạch bị thiếu tệp</value>
+  </data>
+  <data name="ShowAllPlans" xml:space="preserve">
+    <value>Quay lại tất cả kế hoạch</value>
+  </data>
 </root>

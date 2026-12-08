@@ -47,4 +47,31 @@ public sealed class MainViewModelTests : IDisposable
         Assert.Equal([PlanStatus.Closed, PlanStatus.InProgress, PlanStatus.Closed],
             rows.Select(r => _catalog.Plans.GetPlan(r.Id).Plan.Status));
     }
+
+    [Fact]
+    public void TheMissingFilterIsLeftByAStatusOrWhenNothingIsMissing()
+    {
+        var root = Path.Combine(_temp, "notes");
+        Directory.CreateDirectory(root);
+        var file = Path.Combine(root, "PLAN.md");
+        File.WriteAllText(file, "# Lost");
+        _catalog.Scans.Scan(root);
+        _catalog.Plans.SavePlan("Kept", "x");
+        File.Delete(file);
+        _catalog.Scans.Scan(root);
+        var model = Model();
+
+        model.ShowMissing = true;
+        Assert.Equal("Lost", Assert.Single(model.Rows).Title);
+        model.ToggleStatusCommand.Execute(model.Counters[0]);
+        Assert.False(model.ShowMissing);
+        Assert.Equal("Kept", Assert.Single(model.Rows).Title);
+
+        model.ShowMissing = true;
+        File.WriteAllText(file, "# Lost");
+        _catalog.Scans.Scan(root);
+        model.Reload();
+        Assert.False(model.ShowMissing);
+        Assert.Equal(2, model.Rows.Count);
+    }
 }

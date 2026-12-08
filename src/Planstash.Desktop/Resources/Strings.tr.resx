@@ -673,4 +673,10 @@
   <data name="NoReads" xml:space="preserve">
     <value>Bu planı henüz hiçbir ajan okumadı.</value>
   </data>
+  <data name="MissingOnly" xml:space="preserve">
+    <value>Yalnızca dosyası kayıp planlar gösteriliyor</value>
+  </data>
+  <data name="ShowAllPlans" xml:space="preserve">
+    <value>Tüm planlara dön</value>
+  </data>
 </root>

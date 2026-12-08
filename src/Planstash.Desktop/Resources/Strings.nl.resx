@@ -673,4 +673,10 @@
   <data name="NoReads" xml:space="preserve">
     <value>Nog geen agent heeft dit plan gelezen.</value>
   </data>
+  <data name="MissingOnly" xml:space="preserve">
+    <value>Alleen plannen met een ontbrekend bestand worden getoond</value>
+  </data>
+  <data name="ShowAllPlans" xml:space="preserve">
+    <value>Terug naar alle plannen</value>
+  </data>
 </root>

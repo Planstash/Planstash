@@ -673,4 +673,10 @@
   <data name="NoReads" xml:space="preserve">
     <value>このプランを読んだエージェントはまだいません。</value>
   </data>
+  <data name="MissingOnly" xml:space="preserve">
+    <value>ファイルが見つからないプランのみ表示中</value>
+  </data>
+  <data name="ShowAllPlans" xml:space="preserve">
+    <value>すべてのプランに戻る</value>
+  </data>
 </root>
