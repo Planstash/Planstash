@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <!-- The one version number: the command line, the app bundle and releases all read it. -->
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>

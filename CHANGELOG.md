@@ -4,6 +4,13 @@ Notable changes are listed here. The format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-08
+
+### Changed
+
+- The "Missing files" filter is shown only when a file is missing, says when it is active and is left by choosing a status.
+- The "Agent access" tab is now called "Agent reads" and says when no agent has read the plan.
+
 ## [0.1.0] - 2026-12-08
 
 First version.
