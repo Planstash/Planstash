@@ -38,7 +38,7 @@
     <value>狀態紀錄</value>
   </data>
   <data name="AgentAccesses" xml:space="preserve">
-    <value>代理程式存取紀錄</value>
+    <value>代理程式讀取紀錄</value>
   </data>
   <data name="MarkOpen" xml:space="preserve">
     <value>將所選標示為「待辦」</value>
@@ -669,5 +669,8 @@
   </data>
   <data name="CliNoBinary" xml:space="preserve">
     <value>此組建不含該工具。請使用封裝版應用程式。</value>
+  </data>
+  <data name="NoReads" xml:space="preserve">
+    <value>尚無代理程式讀取過此計畫。</value>
   </data>
 </root>

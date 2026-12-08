@@ -38,7 +38,7 @@
     <value>Історія статусів</value>
   </data>
   <data name="AgentAccesses" xml:space="preserve">
-    <value>Доступ агентів</value>
+    <value>Прочитання агентами</value>
   </data>
   <data name="MarkOpen" xml:space="preserve">
     <value>Позначити вибрані як «Відкрито»</value>
@@ -669,5 +669,8 @@
   </data>
   <data name="CliNoBinary" xml:space="preserve">
     <value>У цій збірці немає інструмента. Скористайтеся запакованим застосунком.</value>
+  </data>
+  <data name="NoReads" xml:space="preserve">
+    <value>Цей план ще не читав жоден агент.</value>
   </data>
 </root>

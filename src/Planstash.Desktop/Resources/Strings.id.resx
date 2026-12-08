@@ -38,7 +38,7 @@
     <value>Riwayat status</value>
   </data>
   <data name="AgentAccesses" xml:space="preserve">
-    <value>Akses agen</value>
+    <value>Pembacaan agen</value>
   </data>
   <data name="MarkOpen" xml:space="preserve">
     <value>Tandai pilihan sebagai Terbuka</value>
@@ -669,5 +669,8 @@
   </data>
   <data name="CliNoBinary" xml:space="preserve">
     <value>Build ini tidak menyertakan alatnya. Gunakan aplikasi paket.</value>
+  </data>
+  <data name="NoReads" xml:space="preserve">
+    <value>Belum ada agen yang membaca rencana ini.</value>
   </data>
 </root>

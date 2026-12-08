@@ -38,7 +38,7 @@
     <value>История статусов</value>
   </data>
   <data name="AgentAccesses" xml:space="preserve">
-    <value>Доступ агентов</value>
+    <value>Прочтения агентами</value>
   </data>
   <data name="MarkOpen" xml:space="preserve">
     <value>Отметить выбранные как «Открыт»</value>
@@ -669,5 +669,8 @@
   </data>
   <data name="CliNoBinary" xml:space="preserve">
     <value>В этой сборке нет инструмента. Используйте упакованное приложение.</value>
+  </data>
+  <data name="NoReads" xml:space="preserve">
+    <value>Этот план ещё не читал ни один агент.</value>
   </data>
 </root>

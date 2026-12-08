@@ -38,7 +38,7 @@
     <value>Histórico de status</value>
   </data>
   <data name="AgentAccesses" xml:space="preserve">
-    <value>Acessos de agentes</value>
+    <value>Leituras de agentes</value>
   </data>
   <data name="MarkOpen" xml:space="preserve">
     <value>Marcar selecionados como Aberto</value>
@@ -669,5 +669,8 @@
   </data>
   <data name="CliNoBinary" xml:space="preserve">
     <value>Esta compilação não tem a ferramenta. Use o aplicativo empacotado.</value>
+  </data>
+  <data name="NoReads" xml:space="preserve">
+    <value>Nenhum agente leu este plano ainda.</value>
   </data>
 </root>

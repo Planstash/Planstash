@@ -38,7 +38,7 @@
     <value>상태 기록</value>
   </data>
   <data name="AgentAccesses" xml:space="preserve">
-    <value>에이전트 접근</value>
+    <value>에이전트 읽기</value>
   </data>
   <data name="MarkOpen" xml:space="preserve">
     <value>선택 항목을 ‘열림’으로 표시</value>
@@ -669,5 +669,8 @@
   </data>
   <data name="CliNoBinary" xml:space="preserve">
     <value>이 빌드에는 도구가 없습니다. 패키지된 앱을 사용하세요.</value>
+  </data>
+  <data name="NoReads" xml:space="preserve">
+    <value>아직 이 계획을 읽은 에이전트가 없습니다.</value>
   </data>
 </root>

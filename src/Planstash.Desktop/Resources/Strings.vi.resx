@@ -38,7 +38,7 @@
     <value>Lịch sử trạng thái</value>
   </data>
   <data name="AgentAccesses" xml:space="preserve">
-    <value>Truy cập của tác nhân</value>
+    <value>Lượt đọc của tác nhân</value>
   </data>
   <data name="MarkOpen" xml:space="preserve">
     <value>Đánh dấu mục chọn là Đang mở</value>
@@ -669,5 +669,8 @@
   </data>
   <data name="CliNoBinary" xml:space="preserve">
     <value>Bản dựng này không có công cụ. Hãy dùng ứng dụng đóng gói.</value>
+  </data>
+  <data name="NoReads" xml:space="preserve">
+    <value>Chưa tác nhân nào đọc kế hoạch này.</value>
   </data>
 </root>

@@ -38,7 +38,7 @@
     <value>状态历史</value>
   </data>
   <data name="AgentAccesses" xml:space="preserve">
-    <value>代理访问记录</value>
+    <value>代理读取记录</value>
   </data>
   <data name="MarkOpen" xml:space="preserve">
     <value>将所选标记为“待办”</value>
@@ -669,5 +669,8 @@
   </data>
   <data name="CliNoBinary" xml:space="preserve">
     <value>此构建不含该工具。请使用打包版应用。</value>
+  </data>
+  <data name="NoReads" xml:space="preserve">
+    <value>还没有代理读取过此计划。</value>
   </data>
 </root>

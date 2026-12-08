@@ -38,7 +38,7 @@
     <value>Status history</value>
   </data>
   <data name="AgentAccesses" xml:space="preserve">
-    <value>Agent access</value>
+    <value>Agent reads</value>
   </data>
   <data name="MarkOpen" xml:space="preserve">
     <value>Mark selected as Open</value>
@@ -669,5 +669,8 @@
   </data>
   <data name="CliNoBinary" xml:space="preserve">
     <value>This build has no command line tool. Use the packaged app.</value>
+  </data>
+  <data name="NoReads" xml:space="preserve">
+    <value>No agent has read this plan yet.</value>
   </data>
 </root>

@@ -38,7 +38,7 @@
     <value>ステータス履歴</value>
   </data>
   <data name="AgentAccesses" xml:space="preserve">
-    <value>エージェントのアクセス</value>
+    <value>エージェントの読み取り</value>
   </data>
   <data name="MarkOpen" xml:space="preserve">
     <value>選択項目を「未着手」にする</value>
@@ -669,5 +669,8 @@
   </data>
   <data name="CliNoBinary" xml:space="preserve">
     <value>このビルドにはツールがありません。パッケージ版アプリを使ってください。</value>
+  </data>
+  <data name="NoReads" xml:space="preserve">
+    <value>このプランを読んだエージェントはまだいません。</value>
   </data>
 </root>

@@ -38,7 +38,7 @@
     <value>Statusgeschiedenis</value>
   </data>
   <data name="AgentAccesses" xml:space="preserve">
-    <value>Toegang door agents</value>
+    <value>Gelezen door agents</value>
   </data>
   <data name="MarkOpen" xml:space="preserve">
     <value>Selectie markeren als Open</value>
@@ -669,5 +669,8 @@
   </data>
   <data name="CliNoBinary" xml:space="preserve">
     <value>Deze build bevat het programma niet. Gebruik de verpakte app.</value>
+  </data>
+  <data name="NoReads" xml:space="preserve">
+    <value>Nog geen agent heeft dit plan gelezen.</value>
   </data>
 </root>

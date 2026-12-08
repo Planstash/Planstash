@@ -38,7 +38,7 @@
     <value>Cronologia degli stati</value>
   </data>
   <data name="AgentAccesses" xml:space="preserve">
-    <value>Accessi degli agenti</value>
+    <value>Letture degli agenti</value>
   </data>
   <data name="MarkOpen" xml:space="preserve">
     <value>Segna selezionati come Aperto</value>
@@ -669,5 +669,8 @@
   </data>
   <data name="CliNoBinary" xml:space="preserve">
     <value>Questa build non include lo strumento. Usa l’app pacchettizzata.</value>
+  </data>
+  <data name="NoReads" xml:space="preserve">
+    <value>Nessun agente ha ancora letto questo piano.</value>
   </data>
 </root>

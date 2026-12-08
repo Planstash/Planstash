@@ -38,7 +38,7 @@
     <value>Historia statusów</value>
   </data>
   <data name="AgentAccesses" xml:space="preserve">
-    <value>Dostęp agentów</value>
+    <value>Odczyty agentów</value>
   </data>
   <data name="MarkOpen" xml:space="preserve">
     <value>Oznacz zaznaczone jako Otwarte</value>
@@ -669,5 +669,8 @@
   </data>
   <data name="CliNoBinary" xml:space="preserve">
     <value>Ta kompilacja nie zawiera narzędzia. Użyj spakowanej aplikacji.</value>
+  </data>
+  <data name="NoReads" xml:space="preserve">
+    <value>Żaden agent nie przeczytał jeszcze tego planu.</value>
   </data>
 </root>

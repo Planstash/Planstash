@@ -38,7 +38,7 @@
     <value>स्थिति इतिहास</value>
   </data>
   <data name="AgentAccesses" xml:space="preserve">
-    <value>एजेंट की पहुँच</value>
+    <value>एजेंट पठन</value>
   </data>
   <data name="MarkOpen" xml:space="preserve">
     <value>चुने हुए को “खुला” चिह्नित करें</value>
@@ -669,5 +669,8 @@
   </data>
   <data name="CliNoBinary" xml:space="preserve">
     <value>इस बिल्ड में टूल नहीं है। पैकेज्ड ऐप उपयोग करें।</value>
+  </data>
+  <data name="NoReads" xml:space="preserve">
+    <value>इस प्लान को अभी किसी एजेंट ने नहीं पढ़ा है।</value>
   </data>
 </root>

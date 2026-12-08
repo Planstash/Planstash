@@ -38,7 +38,7 @@
     <value>Statusverlauf</value>
   </data>
   <data name="AgentAccesses" xml:space="preserve">
-    <value>Agentenzugriffe</value>
+    <value>Agenten-Lesezugriffe</value>
   </data>
   <data name="MarkOpen" xml:space="preserve">
     <value>Auswahl als „Offen“ markieren</value>
@@ -669,5 +669,8 @@
   </data>
   <data name="CliNoBinary" xml:space="preserve">
     <value>Dieser Build enthält kein Befehlszeilenwerkzeug. Nutze die paketierte App.</value>
+  </data>
+  <data name="NoReads" xml:space="preserve">
+    <value>Noch hat kein Agent diesen Plan gelesen.</value>
   </data>
 </root>

@@ -373,6 +373,8 @@
             </TabItem>
             <TabItem Header="{l10n:Loc AgentAccesses}">
               <ScrollViewer>
+                <Panel>
+                <TextBlock Classes="muted" Text="{l10n:Loc NoReads}" IsVisible="{Binding !Accesses.Count}" Margin="12,8" />
                 <ItemsControl x:Name="AccessList" ItemsSource="{Binding Accesses}" Margin="12,6">
                   <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="vm:LogLine">
@@ -383,6 +385,7 @@
                     </DataTemplate>
                   </ItemsControl.ItemTemplate>
                 </ItemsControl>
+                </Panel>
               </ScrollViewer>
             </TabItem>
           </TabControl>

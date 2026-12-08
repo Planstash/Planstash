@@ -38,7 +38,7 @@
     <value>Durum geçmişi</value>
   </data>
   <data name="AgentAccesses" xml:space="preserve">
-    <value>Ajan erişimleri</value>
+    <value>Ajan okumaları</value>
   </data>
   <data name="MarkOpen" xml:space="preserve">
     <value>Seçilenleri Açık işaretle</value>
@@ -669,5 +669,8 @@
   </data>
   <data name="CliNoBinary" xml:space="preserve">
     <value>Bu derlemede komut satırı aracı yok. Paketlenmiş uygulamayı kullan.</value>
+  </data>
+  <data name="NoReads" xml:space="preserve">
+    <value>Bu planı henüz hiçbir ajan okumadı.</value>
   </data>
 </root>
