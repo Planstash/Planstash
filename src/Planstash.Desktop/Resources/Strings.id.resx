@@ -763,4 +763,16 @@
   <data name="ClaimQuiet" xml:space="preserve">
     <value>Tidak ada commit selama 2 hari · commit terakhir: {0}</value>
   </data>
+  <data name="Archived" xml:space="preserve">
+    <value>Diarsipkan</value>
+  </data>
+  <data name="ArchiveAfter" xml:space="preserve">
+    <value>Arsipkan rencana selesai setelah (hari)</value>
+  </data>
+  <data name="ArchiveBody" xml:space="preserve">
+    <value>Rencana yang ditutup dan dibatalkan keluar dari daftar setelah waktu ini. Pencarian tetap menemukannya.</value>
+  </data>
+  <data name="ArchiveNever" xml:space="preserve">
+    <value>Tidak pernah</value>
+  </data>
 </root>

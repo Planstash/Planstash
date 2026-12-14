@@ -763,4 +763,16 @@
   <data name="ClaimQuiet" xml:space="preserve">
     <value>Không có commit trong 2 ngày · commit gần nhất: {0}</value>
   </data>
+  <data name="Archived" xml:space="preserve">
+    <value>Đã lưu trữ</value>
+  </data>
+  <data name="ArchiveAfter" xml:space="preserve">
+    <value>Lưu trữ kế hoạch đã xong sau (ngày)</value>
+  </data>
+  <data name="ArchiveBody" xml:space="preserve">
+    <value>Kế hoạch đã đóng hoặc đã hủy sẽ rời danh sách sau thời gian này. Tìm kiếm vẫn thấy chúng.</value>
+  </data>
+  <data name="ArchiveNever" xml:space="preserve">
+    <value>Không bao giờ</value>
+  </data>
 </root>

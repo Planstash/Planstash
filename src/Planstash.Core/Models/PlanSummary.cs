@@ -21,7 +21,8 @@ public sealed record PlanSummary(
     string Priority,
     string? Group,
     IReadOnlyList<string> BlockedBy,
-    IReadOnlyList<string> Tags)
+    IReadOnlyList<string> Tags,
+    bool Archived)
 {
     /// <summary>Something the caller should fix, although the change was made. Set only by a release.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]

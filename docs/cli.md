@@ -29,7 +29,7 @@ Finds the repositories under `<folder>` (up to 5 levels deep), reads their plan 
 ## list
 
 ```text
-planstash list [--status <status>] [--query <text>] [--priority <priority>] [--group <name>] [--tag <tag>]...
+planstash list [--status <status>] [--query <text>] [--priority <priority>] [--group <name>] [--tag <tag>]... [--archived]
 ```
 
 | Option | Value |
@@ -39,8 +39,9 @@ planstash list [--status <status>] [--query <text>] [--priority <priority>] [--g
 | `--priority` | `normal` or `high` |
 | `--group` | Only the plans of this group |
 | `--tag` | Only the plans with this tag; repeat it to require several |
+| `--archived` | Only the archive |
 
-Columns: id, status, priority, repository, title. Unfinished high priority plans come first, then the newest.
+Columns: id, status, priority, repository, title. Unfinished high priority plans come first, then the newest. Archived plans are left out unless `--query` or `--archived` is given.
 
 ## next
 
@@ -67,6 +68,14 @@ planstash set-status <PL-id> <status> [--note <text>]
 ```bash
 planstash set-status PL-5 closed --note "Shipped"
 ```
+
+## archive-after
+
+```text
+planstash archive-after [<days>]
+```
+
+Plans closed or cancelled that many days ago are archived: they leave the lists but searching still finds them. The default is 30, at most 3650, and `0` never archives. Without `<days>` it prints the current value, which the app and agents share. A file that was already finished when first scanned counts from when it was last written.
 
 ## tag
 

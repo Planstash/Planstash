@@ -23,7 +23,7 @@ public sealed class PlanTools(
         });
 
     [McpServerTool(Name = "list_plans", ReadOnly = true)]
-    [Description("List or search plans, unfinished high priority ones first, then the newest. Bodies are not included; call get_plan. If a title matches several plans, ask the user which id.")]
+    [Description("List or search plans, unfinished high priority ones first, then the newest. Plans finished long ago are archived: listed only with archived, but found by query. Bodies are not included; call get_plan. If a title matches several plans, ask the user which id.")]
     public CallToolResult ListPlans(
         long? repo_id = null,
         [Description("Any of open, in_progress, closed, cancelled, unknown.")] string[]? status = null,
@@ -34,14 +34,15 @@ public sealed class PlanTools(
         [Description("Your working folder (absolute). Lists the plans of the repository containing it; do not combine with repo_id.")] string? path = null,
         [Description("Only plans in this group.")] string? group = null,
         [Description("Only plans of this priority: normal or high.")] string? priority = null,
-        [Description("Only plans that have all of these tags.")] string[]? tags = null) =>
+        [Description("Only plans that have all of these tags.")] string[]? tags = null,
+        [Description("Only the archive: plans closed or cancelled long ago.")] bool archived = false) =>
         ToolResults.Run(() =>
         {
             var stale = Refresh();
             var repository = path is null ? null : repositories.FindRepository(path);
             if (repository is not null && repo_id is not null && repo_id != repository.Id)
                 throw new PlanstashException("invalid_input", "Pass either path or repo_id, not both.");
-            var page = plans.ListPlans(repository?.Id ?? repo_id, status, query, limit, cursor, include_missing, group, priority, tags);
+            var page = plans.ListPlans(repository?.Id ?? repo_id, status, query, limit, cursor, include_missing, group, priority, tags, archived);
             return new
             {
                 repository,

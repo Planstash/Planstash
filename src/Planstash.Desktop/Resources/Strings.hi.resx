@@ -763,4 +763,16 @@
   <data name="ClaimQuiet" xml:space="preserve">
     <value>2 दिनों से कोई कमिट नहीं · आख़िरी कमिट: {0}</value>
   </data>
+  <data name="Archived" xml:space="preserve">
+    <value>संग्रहित</value>
+  </data>
+  <data name="ArchiveAfter" xml:space="preserve">
+    <value>पूरे हुए प्लान इतने दिनों बाद संग्रहित करें</value>
+  </data>
+  <data name="ArchiveBody" xml:space="preserve">
+    <value>बंद और रद्द प्लान इतने समय बाद सूचियों से हट जाते हैं। खोज उन्हें अब भी ढूँढ लेती है।</value>
+  </data>
+  <data name="ArchiveNever" xml:space="preserve">
+    <value>कभी नहीं</value>
+  </data>
 </root>

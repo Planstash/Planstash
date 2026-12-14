@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.DependencyInjection;
 using Planstash.Core.Abstractions;
@@ -34,6 +35,17 @@ internal sealed class TestCatalog : IDisposable
     }
 
     public ICommitService Commits => _services.GetRequiredService<ICommitService>();
+
+    /// <summary>Dates every status change that many days back, instead of waiting.</summary>
+    public void AgeHistory(int days)
+    {
+        using var connection = new SqliteConnection($"Data Source={_databasePath};Pooling=False");
+        connection.Open();
+        using var command = connection.CreateCommand();
+        command.CommandText = "UPDATE events SET at = $at";
+        command.Parameters.AddWithValue("$at", DateTime.UtcNow.AddDays(-days).ToString("O", CultureInfo.InvariantCulture));
+        command.ExecuteNonQuery();
+    }
 
     public IPlanService Plans => _services.GetRequiredService<IPlanService>();
 

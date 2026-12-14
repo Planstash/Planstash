@@ -15,7 +15,13 @@ public interface IPlanService
         bool includeMissing = false,
         string? group = null,
         string? priority = null,
-        IReadOnlyCollection<string>? tags = null);
+        IReadOnlyCollection<string>? tags = null,
+        bool archived = false);
+
+    /// <summary>Days a plan stays in the lists after it is closed or cancelled. Zero means it is never archived.</summary>
+    int ArchiveAfterDays();
+
+    void SetArchiveAfterDays(int days);
 
     /// <summary>
     /// Plans nobody holds and nothing blocks: open ones, and work in progress that was released or whose claim
@@ -23,7 +29,7 @@ public interface IPlanService
     /// </summary>
     IReadOnlyList<ReadyPlan> ReadyPlans(long? repoId = null, int limit = 1);
 
-    /// <summary>Every plan in <see cref="PlanOrder"/> order. For the desktop list, which filters in memory.</summary>
+    /// <summary>Every plan, archived ones included, in <see cref="PlanOrder"/> order. For the desktop list, which filters in memory.</summary>
     IReadOnlyList<PlanSummary> AllPlans();
 
     /// <summary>

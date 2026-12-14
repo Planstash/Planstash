@@ -763,4 +763,16 @@
   <data name="ClaimQuiet" xml:space="preserve">
     <value>2日間コミットがありません · 最後のコミット: {0}</value>
   </data>
+  <data name="Archived" xml:space="preserve">
+    <value>アーカイブ済み</value>
+  </data>
+  <data name="ArchiveAfter" xml:space="preserve">
+    <value>完了したプランをアーカイブするまでの日数</value>
+  </data>
+  <data name="ArchiveBody" xml:space="preserve">
+    <value>クローズまたはキャンセルしたプランは、この期間が過ぎると一覧から外れます。検索では引き続き見つかります。</value>
+  </data>
+  <data name="ArchiveNever" xml:space="preserve">
+    <value>しない</value>
+  </data>
 </root>

@@ -147,6 +147,14 @@
                 </Grid>
               </ToggleButton>
 
+              <ToggleButton x:Name="ArchiveFilter" Classes="nav" IsChecked="{Binding ShowArchived}" IsVisible="{Binding ShowArchiveFilter}">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="9">
+                  <Path Data="M0,0 H8 V2 H0 Z M1,3 H7 V8 H1 Z" Fill="{DynamicResource MutedBrush}" Width="8" Height="8" VerticalAlignment="Center" />
+                  <TextBlock Grid.Column="1" Text="{l10n:Loc Archived}" />
+                  <TextBlock Grid.Column="2" Text="{Binding ArchivedCount}" Foreground="{DynamicResource MutedBrush}" />
+                </Grid>
+              </ToggleButton>
+
               <TextBlock Classes="section" Text="{l10n:Loc Repositories}" Margin="8,20,0,4" />
               <ListBox x:Name="RepoList" Classes="nav" ItemsSource="{Binding Repos}" SelectedItem="{Binding SelectedRepo}">
                 <ListBox.ItemTemplate>

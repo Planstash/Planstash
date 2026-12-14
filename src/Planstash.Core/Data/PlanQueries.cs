@@ -1,3 +1,4 @@
+using System.Globalization;
 using Planstash.Core.Data.Entities;
 using Planstash.Core.Exceptions;
 using Planstash.Core.Models;
@@ -15,8 +16,16 @@ internal static class PlanQueries
         db.Plans.Where(p => p.Availability != "excluded"
             && (p.Source != "file" || (p.Repo != null && p.Repo.Root.RemovedAt == null)));
 
-    public static List<PlanSummary> Summaries(IQueryable<PlanEntity> plans) =>
-        plans.Select(p => new
+    /// <summary>How long a finished plan stays in the lists, in days. Zero keeps it there.</summary>
+    public static int ArchiveAfterDays(PlanstashDbContext db) =>
+        (int)(db.Meta.Where(m => m.Key == PlanstashDbContext.ArchiveDays).Select(m => (long?)m.Value).SingleOrDefault()
+            ?? PlanArchive.DefaultDays);
+
+    public static List<PlanSummary> Summaries(PlanstashDbContext db, IQueryable<PlanEntity> plans)
+    {
+        var days = ArchiveAfterDays(db);
+        var cutoff = days == 0 ? null : DateTime.UtcNow.AddDays(-days).ToString("O", CultureInfo.InvariantCulture);
+        return plans.Select(p => new
         {
             Plan = p,
             RepoId = p.Repo != null && p.Repo.Root.RemovedAt == null ? p.RepoId : null,
@@ -25,6 +34,13 @@ internal static class PlanQueries
             p.Claim,
             Tags = p.Tags.Select(t => t.Name).ToList(),
             LastNoteAt = p.Notes.Max(n => (string?)n.At),
+            // When the plan last went from unfinished to finished, so that closed to cancelled keeps the date.
+            Finished = db.Events
+                .Where(e => e.PlanId == p.Id && (e.ToStatus == "closed" || e.ToStatus == "cancelled")
+                    && (e.FromStatus == null || (e.FromStatus != "closed" && e.FromStatus != "cancelled")))
+                .OrderByDescending(e => e.Id)
+                .Select(e => new { e.At, e.FromStatus })
+                .FirstOrDefault(),
             // Unfinished, visible plans this one waits for.
             BlockedBy = p.Dependencies
                 .Where(l => (l.DependsOn.LocalStatus ?? l.DependsOn.FileStatus ?? "unknown") != "closed"
@@ -47,13 +63,21 @@ internal static class PlanQueries
             string[] blockedBy = status is PlanStatus.Closed or PlanStatus.Cancelled
                 ? []
                 : x.BlockedBy.Order().Select(PlanId.Format).ToArray();
+            // A file that was already finished when a scan found it closed no later than it was last written.
+            var finishedAt = x.Finished is not { } f ? null
+                : f.FromStatus is null && string.CompareOrdinal(p.UpdatedAt, f.At) < 0 ? p.UpdatedAt
+                : f.At;
+            var archived = cutoff is not null && finishedAt is not null
+                && status is PlanStatus.Closed or PlanStatus.Cancelled
+                && string.CompareOrdinal(finishedAt, cutoff) <= 0;
             return new PlanSummary(PlanId.Format(p.Id), p.Title, x.RepoId, x.Repo, status, p.FileStatus, p.Source, p.RelPath,
                 p.Availability, p.Revision, p.UpdatedAt, claim, x.LastNoteAt, p.TasksDone, p.TasksTotal, p.Priority, x.Group,
-                blockedBy, x.Tags.Order(StringComparer.Ordinal).ToArray());
+                blockedBy, x.Tags.Order(StringComparer.Ordinal).ToArray(), archived);
         })
         .ToList();
+    }
 
     public static PlanSummary Find(PlanstashDbContext db, long id) =>
-        Summaries(Visible(db).Where(p => p.Id == id)).SingleOrDefault()
+        Summaries(db, Visible(db).Where(p => p.Id == id)).SingleOrDefault()
         ?? throw new PlanstashException("not_found", $"No plan with id PL-{id}.");
 }

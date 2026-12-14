@@ -8,8 +8,10 @@ namespace Planstash.Cli.Tui;
 /// <summary>What the terminal screen shows and does, without any terminal code.</summary>
 internal sealed class TuiModel(IPlanService plans, IRelationService relations)
 {
+    private const string ArchiveFilter = "archived";
+
     private static readonly string?[] Filters =
-        [null, PlanStatus.Open, PlanStatus.InProgress, PlanStatus.Closed, PlanStatus.Cancelled, PlanStatus.Unknown];
+        [null, PlanStatus.Open, PlanStatus.InProgress, PlanStatus.Closed, PlanStatus.Cancelled, PlanStatus.Unknown, ArchiveFilter];
 
     private int _filter;
 
@@ -34,7 +36,9 @@ internal sealed class TuiModel(IPlanService plans, IRelationService relations)
         var inText = plans.SearchContent(Search);
         Plans = plans.AllPlans()
             .Where(p => p.Availability != Availability.Missing
-                && (Filter is null || p.Status == Filter)
+                && (Filter == ArchiveFilter
+                    ? p.Archived
+                    : (Filter is null || p.Status == Filter) && (!p.Archived || Search.Trim().Length > 0))
                 && (!HighOnly || p.Priority == PlanPriority.High)
                 && (Search.Trim().Length == 0 || inText.Contains(p.Id)
                     || new[] { p.Id, p.Title, p.Repo, p.Path, Hashtags(p) }.Any(f =>

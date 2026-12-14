@@ -7,7 +7,7 @@
 | Tool | Parameters (`?` optional) | Purpose |
 | --- | --- | --- |
 | `list_repositories` | `query?` | Tracked repositories with their ids |
-| `list_plans` | `repo_id?` `path?` `status?` `query?` `group?` `priority?` `tags?` `limit?` `cursor?` `include_missing?` | List or search plans, without bodies |
+| `list_plans` | `repo_id?` `path?` `status?` `query?` `group?` `priority?` `tags?` `limit?` `cursor?` `include_missing?` `archived?` | List or search plans, without bodies |
 | `next_plan` | `path?` `repo_id?` `limit?` | Plans nobody holds and nothing blocks, best first |
 | `get_plan` | `id` `max_chars?` `offset?` `include_history?` `include_reads?` | Claim, last handoff, dependencies, text and history |
 | `save_plan` | `title` `markdown?` `repo_id?` `request_id?` `template?` | Save a new plan in the catalog (no file is written) |
@@ -52,7 +52,7 @@ A claim lasts 120 minutes without a note by default (5–480), then shows as sta
 
 ## Limits and errors
 
-`list_plans` returns 25 plans by default (up to 100) with `next_cursor`. `get_plan` returns up to 20,000 characters; read the rest with `offset`. Reads are recorded and kept for 90 days.
+`list_plans` returns 25 plans by default (up to 100) with `next_cursor`. Plans closed or cancelled long ago (30 days unless changed) are archived: listed with `archived`, and found by `query`. `get_plan` returns up to 20,000 characters; read the rest with `offset`. Reads are recorded and kept for 90 days.
 
 A failed call returns `error`, `message`, `retryable` and `current_revision`. Error codes include `invalid_input`, `not_found`, `conflict` (read the plan again), `claimed`, `claim_lost`, `busy` (retry), `not_initialized` and `upgrade_required`.
 

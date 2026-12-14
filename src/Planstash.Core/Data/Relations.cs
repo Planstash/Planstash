@@ -12,7 +12,7 @@ internal static class Relations
         Load(db, db.Links.Where(l => l.DependsOnId == plan).Select(l => l.PlanId).ToList());
 
     private static List<RelatedPlan> Load(PlanstashDbContext db, List<long> ids) =>
-        PlanQueries.Summaries(PlanQueries.Visible(db).Where(p => ids.Contains(p.Id)).OrderBy(p => p.Id))
+        PlanQueries.Summaries(db, PlanQueries.Visible(db).Where(p => ids.Contains(p.Id)).OrderBy(p => p.Id))
             .Select(p =>
             {
                 var key = PlanId.Parse(p.Id);

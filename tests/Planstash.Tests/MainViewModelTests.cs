@@ -74,4 +74,34 @@ public sealed class MainViewModelTests : IDisposable
         Assert.False(model.ShowMissing);
         Assert.Equal(2, model.Rows.Count);
     }
+
+    [Fact]
+    public void TheArchiveHasItsOwnFilterAndSearchReachesIt()
+    {
+        var done = _catalog.Plans.SavePlan("Long done", "x");
+        _catalog.Plans.SetStatus(done.Id, PlanStatus.Closed, done.Revision);
+        _catalog.AgeHistory(31);
+        _catalog.Plans.SavePlan("Current", "x");
+        var model = Model();
+
+        Assert.Equal("Current", Assert.Single(model.Rows).Title);
+        Assert.Equal((1, 1), (model.Counters[0].Count, model.ArchivedCount));
+        model.Search = "Long done";
+        Assert.Equal("Long done", Assert.Single(model.Rows).Title);
+        model.Search = "";
+
+        model.ShowArchived = true;
+        Assert.Equal("Long done", Assert.Single(model.Rows).Title);
+        model.ToggleStatusCommand.Execute(model.Counters[0]);
+        Assert.False(model.ShowArchived);
+        Assert.Equal("Current", Assert.Single(model.Rows).Title);
+
+        model.Reveal(done.Id);
+        Assert.True(model.ShowArchived);
+        Assert.Equal(done.Id, model.Selected?.Id);
+
+        model.SelectedArchiveOption = model.ArchiveOptions.Single(o => o.Value == "0");
+        Assert.False(model.ShowArchived);
+        Assert.Equal((0, 2), (_catalog.Plans.ArchiveAfterDays(), model.Rows.Count));
+    }
 }

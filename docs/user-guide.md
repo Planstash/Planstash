@@ -32,6 +32,10 @@ Tags such as `backend` or `bug` say what a plan is about; priority is not a tag.
 
 **Dependency graph** in the sidebar draws what waits for what, for a group, a repository or every plan. Arrows point from a plan to the plan that waits for it, and finished dependencies are dashed. The plan that blocks the most unfinished plans, directly or through others, is highlighted; ties are all highlighted. A group or repository also shows the plans outside it, faded, that are part of the same chains. Plans without dependencies are only counted. Click a plan to open it. The window changes nothing.
 
+## Archive
+
+A plan closed or cancelled 30 days ago moves out of the list into **Archived** in the sidebar; choosing a status leaves the archive. Searching still finds it, and reopening it brings it back. Change the age, or choose **Never**, in **Settings > General**. A file that was already finished when first scanned counts from when it was last written. Nothing is deleted and no file changes.
+
 ## Activity
 
 The **Activity** window opens on what was started and closed today or in 7 or 30 days, work that looks stuck and activity per agent. **Repositories** shows each one's standing (open, in progress, unknown, stuck, blocked, last activity, who is working); click one to filter the list. **Recent actions** is a filterable history by day.

@@ -58,6 +58,21 @@
             </StackPanel>
           </DockPanel>
           <Border Height="1" Background="{DynamicResource LineBrush}" />
+          <DockPanel>
+            <ComboBox x:Name="ArchiveBox" DockPanel.Dock="Right" Width="160" ItemsSource="{Binding ArchiveOptions}"
+                      SelectedItem="{Binding SelectedArchiveOption}" AutomationProperties.Name="{l10n:Loc ArchiveAfter}" VerticalAlignment="Top">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:FilterOption">
+                  <TextBlock Text="{Binding Label}" />
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <StackPanel Spacing="3" Margin="0,0,16,0">
+              <TextBlock Text="{l10n:Loc ArchiveAfter}" FontWeight="SemiBold" TextWrapping="Wrap" />
+              <TextBlock Classes="muted" Text="{l10n:Loc ArchiveBody}" TextWrapping="Wrap" />
+            </StackPanel>
+          </DockPanel>
+          <Border Height="1" Background="{DynamicResource LineBrush}" />
           <DockPanel x:Name="AutoStartPanel" x:DataType="vm:AutoStartViewModel">
             <CheckBox x:Name="AutoStartBox" DockPanel.Dock="Right" IsChecked="{Binding IsEnabled}" IsEnabled="{Binding IsSupported}" MinWidth="0"
                       AutomationProperties.Name="{l10n:Loc StartAtLogin}" VerticalAlignment="Top" />

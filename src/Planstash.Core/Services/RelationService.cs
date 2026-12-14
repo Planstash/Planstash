@@ -97,7 +97,7 @@ internal sealed class RelationService(CatalogDatabase database) : IRelationServi
     {
         using var db = database.Open();
         var ids = db.Groups.AsNoTracking().ToDictionary(g => g.Name, g => g.Id, StringComparer.OrdinalIgnoreCase);
-        return PlanQueries.Summaries(PlanQueries.Visible(db))
+        return PlanQueries.Summaries(db, PlanQueries.Visible(db))
             .Where(p => p.Group is not null)
             .GroupBy(p => p.Group!, StringComparer.OrdinalIgnoreCase)
             .Select(g => new PlanGroup(ids[g.Key], g.Key,
@@ -109,7 +109,7 @@ internal sealed class RelationService(CatalogDatabase database) : IRelationServi
     public DependencyGraph Graph(string? group = null, long? repoId = null)
     {
         using var db = database.Open();
-        var plans = PlanQueries.Summaries(PlanQueries.Visible(db).OrderBy(p => p.Id)).ToDictionary(p => PlanId.Parse(p.Id));
+        var plans = PlanQueries.Summaries(db, PlanQueries.Visible(db).OrderBy(p => p.Id)).ToDictionary(p => PlanId.Parse(p.Id));
         var links = db.Links.AsNoTracking().ToList()
             .Where(l => plans.ContainsKey(l.PlanId) && plans.ContainsKey(l.DependsOnId))
             .ToList();

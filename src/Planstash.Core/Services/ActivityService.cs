@@ -44,7 +44,7 @@ internal sealed class ActivityService(CatalogDatabase database) : IActivityServi
             .OrderByDescending(a => a.Actions)
             .ToList();
 
-        var current = PlanQueries.Summaries(PlanQueries.Visible(db))
+        var current = PlanQueries.Summaries(db, PlanQueries.Visible(db))
             .Where(p => p.Availability != Availability.Missing)
             .ToList();
         return new(inPeriod.Count(IsOpening), inPeriod.Count(IsClosing),
@@ -54,7 +54,7 @@ internal sealed class ActivityService(CatalogDatabase database) : IActivityServi
     public IReadOnlyList<RepositoryStatus> Repositories()
     {
         using var db = database.Open();
-        var plans = PlanQueries.Summaries(PlanQueries.Visible(db))
+        var plans = PlanQueries.Summaries(db, PlanQueries.Visible(db))
             .Where(p => p.Availability != Availability.Missing)
             .ToList();
         var stuck = Stuck(plans).Select(s => s.Plan.Id).ToHashSet(StringComparer.Ordinal);

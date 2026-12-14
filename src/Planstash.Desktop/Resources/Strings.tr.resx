@@ -763,4 +763,16 @@
   <data name="ClaimQuiet" xml:space="preserve">
     <value>2 gündür commit yok · son commit: {0}</value>
   </data>
+  <data name="Archived" xml:space="preserve">
+    <value>Arşivlenmiş</value>
+  </data>
+  <data name="ArchiveAfter" xml:space="preserve">
+    <value>Biten planları arşivleme süresi (gün)</value>
+  </data>
+  <data name="ArchiveBody" xml:space="preserve">
+    <value>Kapatılan ve iptal edilen planlar bu süre sonunda listelerden çıkar. Arama onları yine bulur.</value>
+  </data>
+  <data name="ArchiveNever" xml:space="preserve">
+    <value>Hiçbir zaman</value>
+  </data>
 </root>

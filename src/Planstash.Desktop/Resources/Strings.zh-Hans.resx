@@ -763,4 +763,16 @@
   <data name="ClaimQuiet" xml:space="preserve">
     <value>已 2 天没有提交 · 最后一次提交：{0}</value>
   </data>
+  <data name="Archived" xml:space="preserve">
+    <value>已归档</value>
+  </data>
+  <data name="ArchiveAfter" xml:space="preserve">
+    <value>完成的计划在多少天后归档</value>
+  </data>
+  <data name="ArchiveBody" xml:space="preserve">
+    <value>已关闭和已取消的计划超过此时间后会从列表中移除。搜索仍可找到它们。</value>
+  </data>
+  <data name="ArchiveNever" xml:space="preserve">
+    <value>从不</value>
+  </data>
 </root>

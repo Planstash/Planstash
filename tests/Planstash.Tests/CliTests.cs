@@ -45,4 +45,14 @@ public sealed class CliTests : IDisposable
         using (var catalog = new TestCatalog(Database)) Assert.Empty(catalog.Plans.AllPlans());
         Assert.Equal(2, await Run("backup", "bogus"));
     }
+
+    [Fact]
+    public async Task TheArchiveAgeIsKeptInTheCatalog()
+    {
+        Assert.Equal(0, await Run("archive-after", "7"));
+        using (var catalog = new TestCatalog(Database)) Assert.Equal(7, catalog.Plans.ArchiveAfterDays());
+
+        Assert.Equal(2, await Run("archive-after", "soon"));
+        Assert.Equal(1, await Run("archive-after", "99999"));
+    }
 }

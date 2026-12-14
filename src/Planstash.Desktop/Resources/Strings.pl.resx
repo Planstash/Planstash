@@ -763,4 +763,16 @@
   <data name="ClaimQuiet" xml:space="preserve">
     <value>Brak commitów od 2 dni · ostatni commit: {0}</value>
   </data>
+  <data name="Archived" xml:space="preserve">
+    <value>Zarchiwizowane</value>
+  </data>
+  <data name="ArchiveAfter" xml:space="preserve">
+    <value>Archiwizuj zakończone plany po (dniach)</value>
+  </data>
+  <data name="ArchiveBody" xml:space="preserve">
+    <value>Zamknięte i anulowane plany znikają po tym czasie z list. Wyszukiwanie nadal je znajduje.</value>
+  </data>
+  <data name="ArchiveNever" xml:space="preserve">
+    <value>Nigdy</value>
+  </data>
 </root>

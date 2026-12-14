@@ -52,7 +52,8 @@ internal sealed class PlanService(CatalogDatabase database) : IPlanService
         bool includeMissing = false,
         string? group = null,
         string? priority = null,
-        IReadOnlyCollection<string>? tags = null)
+        IReadOnlyCollection<string>? tags = null,
+        bool archived = false)
     {
         var wanted = (tags ?? []).Select(TagNames.Normalize).ToList();
         if (priority is not null && !PlanPriority.All.Contains(priority))
@@ -66,11 +67,13 @@ internal sealed class PlanService(CatalogDatabase database) : IPlanService
         using var db = database.Open();
         CatalogRules.RequireInitialized(db);
         var inText = SearchContent(query ?? "");
-        var all = Ordered(PlanQueries.Summaries(PlanQueries.Visible(db)))
+        var all = Ordered(PlanQueries.Summaries(db, PlanQueries.Visible(db)))
             .Where(p => (repoId is null || p.RepoId == repoId)
                 && (group is null || string.Equals(p.Group, group.Trim(), StringComparison.OrdinalIgnoreCase))
                 && (statuses is not { Count: > 0 } || statuses.Contains(p.Status))
                 && (includeMissing || p.Availability != Availability.Missing)
+                // A search looks everywhere; without one the archive is a list of its own.
+                && (archived ? p.Archived : !p.Archived || !string.IsNullOrWhiteSpace(query))
                 && (priority is null || p.Priority == priority)
                 && wanted.All(p.Tags.Contains)
                 && (CatalogRules.Matches(query, p.Title, p.Repo, p.Path) || inText.Contains(p.Id)))
@@ -95,7 +98,7 @@ internal sealed class PlanService(CatalogDatabase database) : IPlanService
         if (limit is < 1 or > 20) throw Invalid("limit must be between 1 and 20.");
         using var db = database.Open();
         CatalogRules.RequireInitialized(db);
-        var all = PlanQueries.Summaries(PlanQueries.Visible(db));
+        var all = PlanQueries.Summaries(db, PlanQueries.Visible(db));
         var unblocks = all.SelectMany(p => p.BlockedBy).CountBy(id => id).ToDictionary();
         var handoffs = db.Notes.Where(n => n.Kind == NoteKind.Handoff).Select(n => n.PlanId).Distinct().ToHashSet();
 
@@ -116,10 +119,30 @@ internal sealed class PlanService(CatalogDatabase database) : IPlanService
             .ToList();
     }
 
+    public int ArchiveAfterDays()
+    {
+        using var db = database.Open();
+        return PlanQueries.ArchiveAfterDays(db);
+    }
+
+    public void SetArchiveAfterDays(int days)
+    {
+        if (days is < 0 or > PlanArchive.MaxDays) throw Invalid($"days must be between 0 and {PlanArchive.MaxDays}.");
+        database.Write(db =>
+        {
+            var row = db.Meta.SingleOrDefault(m => m.Key == PlanstashDbContext.ArchiveDays);
+            if (row is null) db.Meta.Add(new MetaEntity { Key = PlanstashDbContext.ArchiveDays, Value = days });
+            else row.Value = days;
+            db.SaveChanges();
+            db.Touch();
+            return days;
+        });
+    }
+
     public IReadOnlyList<PlanSummary> AllPlans()
     {
         using var db = database.Open();
-        return Ordered(PlanQueries.Summaries(PlanQueries.Visible(db)));
+        return Ordered(PlanQueries.Summaries(db, PlanQueries.Visible(db)));
     }
 
     public PlanDetail GetPlan(string id)
@@ -144,7 +167,7 @@ internal sealed class PlanService(CatalogDatabase database) : IPlanService
         using var db = database.Open();
         var lost = PlanQueries.Find(db, key);
         if (lost.Source != PlanSource.File || lost.Availability != Availability.Missing) return [];
-        return PlanQueries.Summaries(Untouched(db)
+        return PlanQueries.Summaries(db, Untouched(db)
             .Where(p => p.RepoId == lost.RepoId && p.Id != key)
             .OrderByDescending(p => p.Id));
     }

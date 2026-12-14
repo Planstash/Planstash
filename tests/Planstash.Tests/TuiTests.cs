@@ -39,4 +39,19 @@ public sealed class TuiTests : IDisposable
         Assert.Equal((PlanStatus.Open, "Second"), (model.Filter, Assert.Single(model.Plans).Title));
         Assert.Equal("", model.Detail(5));
     }
+
+    [Fact]
+    public void ArchivedPlansHaveTheirOwnFilter()
+    {
+        var model = new TuiModel(_catalog.Plans, _catalog.Relations);
+        model.Reload();
+        model.SetStatus(0, PlanStatus.Closed);
+        _catalog.AgeHistory(31);
+        model.Reload();
+        Assert.Single(model.Plans);
+
+        while (model.Filter != "archived") model.NextFilter();
+
+        Assert.True(Assert.Single(model.Plans).Archived);
+    }
 }

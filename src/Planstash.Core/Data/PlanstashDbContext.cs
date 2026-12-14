@@ -8,6 +8,8 @@ internal sealed class PlanstashDbContext(DbContextOptions<PlanstashDbContext> op
 {
     public const string ChangeSequence = "change_seq";
 
+    public const string ArchiveDays = "archive_days";
+
     public DbSet<RootEntity> Roots => Set<RootEntity>();
     public DbSet<RepoEntity> Repos => Set<RepoEntity>();
     public DbSet<PlanEntity> Plans => Set<PlanEntity>();

@@ -30,6 +30,23 @@ public sealed class McpTests : IDisposable
     }
 
     [Fact]
+    public async Task ListPlansCanShowTheArchive()
+    {
+        var database = Path.Combine(_temp, "planstash.db");
+        using (var catalog = new TestCatalog(database))
+        {
+            var plan = catalog.Plans.SavePlan("Long done", "x");
+            catalog.Plans.SetStatus(plan.Id, "closed", plan.Revision);
+            catalog.AgeHistory(31);
+        }
+        await using var agent = await Connect("codex");
+
+        Assert.Equal(0, (await Call(agent, "list_plans", new { })).GetProperty("total").GetInt32());
+        var archive = await Call(agent, "list_plans", new { archived = true });
+        Assert.True(archive.GetProperty("plans")[0].GetProperty("archived").GetBoolean());
+    }
+
+    [Fact]
     public async Task OneAgentContinuesWhereAnotherStopped()
     {
         await using var codex = await Connect("codex");

@@ -89,6 +89,29 @@ public sealed partial class MainViewModel : ObservableObject
         SelectedTheme = ThemeOptions.First(o => o.Value == Theme);
     }
 
+    private void LoadArchiveOptions()
+    {
+        var days = _plans.ArchiveAfterDays();
+        // A value set from the command line is offered too.
+        var options = new[] { 7, 30, 90, 180, 365, days }.Where(d => d > 0).Distinct().Order().Append(0)
+            .Select(d => new FilterOption(d.ToString(CultureInfo.InvariantCulture),
+                d == 0 ? Strings.ArchiveNever : d.ToString(Localizer.Instance.Culture)))
+            .ToList();
+        if (!options.SequenceEqual(ArchiveOptions)) ArchiveOptions = options;
+        SelectedArchiveOption = ArchiveOptions.First(o => o.Value == days.ToString(CultureInfo.InvariantCulture));
+    }
+
+    [ObservableProperty] public partial IReadOnlyList<FilterOption> ArchiveOptions { get; set; } = [];
+    [ObservableProperty] public partial FilterOption? SelectedArchiveOption { get; set; }
+
+    partial void OnSelectedArchiveOptionChanged(FilterOption? value)
+    {
+        // Also set while loading, which must not write.
+        if (_reloading || value?.Value is not { } text) return;
+        Try(() => _plans.SetArchiveAfterDays(int.Parse(text, CultureInfo.InvariantCulture)));
+        Reload();
+    }
+
     [ObservableProperty] public partial string? Theme { get; set; }
     [ObservableProperty] public partial IReadOnlyList<ThemeOption> ThemeOptions { get; set; } = [];
     [ObservableProperty] public partial ThemeOption? SelectedTheme { get; set; }
@@ -150,6 +173,9 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty] public partial bool HighOnly { get; set; }
     [ObservableProperty] public partial int HighCount { get; set; }
     [ObservableProperty] public partial bool ShowHighFilter { get; set; }
+    [ObservableProperty] public partial bool ShowArchived { get; set; }
+    [ObservableProperty] public partial int ArchivedCount { get; set; }
+    [ObservableProperty] public partial bool ShowArchiveFilter { get; set; }
     [ObservableProperty] public partial PlanRow? Selected { get; set; }
     [ObservableProperty] public partial string Markdown { get; set; } = "";
     [ObservableProperty] public partial string SourceInfo { get; set; } = "";
@@ -165,7 +191,31 @@ public sealed partial class MainViewModel : ObservableObject
 
     partial void OnSelectedRepoChanged(RepoOption? value) => ApplyFilter();
     partial void OnSearchChanged(string value) => ApplyFilter();
-    partial void OnShowMissingChanged(bool value) => ApplyFilter();
+    partial void OnShowMissingChanged(bool value)
+    {
+        if (value) ShowArchived = false;
+        ApplyFilter();
+    }
+
+    // The repository and tag counts are those of the list in view, so they are counted again.
+    partial void OnShowArchivedChanged(bool value)
+    {
+        if (value)
+        {
+            ShowMissing = false;
+            foreach (var counter in Counters) counter.IsSelected = counter == Counters[0];
+        }
+        _reloading = true;
+        try
+        {
+            Try(LoadFilters);
+        }
+        finally
+        {
+            _reloading = false;
+        }
+        ApplyFilter();
+    }
     partial void OnHighOnlyChanged(bool value) => ApplyFilter();
     partial void OnSelectedChanged(PlanRow? value) => ShowDetail();
 
@@ -211,6 +261,7 @@ public sealed partial class MainViewModel : ObservableObject
         _reloading = true;
         try
         {
+            LoadArchiveOptions();
             LoadFilters();
         }
         finally
@@ -239,7 +290,7 @@ public sealed partial class MainViewModel : ObservableObject
 
         var repositories = IsEmpty ? [] : _repositories.ListRepositories();
         var duplicates = repositories.GroupBy(r => r.Name).Where(g => g.Count() > 1).Select(g => g.Key).ToHashSet();
-        var present = _all.Where(p => p.Availability != Availability.Missing).ToList();
+        var present = _all.Where(p => p.Availability != Availability.Missing && p.Archived == ShowArchived).ToList();
         Repos.Clear();
         Repos.Add(new(null, Strings.AllRepositories, present.Count));
         foreach (var r in repositories.Where(r => _all.Any(p => p.RepoId == r.Id)))
@@ -267,9 +318,10 @@ public sealed partial class MainViewModel : ObservableObject
     private void ToggleStatus(Counter counter)
     {
         // Choosing the active filter again returns to every status.
-        var next = counter.IsSelected && !ShowMissing ? Counters[0] : counter;
+        var next = counter.IsSelected && !ShowMissing && !ShowArchived ? Counters[0] : counter;
         foreach (var c in Counters) c.IsSelected = c == next;
         if (ShowMissing) ShowMissing = false;
+        else if (ShowArchived) ShowArchived = false;
         else ApplyFilter();
     }
 
@@ -283,7 +335,8 @@ public sealed partial class MainViewModel : ObservableObject
             && (SelectedGroup?.Name is not { } group || string.Equals(p.Group, group, StringComparison.OrdinalIgnoreCase))
             && (SelectedTag?.Name is not { } tag || p.Tags.Contains(tag))).ToList();
         foreach (var counter in Counters)
-            counter.Count = scope.Count(p => (counter.Value == "" || p.Status == counter.Value) && p.Availability != Availability.Missing);
+            counter.Count = scope.Count(p => (counter.Value == "" || p.Status == counter.Value) && p.Availability != Availability.Missing
+                && !p.Archived);
         MissingCount = scope.Count(p => p.Availability == Availability.Missing);
         if (ShowMissing && MissingCount == 0)
         {
@@ -291,14 +344,25 @@ public sealed partial class MainViewModel : ObservableObject
             return;
         }
 
-        HighCount = scope.Count(p => p.Priority == PlanPriority.High && p.Availability != Availability.Missing);
+        ArchivedCount = scope.Count(p => p.Archived && p.Availability != Availability.Missing);
+        ShowArchiveFilter = ArchivedCount > 0;
+        if (ShowArchived && ArchivedCount == 0)
+        {
+            ShowArchived = false;
+            return;
+        }
+
+        HighCount = scope.Count(p => p.Priority == PlanPriority.High && p.Availability != Availability.Missing
+            && p.Archived == ShowArchived);
         ShowHighFilter = HighOnly || HighCount > 0;
 
         var status = Counters.FirstOrDefault(c => c.IsSelected && c.Value != "")?.Value;
         var compare = Localizer.Instance.Culture.CompareInfo;
         var inText = string.IsNullOrWhiteSpace(Search) ? null : _plans.SearchContent(Search, compare);
         var rows = scope.Where(p =>
-                (ShowMissing ? p.Availability == Availability.Missing : p.Availability != Availability.Missing)
+                (ShowMissing ? p.Availability == Availability.Missing : p.Availability != Availability.Missing
+                    // A search looks everywhere; without one the archive is a list of its own.
+                    && (ShowArchived ? p.Archived : !p.Archived || inText is not null))
                 && (status is null || p.Status == status)
                 && (!HighOnly || p.Priority == PlanPriority.High)
                 && (string.IsNullOrWhiteSpace(Search)
@@ -507,6 +571,7 @@ public sealed partial class MainViewModel : ObservableObject
     {
         var plan = _plans.SavePlan(title, markdown, repoId);
         Reload();
+        ShowArchived = false;
         Selected = Rows.FirstOrDefault(r => r.Plan.Id == plan.Id);
         Message = Localizer.Format(Strings.Created, plan.Id);
     });
@@ -518,6 +583,7 @@ public sealed partial class MainViewModel : ObservableObject
         foreach (var counter in Counters) counter.IsSelected = counter == Counters[0];
         Search = "";
         ShowMissing = false;
+        ShowArchived = false;
         HighOnly = false;
         SelectedGroup = Groups.FirstOrDefault();
         SelectedTag = Tags.FirstOrDefault();
@@ -533,6 +599,7 @@ public sealed partial class MainViewModel : ObservableObject
         Search = "";
         HighOnly = false;
         ShowMissing = _all.Any(p => p.Id == id && p.Availability == Availability.Missing);
+        ShowArchived = !ShowMissing && _all.Any(p => p.Id == id && p.Archived);
         SelectedRepo = Repos.FirstOrDefault();
         SelectedGroup = Groups.FirstOrDefault();
         SelectedTag = Tags.FirstOrDefault();

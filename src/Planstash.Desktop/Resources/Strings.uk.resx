@@ -763,4 +763,16 @@
   <data name="ClaimQuiet" xml:space="preserve">
     <value>Немає комітів уже 2 дні · останній коміт: {0}</value>
   </data>
+  <data name="Archived" xml:space="preserve">
+    <value>В архіві</value>
+  </data>
+  <data name="ArchiveAfter" xml:space="preserve">
+    <value>Архівувати завершені плани через (днів)</value>
+  </data>
+  <data name="ArchiveBody" xml:space="preserve">
+    <value>Закриті та скасовані плани після цього терміну зникають зі списків. Пошук і далі їх знаходить.</value>
+  </data>
+  <data name="ArchiveNever" xml:space="preserve">
+    <value>Ніколи</value>
+  </data>
 </root>
