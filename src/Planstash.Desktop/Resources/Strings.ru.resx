@@ -736,4 +736,25 @@
   <data name="NotifyStale" xml:space="preserve">
     <value>Бронь истекла</value>
   </data>
+  <data name="DependencyGraph" xml:space="preserve">
+    <value>Граф зависимостей</value>
+  </data>
+  <data name="GraphBlocksMost" xml:space="preserve">
+    <value>Блокирует больше всего (ждут: {0}): {1}</value>
+  </data>
+  <data name="GraphBlocks" xml:space="preserve">
+    <value>Блокирует: {0}</value>
+  </data>
+  <data name="GraphNothingBlocks" xml:space="preserve">
+    <value>Ни один незавершённый план не блокирует другой</value>
+  </data>
+  <data name="GraphEmpty" xml:space="preserve">
+    <value>Здесь нет зависимостей</value>
+  </data>
+  <data name="GraphUnlinked" xml:space="preserve">
+    <value>Планы без зависимостей, не показаны: {0}</value>
+  </data>
+  <data name="GraphLegend" xml:space="preserve">
+    <value>Стрелки указывают на план, который ждёт. Бледные планы не входят в эту выборку.</value>
+  </data>
 </root>

@@ -736,4 +736,25 @@
   <data name="NotifyStale" xml:space="preserve">
     <value>A claim went stale</value>
   </data>
+  <data name="DependencyGraph" xml:space="preserve">
+    <value>Dependency graph</value>
+  </data>
+  <data name="GraphBlocksMost" xml:space="preserve">
+    <value>Blocks the most ({0} waiting): {1}</value>
+  </data>
+  <data name="GraphBlocks" xml:space="preserve">
+    <value>Blocks {0}</value>
+  </data>
+  <data name="GraphNothingBlocks" xml:space="preserve">
+    <value>No unfinished plan blocks another</value>
+  </data>
+  <data name="GraphEmpty" xml:space="preserve">
+    <value>No dependencies here</value>
+  </data>
+  <data name="GraphUnlinked" xml:space="preserve">
+    <value>Plans without dependencies, not shown: {0}</value>
+  </data>
+  <data name="GraphLegend" xml:space="preserve">
+    <value>Arrows point to the plan that waits. Faded plans are outside this selection.</value>
+  </data>
 </root>

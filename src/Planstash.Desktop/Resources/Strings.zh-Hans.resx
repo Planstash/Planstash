@@ -736,4 +736,25 @@
   <data name="NotifyStale" xml:space="preserve">
     <value>有认领已过期</value>
   </data>
+  <data name="DependencyGraph" xml:space="preserve">
+    <value>依赖关系图</value>
+  </data>
+  <data name="GraphBlocksMost" xml:space="preserve">
+    <value>阻塞最多（{0} 个在等待）：{1}</value>
+  </data>
+  <data name="GraphBlocks" xml:space="preserve">
+    <value>阻塞 {0} 个</value>
+  </data>
+  <data name="GraphNothingBlocks" xml:space="preserve">
+    <value>没有未完成的计划在阻塞其他计划</value>
+  </data>
+  <data name="GraphEmpty" xml:space="preserve">
+    <value>这里没有依赖关系</value>
+  </data>
+  <data name="GraphUnlinked" xml:space="preserve">
+    <value>未显示的无依赖计划：{0}</value>
+  </data>
+  <data name="GraphLegend" xml:space="preserve">
+    <value>箭头指向正在等待的计划。淡色计划不在当前范围内。</value>
+  </data>
 </root>

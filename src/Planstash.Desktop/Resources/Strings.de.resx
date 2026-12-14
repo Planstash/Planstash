@@ -736,4 +736,25 @@
   <data name="NotifyStale" xml:space="preserve">
     <value>Eine Reservierung ist abgelaufen</value>
   </data>
+  <data name="DependencyGraph" xml:space="preserve">
+    <value>Abhängigkeitsgraph</value>
+  </data>
+  <data name="GraphBlocksMost" xml:space="preserve">
+    <value>Blockiert am meisten ({0} wartend): {1}</value>
+  </data>
+  <data name="GraphBlocks" xml:space="preserve">
+    <value>Blockiert {0}</value>
+  </data>
+  <data name="GraphNothingBlocks" xml:space="preserve">
+    <value>Kein unfertiger Plan blockiert einen anderen</value>
+  </data>
+  <data name="GraphEmpty" xml:space="preserve">
+    <value>Hier gibt es keine Abhängigkeiten</value>
+  </data>
+  <data name="GraphUnlinked" xml:space="preserve">
+    <value>Nicht angezeigte Pläne ohne Abhängigkeiten: {0}</value>
+  </data>
+  <data name="GraphLegend" xml:space="preserve">
+    <value>Pfeile zeigen auf den wartenden Plan. Blasse Pläne liegen außerhalb dieser Auswahl.</value>
+  </data>
 </root>

@@ -30,6 +30,8 @@ A plan can wait for others, also across repositories, for example a screen waiti
 
 Tags such as `backend` or `bug` say what a plan is about; priority is not a tag. A plan has up to 8 of them, each one word of letters, digits, `-` or `_`. Type them in the **Relations** tab, use `planstash tag` or press `t` in the terminal UI. The sidebar then filters by tag, and searching `#bug` finds it too.
 
+**Dependency graph** in the sidebar draws what waits for what, for a group, a repository or every plan. Arrows point from a plan to the plan that waits for it, and finished dependencies are dashed. The plan that blocks the most unfinished plans, directly or through others, is highlighted; ties are all highlighted. A group or repository also shows the plans outside it, faded, that are part of the same chains. Plans without dependencies are only counted. Click a plan to open it. The window changes nothing.
+
 ## Activity
 
 The **Activity** window opens on what was started and closed today or in 7 or 30 days, work that looks stuck and activity per agent. **Repositories** shows each one's standing (open, in progress, unknown, stuck, blocked, last activity, who is working); click one to filter the list. **Recent actions** is a filterable history by day.

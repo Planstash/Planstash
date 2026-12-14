@@ -736,4 +736,25 @@
   <data name="NotifyStale" xml:space="preserve">
     <value>एक क्लेम पुराना पड़ गया</value>
   </data>
+  <data name="DependencyGraph" xml:space="preserve">
+    <value>निर्भरता ग्राफ़</value>
+  </data>
+  <data name="GraphBlocksMost" xml:space="preserve">
+    <value>सबसे अधिक रोकने वाला ({0} प्रतीक्षारत): {1}</value>
+  </data>
+  <data name="GraphBlocks" xml:space="preserve">
+    <value>{0} को रोकता है</value>
+  </data>
+  <data name="GraphNothingBlocks" xml:space="preserve">
+    <value>कोई अधूरी योजना किसी दूसरी को नहीं रोकती</value>
+  </data>
+  <data name="GraphEmpty" xml:space="preserve">
+    <value>यहाँ कोई निर्भरता नहीं है</value>
+  </data>
+  <data name="GraphUnlinked" xml:space="preserve">
+    <value>बिना निर्भरता वाली योजनाएँ, नहीं दिखाई गईं: {0}</value>
+  </data>
+  <data name="GraphLegend" xml:space="preserve">
+    <value>तीर उस योजना की ओर हैं जो प्रतीक्षा करती है। धुंधली योजनाएँ इस चयन से बाहर हैं।</value>
+  </data>
 </root>

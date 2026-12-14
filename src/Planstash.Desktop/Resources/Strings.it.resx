@@ -736,4 +736,25 @@
   <data name="NotifyStale" xml:space="preserve">
     <value>Una presa in carico è scaduta</value>
   </data>
+  <data name="DependencyGraph" xml:space="preserve">
+    <value>Grafo delle dipendenze</value>
+  </data>
+  <data name="GraphBlocksMost" xml:space="preserve">
+    <value>Blocca di più ({0} in attesa): {1}</value>
+  </data>
+  <data name="GraphBlocks" xml:space="preserve">
+    <value>Blocca {0}</value>
+  </data>
+  <data name="GraphNothingBlocks" xml:space="preserve">
+    <value>Nessun piano non terminato ne blocca un altro</value>
+  </data>
+  <data name="GraphEmpty" xml:space="preserve">
+    <value>Qui non ci sono dipendenze</value>
+  </data>
+  <data name="GraphUnlinked" xml:space="preserve">
+    <value>Piani senza dipendenze non mostrati: {0}</value>
+  </data>
+  <data name="GraphLegend" xml:space="preserve">
+    <value>Le frecce puntano al piano in attesa. I piani sbiaditi sono fuori da questa selezione.</value>
+  </data>
 </root>

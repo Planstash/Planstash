@@ -736,4 +736,25 @@
   <data name="NotifyStale" xml:space="preserve">
     <value>有認領已逾期</value>
   </data>
+  <data name="DependencyGraph" xml:space="preserve">
+    <value>相依關係圖</value>
+  </data>
+  <data name="GraphBlocksMost" xml:space="preserve">
+    <value>阻擋最多（{0} 個在等待）：{1}</value>
+  </data>
+  <data name="GraphBlocks" xml:space="preserve">
+    <value>阻擋 {0} 個</value>
+  </data>
+  <data name="GraphNothingBlocks" xml:space="preserve">
+    <value>沒有未完成的計畫在阻擋其他計畫</value>
+  </data>
+  <data name="GraphEmpty" xml:space="preserve">
+    <value>這裡沒有相依關係</value>
+  </data>
+  <data name="GraphUnlinked" xml:space="preserve">
+    <value>未顯示的無相依計畫：{0}</value>
+  </data>
+  <data name="GraphLegend" xml:space="preserve">
+    <value>箭頭指向正在等待的計畫。淡色計畫不在目前範圍內。</value>
+  </data>
 </root>

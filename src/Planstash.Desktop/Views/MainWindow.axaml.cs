@@ -28,6 +28,8 @@ public sealed partial class MainWindow : Window
     private readonly UpdatesViewModel _updates;
     private readonly Func<Action<string>, Action<long?>, ActivityWindow> _createActivity;
     private ActivityWindow? _activity;
+    private readonly Func<Action<string>, GraphWindow> _createGraph;
+    private GraphWindow? _graph;
     private IRootWatcher? _watcher;
     private DateTime _lastScan = DateTime.MinValue;
 
@@ -35,8 +37,10 @@ public sealed partial class MainWindow : Window
         MainViewModel model, Func<IRootWatcher> createWatcher, IShellService shell, IAgentConfigProvider agentConfig,
         AgentsViewModel agents, Func<Action<string>, Action<long?>, ActivityWindow> createActivity, BackupsViewModel backups,
         Func<string, PreviewWindow> createPreview, Func<TriageWindow> createTriage, UpdatesViewModel updates,
-        HotkeyViewModel hotkey, CommandLineViewModel commandLine, AutoStartViewModel autoStart)
+        HotkeyViewModel hotkey, CommandLineViewModel commandLine, AutoStartViewModel autoStart,
+        Func<Action<string>, GraphWindow> createGraph)
     {
+        _createGraph = createGraph;
         _hotkey = hotkey;
         _commandLine = commandLine;
         _autoStart = autoStart;
@@ -214,6 +218,24 @@ public sealed partial class MainWindow : Window
             });
         _activity.Closed += (_, _) => _activity = null;
         _activity.Show(this);
+    }
+
+    private void OpenGraph(object? sender, RoutedEventArgs e)
+    {
+        if (_graph is null)
+        {
+            _graph = _createGraph(id =>
+            {
+                _model.Reveal(id);
+                Activate();
+            });
+            _graph.Closed += (_, _) => _graph = null;
+            _graph.Show(this);
+        }
+        _graph.Activate();
+        // A group chosen in the sidebar is more specific than a repository.
+        var group = _model.SelectedGroup?.Name;
+        _graph.Model.Show(group, group is null ? _model.SelectedRepo?.Id : null);
     }
 
     private async void CopyConfig(object? sender, RoutedEventArgs e)

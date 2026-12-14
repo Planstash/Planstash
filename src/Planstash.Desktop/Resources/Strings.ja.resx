@@ -736,4 +736,25 @@
   <data name="NotifyStale" xml:space="preserve">
     <value>担当が期限切れになりました</value>
   </data>
+  <data name="DependencyGraph" xml:space="preserve">
+    <value>依存関係グラフ</value>
+  </data>
+  <data name="GraphBlocksMost" xml:space="preserve">
+    <value>最も多くをブロック（待機中 {0} 件）: {1}</value>
+  </data>
+  <data name="GraphBlocks" xml:space="preserve">
+    <value>{0} 件をブロック</value>
+  </data>
+  <data name="GraphNothingBlocks" xml:space="preserve">
+    <value>未完了の計画が他をブロックしていることはありません</value>
+  </data>
+  <data name="GraphEmpty" xml:space="preserve">
+    <value>ここには依存関係がありません</value>
+  </data>
+  <data name="GraphUnlinked" xml:space="preserve">
+    <value>依存関係がないため非表示の計画: {0}</value>
+  </data>
+  <data name="GraphLegend" xml:space="preserve">
+    <value>矢印は待っている側の計画を指します。薄い計画はこの選択の範囲外です。</value>
+  </data>
 </root>

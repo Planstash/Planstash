@@ -106,6 +106,50 @@ internal sealed class RelationService(CatalogDatabase database) : IRelationServi
             .ToList();
     }
 
+    public DependencyGraph Graph(string? group = null, long? repoId = null)
+    {
+        using var db = database.Open();
+        var plans = PlanQueries.Summaries(PlanQueries.Visible(db).OrderBy(p => p.Id)).ToDictionary(p => PlanId.Parse(p.Id));
+        var links = db.Links.AsNoTracking().ToList()
+            .Where(l => plans.ContainsKey(l.PlanId) && plans.ContainsKey(l.DependsOnId))
+            .ToList();
+        var waitsFor = links.ToLookup(l => l.PlanId, l => l.DependsOnId);
+        var waiting = links.ToLookup(l => l.DependsOnId, l => l.PlanId);
+
+        var scope = plans.Where(p => (repoId is null || p.Value.RepoId == repoId)
+                && (group is null || string.Equals(p.Value.Group, group, StringComparison.OrdinalIgnoreCase)))
+            .Select(p => p.Key)
+            .ToHashSet();
+        var linked = scope.Where(id => waitsFor[id].Any() || waiting[id].Any()).ToList();
+        var shown = Reach(linked, id => waitsFor[id]);
+        shown.UnionWith(Reach(linked, id => waiting[id]));
+
+        bool Unfinished(long id) => plans[id].Status is not (PlanStatus.Closed or PlanStatus.Cancelled);
+        int Blocks(long id) =>
+            Unfinished(id) ? Reach([id], next => waiting[next].Where(Unfinished)).Count - 1 : 0;
+
+        return new(
+            shown.Order().Select(id => new GraphNode(plans[id], scope.Contains(id), Blocks(id))).ToList(),
+            links.Where(l => shown.Contains(l.PlanId) && shown.Contains(l.DependsOnId))
+                .OrderBy(l => l.DependsOnId).ThenBy(l => l.PlanId)
+                .Select(l => new GraphEdge(PlanId.Format(l.DependsOnId), PlanId.Format(l.PlanId)))
+                .ToList(),
+            scope.Count - linked.Count);
+    }
+
+    // The starting plans and everything that can be walked to from them.
+    private static HashSet<long> Reach(IEnumerable<long> from, Func<long, IEnumerable<long>> next)
+    {
+        var pending = new Stack<long>(from);
+        var seen = new HashSet<long>();
+        while (pending.TryPop(out var current))
+        {
+            if (!seen.Add(current)) continue;
+            foreach (var other in next(current)) pending.Push(other);
+        }
+        return seen;
+    }
+
     // Following what <paramref name="from"/> waits for: does it lead to <paramref name="target"/>?
     private static bool Waits(PlanstashDbContext db, long from, long target)
     {

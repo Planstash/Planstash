@@ -736,4 +736,25 @@
   <data name="NotifyStale" xml:space="preserve">
     <value>Một lượt nhận việc đã hết hạn</value>
   </data>
+  <data name="DependencyGraph" xml:space="preserve">
+    <value>Đồ thị phụ thuộc</value>
+  </data>
+  <data name="GraphBlocksMost" xml:space="preserve">
+    <value>Chặn nhiều nhất ({0} đang chờ): {1}</value>
+  </data>
+  <data name="GraphBlocks" xml:space="preserve">
+    <value>Chặn {0}</value>
+  </data>
+  <data name="GraphNothingBlocks" xml:space="preserve">
+    <value>Không có kế hoạch chưa xong nào chặn kế hoạch khác</value>
+  </data>
+  <data name="GraphEmpty" xml:space="preserve">
+    <value>Ở đây không có phụ thuộc nào</value>
+  </data>
+  <data name="GraphUnlinked" xml:space="preserve">
+    <value>Kế hoạch không có phụ thuộc, không hiển thị: {0}</value>
+  </data>
+  <data name="GraphLegend" xml:space="preserve">
+    <value>Mũi tên chỉ đến kế hoạch đang chờ. Kế hoạch mờ nằm ngoài lựa chọn này.</value>
+  </data>
 </root>

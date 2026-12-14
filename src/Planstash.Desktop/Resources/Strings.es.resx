@@ -736,4 +736,25 @@
   <data name="NotifyStale" xml:space="preserve">
     <value>Una reserva ha caducado</value>
   </data>
+  <data name="DependencyGraph" xml:space="preserve">
+    <value>Grafo de dependencias</value>
+  </data>
+  <data name="GraphBlocksMost" xml:space="preserve">
+    <value>El que más bloquea ({0} en espera): {1}</value>
+  </data>
+  <data name="GraphBlocks" xml:space="preserve">
+    <value>Bloquea {0}</value>
+  </data>
+  <data name="GraphNothingBlocks" xml:space="preserve">
+    <value>Ningún plan sin terminar bloquea a otro</value>
+  </data>
+  <data name="GraphEmpty" xml:space="preserve">
+    <value>Aquí no hay dependencias</value>
+  </data>
+  <data name="GraphUnlinked" xml:space="preserve">
+    <value>Planes sin dependencias que no se muestran: {0}</value>
+  </data>
+  <data name="GraphLegend" xml:space="preserve">
+    <value>Las flechas apuntan al plan que espera. Los planes atenuados están fuera de esta selección.</value>
+  </data>
 </root>

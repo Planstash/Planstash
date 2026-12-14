@@ -736,4 +736,25 @@
   <data name="NotifyStale" xml:space="preserve">
     <value>Een claim is verlopen</value>
   </data>
+  <data name="DependencyGraph" xml:space="preserve">
+    <value>Afhankelijkheidsgrafiek</value>
+  </data>
+  <data name="GraphBlocksMost" xml:space="preserve">
+    <value>Blokkeert het meest ({0} wachtend): {1}</value>
+  </data>
+  <data name="GraphBlocks" xml:space="preserve">
+    <value>Blokkeert {0}</value>
+  </data>
+  <data name="GraphNothingBlocks" xml:space="preserve">
+    <value>Geen onvoltooid plan blokkeert een ander</value>
+  </data>
+  <data name="GraphEmpty" xml:space="preserve">
+    <value>Hier zijn geen afhankelijkheden</value>
+  </data>
+  <data name="GraphUnlinked" xml:space="preserve">
+    <value>Niet getoonde plannen zonder afhankelijkheden: {0}</value>
+  </data>
+  <data name="GraphLegend" xml:space="preserve">
+    <value>Pijlen wijzen naar het plan dat wacht. Vage plannen vallen buiten deze selectie.</value>
+  </data>
 </root>

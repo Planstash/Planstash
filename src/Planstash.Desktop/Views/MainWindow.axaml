@@ -59,6 +59,17 @@
                 <TextBlock Grid.Column="1" Text="{l10n:Loc Activity}" />
               </Grid>
             </Button>
+            <Button x:Name="GraphButton" Classes="nav" Click="OpenGraph">
+              <Grid ColumnDefinitions="Auto,*" ColumnSpacing="9">
+                <Viewbox Width="13" Height="13">
+                  <Canvas Width="16" Height="16">
+                    <Path Data="M1.5,6 L5.5,6 L5.5,10 L1.5,10 Z M10.5,1.5 L14.5,1.5 L14.5,5.5 L10.5,5.5 Z M10.5,10.5 L14.5,10.5 L14.5,14.5 L10.5,14.5 Z M5.5,8 L8,8 L8,3.5 L10.5,3.5 M8,8 L8,12.5 L10.5,12.5" Stroke="{DynamicResource MutedBrush}" StrokeThickness="1.5"
+                          StrokeLineCap="Round" StrokeJoin="Round" />
+                  </Canvas>
+                </Viewbox>
+                <TextBlock Grid.Column="1" Text="{l10n:Loc DependencyGraph}" TextTrimming="CharacterEllipsis" />
+              </Grid>
+            </Button>
             <Button x:Name="TriageButton" Classes="nav" Click="OpenTriage">
               <Grid ColumnDefinitions="Auto,*" ColumnSpacing="9">
                 <Viewbox Width="13" Height="13">

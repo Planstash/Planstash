@@ -23,4 +23,10 @@ public interface IRelationService
 
     /// <summary>Groups that have at least one visible plan.</summary>
     IReadOnlyList<PlanGroup> ListGroups();
+
+    /// <summary>
+    /// The dependencies of a group, a repository or everything, with the plans outside the selection
+    /// that its plans wait for or that wait for them.
+    /// </summary>
+    DependencyGraph Graph(string? group = null, long? repoId = null);
 }

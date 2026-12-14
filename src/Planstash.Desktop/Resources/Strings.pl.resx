@@ -736,4 +736,25 @@
   <data name="NotifyStale" xml:space="preserve">
     <value>Rezerwacja wygasła</value>
   </data>
+  <data name="DependencyGraph" xml:space="preserve">
+    <value>Graf zależności</value>
+  </data>
+  <data name="GraphBlocksMost" xml:space="preserve">
+    <value>Blokuje najwięcej (oczekujących: {0}): {1}</value>
+  </data>
+  <data name="GraphBlocks" xml:space="preserve">
+    <value>Blokuje: {0}</value>
+  </data>
+  <data name="GraphNothingBlocks" xml:space="preserve">
+    <value>Żaden nieukończony plan nie blokuje innego</value>
+  </data>
+  <data name="GraphEmpty" xml:space="preserve">
+    <value>Brak zależności</value>
+  </data>
+  <data name="GraphUnlinked" xml:space="preserve">
+    <value>Plany bez zależności, niepokazane: {0}</value>
+  </data>
+  <data name="GraphLegend" xml:space="preserve">
+    <value>Strzałki wskazują plan, który czeka. Wyblakłe plany są spoza tego wyboru.</value>
+  </data>
 </root>

@@ -736,4 +736,25 @@
   <data name="NotifyStale" xml:space="preserve">
     <value>Uma reserva expirou</value>
   </data>
+  <data name="DependencyGraph" xml:space="preserve">
+    <value>Grafo de dependências</value>
+  </data>
+  <data name="GraphBlocksMost" xml:space="preserve">
+    <value>Bloqueia mais ({0} em espera): {1}</value>
+  </data>
+  <data name="GraphBlocks" xml:space="preserve">
+    <value>Bloqueia {0}</value>
+  </data>
+  <data name="GraphNothingBlocks" xml:space="preserve">
+    <value>Nenhum plano por concluir bloqueia outro</value>
+  </data>
+  <data name="GraphEmpty" xml:space="preserve">
+    <value>Não há dependências aqui</value>
+  </data>
+  <data name="GraphUnlinked" xml:space="preserve">
+    <value>Planos sem dependências, não mostrados: {0}</value>
+  </data>
+  <data name="GraphLegend" xml:space="preserve">
+    <value>As setas apontam para o plano que espera. Os planos esbatidos estão fora desta seleção.</value>
+  </data>
 </root>

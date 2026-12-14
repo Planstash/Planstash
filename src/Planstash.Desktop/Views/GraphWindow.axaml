@@ -1,0 +1,116 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Planstash.Desktop.ViewModels"
+        xmlns:l10n="using:Planstash.Desktop.Localization"
+        xmlns:controls="using:Planstash.Desktop.Controls"
+        x:Class="Planstash.Desktop.Views.GraphWindow"
+        x:DataType="vm:GraphViewModel"
+        Title="{l10n:Loc DependencyGraph}" Width="980" Height="680" MinWidth="620" MinHeight="420" WindowStartupLocation="CenterOwner">
+
+  <Window.Styles>
+    <Style Selector="Button.node">
+      <Setter Property="Padding" Value="10,8" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.node /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource ControlLineBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="Button.node:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource SubtleBrush}" />
+    </Style>
+    <Style Selector="Button.node.top /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource WarnBackBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource LogoDotBrush}" />
+      <Setter Property="BorderThickness" Value="2.5" />
+    </Style>
+    <Style Selector="Button.node.outside">
+      <Setter Property="Opacity" Value="0.6" />
+    </Style>
+    <Style Selector="Button.node.outside.top">
+      <Setter Property="Opacity" Value="0.85" />
+    </Style>
+    <Style Selector="Path.edge">
+      <Setter Property="Stroke" Value="{DynamicResource MutedBrush}" />
+      <Setter Property="StrokeThickness" Value="1.3" />
+    </Style>
+    <Style Selector="Path.edge.resolved">
+      <Setter Property="Stroke" Value="{DynamicResource ControlLineBrush}" />
+      <Setter Property="StrokeDashArray" Value="4,3" />
+    </Style>
+    <Style Selector="Path.edge.top">
+      <Setter Property="Stroke" Value="{DynamicResource LogoDotBrush}" />
+      <Setter Property="StrokeThickness" Value="2" />
+    </Style>
+  </Window.Styles>
+
+  <DockPanel Background="{DynamicResource SidebarBrush}">
+    <StackPanel DockPanel.Dock="Top" Margin="20,16,20,12" Spacing="8">
+      <ComboBox x:Name="ScopeBox" MinWidth="240" ItemsSource="{Binding Scopes}" SelectedItem="{Binding SelectedScope}">
+        <ComboBox.ItemTemplate>
+          <DataTemplate x:DataType="vm:GraphScope">
+            <TextBlock Text="{Binding Label}" />
+          </DataTemplate>
+        </ComboBox.ItemTemplate>
+      </ComboBox>
+      <TextBlock Text="{Binding Summary}" FontWeight="SemiBold" TextWrapping="Wrap"
+                 IsVisible="{Binding Summary, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+      <TextBlock Classes="muted" Text="{l10n:Loc GraphLegend}" />
+    </StackPanel>
+
+    <StackPanel DockPanel.Dock="Bottom" Margin="20,8" Spacing="2">
+      <TextBlock Classes="muted" Text="{Binding UnlinkedText}" IsVisible="{Binding UnlinkedText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      <TextBlock Classes="muted" Text="{Binding Message}" IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+    </StackPanel>
+
+    <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1">
+      <Panel>
+        <ScrollViewer HorizontalScrollBarVisibility="Auto">
+          <Panel Width="{Binding Width}" Height="{Binding Height}" HorizontalAlignment="Left" VerticalAlignment="Top">
+            <Canvas x:Name="Edges" />
+            <ItemsControl x:Name="NodeList" ItemsSource="{Binding Nodes}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <Canvas />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.Styles>
+                <Style Selector="ItemsControl#NodeList > ContentPresenter" x:DataType="vm:GraphNodeRow">
+                  <Setter Property="Canvas.Left" Value="{Binding X}" />
+                  <Setter Property="Canvas.Top" Value="{Binding Y}" />
+                </Style>
+              </ItemsControl.Styles>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:GraphNodeRow">
+                  <Button Classes="node" Classes.top="{Binding IsTopBlocker}" Classes.outside="{Binding IsOutside}"
+                          Width="{x:Static vm:GraphViewModel.NodeWidth}" Height="{x:Static vm:GraphViewModel.NodeHeight}"
+                          Click="OpenNode" ToolTip.Tip="{Binding Description}" AutomationProperties.Name="{Binding Description}">
+                    <StackPanel Spacing="4">
+                      <DockPanel>
+                        <controls:StatusDot DockPanel.Dock="Left" Status="{Binding Status}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                      </DockPanel>
+                      <DockPanel>
+                        <TextBlock DockPanel.Dock="Left" Classes="muted mono" Text="{Binding Id}" Margin="0,0,8,0" />
+                        <TextBlock Classes="muted" FontSize="11" Text="{Binding Repository}" TextWrapping="NoWrap"
+                                   TextTrimming="CharacterEllipsis" />
+                      </DockPanel>
+                      <TextBlock FontSize="11" FontWeight="SemiBold" Text="{Binding BlocksText}"
+                                 IsVisible="{Binding BlocksText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                    </StackPanel>
+                  </Button>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </Panel>
+        </ScrollViewer>
+        <TextBlock Classes="muted" Text="{l10n:Loc GraphEmpty}" IsVisible="{Binding IsEmpty}" HorizontalAlignment="Center"
+                   VerticalAlignment="Center" />
+      </Panel>
+    </Border>
+  </DockPanel>
+</Window>

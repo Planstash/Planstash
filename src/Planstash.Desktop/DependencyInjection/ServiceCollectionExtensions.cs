@@ -54,6 +54,9 @@ public static class ServiceCollectionExtensions
             .AddSingleton<Func<Action<string>, Action<long?>, ActivityWindow>>(provider => (openPlan, openRepository) =>
                 new ActivityWindow(new ActivityViewModel(provider.GetRequiredService<IActivityService>()),
                     provider.GetRequiredService<IRepositoryService>(), openPlan, openRepository))
+            .AddSingleton<Func<Action<string>, GraphWindow>>(provider => openPlan =>
+                new GraphWindow(new GraphViewModel(provider.GetRequiredService<IRelationService>(),
+                    provider.GetRequiredService<IRepositoryService>()), provider.GetRequiredService<IRepositoryService>(), openPlan))
             .AddSingleton<MainWindow>();
 
     private static IAutoStart CreateAutoStart()

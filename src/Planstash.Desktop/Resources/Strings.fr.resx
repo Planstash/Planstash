@@ -736,4 +736,25 @@
   <data name="NotifyStale" xml:space="preserve">
     <value>Une réservation a expiré</value>
   </data>
+  <data name="DependencyGraph" xml:space="preserve">
+    <value>Graphe des dépendances</value>
+  </data>
+  <data name="GraphBlocksMost" xml:space="preserve">
+    <value>Bloque le plus ({0} en attente) : {1}</value>
+  </data>
+  <data name="GraphBlocks" xml:space="preserve">
+    <value>Bloque {0}</value>
+  </data>
+  <data name="GraphNothingBlocks" xml:space="preserve">
+    <value>Aucun plan inachevé n’en bloque un autre</value>
+  </data>
+  <data name="GraphEmpty" xml:space="preserve">
+    <value>Aucune dépendance ici</value>
+  </data>
+  <data name="GraphUnlinked" xml:space="preserve">
+    <value>Plans sans dépendances non affichés : {0}</value>
+  </data>
+  <data name="GraphLegend" xml:space="preserve">
+    <value>Les flèches pointent vers le plan qui attend. Les plans estompés sont hors de cette sélection.</value>
+  </data>
 </root>

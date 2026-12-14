@@ -736,4 +736,25 @@
   <data name="NotifyStale" xml:space="preserve">
     <value>작업 점유가 만료되었습니다</value>
   </data>
+  <data name="DependencyGraph" xml:space="preserve">
+    <value>의존성 그래프</value>
+  </data>
+  <data name="GraphBlocksMost" xml:space="preserve">
+    <value>가장 많이 차단 ({0}개 대기 중): {1}</value>
+  </data>
+  <data name="GraphBlocks" xml:space="preserve">
+    <value>{0}개 차단</value>
+  </data>
+  <data name="GraphNothingBlocks" xml:space="preserve">
+    <value>다른 계획을 차단하는 미완료 계획이 없습니다</value>
+  </data>
+  <data name="GraphEmpty" xml:space="preserve">
+    <value>여기에는 의존성이 없습니다</value>
+  </data>
+  <data name="GraphUnlinked" xml:space="preserve">
+    <value>의존성이 없어 표시하지 않은 계획: {0}</value>
+  </data>
+  <data name="GraphLegend" xml:space="preserve">
+    <value>화살표는 기다리는 계획을 가리킵니다. 흐린 계획은 이 선택 범위 밖에 있습니다.</value>
+  </data>
 </root>

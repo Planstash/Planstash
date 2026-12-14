@@ -736,4 +736,25 @@
   <data name="NotifyStale" xml:space="preserve">
     <value>Bir sahipliğin süresi doldu</value>
   </data>
+  <data name="DependencyGraph" xml:space="preserve">
+    <value>Bağımlılık grafiği</value>
+  </data>
+  <data name="GraphBlocksMost" xml:space="preserve">
+    <value>En çok engelleyen ({0} plan bekliyor): {1}</value>
+  </data>
+  <data name="GraphBlocks" xml:space="preserve">
+    <value>{0} planı engelliyor</value>
+  </data>
+  <data name="GraphNothingBlocks" xml:space="preserve">
+    <value>Bitmemiş hiçbir plan başka bir planı engellemiyor</value>
+  </data>
+  <data name="GraphEmpty" xml:space="preserve">
+    <value>Burada bağımlılık yok</value>
+  </data>
+  <data name="GraphUnlinked" xml:space="preserve">
+    <value>Bağımlılığı olmadığı için gösterilmeyen planlar: {0}</value>
+  </data>
+  <data name="GraphLegend" xml:space="preserve">
+    <value>Oklar bekleyen planı gösterir. Soluk planlar bu seçimin dışındadır.</value>
+  </data>
 </root>

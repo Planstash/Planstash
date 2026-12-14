@@ -736,4 +736,25 @@
   <data name="NotifyStale" xml:space="preserve">
     <value>Sebuah klaim kedaluwarsa</value>
   </data>
+  <data name="DependencyGraph" xml:space="preserve">
+    <value>Grafik ketergantungan</value>
+  </data>
+  <data name="GraphBlocksMost" xml:space="preserve">
+    <value>Paling banyak menghambat ({0} menunggu): {1}</value>
+  </data>
+  <data name="GraphBlocks" xml:space="preserve">
+    <value>Menghambat {0}</value>
+  </data>
+  <data name="GraphNothingBlocks" xml:space="preserve">
+    <value>Tidak ada rencana belum selesai yang menghambat rencana lain</value>
+  </data>
+  <data name="GraphEmpty" xml:space="preserve">
+    <value>Tidak ada ketergantungan di sini</value>
+  </data>
+  <data name="GraphUnlinked" xml:space="preserve">
+    <value>Rencana tanpa ketergantungan yang tidak ditampilkan: {0}</value>
+  </data>
+  <data name="GraphLegend" xml:space="preserve">
+    <value>Panah mengarah ke rencana yang menunggu. Rencana yang pudar berada di luar pilihan ini.</value>
+  </data>
 </root>
