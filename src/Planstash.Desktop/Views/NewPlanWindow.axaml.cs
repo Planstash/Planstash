@@ -11,6 +11,7 @@ public sealed partial class NewPlanWindow : Window
     private readonly MainViewModel _model;
     private string _typed = "";
     private string? _filled;
+    private bool _warned;
 
     public NewPlanWindow(MainViewModel model)
     {
@@ -32,7 +33,12 @@ public sealed partial class NewPlanWindow : Window
         TemplateBox.SelectedIndex = 0;
         TemplateBox.SelectionChanged += (_, _) => FillFromTemplate();
 
-        TitleBox.TextChanged += (_, _) => SaveButton.IsEnabled = !string.IsNullOrWhiteSpace(TitleBox.Text);
+        TitleBox.TextChanged += (_, _) =>
+        {
+            SaveButton.IsEnabled = !string.IsNullOrWhiteSpace(TitleBox.Text);
+            ClearWarning();
+        };
+        BodyBox.TextChanged += (_, _) => ClearWarning();
         Opened += (_, _) => TitleBox.Focus();
     }
 
@@ -52,7 +58,29 @@ public sealed partial class NewPlanWindow : Window
     private void Save(object? sender, RoutedEventArgs e)
     {
         if (string.IsNullOrWhiteSpace(TitleBox.Text)) return;
-        _model.CreatePlan(TitleBox.Text, BodyBox.Text ?? "", (RepoBox.SelectedItem as RepoOption)?.Id);
+        var repoId = (RepoBox.SelectedItem as RepoOption)?.Id;
+        // The first save shows open plans that look alike; a second one, with the same text, saves.
+        if (!_warned)
+        {
+            var similar = _model.FindSimilar(TitleBox.Text, BodyBox.Text ?? "", repoId);
+            if (similar.Count > 0)
+            {
+                _warned = true;
+                SimilarText.Text = SimilarPlanText.Describe(similar);
+                SimilarText.IsVisible = true;
+                SaveButton.Content = Strings.SaveAnyway;
+                return;
+            }
+        }
+        _model.CreatePlan(TitleBox.Text, BodyBox.Text ?? "", repoId);
         Close();
+    }
+
+    private void ClearWarning()
+    {
+        if (!_warned) return;
+        _warned = false;
+        SimilarText.IsVisible = false;
+        SaveButton.Content = Strings.Save;
     }
 }

@@ -61,6 +61,20 @@ public interface IPlanService
     PlanSummary SavePlan(string title, string markdown, long? repoId = null, string? requestId = null, string actor = "user");
 
     /// <summary>
+    /// <see cref="SavePlan"/> that also reports open plans which resemble the new one. With
+    /// <paramref name="rejectSimilar"/> nothing is saved when some do, and the error lists them. A retry with a
+    /// known <paramref name="requestId"/> returns the earlier plan and is never refused.
+    /// </summary>
+    PlanSaveResult SavePlanWithSimilar(
+        string title, string markdown, long? repoId, string? requestId, string actor, bool rejectSimilar);
+
+    /// <summary>
+    /// Open plans whose title and text resemble the given ones: in the repository, or in every repository when
+    /// <paramref name="repoId"/> is null. Best first, at most three. Local only; writes nothing.
+    /// </summary>
+    IReadOnlyList<SimilarPlan> FindSimilar(string title, string markdown, long? repoId = null);
+
+    /// <summary>
     /// Replaces the text, and optionally the title, of a plan saved in Planstash; file plans are edited in
     /// their file. The revision rises, so two writers cannot silently overwrite each other.
     /// </summary>

@@ -826,4 +826,13 @@
   <data name="NoProfile" xml:space="preserve">
     <value>कोई प्रोफ़ाइल नहीं (बिना रोक)</value>
   </data>
+  <data name="SimilarWarning" xml:space="preserve">
+    <value>इसी से मिलती-जुलती योजनाएँ पहले से मौजूद हैं। इनमें से किसी एक को अपडेट करें, या फिर भी सहेजें।</value>
+  </data>
+  <data name="SaveAnyway" xml:space="preserve">
+    <value>फिर भी सहेजें</value>
+  </data>
+  <data name="SimilarLine" xml:space="preserve">
+    <value>{0}: {1} ({2}, {3}% मिलता-जुलता)</value>
+  </data>
 </root>

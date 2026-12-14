@@ -826,4 +826,13 @@
   <data name="NoProfile" xml:space="preserve">
     <value>无配置文件（不受限）</value>
   </data>
+  <data name="SimilarWarning" xml:space="preserve">
+    <value>已存在相似的计划。请更新其中一个，或仍然保存。</value>
+  </data>
+  <data name="SaveAnyway" xml:space="preserve">
+    <value>仍然保存</value>
+  </data>
+  <data name="SimilarLine" xml:space="preserve">
+    <value>{0}：{1}（{2}，{3}% 相似）</value>
+  </data>
 </root>

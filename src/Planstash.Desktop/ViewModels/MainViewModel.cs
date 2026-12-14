@@ -609,6 +609,19 @@ public sealed partial class MainViewModel : ObservableObject
         Message = Localizer.Format(Strings.Created, plan.Id);
     });
 
+    /// <summary>Open plans that resemble a plan about to be saved. Empty when the catalog cannot be read.</summary>
+    public IReadOnlyList<SimilarPlan> FindSimilar(string title, string markdown, long? repoId)
+    {
+        try
+        {
+            return _plans.FindSimilar(title, markdown, repoId);
+        }
+        catch (Exception e) when (IsCatalogError(e))
+        {
+            return [];
+        }
+    }
+
     /// <summary>Filters the list to one repository; null shows every repository.</summary>
     public void ShowRepository(long? repoId)
     {

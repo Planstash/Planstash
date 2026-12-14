@@ -184,6 +184,44 @@ public sealed class McpTests : IDisposable
     }
 
     [Fact]
+    public async Task ASimilarPlanIsSavedWithAHintAndACloseOneCanBeRefused()
+    {
+        await using var claude = await Connect("claude");
+        const string login = "Users bounce between /login and /dashboard after the session cookie expires. Clear the stale cookie and redirect once.";
+        var first = (await Call(claude, "save_plan", new { title = "Fix login redirect loop", markdown = login })).GetProperty("id").GetString();
+        Assert.False((await Call(claude, "list_plans", new { })).GetProperty("plans")[0].TryGetProperty("similar_plans", out _));
+
+        var saved = await Call(claude, "save_plan", new { title = "Fix login redirect loop", markdown = login + " Then log it." });
+
+        Assert.NotEqual(first, saved.GetProperty("id").GetString());
+        Assert.Equal(first, saved.GetProperty("similar_plans")[0].GetProperty("id").GetString());
+        Assert.Equal("open", saved.GetProperty("similar_plans")[0].GetProperty("status").GetString());
+        Assert.Contains("update_plan", saved.GetProperty("hint").GetString());
+
+        var refused = await Call(claude, "save_plan", new { title = "Fix login redirect loop", markdown = login, if_similar = "reject" }, expectError: true);
+        Assert.Equal("duplicate_suspected", refused.GetProperty("error").GetString());
+        Assert.Contains(first, refused.GetProperty("similar_plans").EnumerateArray().Select(s => s.GetProperty("id").GetString()));
+        Assert.Equal(2, (await Call(claude, "list_plans", new { })).GetProperty("total").GetInt32());
+
+        var unknown = await Call(claude, "save_plan", new { title = "Other", markdown = "x", if_similar = "maybe" }, expectError: true);
+        Assert.Equal("invalid_input", unknown.GetProperty("error").GetString());
+    }
+
+    [Fact]
+    public async Task ARetryOfAKnownRequestIsNotRefusedAndAClosedPlanIsNotCompared()
+    {
+        await using var claude = await Connect("claude");
+        var first = (await Call(claude, "save_plan", new { title = "Fix login", markdown = "Users bounce between login and dashboard.", request_id = "r1" })).GetProperty("id").GetString();
+
+        var retry = await Call(claude, "save_plan", new { title = "Fix login", markdown = "Users bounce between login and dashboard.", request_id = "r1", if_similar = "reject" });
+        Assert.Equal(first, retry.GetProperty("id").GetString());
+
+        await Call(claude, "set_plan_status", new { id = first, status = "closed", expected_revision = 1, note = "done" });
+        var again = await Call(claude, "save_plan", new { title = "Fix login", markdown = "Users bounce between login and dashboard." });
+        Assert.False(again.TryGetProperty("similar_plans", out _));
+    }
+
+    [Fact]
     public async Task AStaleUpdateIsRefusedAndRepositoriesReportTheirFreshness()
     {
         await using var claude = await Connect("claude");

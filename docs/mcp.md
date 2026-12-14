@@ -10,7 +10,7 @@
 | `list_plans` | `repo_id?` `path?` `status?` `query?` `group?` `priority?` `tags?` `limit?` `cursor?` `include_missing?` `archived?` | List or search plans, without bodies |
 | `next_plan` | `path?` `repo_id?` `limit?` | Plans nobody holds and nothing blocks, best first |
 | `get_plan` | `id` `max_chars?` `offset?` `include_history?` `include_reads?` | Claim, last handoff, dependencies, text and history |
-| `save_plan` | `title` `markdown?` `repo_id?` `request_id?` `template?` | Save a new plan in the catalog (no file is written) |
+| `save_plan` | `title` `markdown?` `repo_id?` `request_id?` `template?` `if_similar?` | Save a new plan in the catalog (no file is written); warns about similar open plans |
 | `update_plan` | `id` `markdown` `expected_revision` `title?` `claim_token?` | Replace the text of a plan saved in Planstash |
 | `set_plan_status` | `id` `status` `expected_revision` `note?` `claim_token?` | Change the status |
 | `claim_plan` | `id` `session_label` `branch?` `worktree?` `head_commit?` `ttl_minutes?` `takeover?` `claim_token?` `resume?` | Take a plan before working on it |
@@ -22,6 +22,14 @@
 ## Templates
 
 `save_plan` takes an optional `template`: `bug_fix`, `feature`, `migration` or `research`. Its `## Checklist` and `## Acceptance criteria` are added after `markdown`, except a section `markdown` already has. With a template, `markdown` can be left out.
+
+## Similar plans
+
+Before `save_plan` stores a plan, Planstash compares its title and text with the open plans (not closed or cancelled) of the same repository, or with all of them when there is no `repo_id`. The comparison is local: three-word sequences of each text, compared by overlap (Jaccard index, 0 to 1). A score of 0.5 or more counts as similar.
+
+- By default (`if_similar` `save`) the plan is saved. The result then has the saved plan's fields plus `similar_plans` (up to three, each with `id`, `title`, `status` and `score`) and a `hint` to add a note or change the text of one of them with `add_plan_note` or `update_plan` instead. Plans without similar ones are returned as before.
+- With `if_similar` `reject`, nothing is saved. The call fails with `error` `duplicate_suspected` and the same `similar_plans`.
+- A retry with a `request_id` that was already saved returns that plan and is never refused.
 
 ## Prompts
 

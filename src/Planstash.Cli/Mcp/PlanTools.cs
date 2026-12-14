@@ -1,4 +1,6 @@
 using System.ComponentModel;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 using ModelContextProtocol.Protocol;
 using ModelContextProtocol.Server;
 using Planstash.Core.Abstractions;
@@ -111,15 +113,17 @@ public sealed class PlanTools(
         });
 
     [McpServerTool(Name = "save_plan", Destructive = false)]
-    [Description("Save a new Markdown plan in the Planstash catalog with status open. Does not write a file into the repository.")]
+    [Description("Save a new Markdown plan in the Planstash catalog with status open. Does not write a file into the repository. If open plans of the repository look alike, the result lists them in similar_plans; then prefer update_plan or add_plan_note on one of them.")]
     public CallToolResult SavePlan(
         McpServer server,
         string title,
         [Description("The plan text. Required unless template is given.")] string? markdown = null,
         long? repo_id = null,
         [Description("Reuse the same value when retrying, so the plan is not created twice.")] string? request_id = null,
-        [Description("Optional: bug_fix, feature, migration or research. Adds that '## Checklist' and '## Acceptance criteria' to markdown, unless it has them; without markdown the plan is just these.")] string? template = null) =>
-        ToolResults.Run(() => plans.SavePlan(title, Body(markdown, template), repo_id, request_id, Actor(server)));
+        [Description("Optional: bug_fix, feature, migration or research. Adds that '## Checklist' and '## Acceptance criteria' to markdown, unless it has them; without markdown the plan is just these.")] string? template = null,
+        [Description("save (default): keep the plan and list similar ones. reject: save nothing and fail with duplicate_suspected, listing them.")] string? if_similar = null) =>
+        ToolResults.Run(() => SaveResponse(plans.SavePlanWithSimilar(
+            title, Body(markdown, template), repo_id, request_id, Actor(server), RejectSimilar(if_similar))));
 
     [McpServerTool(Name = "set_plan_status", Destructive = false, Idempotent = true)]
     [Description("Change a plan's status. Read the plan first and pass its revision.")]
@@ -220,6 +224,24 @@ public sealed class PlanTools(
         return PlanTemplates.All.Contains(template)
             ? PlanTemplates.Apply(template, markdown ?? "")
             : throw new PlanstashException("invalid_input", $"template must be one of: {string.Join(", ", PlanTemplates.All)}.");
+    }
+
+    private static bool RejectSimilar(string? ifSimilar) => ifSimilar switch
+    {
+        null or "save" => false,
+        "reject" => true,
+        _ => throw new PlanstashException("invalid_input", "if_similar must be save or reject."),
+    };
+
+    // The saved plan as before; similar_plans and a hint are added only when some open plan resembles it.
+    private static object SaveResponse(PlanSaveResult saved)
+    {
+        if (saved.Similar.Count == 0) return saved.Plan;
+        var response = JsonSerializer.SerializeToNode(saved.Plan, ToolResults.Json)!.AsObject();
+        response["similar_plans"] = JsonSerializer.SerializeToNode(saved.Similar, ToolResults.Json);
+        response["hint"] = "Open plans look like this one: " + string.Join(", ", saved.Similar.Select(s => s.Id))
+            + ". If this work is already one of them, leave a note with add_plan_note or change its text with update_plan instead of keeping this new plan.";
+        return response;
     }
 
     private static string? Hint(PlanClaim? claim) => claim switch

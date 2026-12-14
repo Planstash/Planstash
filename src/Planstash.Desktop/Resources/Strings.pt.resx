@@ -826,4 +826,13 @@
   <data name="NoProfile" xml:space="preserve">
     <value>Sem perfil (sem restrições)</value>
   </data>
+  <data name="SimilarWarning" xml:space="preserve">
+    <value>Já existem planos semelhantes. Atualize um deles ou salve mesmo assim.</value>
+  </data>
+  <data name="SaveAnyway" xml:space="preserve">
+    <value>Salvar mesmo assim</value>
+  </data>
+  <data name="SimilarLine" xml:space="preserve">
+    <value>{0}: {1} ({2}, {3}% semelhante)</value>
+  </data>
 </root>

@@ -826,4 +826,13 @@
   <data name="NoProfile" xml:space="preserve">
     <value>Tanpa profil (tidak dibatasi)</value>
   </data>
+  <data name="SimilarWarning" xml:space="preserve">
+    <value>Rencana serupa sudah ada. Perbarui salah satunya, atau tetap simpan.</value>
+  </data>
+  <data name="SaveAnyway" xml:space="preserve">
+    <value>Tetap simpan</value>
+  </data>
+  <data name="SimilarLine" xml:space="preserve">
+    <value>{0}: {1} ({2}, {3}% mirip)</value>
+  </data>
 </root>

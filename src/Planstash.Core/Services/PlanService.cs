@@ -11,6 +11,7 @@ using Planstash.Core.Exceptions;
 using Planstash.Core.Files;
 using Planstash.Core.Models;
 using Planstash.Core.Scanning;
+using Planstash.Core.Similarity;
 
 namespace Planstash.Core.Services;
 
@@ -245,7 +246,22 @@ internal sealed class PlanService(CatalogDatabase database) : IPlanService
             && p.Claim == null && !p.Notes.Any() && !db.ClaimLog.Any(c => c.PlanId == p.Id)
             && !db.Links.Any(l => l.PlanId == p.Id || l.DependsOnId == p.Id));
 
-    public PlanSummary SavePlan(string title, string markdown, long? repoId = null, string? requestId = null, string actor = "user")
+    public PlanSummary SavePlan(string title, string markdown, long? repoId = null, string? requestId = null, string actor = "user") =>
+        Save(title, markdown, repoId, requestId, actor, checkSimilar: false, rejectSimilar: false).Plan;
+
+    public PlanSaveResult SavePlanWithSimilar(
+        string title, string markdown, long? repoId, string? requestId, string actor, bool rejectSimilar) =>
+        Save(title, markdown, repoId, requestId, actor, checkSimilar: true, rejectSimilar);
+
+    public IReadOnlyList<SimilarPlan> FindSimilar(string title, string markdown, long? repoId = null)
+    {
+        using var db = database.Open();
+        CatalogRules.RequireInitialized(db);
+        return Similar(db, title, markdown, repoId);
+    }
+
+    private PlanSaveResult Save(
+        string title, string markdown, long? repoId, string? requestId, string actor, bool checkSimilar, bool rejectSimilar)
     {
         if (string.IsNullOrWhiteSpace(title)) throw Invalid("title is required.");
         if (Encoding.UTF8.GetByteCount(markdown) > ScanLimits.MaxFileBytes) throw Invalid("markdown is larger than 2 MiB.");
@@ -262,11 +278,17 @@ internal sealed class PlanService(CatalogDatabase database) : IPlanService
                 var previous = db.Plans.Where(p => p.RequestId == requestId).Select(p => new { p.Id, p.RequestHash }).FirstOrDefault();
                 if (previous is not null)
                     return previous.RequestHash == hash
-                        ? PlanQueries.Find(db, previous.Id)
+                        ? new PlanSaveResult(PlanQueries.Find(db, previous.Id), [])
                         : throw new PlanstashException("conflict", "request_id was already used with different content. Use a new request_id.");
             }
             if (repoId is not null && (!db.Scope.Allows(repoId) || !db.Repos.Any(r => r.Id == repoId)))
                 throw new PlanstashException("not_found", $"No repository with id {repoId}. Call list_repositories.");
+
+            var similar = checkSimilar ? Similar(db, title, markdown, repoId) : [];
+            if (rejectSimilar && similar.Count > 0)
+                throw new PlanstashException("duplicate_suspected",
+                    "Open plans look like this one. Update one of them with update_plan or add_plan_note, or save again with if_similar set to save.",
+                    similar: similar);
 
             var counted = PlanDocument.Parse(markdown, title);
             var plan = new PlanEntity
@@ -288,8 +310,44 @@ internal sealed class PlanService(CatalogDatabase database) : IPlanService
             VersionStore.Record(db, plan.Id, markdown);
             db.SaveChanges();
             db.Touch();
-            return PlanQueries.Find(db, plan.Id);
+            return new PlanSaveResult(PlanQueries.Find(db, plan.Id), similar);
         });
+    }
+
+    // Open plans of the repository (or of all when there is none), scored against title and text. A file plan's
+    // text is read from its file; one that cannot be read is compared by title alone.
+    private static List<SimilarPlan> Similar(PlanstashDbContext db, string title, string markdown, long? repoId)
+    {
+        var subject = TextSimilarity.Shingles($"{title}\n{markdown}");
+        var rows = PlanQueries.Visible(db)
+            .Where(p => p.Availability == Availability.Ok && (repoId == null || p.RepoId == repoId))
+            .Select(p => new
+            {
+                p.Id,
+                p.Title,
+                Status = p.LocalStatus ?? p.FileStatus,
+                p.Markdown,
+                Repo = p.Repo != null ? p.Repo.Path : null,
+                p.RelPath,
+            })
+            .ToList();
+        return rows
+            .Where(r => (r.Status ?? PlanStatus.Unknown) is not (PlanStatus.Closed or PlanStatus.Cancelled))
+            .Select(r =>
+            {
+                // A file plan's text already has its heading; a plan saved in the app keeps the title apart.
+                var text = r.Markdown is not null ? $"{r.Title}\n{r.Markdown}"
+                    : r.Repo is not null && r.RelPath is not null ? SafePath.TryRead(r.Repo, r.RelPath) ?? r.Title
+                    : r.Title;
+                var score = TextSimilarity.Jaccard(subject, TextSimilarity.Shingles(text));
+                return new SimilarPlan(PlanId.Format(r.Id), r.Title, r.Status ?? PlanStatus.Unknown, score);
+            })
+            .Where(s => s.Score >= TextSimilarity.Threshold)
+            .OrderByDescending(s => s.Score)
+            .ThenBy(s => PlanId.Parse(s.Id))
+            .Take(3)
+            .Select(s => s with { Score = Math.Round(s.Score, 2) })
+            .ToList();
     }
 
     public PlanSummary UpdatePlan(

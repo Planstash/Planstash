@@ -6,6 +6,7 @@ Notable changes are listed here. The format follows [Keep a Changelog](https://k
 
 ### Added
 
+- Before a plan is saved, the new plan window and quick note list open plans that look alike and let you edit one instead. `save_plan` reports them as `similar_plans` with a hint; `if_similar: "reject"` saves nothing and returns `duplicate_suspected`. The comparison is local.
 - Optional bug fix, feature, migration and research templates, each with a checklist and acceptance criteria, in the new plan window and `save_plan`.
 - A dependency graph of a group, a repository or every plan, highlighting the plan that blocks the most others.
 - Plans closed or cancelled for 30 days leave the default lists for an archive with its own filter (sidebar, terminal UI `f`, `planstash list --archived`, `list_plans` with `archived`). Searching still finds them. Change the age or turn it off in **Settings > General** or with `planstash archive-after`.

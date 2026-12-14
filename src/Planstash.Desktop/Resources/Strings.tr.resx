@@ -826,4 +826,13 @@
   <data name="NoProfile" xml:space="preserve">
     <value>Profil yok (kısıtsız)</value>
   </data>
+  <data name="SimilarWarning" xml:space="preserve">
+    <value>Benzer planlar zaten var. Birini güncelleyin ya da yine de kaydedin.</value>
+  </data>
+  <data name="SaveAnyway" xml:space="preserve">
+    <value>Yine de kaydet</value>
+  </data>
+  <data name="SimilarLine" xml:space="preserve">
+    <value>{0}: {1} ({2}, %{3} benzer)</value>
+  </data>
 </root>

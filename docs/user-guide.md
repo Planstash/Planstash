@@ -24,6 +24,10 @@ Removing a folder hides its plans and keeps their history. Adding it again bring
 
 The new plan window can start from a template: bug fix, feature, migration or research. It adds a checklist and acceptance criteria to the text, ready to edit; the template text is in English. A section your text already has is not added again. Choosing another template replaces one you have not edited. Agents can do the same with [`save_plan`](mcp.md#templates).
 
+## Similar plans
+
+When a new plan or quick note looks like an open plan of the same repository (all repositories for a quick note), the window lists up to three of them before saving, with their status and how similar they are. Edit one of them instead, or choose **Save anyway**. Changing the title or text hides the list again. The comparison happens on this computer; see [Similar plans](mcp.md#similar-plans) for agents.
+
 ## Changes to a plan's text
 
 Planstash keeps the last 10 texts of each plan: what was saved or updated in Planstash, and what a scan read from a file. **Show changes** appears above a plan when its text differs from what an agent last read, and shows the changed lines with a few lines around them. If no agent has read the plan, it compares with the previous version instead. When the text an agent read is no longer kept, the oldest kept one is used.
@@ -50,7 +54,7 @@ The **Activity** window opens on what was started and closed today or in 7 or 30
 
 **Triage** walks through plans with no status, or open and untouched for 30 days, one at a time: still open (`O`), closed (`C`), cancelled (`X`) or later (`L`).
 
-The quick note window opens from the tray icon, or with a system-wide shortcut while the app runs: Control+Option+N on macOS, Ctrl+Alt+N on Windows. Change it or turn it off in **Settings > General**. A shortcut needs two modifier keys, and one the system reports as taken is refused; macOS does not report every clash with other apps. The first line becomes the new plan's title; Cmd/Ctrl+Enter saves.
+The quick note window opens from the tray icon, or with a system-wide shortcut while the app runs: Control+Option+N on macOS, Ctrl+Alt+N on Windows. Change it or turn it off in **Settings > General**. A shortcut needs two modifier keys, and one the system reports as taken is refused; macOS does not report every clash with other apps. The first line becomes the new plan's title; Cmd/Ctrl+Enter saves. Similar open plans are listed first, as in the new plan window; **Save anyway** saves.
 
 ## Claimed plans
 

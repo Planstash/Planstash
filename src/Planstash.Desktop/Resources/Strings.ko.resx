@@ -826,4 +826,13 @@
   <data name="NoProfile" xml:space="preserve">
     <value>프로필 없음 (제한 없음)</value>
   </data>
+  <data name="SimilarWarning" xml:space="preserve">
+    <value>비슷한 계획이 이미 있습니다. 그중 하나를 업데이트하거나 그래도 저장하세요.</value>
+  </data>
+  <data name="SaveAnyway" xml:space="preserve">
+    <value>그래도 저장</value>
+  </data>
+  <data name="SimilarLine" xml:space="preserve">
+    <value>{0}: {1} ({2}, {3}% 유사)</value>
+  </data>
 </root>

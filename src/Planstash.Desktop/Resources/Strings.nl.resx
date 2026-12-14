@@ -826,4 +826,13 @@
   <data name="NoProfile" xml:space="preserve">
     <value>Geen profiel (onbeperkt)</value>
   </data>
+  <data name="SimilarWarning" xml:space="preserve">
+    <value>Er bestaan al vergelijkbare plannen. Werk er een bij, of sla toch op.</value>
+  </data>
+  <data name="SaveAnyway" xml:space="preserve">
+    <value>Toch opslaan</value>
+  </data>
+  <data name="SimilarLine" xml:space="preserve">
+    <value>{0}: {1} ({2}, {3}% vergelijkbaar)</value>
+  </data>
 </root>
