@@ -28,6 +28,7 @@ internal sealed class PlanstashDbContext(DbContextOptions<PlanstashDbContext> op
     public DbSet<RepoRuleEntity> RepoRules => Set<RepoRuleEntity>();
     public DbSet<ProfileEntity> Profiles => Set<ProfileEntity>();
     public DbSet<QuestionEntity> Questions => Set<QuestionEntity>();
+    public DbSet<VerifyRunEntity> VerifyRuns => Set<VerifyRunEntity>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -139,6 +140,12 @@ internal sealed class PlanstashDbContext(DbContextOptions<PlanstashDbContext> op
             e.ToTable("plan_questions");
             e.HasOne(x => x.Plan).WithMany().HasForeignKey(x => x.PlanId).OnDelete(DeleteBehavior.Restrict);
             e.HasIndex(x => new { x.PlanId, x.Id }, "plan_questions_plan");
+        });
+        modelBuilder.Entity<VerifyRunEntity>(e =>
+        {
+            e.ToTable("verify_runs");
+            e.HasOne(x => x.Plan).WithMany().HasForeignKey(x => x.PlanId).OnDelete(DeleteBehavior.Restrict);
+            e.HasIndex(x => new { x.PlanId, x.Id }, "verify_runs_plan");
         });
         modelBuilder.Entity<ProfileRepoEntity>(e =>
         {

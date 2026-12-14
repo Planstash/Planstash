@@ -38,13 +38,15 @@ public sealed partial class MainViewModel : ObservableObject
     private bool _catchingUp;
 
     private readonly ISettingsStore? _settings;
+    private readonly IVerifyService? _verify;
 
     public MainViewModel(
         IPlanService plans, IRepositoryService repositories, IAccessLog accessLog, IScanService scans, IClaimService claims,
-        IRelationService relations, ICommitService commits, IQuestionService questions, ISettingsStore? settings = null, IStalenessService? staleness = null, IConflictService? conflicts = null)
+        IRelationService relations, ICommitService commits, IQuestionService questions, ISettingsStore? settings = null, IStalenessService? staleness = null, IConflictService? conflicts = null, IVerifyService? verify = null)
     {
         _questions = questions;
         _staleness = staleness;
+        _verify = verify;
         _notices = new(id => claims.ListNotes(id));
         _relations = relations;
         _commits = commits;
@@ -175,6 +177,14 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty] public partial string? MoreChangesText { get; set; }
 
     public bool IsDiffShown => HasChanges && ShowChanges;
+
+    // The verify command of the open plan, or null when it declares none.
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(CanRunVerify))] public partial string? VerifyCommandText { get; set; }
+    [ObservableProperty] public partial string VerifyResultText { get; set; } = "";
+    [ObservableProperty] public partial string VerifyOutputText { get; set; } = "";
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(CanRunVerify))] public partial bool IsVerifying { get; set; }
+
+    public bool CanRunVerify => VerifyCommandText is not null && !IsVerifying;
 
     [ObservableProperty] public partial string? ClaimText { get; set; }
     [ObservableProperty] public partial string? CommitText { get; set; }
@@ -442,6 +452,8 @@ public sealed partial class MainViewModel : ObservableObject
         Notes.Clear();
         Changes.Clear();
         HasChanges = false;
+        VerifyCommandText = null;
+        VerifyResultText = VerifyOutputText = "";
         ClaimText = null;
         CommitText = null;
         ConflictText = null;
@@ -495,6 +507,7 @@ public sealed partial class MainViewModel : ObservableObject
                 RelinkTargets.Add(new(candidate.Id, $"{candidate.Path} · {candidate.Title}"));
             ShowAccesses(detail.Accesses);
             LoadChanges(plan.Id);
+            ShowVerify(detail.Verify);
         });
     }
 
@@ -508,6 +521,45 @@ public sealed partial class MainViewModel : ObservableObject
         if (staleness.MissingPaths.Count > 0) lines.Add(Localizer.Format(Strings.OutdatedMissing, string.Join(", ", staleness.MissingPaths)));
         if (staleness.ChangedPaths.Count > 0) lines.Add(Localizer.Format(Strings.OutdatedChanged, string.Join(", ", staleness.ChangedPaths)));
         return string.Join('\n', lines);
+    }
+
+    private void ShowVerify(PlanVerify verify)
+    {
+        VerifyCommandText = verify.Command;
+        var last = verify.Last;
+        VerifyOutputText = last?.OutputTail ?? "";
+        if (last is null)
+        {
+            VerifyResultText = Strings.VerifyNotRun;
+            return;
+        }
+        var exit = last.ExitCode?.ToString(CultureInfo.InvariantCulture) ?? Strings.VerifyNoExit;
+        var seconds = (last.DurationMs / 1000.0).ToString("0.0", Localizer.Instance.Culture);
+        var line = Localizer.Format(last.Passed ? Strings.VerifyPassedLine : Strings.VerifyFailedLine,
+            HistoryFormatter.Date(last.At), seconds, exit);
+        VerifyResultText = verify.Stale ? $"{line}\n{Strings.VerifyStale}" : line;
+    }
+
+    /// <summary>Runs the open plan's verify command. The view asks the user first; the command runs off the UI thread.</summary>
+    public async Task RunVerifyAsync()
+    {
+        if (Selected is not { } row || _verify is null || !CanRunVerify) return;
+        var id = row.Plan.Id;
+        IsVerifying = true;
+        try
+        {
+            var run = await Task.Run(() => _verify.Run(id));
+            Message = Localizer.Format(run.Passed ? Strings.VerifyPassedMessage : Strings.VerifyFailedMessage, id);
+        }
+        catch (Exception e) when (IsCatalogError(e))
+        {
+            Message = e.Message;
+        }
+        finally
+        {
+            IsVerifying = false;
+        }
+        Reload();
     }
 
     private async Task ShowCommitAsync(PlanSummary plan)

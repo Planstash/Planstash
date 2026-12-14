@@ -44,6 +44,9 @@ public static class ServiceCollectionExtensions
             .AddSingleton<IScanRuleService, ScanRuleService>()
             .AddSingleton<IRelationService, RelationService>()
             .AddSingleton<ISplitService, SplitService>()
+            .AddSingleton<IVerifyService>(provider => new VerifyService(
+                provider.GetRequiredService<CatalogDatabase>(), provider.GetService<IProcessRunner>() ?? new ProcessRunner(),
+                provider.GetRequiredService<IPlanService>()))
             .AddTransient<IRootWatcher, RootWatcher>();
     }
 }

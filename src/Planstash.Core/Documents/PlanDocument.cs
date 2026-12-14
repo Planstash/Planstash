@@ -4,9 +4,10 @@ using Planstash.Core.Models;
 namespace Planstash.Core.Documents;
 
 /// <summary>
-/// What is read from a Markdown plan: title, status (top-level front matter keys only) and checklist progress.
+/// What is read from a Markdown plan: title, status, the verify command and checklist progress. Only top-level
+/// front matter keys count.
 /// </summary>
-public sealed partial record PlanDocument(string Title, string? Status, int TasksDone, int TasksTotal)
+public sealed partial record PlanDocument(string Title, string? Status, int TasksDone, int TasksTotal, string? Verify = null)
 {
     [GeneratedRegex(@"^\s*(?:[-*+]|\d+[.)])\s+\[([ xX])\](?:\s|$)")]
     private static partial Regex Task();
@@ -14,7 +15,7 @@ public sealed partial record PlanDocument(string Title, string? Status, int Task
     public static PlanDocument Parse(string markdown, string fallbackTitle)
     {
         var lines = markdown.TrimStart('﻿').ReplaceLineEndings("\n").Split('\n');
-        string? title = null, status = null;
+        string? title = null, status = null, verify = null;
         var body = 0;
 
         if (lines[0].TrimEnd() == "---")
@@ -26,6 +27,7 @@ public sealed partial record PlanDocument(string Title, string? Status, int Task
                 {
                     if (line.StartsWith("title:", StringComparison.Ordinal)) title = Scalar(line[6..]);
                     else if (line.StartsWith("status:", StringComparison.Ordinal)) status = Scalar(line[7..]);
+                    else if (line.StartsWith("verify:", StringComparison.Ordinal)) verify = Scalar(line[7..]);
                 }
                 body = end + 1;
             }
@@ -62,7 +64,8 @@ public sealed partial record PlanDocument(string Title, string? Status, int Task
             }
         }
 
-        return new(string.IsNullOrWhiteSpace(title) ? fallbackTitle : title, PlanStatus.FromSource(status), done, total);
+        return new(string.IsNullOrWhiteSpace(title) ? fallbackTitle : title, PlanStatus.FromSource(status), done, total,
+            string.IsNullOrWhiteSpace(verify) ? null : verify);
     }
 
     private static string Scalar(string raw)

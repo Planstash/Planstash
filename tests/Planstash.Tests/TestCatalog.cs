@@ -12,11 +12,12 @@ internal sealed class TestCatalog : IDisposable
     private readonly ServiceProvider _services;
     private readonly string _databasePath;
 
-    public TestCatalog(string databasePath, TimeProvider? clock = null)
+    public TestCatalog(string databasePath, TimeProvider? clock = null, IProcessRunner? processes = null)
     {
         _databasePath = databasePath;
         var services = new ServiceCollection();
         if (clock is not null) services.AddSingleton(clock);
+        if (processes is not null) services.AddSingleton(processes);
         _services = services.AddPlanstashCore(databasePath).BuildServiceProvider();
     }
 
@@ -91,6 +92,8 @@ internal sealed class TestCatalog : IDisposable
     public IScanRuleService Rules => _services.GetRequiredService<IScanRuleService>();
 
     public IScanService Scans => _services.GetRequiredService<IScanService>();
+
+    public IVerifyService Verify => _services.GetRequiredService<IVerifyService>();
 
     public IRootWatcher CreateWatcher() => _services.GetRequiredService<IRootWatcher>();
 

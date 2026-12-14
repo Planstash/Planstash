@@ -964,4 +964,40 @@
   <data name="CopyStandup" xml:space="preserve">
     <value>स्टैंडअप कॉपी करें</value>
   </data>
+  <data name="VerifyHeading" xml:space="preserve">
+    <value>पूर्णता की परिभाषा</value>
+  </data>
+  <data name="VerifyRun" xml:space="preserve">
+    <value>जाँच चलाएँ</value>
+  </data>
+  <data name="VerifyRunning" xml:space="preserve">
+    <value>जाँच चल रही है…</value>
+  </data>
+  <data name="VerifyNotRun" xml:space="preserve">
+    <value>अभी तक नहीं चली।</value>
+  </data>
+  <data name="VerifyPassedLine" xml:space="preserve">
+    <value>{0} को पास, {1} सेकंड में (निकास {2})</value>
+  </data>
+  <data name="VerifyFailedLine" xml:space="preserve">
+    <value>{0} को विफल, {1} सेकंड में (निकास {2})</value>
+  </data>
+  <data name="VerifyNoExit" xml:space="preserve">
+    <value>कोई निकास कोड नहीं</value>
+  </data>
+  <data name="VerifyStale" xml:space="preserve">
+    <value>इस जाँच के बाद योजना बदल गई है। जाँच फिर से चलाएँ।</value>
+  </data>
+  <data name="VerifyConfirmTitle" xml:space="preserve">
+    <value>यह जाँच चलाएँ?</value>
+  </data>
+  <data name="VerifyConfirmBody" xml:space="preserve">
+    <value>यह योजना के रिपॉज़िटरी फ़ोल्डर में आपकी अनुमतियों के साथ चलता है। केवल भरोसेमंद कमांड चलाएँ।</value>
+  </data>
+  <data name="VerifyPassedMessage" xml:space="preserve">
+    <value>{0} ने अपनी जाँच पास की।</value>
+  </data>
+  <data name="VerifyFailedMessage" xml:space="preserve">
+    <value>{0} अपनी जाँच में विफल रहा।</value>
+  </data>
 </root>

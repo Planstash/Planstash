@@ -964,4 +964,40 @@
   <data name="CopyStandup" xml:space="preserve">
     <value>Copiar standup</value>
   </data>
+  <data name="VerifyHeading" xml:space="preserve">
+    <value>Definición de terminado</value>
+  </data>
+  <data name="VerifyRun" xml:space="preserve">
+    <value>Ejecutar comprobación</value>
+  </data>
+  <data name="VerifyRunning" xml:space="preserve">
+    <value>Ejecutando la comprobación…</value>
+  </data>
+  <data name="VerifyNotRun" xml:space="preserve">
+    <value>Aún no se ha ejecutado.</value>
+  </data>
+  <data name="VerifyPassedLine" xml:space="preserve">
+    <value>Superada el {0} en {1} s (salida {2})</value>
+  </data>
+  <data name="VerifyFailedLine" xml:space="preserve">
+    <value>Fallida el {0} en {1} s (salida {2})</value>
+  </data>
+  <data name="VerifyNoExit" xml:space="preserve">
+    <value>sin código de salida</value>
+  </data>
+  <data name="VerifyStale" xml:space="preserve">
+    <value>El plan cambió después de esta ejecución. Ejecuta la comprobación de nuevo.</value>
+  </data>
+  <data name="VerifyConfirmTitle" xml:space="preserve">
+    <value>¿Ejecutar esta comprobación?</value>
+  </data>
+  <data name="VerifyConfirmBody" xml:space="preserve">
+    <value>Se ejecuta con tus permisos en la carpeta del repositorio del plan. Ejecuta solo comandos en los que confíes.</value>
+  </data>
+  <data name="VerifyPassedMessage" xml:space="preserve">
+    <value>{0} superó su comprobación.</value>
+  </data>
+  <data name="VerifyFailedMessage" xml:space="preserve">
+    <value>{0} no superó su comprobación.</value>
+  </data>
 </root>

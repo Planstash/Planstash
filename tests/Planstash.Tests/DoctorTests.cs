@@ -14,6 +14,9 @@ public sealed class DoctorTests : IDisposable
 
     private sealed class NoQuarantine : IProcessRunner
     {
+        public ProcessResult Capture(string program, IReadOnlyList<string> arguments, string workingDirectory, TimeSpan timeout) =>
+            throw new NotSupportedException();
+
         public string Run(string program, params string[] arguments) => throw new IOException("no attribute");
     }
 

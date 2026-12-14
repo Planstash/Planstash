@@ -369,6 +369,21 @@
                     Background="{DynamicResource WarnBackBrush}" CornerRadius="8" Padding="12,8">
               <TextBlock Text="{Binding Relations.BlockedText}" Foreground="{DynamicResource WarnInkBrush}" FontSize="12" TextWrapping="Wrap" />
             </Border>
+            <Border x:Name="VerifyBanner" IsVisible="{Binding VerifyCommandText, Converter={x:Static ObjectConverters.IsNotNull}}"
+                    BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="8" Padding="12,8">
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <StackPanel Spacing="4">
+                  <TextBlock Text="{l10n:Loc VerifyHeading}" FontSize="12" FontWeight="SemiBold" />
+                  <SelectableTextBlock Classes="mono" FontSize="12" Text="{Binding VerifyCommandText}" TextWrapping="Wrap" />
+                  <TextBlock Classes="muted" FontSize="12" Text="{Binding VerifyResultText}" TextWrapping="Wrap" />
+                  <TextBlock Classes="muted" FontSize="12" Text="{l10n:Loc VerifyRunning}" IsVisible="{Binding IsVerifying}" />
+                  <SelectableTextBlock Classes="mono" FontSize="11" Text="{Binding VerifyOutputText}" TextWrapping="Wrap"
+                                       IsVisible="{Binding VerifyOutputText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                </StackPanel>
+                <Button Grid.Column="1" Content="{l10n:Loc VerifyRun}" Click="RunVerify" IsEnabled="{Binding CanRunVerify}"
+                        FontSize="12" VerticalAlignment="Top" />
+              </Grid>
+            </Border>
             <Border IsVisible="{Binding CanUseSourceStatus}" Background="{DynamicResource WarnBackBrush}" CornerRadius="8" Padding="12,4">
               <DockPanel>
                 <Button DockPanel.Dock="Right" Content="{l10n:Loc UseFileStatus}" Command="{Binding UseSourceStatusCommand}"

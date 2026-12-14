@@ -964,4 +964,40 @@
   <data name="CopyStandup" xml:space="preserve">
     <value>スタンドアップをコピー</value>
   </data>
+  <data name="VerifyHeading" xml:space="preserve">
+    <value>完了の定義</value>
+  </data>
+  <data name="VerifyRun" xml:space="preserve">
+    <value>確認を実行</value>
+  </data>
+  <data name="VerifyRunning" xml:space="preserve">
+    <value>確認を実行しています…</value>
+  </data>
+  <data name="VerifyNotRun" xml:space="preserve">
+    <value>まだ実行されていません。</value>
+  </data>
+  <data name="VerifyPassedLine" xml:space="preserve">
+    <value>{0} に成功、{1} 秒（終了コード {2}）</value>
+  </data>
+  <data name="VerifyFailedLine" xml:space="preserve">
+    <value>{0} に失敗、{1} 秒（終了コード {2}）</value>
+  </data>
+  <data name="VerifyNoExit" xml:space="preserve">
+    <value>終了コードなし</value>
+  </data>
+  <data name="VerifyStale" xml:space="preserve">
+    <value>この実行の後にプランが変更されました。確認をもう一度実行してください。</value>
+  </data>
+  <data name="VerifyConfirmTitle" xml:space="preserve">
+    <value>この確認を実行しますか？</value>
+  </data>
+  <data name="VerifyConfirmBody" xml:space="preserve">
+    <value>プランのリポジトリフォルダーで、あなたの権限により実行されます。信頼できるコマンドだけを実行してください。</value>
+  </data>
+  <data name="VerifyPassedMessage" xml:space="preserve">
+    <value>{0} は確認に成功しました。</value>
+  </data>
+  <data name="VerifyFailedMessage" xml:space="preserve">
+    <value>{0} は確認に失敗しました。</value>
+  </data>
 </root>

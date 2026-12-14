@@ -964,4 +964,40 @@
   <data name="CopyStandup" xml:space="preserve">
     <value>复制站会摘要</value>
   </data>
+  <data name="VerifyHeading" xml:space="preserve">
+    <value>完成的定义</value>
+  </data>
+  <data name="VerifyRun" xml:space="preserve">
+    <value>运行检查</value>
+  </data>
+  <data name="VerifyRunning" xml:space="preserve">
+    <value>正在运行检查…</value>
+  </data>
+  <data name="VerifyNotRun" xml:space="preserve">
+    <value>尚未运行。</value>
+  </data>
+  <data name="VerifyPassedLine" xml:space="preserve">
+    <value>{0} 通过，耗时 {1} 秒（退出码 {2}）</value>
+  </data>
+  <data name="VerifyFailedLine" xml:space="preserve">
+    <value>{0} 失败，耗时 {1} 秒（退出码 {2}）</value>
+  </data>
+  <data name="VerifyNoExit" xml:space="preserve">
+    <value>无退出码</value>
+  </data>
+  <data name="VerifyStale" xml:space="preserve">
+    <value>计划在此次运行后已更改。请重新运行检查。</value>
+  </data>
+  <data name="VerifyConfirmTitle" xml:space="preserve">
+    <value>运行此检查？</value>
+  </data>
+  <data name="VerifyConfirmBody" xml:space="preserve">
+    <value>它以您的权限在计划的仓库文件夹中运行。请只运行您信任的命令。</value>
+  </data>
+  <data name="VerifyPassedMessage" xml:space="preserve">
+    <value>{0} 通过了检查。</value>
+  </data>
+  <data name="VerifyFailedMessage" xml:space="preserve">
+    <value>{0} 未通过检查。</value>
+  </data>
 </root>

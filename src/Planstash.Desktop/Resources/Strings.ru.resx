@@ -964,4 +964,40 @@
   <data name="CopyStandup" xml:space="preserve">
     <value>Скопировать standup</value>
   </data>
+  <data name="VerifyHeading" xml:space="preserve">
+    <value>Определение готовности</value>
+  </data>
+  <data name="VerifyRun" xml:space="preserve">
+    <value>Запустить проверку</value>
+  </data>
+  <data name="VerifyRunning" xml:space="preserve">
+    <value>Проверка выполняется…</value>
+  </data>
+  <data name="VerifyNotRun" xml:space="preserve">
+    <value>Ещё не запускалась.</value>
+  </data>
+  <data name="VerifyPassedLine" xml:space="preserve">
+    <value>{0} tarihinde geçti, {1} sn (çıkış {2})</value>
+  </data>
+  <data name="VerifyFailedLine" xml:space="preserve">
+    <value>{0} tarihinde başarısız, {1} sn (çıkış {2})</value>
+  </data>
+  <data name="VerifyNoExit" xml:space="preserve">
+    <value>без кода выхода</value>
+  </data>
+  <data name="VerifyStale" xml:space="preserve">
+    <value>План изменился после этого запуска. Запустите проверку снова.</value>
+  </data>
+  <data name="VerifyConfirmTitle" xml:space="preserve">
+    <value>Запустить эту проверку?</value>
+  </data>
+  <data name="VerifyConfirmBody" xml:space="preserve">
+    <value>Запускается с вашими правами в папке репозитория плана. Запускайте только доверенные команды.</value>
+  </data>
+  <data name="VerifyPassedMessage" xml:space="preserve">
+    <value>{0} прошёл проверку.</value>
+  </data>
+  <data name="VerifyFailedMessage" xml:space="preserve">
+    <value>{0} не прошёл проверку.</value>
+  </data>
 </root>

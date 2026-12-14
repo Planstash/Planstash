@@ -14,7 +14,7 @@ partial class PlanstashDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261215025400_AddPlanQuestions";
+    public override string LastMigrationId => "20261215025534_AddVerifyRuns";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -391,6 +391,10 @@ partial class PlanstashDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("TEXT")
                     .HasColumnName("updated_at");
 
+                b.Property<string>("VerifyCommand")
+                    .HasColumnType("TEXT")
+                    .HasColumnName("verify_command");
+
                 b.HasKey("Id");
 
                 b.HasIndex("GroupId");
@@ -625,6 +629,56 @@ partial class PlanstashDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("plan_tags");
             });
 
+        modelBuilder.Entity("Planstash.Core.Data.Entities.VerifyRunEntity", b =>
+            {
+                b.Property<long>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("id");
+
+                b.Property<string>("Actor")
+                    .IsRequired()
+                    .HasColumnType("TEXT")
+                    .HasColumnName("actor");
+
+                b.Property<string>("At")
+                    .IsRequired()
+                    .HasColumnType("TEXT")
+                    .HasColumnName("at");
+
+                b.Property<string>("Command")
+                    .IsRequired()
+                    .HasColumnType("TEXT")
+                    .HasColumnName("command");
+
+                b.Property<long>("DurationMs")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("duration_ms");
+
+                b.Property<int?>("ExitCode")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("exit_code");
+
+                b.Property<string>("OutputTail")
+                    .IsRequired()
+                    .HasColumnType("TEXT")
+                    .HasColumnName("output_tail");
+
+                b.Property<bool>("Passed")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("passed");
+
+                b.Property<long>("PlanId")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("plan_id");
+
+                b.HasKey("Id");
+
+                b.HasIndex(new[] { "PlanId", "Id" }, "verify_runs_plan");
+
+                b.ToTable("verify_runs");
+            });
+
         modelBuilder.Entity("Planstash.Core.Data.Entities.VersionEntity", b =>
             {
                 b.Property<long>("Id")
@@ -783,6 +837,17 @@ partial class PlanstashDbContextModelSnapshot : ModelSnapshot
                     .HasForeignKey("PlanId")
                     .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
+            });
+
+        modelBuilder.Entity("Planstash.Core.Data.Entities.VerifyRunEntity", b =>
+            {
+                b.HasOne("Planstash.Core.Data.Entities.PlanEntity", "Plan")
+                    .WithMany()
+                    .HasForeignKey("PlanId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("Plan");
             });
 
         modelBuilder.Entity("Planstash.Core.Data.Entities.VersionEntity", b =>

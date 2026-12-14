@@ -27,6 +27,7 @@ try
         "decisions" => ActivatorUtilities.CreateInstance<DecisionsCommand>(services),
         "set-status" => ActivatorUtilities.CreateInstance<SetStatusCommand>(services),
         "answer" => ActivatorUtilities.CreateInstance<AnswerCommand>(services),
+        "verify" => ActivatorUtilities.CreateInstance<VerifyCommand>(services),
         "next" => ActivatorUtilities.CreateInstance<NextCommand>(services),
         "agents" => ActivatorUtilities.CreateInstance<AgentsCommand>(services),
         "conflicts" => ActivatorUtilities.CreateInstance<ConflictsCommand>(services),
@@ -63,6 +64,7 @@ try
             planstash tag <PL-id> +<tag>|-<tag>...
             planstash set-status <PL-id> <status> [--note <text>]
             planstash answer <PL-id> <text> [--question <number>]
+            planstash verify <PL-id> [--set <command> | --clear]
             planstash backup create [--to <file>] | list | restore <file or name> [--yes]
             planstash tui
             planstash profile list | delete <name> | default <name>|none

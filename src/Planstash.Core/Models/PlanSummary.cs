@@ -25,7 +25,7 @@ public sealed record PlanSummary(
     bool Archived,
     bool Waiting)
 {
-    /// <summary>Something the caller should fix, although the change was made. Set only by a release.</summary>
+    /// <summary>Something the caller should fix, although the change was made. Set by a release or by closing a plan.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Warning { get; init; }
 }

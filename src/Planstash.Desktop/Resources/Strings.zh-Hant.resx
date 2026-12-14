@@ -964,4 +964,40 @@
   <data name="CopyStandup" xml:space="preserve">
     <value>複製站會摘要</value>
   </data>
+  <data name="VerifyHeading" xml:space="preserve">
+    <value>完成的定義</value>
+  </data>
+  <data name="VerifyRun" xml:space="preserve">
+    <value>執行檢查</value>
+  </data>
+  <data name="VerifyRunning" xml:space="preserve">
+    <value>正在執行檢查…</value>
+  </data>
+  <data name="VerifyNotRun" xml:space="preserve">
+    <value>尚未執行。</value>
+  </data>
+  <data name="VerifyPassedLine" xml:space="preserve">
+    <value>{0} 通過，耗時 {1} 秒（結束碼 {2}）</value>
+  </data>
+  <data name="VerifyFailedLine" xml:space="preserve">
+    <value>{0} 失敗，耗時 {1} 秒（結束碼 {2}）</value>
+  </data>
+  <data name="VerifyNoExit" xml:space="preserve">
+    <value>無結束碼</value>
+  </data>
+  <data name="VerifyStale" xml:space="preserve">
+    <value>計畫在此次執行後已變更。請重新執行檢查。</value>
+  </data>
+  <data name="VerifyConfirmTitle" xml:space="preserve">
+    <value>執行此檢查？</value>
+  </data>
+  <data name="VerifyConfirmBody" xml:space="preserve">
+    <value>它以您的權限在計畫的儲存庫資料夾中執行。請只執行您信任的指令。</value>
+  </data>
+  <data name="VerifyPassedMessage" xml:space="preserve">
+    <value>{0} 通過了檢查。</value>
+  </data>
+  <data name="VerifyFailedMessage" xml:space="preserve">
+    <value>{0} 未通過檢查。</value>
+  </data>
 </root>

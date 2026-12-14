@@ -964,4 +964,40 @@
   <data name="CopyStandup" xml:space="preserve">
     <value>스탠드업 복사</value>
   </data>
+  <data name="VerifyHeading" xml:space="preserve">
+    <value>완료의 정의</value>
+  </data>
+  <data name="VerifyRun" xml:space="preserve">
+    <value>검사 실행</value>
+  </data>
+  <data name="VerifyRunning" xml:space="preserve">
+    <value>검사를 실행하는 중…</value>
+  </data>
+  <data name="VerifyNotRun" xml:space="preserve">
+    <value>아직 실행되지 않았습니다.</value>
+  </data>
+  <data name="VerifyPassedLine" xml:space="preserve">
+    <value>{0}에 통과, {1}초 (종료 코드 {2})</value>
+  </data>
+  <data name="VerifyFailedLine" xml:space="preserve">
+    <value>{0}에 실패, {1}초 (종료 코드 {2})</value>
+  </data>
+  <data name="VerifyNoExit" xml:space="preserve">
+    <value>종료 코드 없음</value>
+  </data>
+  <data name="VerifyStale" xml:space="preserve">
+    <value>이 실행 이후 계획이 변경되었습니다. 검사를 다시 실행하세요.</value>
+  </data>
+  <data name="VerifyConfirmTitle" xml:space="preserve">
+    <value>이 검사를 실행할까요?</value>
+  </data>
+  <data name="VerifyConfirmBody" xml:space="preserve">
+    <value>계획의 저장소 폴더에서 사용자 권한으로 실행됩니다. 신뢰하는 명령만 실행하세요.</value>
+  </data>
+  <data name="VerifyPassedMessage" xml:space="preserve">
+    <value>{0}이(가) 검사를 통과했습니다.</value>
+  </data>
+  <data name="VerifyFailedMessage" xml:space="preserve">
+    <value>{0}이(가) 검사에 실패했습니다.</value>
+  </data>
 </root>

@@ -15,6 +15,7 @@ internal sealed class PlanEntity
     public string? FileStatus { get; set; }
     public string? LocalStatus { get; set; }
     public string? LocalSnapshot { get; set; }
+    public string? VerifyCommand { get; set; }
     public string Availability { get; set; } = "ok";
     public long Revision { get; set; } = 1;
     public required string UpdatedAt { get; set; }

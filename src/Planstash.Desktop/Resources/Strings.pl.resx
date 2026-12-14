@@ -964,4 +964,40 @@
   <data name="CopyStandup" xml:space="preserve">
     <value>Kopiuj standup</value>
   </data>
+  <data name="VerifyHeading" xml:space="preserve">
+    <value>Definicja ukończenia</value>
+  </data>
+  <data name="VerifyRun" xml:space="preserve">
+    <value>Uruchom sprawdzenie</value>
+  </data>
+  <data name="VerifyRunning" xml:space="preserve">
+    <value>Sprawdzenie w toku…</value>
+  </data>
+  <data name="VerifyNotRun" xml:space="preserve">
+    <value>Jeszcze nie uruchomiono.</value>
+  </data>
+  <data name="VerifyPassedLine" xml:space="preserve">
+    <value>Zaliczono {0} w {1} s (kod {2})</value>
+  </data>
+  <data name="VerifyFailedLine" xml:space="preserve">
+    <value>Niepowodzenie {0} w {1} s (kod {2})</value>
+  </data>
+  <data name="VerifyNoExit" xml:space="preserve">
+    <value>brak kodu wyjścia</value>
+  </data>
+  <data name="VerifyStale" xml:space="preserve">
+    <value>Plan zmienił się po tym uruchomieniu. Uruchom sprawdzenie ponownie.</value>
+  </data>
+  <data name="VerifyConfirmTitle" xml:space="preserve">
+    <value>Uruchomić to sprawdzenie?</value>
+  </data>
+  <data name="VerifyConfirmBody" xml:space="preserve">
+    <value>Uruchamia się z Twoimi uprawnieniami w folderze repozytorium planu. Uruchamiaj tylko zaufane polecenia.</value>
+  </data>
+  <data name="VerifyPassedMessage" xml:space="preserve">
+    <value>{0} zaliczył sprawdzenie.</value>
+  </data>
+  <data name="VerifyFailedMessage" xml:space="preserve">
+    <value>{0} nie zaliczył sprawdzenia.</value>
+  </data>
 </root>

@@ -128,6 +128,9 @@ public sealed class AgentIntegrationTests : IDisposable
     {
         public List<string> Calls { get; } = [];
 
+        public ProcessResult Capture(string program, IReadOnlyList<string> arguments, string workingDirectory, TimeSpan timeout) =>
+            throw new NotSupportedException();
+
         public string Run(string program, params string[] arguments)
         {
             Calls.Add(string.Join(' ', arguments));

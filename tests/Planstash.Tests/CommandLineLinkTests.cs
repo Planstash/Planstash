@@ -1,5 +1,6 @@
 using Planstash.Core.Abstractions;
 using Planstash.Core.Agents;
+using Planstash.Core.Models;
 
 namespace Planstash.Tests;
 
@@ -8,6 +9,9 @@ public sealed class CommandLineLinkTests : IDisposable
     private sealed class Recorder : IProcessRunner
     {
         public List<string[]> Runs { get; } = [];
+
+        public ProcessResult Capture(string program, IReadOnlyList<string> arguments, string workingDirectory, TimeSpan timeout) =>
+            throw new NotSupportedException();
 
         public string Run(string program, params string[] arguments)
         {

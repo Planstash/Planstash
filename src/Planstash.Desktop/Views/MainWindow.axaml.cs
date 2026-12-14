@@ -2,6 +2,8 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
+using Avalonia.Layout;
+using Avalonia.Media;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using Planstash.Core.Abstractions;
@@ -275,6 +277,48 @@ public sealed partial class MainWindow : Window
     {
         var rows = PlanList.SelectedItems!.OfType<PlanRow>().ToList();
         if (rows.Count > 0 && sender is MenuItem { Tag: string priority }) _model.SetPriorityMany(rows, priority);
+    }
+
+    /// <summary>Runs the verify command only after the user has seen exactly what it runs.</summary>
+    private async void RunVerify(object? sender, RoutedEventArgs e)
+    {
+        if (_model.VerifyCommandText is not { } command || !await ConfirmVerify(command)) return;
+        await _model.RunVerifyAsync();
+    }
+
+    private Task<bool> ConfirmVerify(string command)
+    {
+        var cancel = new Button { Content = Strings.Cancel, IsCancel = true };
+        var run = new Button { Content = Strings.VerifyRun };
+        var dialog = new Window
+        {
+            Title = Strings.VerifyConfirmTitle,
+            Width = 480,
+            SizeToContent = SizeToContent.Height,
+            CanResize = false,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            Content = new StackPanel
+            {
+                Margin = new(20),
+                Spacing = 12,
+                Children =
+                {
+                    new TextBlock { Text = Strings.VerifyConfirmTitle, FontSize = 15, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap },
+                    new TextBlock { Text = command, TextWrapping = TextWrapping.Wrap, Classes = { "mono" } },
+                    new TextBlock { Text = Strings.VerifyConfirmBody, TextWrapping = TextWrapping.Wrap },
+                    new StackPanel
+                    {
+                        Orientation = Orientation.Horizontal,
+                        HorizontalAlignment = HorizontalAlignment.Right,
+                        Spacing = 8,
+                        Children = { cancel, run },
+                    },
+                },
+            },
+        };
+        cancel.Click += (_, _) => dialog.Close(false);
+        run.Click += (_, _) => dialog.Close(true);
+        return dialog.ShowDialog<bool>(this);
     }
 
     private void OpenSource(object? sender, RoutedEventArgs e)

@@ -964,4 +964,40 @@
   <data name="CopyStandup" xml:space="preserve">
     <value>Standup'ı kopyala</value>
   </data>
+  <data name="VerifyHeading" xml:space="preserve">
+    <value>Tamamlanma tanımı</value>
+  </data>
+  <data name="VerifyRun" xml:space="preserve">
+    <value>Kontrolü çalıştır</value>
+  </data>
+  <data name="VerifyRunning" xml:space="preserve">
+    <value>Kontrol çalışıyor…</value>
+  </data>
+  <data name="VerifyNotRun" xml:space="preserve">
+    <value>Henüz çalıştırılmadı.</value>
+  </data>
+  <data name="VerifyPassedLine" xml:space="preserve">
+    <value>Пройдено {0} за {1} с (код {2})</value>
+  </data>
+  <data name="VerifyFailedLine" xml:space="preserve">
+    <value>Не пройдено {0} за {1} с (код {2})</value>
+  </data>
+  <data name="VerifyNoExit" xml:space="preserve">
+    <value>çıkış kodu yok</value>
+  </data>
+  <data name="VerifyStale" xml:space="preserve">
+    <value>Bu çalıştırmadan sonra plan değişti. Kontrolü yeniden çalıştırın.</value>
+  </data>
+  <data name="VerifyConfirmTitle" xml:space="preserve">
+    <value>Bu kontrol çalıştırılsın mı?</value>
+  </data>
+  <data name="VerifyConfirmBody" xml:space="preserve">
+    <value>Запускається з вашими правами в папці репозиторію плану. Запускайте лише довірені команди.</value>
+  </data>
+  <data name="VerifyPassedMessage" xml:space="preserve">
+    <value>{0} kontrolü geçti.</value>
+  </data>
+  <data name="VerifyFailedMessage" xml:space="preserve">
+    <value>{0} kontrolünde başarısız oldu.</value>
+  </data>
 </root>

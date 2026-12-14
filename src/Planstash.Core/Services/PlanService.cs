@@ -165,9 +165,11 @@ internal sealed class PlanService(CatalogDatabase database, IStalenessService st
         var history = db.Events.Where(e => e.PlanId == key).OrderByDescending(e => e.Id).Take(20)
             .Select(e => new PlanEvent(e.At, e.FromStatus, e.ToStatus, e.Actor, e.Note))
             .ToList();
+        var stored = db.Plans.Where(p => p.Id == key).Select(p => p.VerifyCommand).Single();
         return new(plan, body, history, AccessLog.Read(db, key), ClaimStore.Notes(db, key, 5),
             ClaimStore.Notes(db, key, 1, NoteKind.Handoff).FirstOrDefault(),
-            Relations.DependenciesOf(db, key), Relations.DependentsOf(db, key), QuestionStore.ForPlan(db, key));
+            Relations.DependenciesOf(db, key), Relations.DependentsOf(db, key), QuestionStore.ForPlan(db, key),
+            VerifyStore.Describe(db, key, VerifyStore.Command(plan.Source, stored, body)));
     }
 
     public PlanChanges? ChangesSinceRead(string id, string? actor = null)
@@ -227,6 +229,7 @@ internal sealed class PlanService(CatalogDatabase database, IStalenessService st
             // Reads of the file under its new record still happened.
             db.Accesses.Where(a => a.PlanId == foundKey).ExecuteUpdate(s => s.SetProperty(a => a.PlanId, key));
             db.Events.Where(e => e.PlanId == foundKey).ExecuteDelete();
+            db.VerifyRuns.Where(r => r.PlanId == foundKey).ExecuteUpdate(s => s.SetProperty(r => r.PlanId, key));
             db.Versions.Where(v => v.PlanId == foundKey).ExecuteUpdate(s => s.SetProperty(v => v.PlanId, key));
             VersionStore.Trim(db, key);
             db.Plans.Where(p => p.Id == foundKey).ExecuteDelete();

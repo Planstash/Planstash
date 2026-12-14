@@ -964,4 +964,40 @@
   <data name="CopyStandup" xml:space="preserve">
     <value>Salin standup</value>
   </data>
+  <data name="VerifyHeading" xml:space="preserve">
+    <value>Definisi selesai</value>
+  </data>
+  <data name="VerifyRun" xml:space="preserve">
+    <value>Jalankan pemeriksaan</value>
+  </data>
+  <data name="VerifyRunning" xml:space="preserve">
+    <value>Pemeriksaan sedang berjalan…</value>
+  </data>
+  <data name="VerifyNotRun" xml:space="preserve">
+    <value>Belum dijalankan.</value>
+  </data>
+  <data name="VerifyPassedLine" xml:space="preserve">
+    <value>Lulus pada {0} dalam {1} dtk (keluar {2})</value>
+  </data>
+  <data name="VerifyFailedLine" xml:space="preserve">
+    <value>Gagal pada {0} dalam {1} dtk (keluar {2})</value>
+  </data>
+  <data name="VerifyNoExit" xml:space="preserve">
+    <value>tanpa kode keluar</value>
+  </data>
+  <data name="VerifyStale" xml:space="preserve">
+    <value>Rencana berubah setelah pemeriksaan ini. Jalankan pemeriksaan lagi.</value>
+  </data>
+  <data name="VerifyConfirmTitle" xml:space="preserve">
+    <value>Jalankan pemeriksaan ini?</value>
+  </data>
+  <data name="VerifyConfirmBody" xml:space="preserve">
+    <value>Berjalan dengan izin Anda di folder repositori rencana. Jalankan hanya perintah yang Anda percaya.</value>
+  </data>
+  <data name="VerifyPassedMessage" xml:space="preserve">
+    <value>{0} lulus pemeriksaannya.</value>
+  </data>
+  <data name="VerifyFailedMessage" xml:space="preserve">
+    <value>{0} gagal dalam pemeriksaannya.</value>
+  </data>
 </root>

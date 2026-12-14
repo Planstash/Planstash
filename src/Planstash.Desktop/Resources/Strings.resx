@@ -964,4 +964,40 @@
   <data name="CopyStandup" xml:space="preserve">
     <value>Copy standup</value>
   </data>
+  <data name="VerifyHeading" xml:space="preserve">
+    <value>Definition of done</value>
+  </data>
+  <data name="VerifyRun" xml:space="preserve">
+    <value>Run check</value>
+  </data>
+  <data name="VerifyRunning" xml:space="preserve">
+    <value>Running the check…</value>
+  </data>
+  <data name="VerifyNotRun" xml:space="preserve">
+    <value>Not run yet.</value>
+  </data>
+  <data name="VerifyPassedLine" xml:space="preserve">
+    <value>Passed on {0} in {1} s (exit {2})</value>
+  </data>
+  <data name="VerifyFailedLine" xml:space="preserve">
+    <value>Failed on {0} in {1} s (exit {2})</value>
+  </data>
+  <data name="VerifyNoExit" xml:space="preserve">
+    <value>no exit code</value>
+  </data>
+  <data name="VerifyStale" xml:space="preserve">
+    <value>The plan changed after this run. Run the check again.</value>
+  </data>
+  <data name="VerifyConfirmTitle" xml:space="preserve">
+    <value>Run this check?</value>
+  </data>
+  <data name="VerifyConfirmBody" xml:space="preserve">
+    <value>It runs with your permissions in the plan's repository folder. Run only commands you trust.</value>
+  </data>
+  <data name="VerifyPassedMessage" xml:space="preserve">
+    <value>{0} passed its check.</value>
+  </data>
+  <data name="VerifyFailedMessage" xml:space="preserve">
+    <value>{0} failed its check.</value>
+  </data>
 </root>

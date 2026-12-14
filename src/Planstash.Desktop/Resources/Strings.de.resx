@@ -964,4 +964,40 @@
   <data name="CopyStandup" xml:space="preserve">
     <value>Standup kopieren</value>
   </data>
+  <data name="VerifyHeading" xml:space="preserve">
+    <value>Definition of Done</value>
+  </data>
+  <data name="VerifyRun" xml:space="preserve">
+    <value>Prüfung ausführen</value>
+  </data>
+  <data name="VerifyRunning" xml:space="preserve">
+    <value>Prüfung läuft…</value>
+  </data>
+  <data name="VerifyNotRun" xml:space="preserve">
+    <value>Noch nicht ausgeführt.</value>
+  </data>
+  <data name="VerifyPassedLine" xml:space="preserve">
+    <value>Bestanden am {0} in {1} s (Exit {2})</value>
+  </data>
+  <data name="VerifyFailedLine" xml:space="preserve">
+    <value>Fehlgeschlagen am {0} in {1} s (Exit {2})</value>
+  </data>
+  <data name="VerifyNoExit" xml:space="preserve">
+    <value>kein Exit-Code</value>
+  </data>
+  <data name="VerifyStale" xml:space="preserve">
+    <value>Der Plan wurde nach dieser Prüfung geändert. Prüfung erneut ausführen.</value>
+  </data>
+  <data name="VerifyConfirmTitle" xml:space="preserve">
+    <value>Diese Prüfung ausführen?</value>
+  </data>
+  <data name="VerifyConfirmBody" xml:space="preserve">
+    <value>Er läuft mit Ihren Rechten im Repository-Ordner des Plans. Führen Sie nur Befehle aus, denen Sie vertrauen.</value>
+  </data>
+  <data name="VerifyPassedMessage" xml:space="preserve">
+    <value>{0} hat die Prüfung bestanden.</value>
+  </data>
+  <data name="VerifyFailedMessage" xml:space="preserve">
+    <value>{0} hat die Prüfung nicht bestanden.</value>
+  </data>
 </root>

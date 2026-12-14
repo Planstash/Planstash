@@ -964,4 +964,40 @@
   <data name="CopyStandup" xml:space="preserve">
     <value>Standup kopiëren</value>
   </data>
+  <data name="VerifyHeading" xml:space="preserve">
+    <value>Definitie van klaar</value>
+  </data>
+  <data name="VerifyRun" xml:space="preserve">
+    <value>Controle uitvoeren</value>
+  </data>
+  <data name="VerifyRunning" xml:space="preserve">
+    <value>Controle loopt…</value>
+  </data>
+  <data name="VerifyNotRun" xml:space="preserve">
+    <value>Nog niet uitgevoerd.</value>
+  </data>
+  <data name="VerifyPassedLine" xml:space="preserve">
+    <value>Geslaagd op {0} in {1} s (exit {2})</value>
+  </data>
+  <data name="VerifyFailedLine" xml:space="preserve">
+    <value>Mislukt op {0} in {1} s (exit {2})</value>
+  </data>
+  <data name="VerifyNoExit" xml:space="preserve">
+    <value>geen exitcode</value>
+  </data>
+  <data name="VerifyStale" xml:space="preserve">
+    <value>Het plan is gewijzigd na deze run. Voer de controle opnieuw uit.</value>
+  </data>
+  <data name="VerifyConfirmTitle" xml:space="preserve">
+    <value>Deze controle uitvoeren?</value>
+  </data>
+  <data name="VerifyConfirmBody" xml:space="preserve">
+    <value>Het draait met uw rechten in de repositorymap van het plan. Voer alleen opdrachten uit die u vertrouwt.</value>
+  </data>
+  <data name="VerifyPassedMessage" xml:space="preserve">
+    <value>{0} is geslaagd voor de controle.</value>
+  </data>
+  <data name="VerifyFailedMessage" xml:space="preserve">
+    <value>{0} is niet geslaagd voor de controle.</value>
+  </data>
 </root>

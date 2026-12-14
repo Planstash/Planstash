@@ -964,4 +964,40 @@
   <data name="CopyStandup" xml:space="preserve">
     <value>Копіювати standup</value>
   </data>
+  <data name="VerifyHeading" xml:space="preserve">
+    <value>Визначення готовності</value>
+  </data>
+  <data name="VerifyRun" xml:space="preserve">
+    <value>Запустити перевірку</value>
+  </data>
+  <data name="VerifyRunning" xml:space="preserve">
+    <value>Перевірка виконується…</value>
+  </data>
+  <data name="VerifyNotRun" xml:space="preserve">
+    <value>Ще не запускалася.</value>
+  </data>
+  <data name="VerifyPassedLine" xml:space="preserve">
+    <value>Пройдено {0} за {1} с (код {2})</value>
+  </data>
+  <data name="VerifyFailedLine" xml:space="preserve">
+    <value>Не пройдено {0} за {1} с (код {2})</value>
+  </data>
+  <data name="VerifyNoExit" xml:space="preserve">
+    <value>без коду виходу</value>
+  </data>
+  <data name="VerifyStale" xml:space="preserve">
+    <value>План змінився після цього запуску. Запустіть перевірку знову.</value>
+  </data>
+  <data name="VerifyConfirmTitle" xml:space="preserve">
+    <value>Запустити цю перевірку?</value>
+  </data>
+  <data name="VerifyConfirmBody" xml:space="preserve">
+    <value>Çalışma planın depo klasöründe, sizin yetkilerinizle yapılır. Yalnızca güvendiğiniz komutları çalıştırın.</value>
+  </data>
+  <data name="VerifyPassedMessage" xml:space="preserve">
+    <value>{0} пройшов перевірку.</value>
+  </data>
+  <data name="VerifyFailedMessage" xml:space="preserve">
+    <value>{0} не пройшов перевірку.</value>
+  </data>
 </root>

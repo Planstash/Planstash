@@ -964,4 +964,40 @@
   <data name="CopyStandup" xml:space="preserve">
     <value>Copier le standup</value>
   </data>
+  <data name="VerifyHeading" xml:space="preserve">
+    <value>Définition du terminé</value>
+  </data>
+  <data name="VerifyRun" xml:space="preserve">
+    <value>Lancer la vérification</value>
+  </data>
+  <data name="VerifyRunning" xml:space="preserve">
+    <value>Vérification en cours…</value>
+  </data>
+  <data name="VerifyNotRun" xml:space="preserve">
+    <value>Pas encore exécutée.</value>
+  </data>
+  <data name="VerifyPassedLine" xml:space="preserve">
+    <value>Réussie le {0} en {1} s (code {2})</value>
+  </data>
+  <data name="VerifyFailedLine" xml:space="preserve">
+    <value>Échouée le {0} en {1} s (code {2})</value>
+  </data>
+  <data name="VerifyNoExit" xml:space="preserve">
+    <value>aucun code de sortie</value>
+  </data>
+  <data name="VerifyStale" xml:space="preserve">
+    <value>Le plan a changé après cette exécution. Relancez la vérification.</value>
+  </data>
+  <data name="VerifyConfirmTitle" xml:space="preserve">
+    <value>Lancer cette vérification ?</value>
+  </data>
+  <data name="VerifyConfirmBody" xml:space="preserve">
+    <value>Elle s’exécute avec vos droits dans le dossier du dépôt du plan. Ne lancez que des commandes de confiance.</value>
+  </data>
+  <data name="VerifyPassedMessage" xml:space="preserve">
+    <value>{0} a réussi sa vérification.</value>
+  </data>
+  <data name="VerifyFailedMessage" xml:space="preserve">
+    <value>{0} a échoué à sa vérification.</value>
+  </data>
 </root>
