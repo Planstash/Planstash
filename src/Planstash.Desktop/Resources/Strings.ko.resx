@@ -700,4 +700,7 @@
   <data name="TagsHint" xml:space="preserve">
     <value>태그(쉼표로 구분)</value>
   </data>
+  <data name="NoSuchPlan" xml:space="preserve">
+    <value>ID가 {0}인 계획이 없습니다.</value>
+  </data>
 </root>

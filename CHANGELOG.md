@@ -12,6 +12,7 @@ Notable changes are listed here. The format follows [Keep a Changelog](https://k
 - Free tags on plans: filter by them in the sidebar, the terminal UI, `planstash list --tag` and `list_plans`, and set them in the app, with `planstash tag` or `set_plan_details`.
 - Start at login, hidden behind the tray icon (macOS and Windows).
 - Opening the app again shows the running one instead of starting a second copy.
+- `planstash://plan/PL-<n>` links open the desktop app on that plan (macOS app and Windows installer).
 
 ## [0.1.1] - 2026-12-08
 

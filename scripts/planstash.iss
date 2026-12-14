@@ -32,6 +32,11 @@ Source: "..\out\*"; DestDir: "{app}"; Excludes: "*.pdb"; Flags: ignoreversion re
 
 [Registry]
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "Planstash"; Flags: dontcreatekey uninsdeletevalue
+; planstash://plan/PL-<n> links open the app.
+Root: HKCU; Subkey: "Software\Classes\planstash"; ValueType: string; ValueData: "URL:Planstash"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\planstash"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""
+Root: HKCU; Subkey: "Software\Classes\planstash\DefaultIcon"; ValueType: string; ValueData: "{app}\PlanstashDesktop.exe,0"
+Root: HKCU; Subkey: "Software\Classes\planstash\shell\open\command"; ValueType: string; ValueData: """{app}\PlanstashDesktop.exe"" ""%1"""
 
 [Icons]
 Name: "{autoprograms}\Planstash"; Filename: "{app}\PlanstashDesktop.exe"

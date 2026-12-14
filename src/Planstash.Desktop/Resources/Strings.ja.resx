@@ -700,4 +700,7 @@
   <data name="TagsHint" xml:space="preserve">
     <value>タグ（カンマ区切り）</value>
   </data>
+  <data name="NoSuchPlan" xml:space="preserve">
+    <value>ID が {0} のプランはありません。</value>
+  </data>
 </root>

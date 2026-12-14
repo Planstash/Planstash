@@ -6,6 +6,12 @@ Closing or minimizing keeps Planstash running behind its menu bar (macOS) or not
 
 **Settings > General > Start at login** starts Planstash with your session, behind that icon and without a window. It is off by default and needs the installed app. Opening Planstash while it is running shows its window.
 
+## Links to a plan
+
+A `planstash://plan/PL-12` link, in a note, a commit message or a chat, opens the desktop app on that plan, starting it if needed. Only this exact form is accepted: anything added to it, such as a query or a trailing slash, is ignored. A link only shows a plan and changes nothing.
+
+Links work with the installed app: the macOS `Planstash.app` and the Windows installer register them. The portable Windows zip does not.
+
 ## Choosing what is tracked
 
 Adding a folder first shows its repositories and Markdown files, with common plan locations ticked. Per repository you can untick files, add include or exclude patterns (`*`, `**`, `?`; exclude wins) or leave it out. Worktrees and submodules start unticked. Reopen this from **Settings > Folders > Rules…**. A file the rules leave out is hidden with its history.

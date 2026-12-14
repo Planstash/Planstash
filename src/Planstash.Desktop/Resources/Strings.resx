@@ -700,4 +700,7 @@
   <data name="TagsHint" xml:space="preserve">
     <value>Tags, separated by commas</value>
   </data>
+  <data name="NoSuchPlan" xml:space="preserve">
+    <value>No plan with id {0}.</value>
+  </data>
 </root>

@@ -22,6 +22,7 @@ public sealed class App : Application
     private AboutWindow? _about;
 
     internal static SingleInstance? Instance { get; set; }
+    internal static string? StartLink { get; set; }
 
     public override void Initialize()
     {
@@ -95,18 +96,28 @@ public sealed class App : Application
             }
             // Opened can be raised again after hiding to the tray.
             window.Opened += (_, _) => RegisterShortcut();
-            Instance?.Listen(() => Dispatcher.UIThread.Post(tray.Restore));
+            void Open(string? planId)
+            {
+                tray.Restore();
+                if (planId is null) return;
+                // An earlier link's "no such plan" must not stay over this one.
+                model.Message = "";
+                model.Reveal(planId);
+            }
+            Instance?.Listen(planId => Dispatcher.UIThread.Post(() => Open(planId)));
             services.GetRequiredService<AutoStartViewModel>().Repair();
             model.PropertyChanged += (_, e) =>
             {
                 if (e.PropertyName == nameof(MainViewModel.Theme)) ApplyTheme(model.Theme);
             };
             desktop.Exit += (_, _) => services.Dispose();
-            // Clicking the Dock icon brings a hidden window back.
+            // Clicking the Dock icon brings a hidden window back. macOS also delivers links here, not as arguments.
             if (this.TryGetFeature<IActivatableLifetime>() is { } activation)
                 activation.Activated += (_, e) =>
                 {
                     if (e.Kind == ActivationKind.Reopen) tray.Restore();
+                    else if (e is ProtocolActivatedEventArgs { Uri: var uri } && PlanLink.TryParse(uri.OriginalString, out var planId))
+                        Open(planId);
                 };
             // The window is often hidden, so closing another one must not end the app.
             desktop.ShutdownMode = ShutdownMode.OnExplicitShutdown;
@@ -118,6 +129,7 @@ public sealed class App : Application
             else
             {
                 desktop.MainWindow = window;
+                if (PlanLink.TryParse(StartLink, out var planId)) Dispatcher.UIThread.Post(() => model.Reveal(planId));
             }
         }
         base.OnFrameworkInitializationCompleted();

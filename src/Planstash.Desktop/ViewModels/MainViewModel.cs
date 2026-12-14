@@ -472,6 +472,7 @@ public sealed partial class MainViewModel : ObservableObject
         SelectedTag = Tags.FirstOrDefault();
         ApplyFilter();
         Selected = Rows.FirstOrDefault(r => r.Id == id);
+        if (Selected is null) Message = Localizer.Format(Strings.NoSuchPlan, id);
     }
 
     public string? SelectedSourceFile() => Selected is { } row ? _plans.SourceFile(row.Plan.Id) : null;

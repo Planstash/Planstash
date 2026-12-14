@@ -41,7 +41,7 @@ public sealed class AutoStartTests : IDisposable
         var asked = new TaskCompletionSource();
         using (var first = SingleInstance.Acquire(database)!)
         {
-            first.Listen(() => asked.TrySetResult());
+            first.Listen(_ => asked.TrySetResult());
             await Task.Delay(200);
 
             Assert.Null(SingleInstance.Acquire(database));

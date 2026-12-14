@@ -700,4 +700,7 @@
   <data name="TagsHint" xml:space="preserve">
     <value>Tag, dipisahkan koma</value>
   </data>
+  <data name="NoSuchPlan" xml:space="preserve">
+    <value>Tidak ada rencana dengan id {0}.</value>
+  </data>
 </root>

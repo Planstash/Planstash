@@ -30,6 +30,13 @@ cat > "$app/Contents/Info.plist" <<PLIST
   <key>CFBundleVersion</key><string>1</string>
   <key>LSMinimumSystemVersion</key><string>14.0</string>
   <key>NSHighResolutionCapable</key><true/>
+  <key>CFBundleURLTypes</key>
+  <array>
+    <dict>
+      <key>CFBundleURLName</key><string>app.planstash.desktop</string>
+      <key>CFBundleURLSchemes</key><array><string>planstash</string></array>
+    </dict>
+  </array>
 </dict>
 </plist>
 PLIST
