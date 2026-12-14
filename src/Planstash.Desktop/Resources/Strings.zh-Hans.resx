@@ -790,4 +790,40 @@
   <data name="MoreChangedLines" xml:space="preserve">
     <value>另有 {0} 行未显示</value>
   </data>
+  <data name="Profiles" xml:space="preserve">
+    <value>配置文件</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>配置文件</value>
+  </data>
+  <data name="ProfilesBody" xml:space="preserve">
+    <value>配置文件限制 Planstash 的工具向某个连接显示和修改的内容。它属于连接，而不属于智能体名称：名称由客户端自行报告，并非身份验证。它无法阻止能以您的用户身份运行命令或编辑文件的智能体。更改连接后请重新启动智能体。</value>
+  </data>
+  <data name="ProfileName" xml:space="preserve">
+    <value>配置文件名称</value>
+  </data>
+  <data name="ProfileAccess" xml:space="preserve">
+    <value>权限</value>
+  </data>
+  <data name="AccessRead" xml:space="preserve">
+    <value>只读</value>
+  </data>
+  <data name="AccessWork" xml:space="preserve">
+    <value>工作：认领计划并写入</value>
+  </data>
+  <data name="AccessManage" xml:space="preserve">
+    <value>管理：另含状态、优先级和关联</value>
+  </data>
+  <data name="UnassignedPlans" xml:space="preserve">
+    <value>不属于任何仓库的计划</value>
+  </data>
+  <data name="NewProfile" xml:space="preserve">
+    <value>新建配置文件</value>
+  </data>
+  <data name="DefaultProfile" xml:space="preserve">
+    <value>未指定配置文件的连接</value>
+  </data>
+  <data name="NoProfile" xml:space="preserve">
+    <value>无配置文件（不受限）</value>
+  </data>
 </root>

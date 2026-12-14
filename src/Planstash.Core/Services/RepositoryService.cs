@@ -73,6 +73,7 @@ internal sealed class RepositoryService(CatalogDatabase database) : IRepositoryS
     public IReadOnlyList<string> ScanErrors()
     {
         using var db = database.Open();
+        if (db.Scope.Restricted) return [];
         return db.Roots.Where(r => r.RemovedAt == null && r.LastError != null)
             .Select(r => r.Path + ": " + r.LastError)
             .ToList();

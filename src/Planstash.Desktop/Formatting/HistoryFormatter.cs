@@ -13,7 +13,14 @@ public static class HistoryFormatter
     {
         if (actor == "user") return Strings.You;
         if (actor == "file") return Strings.File;
-        var client = actor.StartsWith("mcp:", StringComparison.Ordinal) ? actor[4..] : actor;
+        if (!actor.StartsWith("mcp:", StringComparison.Ordinal)) return Client(actor);
+        return actor[4..].Split('/', 2) is [var profile, var client]
+            ? $"{Client(client)} ({profile})"
+            : Client(actor[4..]);
+    }
+
+    private static string Client(string client)
+    {
         if (client.Contains("codex", StringComparison.OrdinalIgnoreCase)) return "Codex";
         if (client.Contains("claude", StringComparison.OrdinalIgnoreCase)
             || client.StartsWith("local-agent-mode", StringComparison.OrdinalIgnoreCase)) return "Claude";

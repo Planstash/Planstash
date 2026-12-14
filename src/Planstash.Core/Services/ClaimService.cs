@@ -26,6 +26,7 @@ internal sealed partial class ClaimService(CatalogDatabase database) : IClaimSer
         return database.Write(db =>
         {
             var plan = PlanQueries.Find(db, key);
+            db.Scope.Require(ProfileAccess.Work);
             if (plan.Status is PlanStatus.Closed or PlanStatus.Cancelled)
                 throw Invalid($"{id} is {plan.Status}. Set it to open first if the work resumes.");
 
@@ -83,6 +84,7 @@ internal sealed partial class ClaimService(CatalogDatabase database) : IClaimSer
         return database.Write(db =>
         {
             PlanQueries.Find(db, key);
+            db.Scope.Require(ProfileAccess.Work);
             ClaimStore.RequireOwnership(db, key, claimToken, actor);
             var claim = db.Claims.FirstOrDefault(k => k.PlanId == key);
             var owns = claim is not null && claim.Token == claimToken;
@@ -109,6 +111,9 @@ internal sealed partial class ClaimService(CatalogDatabase database) : IClaimSer
         return database.Write(db =>
         {
             var plan = PlanQueries.Find(db, key);
+            db.Scope.Require(ProfileAccess.Work);
+            if (status is not null && status != plan.Status && status is not (PlanStatus.Closed or PlanStatus.InProgress))
+                db.Scope.Require(ProfileAccess.Manage);
             var claim = db.Claims.FirstOrDefault(k => k.PlanId == key);
             if (claim is null || claim.Token != claimToken)
                 throw new PlanstashException("claim_lost",

@@ -26,8 +26,7 @@ public sealed class JsonAgentIntegration(string name, string configPath, Func<bo
         try
         {
             if (Load().Servers?["planstash"] is not { } entry) return AgentConnectionState.NotConnected;
-            var matches = entry["command"]?.GetValue<string>() == command
-                && entry["args"] is JsonArray { Count: 1 } args && args[0]?.GetValue<string>() == "mcp";
+            var matches = entry["command"]?.GetValue<string>() == command && ServerArguments.Valid(Arguments(entry));
             return matches ? AgentConnectionState.Connected : AgentConnectionState.OtherCommand;
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException
@@ -37,16 +36,32 @@ public sealed class JsonAgentIntegration(string name, string configPath, Func<bo
         }
     }
 
-    public string Preview(string command) =>
-        new JsonObject { ["mcpServers"] = new JsonObject { ["planstash"] = Entry(new JsonObject(), command) } }.ToJsonString(Indented);
+    public string? Profile()
+    {
+        try
+        {
+            return Load().Servers?["planstash"] is { } entry ? ServerArguments.Profile(Arguments(entry)) : null;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException
+                                      or InvalidOperationException or ArgumentException)
+        {
+            return null;
+        }
+    }
 
-    public void Connect(string command)
+    public string Preview(string command, string? profile = null) => new JsonObject
+    {
+        ["mcpServers"] = new JsonObject { ["planstash"] = Entry(new JsonObject(), command, profile ?? Profile()) },
+    }.ToJsonString(Indented);
+
+    public void Connect(string command, string? profile = null)
     {
         RequireEditable(command);
+        profile ??= Profile();
         var (root, servers) = Load();
         if (servers is null) root["mcpServers"] = servers = new JsonObject();
-        if (servers["planstash"] is JsonObject existing) Entry(existing, command);
-        else servers["planstash"] = Entry(new JsonObject(), command);
+        if (servers["planstash"] is JsonObject existing) Entry(existing, command, profile);
+        else servers["planstash"] = Entry(new JsonObject(), command, profile);
         ConfigFile.Write(configPath, root.ToJsonString(Indented) + "\n");
     }
 
@@ -64,12 +79,15 @@ public sealed class JsonAgentIntegration(string name, string configPath, Func<bo
     }
 
     // Keys the user added to the entry, such as env, are kept.
-    private static JsonObject Entry(JsonObject entry, string command)
+    private static JsonObject Entry(JsonObject entry, string command, string? profile)
     {
         entry["command"] = command;
-        entry["args"] = new JsonArray("mcp");
+        entry["args"] = new JsonArray([.. ServerArguments.For(profile).Select(a => JsonValue.Create(a))]);
         return entry;
     }
+
+    private static List<string?> Arguments(JsonNode entry) =>
+        entry["args"] is JsonArray args ? args.Select(a => a?.GetValue<string>()).ToList() : [];
 
     private (JsonObject Root, JsonObject? Servers) Load()
     {

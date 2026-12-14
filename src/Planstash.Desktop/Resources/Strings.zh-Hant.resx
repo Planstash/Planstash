@@ -790,4 +790,40 @@
   <data name="MoreChangedLines" xml:space="preserve">
     <value>另有 {0} 行未顯示</value>
   </data>
+  <data name="Profiles" xml:space="preserve">
+    <value>設定檔</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>設定檔</value>
+  </data>
+  <data name="ProfilesBody" xml:space="preserve">
+    <value>設定檔限制 Planstash 的工具向某個連線顯示和修改的內容。它屬於連線，而不屬於代理名稱：名稱由用戶端自行回報，並非身分驗證。它無法阻止能以您的使用者身分執行指令或編輯檔案的代理。變更連線後請重新啟動代理。</value>
+  </data>
+  <data name="ProfileName" xml:space="preserve">
+    <value>設定檔名稱</value>
+  </data>
+  <data name="ProfileAccess" xml:space="preserve">
+    <value>權限</value>
+  </data>
+  <data name="AccessRead" xml:space="preserve">
+    <value>唯讀</value>
+  </data>
+  <data name="AccessWork" xml:space="preserve">
+    <value>工作：認領計畫並寫入</value>
+  </data>
+  <data name="AccessManage" xml:space="preserve">
+    <value>管理：另含狀態、優先順序和關聯</value>
+  </data>
+  <data name="UnassignedPlans" xml:space="preserve">
+    <value>不屬於任何儲存庫的計畫</value>
+  </data>
+  <data name="NewProfile" xml:space="preserve">
+    <value>新增設定檔</value>
+  </data>
+  <data name="DefaultProfile" xml:space="preserve">
+    <value>未指定設定檔的連線</value>
+  </data>
+  <data name="NoProfile" xml:space="preserve">
+    <value>無設定檔（不受限）</value>
+  </data>
 </root>

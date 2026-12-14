@@ -21,6 +21,7 @@ public sealed partial class SettingsWindow : Window
     private readonly IShellService _shell;
     private readonly IAgentConfigProvider _agentConfig;
     private readonly AgentsViewModel _agents;
+    private readonly ProfilesViewModel _profiles;
     private readonly BackupsViewModel _backups;
     private readonly UpdatesViewModel _updates;
     private readonly HotkeyViewModel _hotkey;
@@ -28,7 +29,7 @@ public sealed partial class SettingsWindow : Window
     public SettingsWindow(
         MainWindow owner, MainViewModel model, IShellService shell, IAgentConfigProvider agentConfig, AgentsViewModel agents,
         BackupsViewModel backups, UpdatesViewModel updates, HotkeyViewModel hotkey,
-        CommandLineViewModel commandLine, AutoStartViewModel autoStart)
+        CommandLineViewModel commandLine, AutoStartViewModel autoStart, ProfilesViewModel profiles)
     {
         _owner = owner;
         _model = model;
@@ -42,6 +43,10 @@ public sealed partial class SettingsWindow : Window
         agents.Message = "";
         agents.Refresh();
         AgentPanel.DataContext = agents;
+        _profiles = profiles;
+        profiles.Message = "";
+        profiles.Refresh();
+        ProfilePanel.DataContext = profiles;
         _backups = backups;
         backups.Message = "";
         backups.Refresh();
@@ -92,6 +97,7 @@ public sealed partial class SettingsWindow : Window
         if (e.PropertyName != nameof(Localizer.Culture)) return;
         _agents.Message = "";
         _agents.Refresh();
+        _profiles.Refresh();
         _backups.Message = "";
         _backups.Refresh();
         _updates.Refresh();
@@ -108,8 +114,34 @@ public sealed partial class SettingsWindow : Window
     private async void ConnectAgent(object? sender, RoutedEventArgs e)
     {
         if (sender is Button { DataContext: AgentRow row } && await ConfirmAgent(row, Strings.AgentAddTitle,
-                $"{row.ConfigPath}\n\n{row.Integration.Preview(_agents.Command)}", row.ConnectLabel))
+                $"{row.ConfigPath}\n\n{row.Integration.Preview(_agents.Command, row.Selected.Value)}", row.ConnectLabel))
             _agents.Connect(row);
+    }
+
+    private async void ProfileChosen(object? sender, SelectionChangedEventArgs e)
+    {
+        // An entry that is not there yet takes the choice when it is added.
+        if (sender is not ComboBox { DataContext: AgentRow row, SelectedItem: ProfileOption chosen }) return;
+        row.Selected = chosen;
+        if (!row.CanDisconnect || chosen.Value == row.Profile) return;
+        if (await ConfirmAgent(row, Strings.AgentAddTitle,
+                $"{row.ConfigPath}\n\n{row.Integration.Preview(_agents.Command, row.Selected.Value)}", Strings.AgentUpdate))
+            _agents.Connect(row);
+        else _agents.Refresh();
+    }
+
+    private void DefaultChosen(object? sender, SelectionChangedEventArgs e) => _agents?.Refresh();
+
+    private void SaveProfile(object? sender, RoutedEventArgs e)
+    {
+        _profiles.Save();
+        _agents.Refresh();
+    }
+
+    private void DeleteProfile(object? sender, RoutedEventArgs e)
+    {
+        _profiles.Delete();
+        _agents.Refresh();
     }
 
     private async void DisconnectAgent(object? sender, RoutedEventArgs e)

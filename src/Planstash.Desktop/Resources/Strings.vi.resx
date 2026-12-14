@@ -790,4 +790,40 @@
   <data name="MoreChangedLines" xml:space="preserve">
     <value>Còn {0} dòng chưa hiển thị</value>
   </data>
+  <data name="Profiles" xml:space="preserve">
+    <value>Hồ sơ</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Hồ sơ</value>
+  </data>
+  <data name="ProfilesBody" xml:space="preserve">
+    <value>Hồ sơ giới hạn những gì công cụ của Planstash hiển thị và thay đổi cho một kết nối. Nó thuộc về kết nối, không thuộc về tên tác tử: tên do ứng dụng khách tự khai báo và không phải là xác thực. Nó không ngăn được tác tử có thể chạy lệnh hoặc sửa tệp bằng tài khoản của bạn. Hãy khởi động lại tác tử sau khi đổi kết nối.</value>
+  </data>
+  <data name="ProfileName" xml:space="preserve">
+    <value>Tên hồ sơ</value>
+  </data>
+  <data name="ProfileAccess" xml:space="preserve">
+    <value>Quyền</value>
+  </data>
+  <data name="AccessRead" xml:space="preserve">
+    <value>Chỉ đọc</value>
+  </data>
+  <data name="AccessWork" xml:space="preserve">
+    <value>Làm việc: nhận kế hoạch và ghi</value>
+  </data>
+  <data name="AccessManage" xml:space="preserve">
+    <value>Quản lý: thêm trạng thái, ưu tiên và liên kết</value>
+  </data>
+  <data name="UnassignedPlans" xml:space="preserve">
+    <value>Kế hoạch không có kho mã</value>
+  </data>
+  <data name="NewProfile" xml:space="preserve">
+    <value>Hồ sơ mới</value>
+  </data>
+  <data name="DefaultProfile" xml:space="preserve">
+    <value>Cho kết nối không có hồ sơ</value>
+  </data>
+  <data name="NoProfile" xml:space="preserve">
+    <value>Không có hồ sơ (không giới hạn)</value>
+  </data>
 </root>

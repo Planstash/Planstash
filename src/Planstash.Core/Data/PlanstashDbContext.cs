@@ -9,6 +9,7 @@ internal sealed class PlanstashDbContext(DbContextOptions<PlanstashDbContext> op
     public const string ChangeSequence = "change_seq";
 
     public const string ArchiveDays = "archive_days";
+    public AccessScope Scope { get; set; } = AccessScope.Everything;
 
     public DbSet<RootEntity> Roots => Set<RootEntity>();
     public DbSet<RepoEntity> Repos => Set<RepoEntity>();
@@ -25,6 +26,7 @@ internal sealed class PlanstashDbContext(DbContextOptions<PlanstashDbContext> op
     public DbSet<ScanLeaseEntity> ScanLeases => Set<ScanLeaseEntity>();
     public DbSet<MetaEntity> Meta => Set<MetaEntity>();
     public DbSet<RepoRuleEntity> RepoRules => Set<RepoRuleEntity>();
+    public DbSet<ProfileEntity> Profiles => Set<ProfileEntity>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -122,6 +124,19 @@ internal sealed class PlanstashDbContext(DbContextOptions<PlanstashDbContext> op
         {
             e.ToTable("repo_rules");
             e.HasKey(x => new { x.RepoPath, x.Kind, x.Pattern });
+        });
+
+        modelBuilder.Entity<ProfileEntity>(e =>
+        {
+            e.ToTable("profiles");
+            e.Property(x => x.Name).UseCollation("NOCASE");
+            e.HasIndex(x => x.Name).IsUnique();
+            e.HasMany(x => x.Repos).WithOne().HasForeignKey(x => x.ProfileId).OnDelete(DeleteBehavior.Cascade);
+        });
+        modelBuilder.Entity<ProfileRepoEntity>(e =>
+        {
+            e.ToTable("profile_repos");
+            e.HasKey(x => new { x.ProfileId, x.RepoPath });
         });
 
         // Columns are snake_case.

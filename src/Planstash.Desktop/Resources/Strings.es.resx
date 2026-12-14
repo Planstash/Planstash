@@ -790,4 +790,40 @@
   <data name="MoreChangedLines" xml:space="preserve">
     <value>{0} líneas más sin mostrar</value>
   </data>
+  <data name="Profiles" xml:space="preserve">
+    <value>Perfiles</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Perfil</value>
+  </data>
+  <data name="ProfilesBody" xml:space="preserve">
+    <value>Un perfil limita lo que las herramientas de Planstash muestran y cambian para una conexión. Pertenece a la conexión, no al nombre del agente: el nombre lo indica el cliente y no es autenticación. No detiene a un agente que pueda ejecutar comandos o editar archivos con su usuario. Reinicie el agente después de cambiar su conexión.</value>
+  </data>
+  <data name="ProfileName" xml:space="preserve">
+    <value>Nombre del perfil</value>
+  </data>
+  <data name="ProfileAccess" xml:space="preserve">
+    <value>Acceso</value>
+  </data>
+  <data name="AccessRead" xml:space="preserve">
+    <value>Solo lectura</value>
+  </data>
+  <data name="AccessWork" xml:space="preserve">
+    <value>Trabajo: reservar planes y escribir</value>
+  </data>
+  <data name="AccessManage" xml:space="preserve">
+    <value>Gestión: además estado, prioridad y enlaces</value>
+  </data>
+  <data name="UnassignedPlans" xml:space="preserve">
+    <value>Planes sin repositorio</value>
+  </data>
+  <data name="NewProfile" xml:space="preserve">
+    <value>Perfil nuevo</value>
+  </data>
+  <data name="DefaultProfile" xml:space="preserve">
+    <value>Para conexiones sin perfil</value>
+  </data>
+  <data name="NoProfile" xml:space="preserve">
+    <value>Sin perfil (sin restricciones)</value>
+  </data>
 </root>

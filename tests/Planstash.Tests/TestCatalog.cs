@@ -18,6 +18,8 @@ internal sealed class TestCatalog : IDisposable
         _services = new ServiceCollection().AddPlanstashCore(databasePath).BuildServiceProvider();
     }
 
+    public IProfileService Profiles => _services.GetRequiredService<IProfileService>();
+
     public IClaimService Claims => _services.GetRequiredService<IClaimService>();
 
     public IActivityService Activity => _services.GetRequiredService<IActivityService>();

@@ -172,6 +172,7 @@ internal sealed class RelationService(CatalogDatabase database) : IRelationServi
         return database.Write(db =>
         {
             PlanQueries.Find(db, key);
+            db.Scope.Require(ProfileAccess.Manage);
             if (action(db, key) is { } what)
             {
                 ClaimStore.AddNote(db, key, actor, null, NoteKind.Change, what, null, null);

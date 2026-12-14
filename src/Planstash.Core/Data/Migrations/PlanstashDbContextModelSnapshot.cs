@@ -14,7 +14,7 @@ partial class PlanstashDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261214222309_AddPlanVersions";
+    public override string LastMigrationId => "20261214223650_AddProfiles";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -401,6 +401,55 @@ partial class PlanstashDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("plans");
             });
 
+        modelBuilder.Entity("Planstash.Core.Data.Entities.ProfileEntity", b =>
+            {
+                b.Property<long>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("id");
+
+                b.Property<string>("Access")
+                    .IsRequired()
+                    .HasColumnType("TEXT")
+                    .HasColumnName("access");
+
+                b.Property<bool>("AllRepositories")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("all_repositories");
+
+                b.Property<bool>("IncludeUnassigned")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("include_unassigned");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasColumnType("TEXT")
+                    .HasColumnName("name")
+                    .UseCollation("NOCASE");
+
+                b.HasKey("Id");
+
+                b.HasIndex("Name")
+                    .IsUnique();
+
+                b.ToTable("profiles");
+            });
+
+        modelBuilder.Entity("Planstash.Core.Data.Entities.ProfileRepoEntity", b =>
+            {
+                b.Property<long>("ProfileId")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("profile_id");
+
+                b.Property<string>("RepoPath")
+                    .HasColumnType("TEXT")
+                    .HasColumnName("repo_path");
+
+                b.HasKey("ProfileId", "RepoPath");
+
+                b.ToTable("profile_repos");
+            });
+
         modelBuilder.Entity("Planstash.Core.Data.Entities.RepoEntity", b =>
             {
                 b.Property<long>("Id")
@@ -647,6 +696,15 @@ partial class PlanstashDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("Repo");
             });
 
+        modelBuilder.Entity("Planstash.Core.Data.Entities.ProfileRepoEntity", b =>
+            {
+                b.HasOne("Planstash.Core.Data.Entities.ProfileEntity", null)
+                    .WithMany("Repos")
+                    .HasForeignKey("ProfileId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
         modelBuilder.Entity("Planstash.Core.Data.Entities.RepoEntity", b =>
             {
                 b.HasOne("Planstash.Core.Data.Entities.RootEntity", "Root")
@@ -687,6 +745,11 @@ partial class PlanstashDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("Notes");
 
                 b.Navigation("Tags");
+            });
+
+        modelBuilder.Entity("Planstash.Core.Data.Entities.ProfileEntity", b =>
+            {
+                b.Navigation("Repos");
             });
 #pragma warning restore 612, 618
     }

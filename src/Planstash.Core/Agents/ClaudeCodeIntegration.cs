@@ -35,13 +35,34 @@ public sealed class ClaudeCodeIntegration(AgentLocations locations, IProcessRunn
         }
     }
 
-    public string Preview(string command) => $"claude mcp add --scope user planstash -- \"{command}\" mcp";
+    public string? Profile()
+    {
+        try
+        {
+            if (!File.Exists(ConfigPath)) return null;
+            using var document = JsonDocument.Parse(File.ReadAllText(ConfigPath));
+            return document.RootElement.TryGetProperty("mcpServers", out var servers)
+                && servers.TryGetProperty("planstash", out var entry)
+                && entry.TryGetProperty("args", out var args) && args.ValueKind == JsonValueKind.Array
+                    ? ServerArguments.Profile(args.EnumerateArray().Select(a => a.GetString()).ToList())
+                    : null;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException or InvalidOperationException)
+        {
+            return null;
+        }
+    }
 
-    public void Connect(string command)
+    public string Preview(string command, string? profile = null) =>
+        $"claude mcp add --scope user planstash -- \"{command}\" {string.Join(' ', ServerArguments.For(profile ?? Profile()))}";
+
+    public void Connect(string command, string? profile = null)
     {
         var claude = Executable();
-        if (State(command) == AgentConnectionState.OtherCommand) Disconnect();
-        processes.Run(claude, "mcp", "add", "--scope", "user", "planstash", "--", command, "mcp");
+        profile ??= Profile();
+        // "add" does not replace an entry.
+        if (State(command) is AgentConnectionState.OtherCommand or AgentConnectionState.Connected) Disconnect();
+        processes.Run(claude, ["mcp", "add", "--scope", "user", "planstash", "--", command, .. ServerArguments.For(profile)]);
     }
 
     public void Disconnect() => processes.Run(Executable(), "mcp", "remove", "--scope", "user", "planstash");

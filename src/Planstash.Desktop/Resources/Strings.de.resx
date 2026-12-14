@@ -790,4 +790,40 @@
   <data name="MoreChangedLines" xml:space="preserve">
     <value>{0} weitere Zeilen nicht angezeigt</value>
   </data>
+  <data name="Profiles" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="ProfilesBody" xml:space="preserve">
+    <value>Ein Profil begrenzt, was die Werkzeuge von Planstash einer Verbindung zeigen und ändern. Es gehört zur Verbindung, nicht zu einem Agentennamen: Den Namen meldet der Client, er ist keine Authentifizierung. Es hält keinen Agenten auf, der unter Ihrem Benutzer Befehle ausführen oder Dateien ändern kann. Starten Sie den Agenten nach einer Änderung der Verbindung neu.</value>
+  </data>
+  <data name="ProfileName" xml:space="preserve">
+    <value>Profilname</value>
+  </data>
+  <data name="ProfileAccess" xml:space="preserve">
+    <value>Zugriff</value>
+  </data>
+  <data name="AccessRead" xml:space="preserve">
+    <value>Nur lesen</value>
+  </data>
+  <data name="AccessWork" xml:space="preserve">
+    <value>Arbeiten: Pläne übernehmen und schreiben</value>
+  </data>
+  <data name="AccessManage" xml:space="preserve">
+    <value>Verwalten: auch Status, Priorität und Verknüpfungen</value>
+  </data>
+  <data name="UnassignedPlans" xml:space="preserve">
+    <value>Pläne ohne Repository</value>
+  </data>
+  <data name="NewProfile" xml:space="preserve">
+    <value>Neues Profil</value>
+  </data>
+  <data name="DefaultProfile" xml:space="preserve">
+    <value>Für Verbindungen ohne Profil</value>
+  </data>
+  <data name="NoProfile" xml:space="preserve">
+    <value>Kein Profil (uneingeschränkt)</value>
+  </data>
 </root>

@@ -790,4 +790,40 @@
   <data name="MoreChangedLines" xml:space="preserve">
     <value>{0} और पंक्तियाँ नहीं दिखाई गईं</value>
   </data>
+  <data name="Profiles" xml:space="preserve">
+    <value>प्रोफ़ाइल</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>प्रोफ़ाइल</value>
+  </data>
+  <data name="ProfilesBody" xml:space="preserve">
+    <value>प्रोफ़ाइल यह सीमित करती है कि Planstash के टूल किसी कनेक्शन को क्या दिखाएँ और क्या बदलें। यह कनेक्शन से जुड़ी है, एजेंट के नाम से नहीं: नाम क्लाइंट बताता है और यह प्रमाणीकरण नहीं है। यह उस एजेंट को नहीं रोकती जो आपके उपयोगकर्ता के रूप में कमांड चला सकता है या फ़ाइलें बदल सकता है। कनेक्शन बदलने के बाद एजेंट को दोबारा शुरू करें।</value>
+  </data>
+  <data name="ProfileName" xml:space="preserve">
+    <value>प्रोफ़ाइल का नाम</value>
+  </data>
+  <data name="ProfileAccess" xml:space="preserve">
+    <value>पहुँच</value>
+  </data>
+  <data name="AccessRead" xml:space="preserve">
+    <value>केवल पढ़ना</value>
+  </data>
+  <data name="AccessWork" xml:space="preserve">
+    <value>काम: प्लान लेना और लिखना</value>
+  </data>
+  <data name="AccessManage" xml:space="preserve">
+    <value>प्रबंधन: स्थिति, प्राथमिकता और लिंक भी</value>
+  </data>
+  <data name="UnassignedPlans" xml:space="preserve">
+    <value>बिना रिपॉज़िटरी वाले प्लान</value>
+  </data>
+  <data name="NewProfile" xml:space="preserve">
+    <value>नई प्रोफ़ाइल</value>
+  </data>
+  <data name="DefaultProfile" xml:space="preserve">
+    <value>बिना प्रोफ़ाइल वाले कनेक्शन के लिए</value>
+  </data>
+  <data name="NoProfile" xml:space="preserve">
+    <value>कोई प्रोफ़ाइल नहीं (बिना रोक)</value>
+  </data>
 </root>

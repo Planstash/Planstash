@@ -9,12 +9,25 @@ namespace Planstash.Core.Data;
 internal static class PlanQueries
 {
     /// <summary>Repositories of folders that are still tracked.</summary>
-    public static IQueryable<RepoEntity> ActiveRepos(PlanstashDbContext db) => db.Repos.Where(r => r.Root.RemovedAt == null);
+    public static IQueryable<RepoEntity> ActiveRepos(PlanstashDbContext db)
+    {
+        var repos = db.Repos.Where(r => r.Root.RemovedAt == null);
+        return db.Scope.RepoIds is { } ids ? repos.Where(r => ids.Contains(r.Id)) : repos;
+    }
 
     /// <summary>File plans of removed folders and files the rules leave out are hidden.</summary>
-    public static IQueryable<PlanEntity> Visible(PlanstashDbContext db) =>
+    public static IQueryable<PlanEntity> Visible(PlanstashDbContext db) => Scoped(db, Tracked(db));
+
+    public static IQueryable<PlanEntity> Tracked(PlanstashDbContext db) =>
         db.Plans.Where(p => p.Availability != "excluded"
             && (p.Source != "file" || (p.Repo != null && p.Repo.Root.RemovedAt == null)));
+
+    public static IQueryable<PlanEntity> Scoped(PlanstashDbContext db, IQueryable<PlanEntity> plans)
+    {
+        if (db.Scope.RepoIds is not { } ids) return plans;
+        var unassigned = db.Scope.IncludeUnassigned;
+        return plans.Where(p => p.RepoId == null ? unassigned : ids.Contains(p.RepoId.Value));
+    }
 
     /// <summary>How long a finished plan stays in the lists, in days. Zero keeps it there.</summary>
     public static int ArchiveAfterDays(PlanstashDbContext db) =>

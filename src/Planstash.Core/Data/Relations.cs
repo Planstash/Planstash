@@ -11,11 +11,15 @@ internal static class Relations
     public static List<RelatedPlan> DependentsOf(PlanstashDbContext db, long plan) =>
         Load(db, db.Links.Where(l => l.DependsOnId == plan).Select(l => l.PlanId).ToList());
 
-    private static List<RelatedPlan> Load(PlanstashDbContext db, List<long> ids) =>
-        PlanQueries.Summaries(db, PlanQueries.Visible(db).Where(p => ids.Contains(p.Id)).OrderBy(p => p.Id))
+    private static List<RelatedPlan> Load(PlanstashDbContext db, List<long> ids)
+    {
+        var visible = PlanQueries.Visible(db).Where(p => ids.Contains(p.Id)).Select(p => p.Id).ToHashSet();
+        return PlanQueries.Summaries(db, PlanQueries.Tracked(db).Where(p => ids.Contains(p.Id)).OrderBy(p => p.Id))
             .Select(p =>
             {
                 var key = PlanId.Parse(p.Id);
+                if (!visible.Contains(key))
+                    return new RelatedPlan(p.Id, "(outside this profile)", null, p.Status, null, null);
                 var closing = p.Status == PlanStatus.Closed
                     ? db.Events.Where(e => e.PlanId == key && e.ToStatus == "closed")
                         .OrderByDescending(e => e.Id).Select(e => e.Note).FirstOrDefault()
@@ -24,4 +28,5 @@ internal static class Relations
                     ClaimStore.Notes(db, key, 1, NoteKind.Handoff).FirstOrDefault());
             })
             .ToList();
+    }
 }

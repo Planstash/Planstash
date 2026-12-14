@@ -27,6 +27,7 @@ public static class ServiceCollectionExtensions
             .AddSingleton(provider => AgentCatalog.Create(
                 provider.GetRequiredService<AgentLocations>(), provider.GetRequiredService<IProcessRunner>()))
             .AddSingleton<AgentsViewModel>()
+            .AddSingleton<ProfilesViewModel>()
             .AddPlanstashCore(databasePath)
             .AddSingleton<ISettingsStore>(_ => JsonSettingsStore.Default())
             .AddSingleton<IAgentConfigProvider, AgentConfigProvider>()

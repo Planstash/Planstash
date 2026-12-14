@@ -11,7 +11,7 @@ namespace Planstash.Cli.Mcp;
 [McpServerToolType]
 public sealed class PlanTools(
     IPlanService plans, IRepositoryService repositories, IAccessLog accessLog, IScanService scans, IClaimService claims,
-    IRelationService relations)
+    IRelationService relations, IProfileService profiles)
 {
     [McpServerTool(Name = "list_repositories", ReadOnly = true)]
     [Description("List the tracked repositories with their ids.")]
@@ -232,5 +232,9 @@ public sealed class PlanTools(
     private bool Refresh() => scans.Refresh(TimeSpan.FromSeconds(15), TimeSpan.FromSeconds(3));
 
     // The client name is self-reported; it does not authenticate a user.
-    private static string Actor(McpServer server) => $"mcp:{server.ClientInfo?.Name ?? "unknown"}";
+    private string Actor(McpServer server)
+    {
+        var client = server.ClientInfo?.Name ?? "unknown";
+        return profiles.Current() is { } profile ? $"mcp:{profile}/{client}" : $"mcp:{client}";
+    }
 }

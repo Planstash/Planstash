@@ -97,6 +97,18 @@ planstash backup restore <file or name> [--yes]
 
 `restore` replaces the catalog after backing up the current one. It asks you to type `yes`; scripts must pass `--yes`.
 
+## profile
+
+```bash
+planstash profile set web-work --access work --repo ~/code/web
+```
+
+```bash
+planstash profile default web-work
+```
+
+`profile set <name> --access read|work|manage` creates or replaces a [profile](mcp.md#profiles). Add `--repo <folder>` for each repository, `--unassigned` for plans without one, or `--all-repos`. `profile list` shows them, `profile default <name>|none` chooses the one for connections that name none, and `profile delete <name>` removes one.
+
 ## tui
 
 ```text

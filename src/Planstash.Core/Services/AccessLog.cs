@@ -15,7 +15,7 @@ internal sealed class AccessLog(CatalogDatabase database) : IAccessLog
         try
         {
             using var db = database.Open();
-            if (!db.Plans.Any(p => p.Id == key)) return;
+            if (!PlanQueries.Visible(db).Any(p => p.Id == key)) return;
             db.Accesses.Add(new AccessEntity { PlanId = key, At = ContextExtensions.Now(), Actor = actor });
             db.SaveChanges();
         }

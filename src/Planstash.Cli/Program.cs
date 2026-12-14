@@ -29,6 +29,7 @@ try
         "priority" => ActivatorUtilities.CreateInstance<PriorityCommand>(services),
         "archive-after" => ActivatorUtilities.CreateInstance<ArchiveAfterCommand>(services),
         "tag" => ActivatorUtilities.CreateInstance<TagCommand>(services),
+        "profile" => ActivatorUtilities.CreateInstance<ProfileCommand>(services),
         "backup" => ActivatorUtilities.CreateInstance<BackupCommand>(services),
         "tui" => ActivatorUtilities.CreateInstance<TuiCommand>(services),
         "mcp" => new McpCommand(),
@@ -50,7 +51,9 @@ try
             planstash set-status <PL-id> <status> [--note <text>]
             planstash backup create [--to <file>] | list | restore <file or name> [--yes]
             planstash tui
-            planstash mcp
+            planstash profile list | delete <name> | default <name>|none
+            planstash profile set <name> --access read|work|manage [--repo <folder>]... [--unassigned] [--all-repos]
+            planstash mcp [--profile <name>]
             planstash doctor [--fix] [--online] [--json]
             planstash --version
             """);

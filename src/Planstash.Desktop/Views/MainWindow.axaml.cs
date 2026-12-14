@@ -22,6 +22,7 @@ public sealed partial class MainWindow : Window
     private readonly IShellService _shell;
     private readonly IAgentConfigProvider _agentConfig;
     private readonly AgentsViewModel _agents;
+    private readonly ProfilesViewModel _profiles;
     private readonly BackupsViewModel _backups;
     private readonly Func<string, PreviewWindow> _createPreview;
     private readonly Func<TriageWindow> _createTriage;
@@ -38,7 +39,7 @@ public sealed partial class MainWindow : Window
         AgentsViewModel agents, Func<Action<string>, Action<long?>, ActivityWindow> createActivity, BackupsViewModel backups,
         Func<string, PreviewWindow> createPreview, Func<TriageWindow> createTriage, UpdatesViewModel updates,
         HotkeyViewModel hotkey, CommandLineViewModel commandLine, AutoStartViewModel autoStart,
-        Func<Action<string>, GraphWindow> createGraph)
+        Func<Action<string>, GraphWindow> createGraph, ProfilesViewModel profiles)
     {
         _createGraph = createGraph;
         _hotkey = hotkey;
@@ -49,6 +50,7 @@ public sealed partial class MainWindow : Window
         _createPreview = createPreview;
         _backups = backups;
         _agents = agents;
+        _profiles = profiles;
         _createActivity = createActivity;
         _model = model;
         _createWatcher = createWatcher;
@@ -184,7 +186,7 @@ public sealed partial class MainWindow : Window
     private async void OpenSettings(object? sender, RoutedEventArgs e)
     {
         if (OwnedWindows.OfType<SettingsWindow>().Any()) return;
-        await new SettingsWindow(this, _model, _shell, _agentConfig, _agents, _backups, _updates, _hotkey, _commandLine, _autoStart).ShowDialog(this);
+        await new SettingsWindow(this, _model, _shell, _agentConfig, _agents, _backups, _updates, _hotkey, _commandLine, _autoStart, _profiles).ShowDialog(this);
     }
 
     private void OpenRelease(object? sender, RoutedEventArgs e)

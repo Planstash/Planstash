@@ -790,4 +790,40 @@
   <data name="MoreChangedLines" xml:space="preserve">
     <value>Nog {0} regels niet getoond</value>
   </data>
+  <data name="Profiles" xml:space="preserve">
+    <value>Profielen</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Profiel</value>
+  </data>
+  <data name="ProfilesBody" xml:space="preserve">
+    <value>Een profiel beperkt wat de hulpmiddelen van Planstash voor een verbinding tonen en wijzigen. Het hoort bij de verbinding, niet bij de naam van een agent: de naam wordt door de client gemeld en is geen authenticatie. Het houdt geen agent tegen die onder uw gebruiker opdrachten kan uitvoeren of bestanden kan bewerken. Start de agent opnieuw na een wijziging van de verbinding.</value>
+  </data>
+  <data name="ProfileName" xml:space="preserve">
+    <value>Profielnaam</value>
+  </data>
+  <data name="ProfileAccess" xml:space="preserve">
+    <value>Toegang</value>
+  </data>
+  <data name="AccessRead" xml:space="preserve">
+    <value>Alleen lezen</value>
+  </data>
+  <data name="AccessWork" xml:space="preserve">
+    <value>Werken: plannen claimen en schrijven</value>
+  </data>
+  <data name="AccessManage" xml:space="preserve">
+    <value>Beheren: ook status, prioriteit en koppelingen</value>
+  </data>
+  <data name="UnassignedPlans" xml:space="preserve">
+    <value>Plannen zonder repository</value>
+  </data>
+  <data name="NewProfile" xml:space="preserve">
+    <value>Nieuw profiel</value>
+  </data>
+  <data name="DefaultProfile" xml:space="preserve">
+    <value>Voor verbindingen zonder profiel</value>
+  </data>
+  <data name="NoProfile" xml:space="preserve">
+    <value>Geen profiel (onbeperkt)</value>
+  </data>
 </root>

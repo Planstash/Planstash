@@ -3,6 +3,7 @@ using Planstash.Core.Abstractions;
 using Planstash.Core.Agents;
 using Planstash.Core.Configuration;
 using Planstash.Core.Data;
+using Planstash.Core.Models;
 using Planstash.Core.Scanning;
 using Planstash.Core.Services;
 
@@ -13,7 +14,10 @@ public static class ServiceCollectionExtensions
     /// <summary>Registers the catalog services over one SQLite file.</summary>
     public static IServiceCollection AddPlanstashCore(this IServiceCollection services, string? databasePath = null) =>
         services
-            .AddSingleton(_ => new CatalogDatabase(databasePath ?? PlanstashPaths.DefaultDatabasePath()))
+            .AddSingleton(provider => new CatalogDatabase(
+                databasePath ?? PlanstashPaths.DefaultDatabasePath(), provider.GetService<AgentSession>()))
+            .AddSingleton<IProfileService>(provider => new ProfileService(
+                provider.GetRequiredService<CatalogDatabase>(), provider.GetService<AgentSession>()))
             .AddSingleton<IPlanService, PlanService>()
             .AddSingleton<IRepositoryService, RepositoryService>()
             .AddSingleton<IAccessLog, AccessLog>()

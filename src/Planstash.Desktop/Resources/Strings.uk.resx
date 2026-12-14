@@ -790,4 +790,40 @@
   <data name="MoreChangedLines" xml:space="preserve">
     <value>Не показано рядків: {0}</value>
   </data>
+  <data name="Profiles" xml:space="preserve">
+    <value>Профілі</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Профіль</value>
+  </data>
+  <data name="ProfilesBody" xml:space="preserve">
+    <value>Профіль обмежує те, що інструменти Planstash показують і змінюють для підключення. Він належить до підключення, а не до імені агента: ім'я повідомляє клієнт, і це не автентифікація. Він не зупинить агента, який може виконувати команди або змінювати файли від імені вашого користувача. Після зміни підключення перезапустіть агента.</value>
+  </data>
+  <data name="ProfileName" xml:space="preserve">
+    <value>Назва профілю</value>
+  </data>
+  <data name="ProfileAccess" xml:space="preserve">
+    <value>Доступ</value>
+  </data>
+  <data name="AccessRead" xml:space="preserve">
+    <value>Лише читання</value>
+  </data>
+  <data name="AccessWork" xml:space="preserve">
+    <value>Робота: брати плани й писати</value>
+  </data>
+  <data name="AccessManage" xml:space="preserve">
+    <value>Керування: також статус, пріоритет і зв'язки</value>
+  </data>
+  <data name="UnassignedPlans" xml:space="preserve">
+    <value>Плани без репозиторію</value>
+  </data>
+  <data name="NewProfile" xml:space="preserve">
+    <value>Новий профіль</value>
+  </data>
+  <data name="DefaultProfile" xml:space="preserve">
+    <value>Для підключень без профілю</value>
+  </data>
+  <data name="NoProfile" xml:space="preserve">
+    <value>Без профілю (без обмежень)</value>
+  </data>
 </root>

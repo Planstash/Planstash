@@ -26,7 +26,7 @@ internal sealed class PlanService(CatalogDatabase database) : IPlanService
         compare ??= CultureInfo.InvariantCulture.CompareInfo;
 
         using var db = database.Open();
-        var rows = db.Plans.Where(p => p.Availability == Availability.Ok)
+        var rows = PlanQueries.Scoped(db, db.Plans).Where(p => p.Availability == Availability.Ok)
             .Select(p => new { p.Id, p.Markdown, Repo = p.Repo != null ? p.Repo.Path : null, p.RelPath, p.ContentHash })
             .ToList();
         foreach (var row in rows)
@@ -253,6 +253,10 @@ internal sealed class PlanService(CatalogDatabase database) : IPlanService
 
         return database.Write(db =>
         {
+            db.Scope.Require(ProfileAccess.Work);
+            if (repoId is null && !db.Scope.Allows(null))
+                throw new PlanstashException("forbidden",
+                    "This profile does not allow plans without a repository. Pass repo_id.");
             if (requestId is not null)
             {
                 var previous = db.Plans.Where(p => p.RequestId == requestId).Select(p => new { p.Id, p.RequestHash }).FirstOrDefault();
@@ -261,7 +265,7 @@ internal sealed class PlanService(CatalogDatabase database) : IPlanService
                         ? PlanQueries.Find(db, previous.Id)
                         : throw new PlanstashException("conflict", "request_id was already used with different content. Use a new request_id.");
             }
-            if (repoId is not null && !db.Repos.Any(r => r.Id == repoId))
+            if (repoId is not null && (!db.Scope.Allows(repoId) || !db.Repos.Any(r => r.Id == repoId)))
                 throw new PlanstashException("not_found", $"No repository with id {repoId}. Call list_repositories.");
 
             var counted = PlanDocument.Parse(markdown, title);
@@ -298,6 +302,7 @@ internal sealed class PlanService(CatalogDatabase database) : IPlanService
         return database.Write(db =>
         {
             var plan = PlanQueries.Find(db, key);
+            db.Scope.Require(ProfileAccess.Work);
             if (plan.Source != PlanSource.App) throw Invalid($"{id} is a file plan. Edit {plan.Path} instead.");
             ClaimStore.RequireOwnership(db, key, claimToken, actor);
             var entity = db.Plans.Single(p => p.Id == key);
@@ -332,6 +337,7 @@ internal sealed class PlanService(CatalogDatabase database) : IPlanService
         return database.Write(db =>
         {
             var plan = PlanQueries.Find(db, key);
+            db.Scope.Require(ProfileAccess.Manage);
             if (plan.Status == status) return plan;
             ClaimStore.RequireOwnership(db, key, claimToken, actor);
             if (plan.Revision != expectedRevision)

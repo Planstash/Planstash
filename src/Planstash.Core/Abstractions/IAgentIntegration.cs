@@ -15,11 +15,17 @@ public interface IAgentIntegration
 
     AgentConnectionState State(string command);
 
-    /// <summary>What <see cref="Connect"/> will add, shown to the user before it does.</summary>
-    string Preview(string command);
+    /// <summary>The profile the entry starts the server with, or null.</summary>
+    string? Profile();
 
-    /// <summary>Adds or repoints the entry. Other settings are kept.</summary>
-    void Connect(string command);
+    /// <summary>What <see cref="Connect"/> will add, shown to the user before it does.</summary>
+    string Preview(string command, string? profile = null);
+
+    /// <summary>
+    /// Adds or repoints the entry. Other settings are kept. A null profile keeps the one in the entry, so that
+    /// reconnecting never lifts a restriction; an empty one removes it.
+    /// </summary>
+    void Connect(string command, string? profile = null);
 
     void Disconnect();
 }

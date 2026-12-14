@@ -12,8 +12,11 @@ internal sealed class CatalogDatabase
 {
     private readonly DbContextOptions<PlanstashDbContext> _options;
 
-    public CatalogDatabase(string path)
+    private readonly AgentSession? _session;
+
+    public CatalogDatabase(string path, AgentSession? session = null)
     {
+        _session = session;
         FilePath = Path.GetFullPath(path);
         Directory.CreateDirectory(Path.GetDirectoryName(FilePath)!);
         Upgrade();
@@ -34,7 +37,9 @@ internal sealed class CatalogDatabase
     {
         // Another, newer installation may have upgraded the file since this process started.
         SchemaUpgrader.VersionOf(FilePath);
-        return new(_options);
+        var db = new PlanstashDbContext(_options);
+        if (_session is not null) db.Scope = Profiles.Scope(db, _session);
+        return db;
     }
 
     /// <summary>

@@ -31,6 +31,33 @@ public sealed partial class CodexAgentIntegration(string configPath, Func<bool> 
     [GeneratedRegex(@"^\s*args\s*=\s*\[[^\]]*\]\s*(#.*)?$")]
     private static partial Regex ArgsLine();
 
+    [GeneratedRegex(@"""((?:[^""\\]|\\.)*)""|'([^']*)'")]
+    private static partial Regex StringLiteral();
+
+    public string? Profile()
+    {
+        try
+        {
+            var lines = Load();
+            var (start, end) = Find(lines);
+            return start < 0 ? null : ServerArguments.Profile(Arguments(lines[(start + 1)..end]));
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
+    }
+
+    private static List<string?> Arguments(string[] body)
+    {
+        if (body.FirstOrDefault(l => ArgsLine().IsMatch(l)) is not { } line) return [];
+        var open = line.IndexOf('[', StringComparison.Ordinal);
+        var array = line[open..line.IndexOf(']', open)];
+        return StringLiteral().Matches(array)
+            .Select(m => (string?)(m.Groups[1].Success ? m.Groups[1].Value : m.Groups[2].Value))
+            .ToList();
+    }
+
     public AgentConnectionState State(string command)
     {
         try
@@ -42,8 +69,7 @@ public sealed partial class CodexAgentIntegration(string configPath, Func<bool> 
             var body = lines[(start + 1)..end];
             var value = body.Select(l => CommandLine().Match(l)).FirstOrDefault(m => m.Success)?.Groups[1].Value;
             var parsed = value is null ? null : value[0] == '\'' ? value[1..^1] : JsonSerializer.Deserialize<string>(value);
-            var args = body.FirstOrDefault(l => ArgsLine().IsMatch(l))?.Replace(" ", "", StringComparison.Ordinal);
-            return parsed == command && args?.StartsWith("args=[\"mcp\"]", StringComparison.Ordinal) == true
+            return parsed == command && ServerArguments.Valid(Arguments(body))
                 ? AgentConnectionState.Connected
                 : AgentConnectionState.OtherCommand;
         }
@@ -54,23 +80,27 @@ public sealed partial class CodexAgentIntegration(string configPath, Func<bool> 
     }
 
     // A JSON string literal is also a valid TOML basic string.
-    public string Preview(string command) =>
-        $"[{Table}]\ncommand = {JsonSerializer.Serialize(command)}\nargs = [\"mcp\"]";
+    public string Preview(string command, string? profile = null) =>
+        $"[{Table}]\ncommand = {JsonSerializer.Serialize(command)}\n{ArgumentsLine(profile ?? Profile())}";
 
-    public void Connect(string command)
+    private static string ArgumentsLine(string? profile) =>
+        $"args = [{string.Join(", ", ServerArguments.For(profile).Select(a => JsonSerializer.Serialize(a)))}]";
+
+    public void Connect(string command, string? profile = null)
     {
+        profile ??= Profile();
         var lines = Load().ToList();
         var (start, end) = Find([.. lines]);
         if (start < 0)
         {
             while (lines.Count > 0 && string.IsNullOrWhiteSpace(lines[^1])) lines.RemoveAt(lines.Count - 1);
             if (lines.Count > 0) lines.Add("");
-            lines.AddRange(Preview(command).Split('\n'));
+            lines.AddRange(Preview(command, profile ?? "").Split('\n'));
             lines.Add("");
         }
         else
         {
-            Set(lines, start, ref end, "args", "args = [\"mcp\"]");
+            Set(lines, start, ref end, "args", ArgumentsLine(profile));
             Set(lines, start, ref end, "command", $"command = {JsonSerializer.Serialize(command)}");
         }
         ConfigFile.Write(configPath, string.Join('\n', lines));

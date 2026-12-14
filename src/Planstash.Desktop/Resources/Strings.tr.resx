@@ -790,4 +790,40 @@
   <data name="MoreChangedLines" xml:space="preserve">
     <value>{0} satır daha gösterilmiyor</value>
   </data>
+  <data name="Profiles" xml:space="preserve">
+    <value>Profiller</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="ProfilesBody" xml:space="preserve">
+    <value>Profil, Planstash araçlarının bir bağlantıya neyi gösterip neyi değiştirebileceğini sınırlar. Agent adına değil bağlantıya aittir: adı istemci bildirir ve kimlik doğrulama değildir. Sizin kullanıcınızla komut çalıştırabilen veya dosya düzenleyebilen bir agent'ı durdurmaz. Bağlantıyı değiştirdikten sonra agent'ı yeniden başlatın.</value>
+  </data>
+  <data name="ProfileName" xml:space="preserve">
+    <value>Profil adı</value>
+  </data>
+  <data name="ProfileAccess" xml:space="preserve">
+    <value>Yetki</value>
+  </data>
+  <data name="AccessRead" xml:space="preserve">
+    <value>Salt okunur</value>
+  </data>
+  <data name="AccessWork" xml:space="preserve">
+    <value>Çalışma: plan üstlenir ve yazar</value>
+  </data>
+  <data name="AccessManage" xml:space="preserve">
+    <value>Yönetim: ayrıca durum, öncelik ve bağlantılar</value>
+  </data>
+  <data name="UnassignedPlans" xml:space="preserve">
+    <value>Deposu olmayan planlar</value>
+  </data>
+  <data name="NewProfile" xml:space="preserve">
+    <value>Yeni profil</value>
+  </data>
+  <data name="DefaultProfile" xml:space="preserve">
+    <value>Profili olmayan bağlantılar için</value>
+  </data>
+  <data name="NoProfile" xml:space="preserve">
+    <value>Profil yok (kısıtsız)</value>
+  </data>
 </root>
