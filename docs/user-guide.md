@@ -14,7 +14,7 @@ Removing a folder hides its plans and keeps their history. Adding it again bring
 
 ## Dependencies, priority and groups
 
-A plan can wait for others, also across repositories, for example a screen waiting for its API. Until they are finished it shows as blocked. That is a warning, not a lock, and cycles are refused. Plans can be marked high priority and grouped. Set these in the **Relations** tab, or let an agent use `link_plans` and `set_plan_details`.
+A plan can wait for others, also across repositories, for example a screen waiting for its API. Until they are finished it shows as blocked. That is a warning, not a lock, and cycles are refused. Plans can be marked high priority and grouped. Set these in the **Relations** tab, or let an agent use `link_plans` and `set_plan_details`. Priority can also be set for several selected plans from their right-click menu. Unfinished high priority plans come first in every list, and **High priority** in the sidebar shows only them.
 
 ## Activity
 

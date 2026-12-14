@@ -122,6 +122,9 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty] public partial RepoOption? SelectedRepo { get; set; }
     [ObservableProperty] public partial string Search { get; set; } = "";
     [ObservableProperty] public partial bool ShowMissing { get; set; }
+    [ObservableProperty] public partial bool HighOnly { get; set; }
+    [ObservableProperty] public partial int HighCount { get; set; }
+    [ObservableProperty] public partial bool ShowHighFilter { get; set; }
     [ObservableProperty] public partial PlanRow? Selected { get; set; }
     [ObservableProperty] public partial string Markdown { get; set; } = "";
     [ObservableProperty] public partial string SourceInfo { get; set; } = "";
@@ -138,6 +141,7 @@ public sealed partial class MainViewModel : ObservableObject
     partial void OnSelectedRepoChanged(RepoOption? value) => ApplyFilter();
     partial void OnSearchChanged(string value) => ApplyFilter();
     partial void OnShowMissingChanged(bool value) => ApplyFilter();
+    partial void OnHighOnlyChanged(bool value) => ApplyFilter();
     partial void OnSelectedChanged(PlanRow? value) => ShowDetail();
 
     /// <summary>Reloads when any process, including an MCP server, has written to the catalog.</summary>
@@ -239,12 +243,16 @@ public sealed partial class MainViewModel : ObservableObject
             return;
         }
 
+        HighCount = scope.Count(p => p.Priority == PlanPriority.High && p.Availability != Availability.Missing);
+        ShowHighFilter = HighOnly || HighCount > 0;
+
         var status = Counters.FirstOrDefault(c => c.IsSelected && c.Value != "")?.Value;
         var compare = Localizer.Instance.Culture.CompareInfo;
         var inText = string.IsNullOrWhiteSpace(Search) ? null : _plans.SearchContent(Search, compare);
         var rows = scope.Where(p =>
                 (ShowMissing ? p.Availability == Availability.Missing : p.Availability != Availability.Missing)
                 && (status is null || p.Status == status)
+                && (!HighOnly || p.Priority == PlanPriority.High)
                 && (string.IsNullOrWhiteSpace(Search)
                     || inText!.Contains(p.Id)
                     || new[] { p.Title, p.Repo, p.Path }.Any(f => f is not null && compare.IndexOf(f, Search.Trim(), CompareOptions.IgnoreCase) >= 0)))
@@ -337,6 +345,14 @@ public sealed partial class MainViewModel : ObservableObject
         Reload();
     }
 
+    public void SetPriorityMany(IReadOnlyList<PlanRow> rows, string priority)
+    {
+        Message = "";
+        foreach (var row in rows)
+            Try(() => _relations.SetPriority(row.Plan.Id, priority));
+        Reload();
+    }
+
     [RelayCommand]
     private void Relink()
     {
@@ -421,6 +437,7 @@ public sealed partial class MainViewModel : ObservableObject
         foreach (var counter in Counters) counter.IsSelected = counter == Counters[0];
         Search = "";
         ShowMissing = false;
+        HighOnly = false;
         SelectedGroup = Groups.FirstOrDefault();
         SelectedRepo = Repos.FirstOrDefault(r => r.Id == repoId) ?? Repos.FirstOrDefault();
         ApplyFilter();
@@ -432,6 +449,7 @@ public sealed partial class MainViewModel : ObservableObject
         Reload();
         foreach (var counter in Counters) counter.IsSelected = counter == Counters[0];
         Search = "";
+        HighOnly = false;
         ShowMissing = _all.Any(p => p.Id == id && p.Availability == Availability.Missing);
         SelectedRepo = Repos.FirstOrDefault();
         SelectedGroup = Groups.FirstOrDefault();

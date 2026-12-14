@@ -7,6 +7,7 @@ The `planstash` binary works on the same catalog as the desktop app. From a sour
 | [`scan <folder>`](#scan) | Track a folder and read its plans |
 | [`list`](#list) | List plans |
 | [`set-status`](#set-status) | Change a plan's status |
+| [`priority`](#priority) | Change a plan's priority |
 | [`backup`](#backup) | Create, list and restore catalog backups |
 | [`tui`](#tui) | Interactive terminal list |
 | [`mcp`](#mcp) | Run the MCP server over stdio |
@@ -26,15 +27,23 @@ Finds the repositories under `<folder>` (up to 5 levels deep), reads their plan 
 ## list
 
 ```text
-planstash list [--status <status>] [--query <text>]
+planstash list [--status <status>] [--query <text>] [--priority <priority>] [--group <name>]
 ```
 
 | Option | Value |
 | --- | --- |
 | `--status` | `open`, `in_progress`, `closed`, `cancelled` or `unknown` |
 | `--query` | Searches title, repository name, path and plan text |
+| `--priority` | `normal` or `high` |
+| `--group` | Only the plans of this group |
 
-Columns: id, status, repository, title.
+Columns: id, status, priority, repository, title. Unfinished high priority plans come first, then the newest.
+
+## priority
+
+```text
+planstash priority <PL-id> normal|high
+```
 
 ## set-status
 

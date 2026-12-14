@@ -688,4 +688,7 @@
   <data name="StartAtLoginUnavailable" xml:space="preserve">
     <value>Chỉ có trong ứng dụng đã cài đặt.</value>
   </data>
+  <data name="NormalPriority" xml:space="preserve">
+    <value>Ưu tiên bình thường</value>
+  </data>
 </root>

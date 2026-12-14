@@ -25,6 +25,7 @@ try
         "scan" => ActivatorUtilities.CreateInstance<ScanCommand>(services),
         "list" => ActivatorUtilities.CreateInstance<ListCommand>(services),
         "set-status" => ActivatorUtilities.CreateInstance<SetStatusCommand>(services),
+        "priority" => ActivatorUtilities.CreateInstance<PriorityCommand>(services),
         "backup" => ActivatorUtilities.CreateInstance<BackupCommand>(services),
         "tui" => ActivatorUtilities.CreateInstance<TuiCommand>(services),
         "mcp" => new McpCommand(),
@@ -38,7 +39,8 @@ try
     if (code == 2)
         Console.Error.WriteLine("""
             planstash scan <folder>
-            planstash list [--status <status>] [--query <text>]
+            planstash list [--status <status>] [--query <text>] [--priority <priority>] [--group <name>]
+            planstash priority <PL-id> normal|high
             planstash set-status <PL-id> <status> [--note <text>]
             planstash backup create [--to <file>] | list | restore <file or name> [--yes]
             planstash tui

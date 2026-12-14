@@ -688,4 +688,7 @@
   <data name="StartAtLoginUnavailable" xml:space="preserve">
     <value>僅限已安裝的應用程式。</value>
   </data>
+  <data name="NormalPriority" xml:space="preserve">
+    <value>一般優先順序</value>
+  </data>
 </root>

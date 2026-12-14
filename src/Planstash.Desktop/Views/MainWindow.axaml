@@ -128,6 +128,13 @@
                   </DataTemplate>
                 </ItemsControl.ItemTemplate>
               </ItemsControl>
+              <ToggleButton x:Name="HighFilter" Classes="nav" IsChecked="{Binding HighOnly}" IsVisible="{Binding ShowHighFilter}">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="9">
+                  <TextBlock Text="↑" Width="8" TextAlignment="Center" Foreground="{DynamicResource MutedBrush}" />
+                  <TextBlock Grid.Column="1" Text="{l10n:Loc HighPriority}" />
+                  <TextBlock Grid.Column="2" Text="{Binding HighCount}" Foreground="{DynamicResource MutedBrush}" />
+                </Grid>
+              </ToggleButton>
 
               <TextBlock Classes="section" Text="{l10n:Loc Repositories}" Margin="8,20,0,4" />
               <ListBox x:Name="RepoList" Classes="nav" ItemsSource="{Binding Repos}" SelectedItem="{Binding SelectedRepo}">
@@ -191,6 +198,9 @@
               <ContextMenu>
                 <MenuItem Header="{l10n:Loc MarkOpen}" Tag="open" Click="MarkSelected" />
                 <MenuItem Header="{l10n:Loc MarkClosed}" Tag="closed" Click="MarkSelected" />
+                <Separator />
+                <MenuItem Header="{l10n:Loc HighPriority}" Tag="high" Click="PrioritizeSelected" />
+                <MenuItem Header="{l10n:Loc NormalPriority}" Tag="normal" Click="PrioritizeSelected" />
               </ContextMenu>
             </ListBox.ContextMenu>
             <ListBox.ItemTemplate>

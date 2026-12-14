@@ -1,4 +1,5 @@
 using Planstash.Core.Abstractions;
+using Planstash.Core.Models;
 
 namespace Planstash.Cli.Commands;
 
@@ -11,9 +12,10 @@ internal sealed class ListCommand(IPlanService plans) : ICliCommand
         do
         {
             var page = plans.ListPlans(statuses: status is null ? null : [status], query: CommandOptions.Value(args, "--query"),
-                limit: 100, cursor: cursor);
+                limit: 100, cursor: cursor, group: CommandOptions.Value(args, "--group"),
+                priority: CommandOptions.Value(args, "--priority"));
             foreach (var p in page.Plans)
-                Console.WriteLine($"{p.Id,-7} {p.Status,-11} {p.Repo ?? "-",-24} {p.Title}");
+                Console.WriteLine($"{p.Id,-7} {p.Status,-11} {(p.Priority == PlanPriority.High ? "high" : "-"),-6} {p.Repo ?? "-",-24} {p.Title}");
             cursor = page.NextCursor;
         } while (cursor is not null);
         return Task.FromResult(0);

@@ -24,7 +24,7 @@ public sealed class TuiTests : IDisposable
     [Fact]
     public void ListsSearchesFiltersAndChangesStatus()
     {
-        var model = new TuiModel(_catalog.Plans);
+        var model = new TuiModel(_catalog.Plans, _catalog.Relations);
         model.Reload();
         Assert.Equal(2, model.Rows.Count);
         Assert.Contains("beta text", model.Detail(0));

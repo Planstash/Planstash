@@ -688,4 +688,7 @@
   <data name="StartAtLoginUnavailable" xml:space="preserve">
     <value>Yalnızca kurulu uygulamada kullanılabilir.</value>
   </data>
+  <data name="NormalPriority" xml:space="preserve">
+    <value>Normal öncelik</value>
+  </data>
 </root>

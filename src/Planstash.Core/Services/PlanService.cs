@@ -50,33 +50,47 @@ internal sealed class PlanService(CatalogDatabase database) : IPlanService
         int limit = 25,
         string? cursor = null,
         bool includeMissing = false,
-        string? group = null)
+        string? group = null,
+        string? priority = null)
     {
+        if (priority is not null && !PlanPriority.All.Contains(priority))
+            throw Invalid($"priority must be one of: {string.Join(", ", PlanPriority.All)}.");
         if (limit is < 1 or > 100) throw Invalid("limit must be between 1 and 100.");
         foreach (var status in statuses ?? [])
             if (status != PlanStatus.Unknown && !PlanStatus.Settable.Contains(status))
                 throw Invalid($"Unknown status '{status}'.");
-        var after = cursor is null ? long.MaxValue : PlanId.Parse(cursor);
+        var after = cursor is null ? (Rank: int.MaxValue, Id: long.MaxValue) : ParseCursor(cursor);
 
         using var db = database.Open();
         CatalogRules.RequireInitialized(db);
         var inText = SearchContent(query ?? "");
-        var all = PlanQueries.Summaries(PlanQueries.Visible(db).OrderByDescending(p => p.Id))
+        var all = Ordered(PlanQueries.Summaries(PlanQueries.Visible(db)))
             .Where(p => (repoId is null || p.RepoId == repoId)
                 && (group is null || string.Equals(p.Group, group.Trim(), StringComparison.OrdinalIgnoreCase))
                 && (statuses is not { Count: > 0 } || statuses.Contains(p.Status))
                 && (includeMissing || p.Availability != Availability.Missing)
+                && (priority is null || p.Priority == priority)
                 && (CatalogRules.Matches(query, p.Title, p.Repo, p.Path) || inText.Contains(p.Id)))
             .ToList();
-        var rest = all.Where(p => PlanId.Parse(p.Id) < after).ToList();
+        var rest = all.Where(p => PlanOrder.Rank(p) < after.Rank
+            || (PlanOrder.Rank(p) == after.Rank && PlanId.Parse(p.Id) < after.Id)).ToList();
         var page = rest.Take(limit).ToList();
-        return new(page, all.Count, rest.Count > page.Count ? page[^1].Id : null);
+        return new(page, all.Count, rest.Count > page.Count ? $"{PlanOrder.Rank(page[^1])}:{page[^1].Id}" : null);
     }
+
+    // The cursor holds the place of the last plan in the order, not only its id.
+    private static (int Rank, long Id) ParseCursor(string cursor) =>
+        cursor.Split(':') is [var rank, var id] && int.TryParse(rank, CultureInfo.InvariantCulture, out var value)
+            ? (value, PlanId.Parse(id))
+            : throw Invalid("cursor is not one that list_plans returned.");
+
+    private static List<PlanSummary> Ordered(IEnumerable<PlanSummary> plans) =>
+        plans.OrderByDescending(PlanOrder.Rank).ThenByDescending(p => PlanId.Parse(p.Id)).ToList();
 
     public IReadOnlyList<PlanSummary> AllPlans()
     {
         using var db = database.Open();
-        return PlanQueries.Summaries(PlanQueries.Visible(db).OrderByDescending(p => p.Id));
+        return Ordered(PlanQueries.Summaries(PlanQueries.Visible(db)));
     }
 
     public PlanDetail GetPlan(string id)

@@ -688,4 +688,7 @@
   <data name="StartAtLoginUnavailable" xml:space="preserve">
     <value>Beschikbaar in de geïnstalleerde app.</value>
   </data>
+  <data name="NormalPriority" xml:space="preserve">
+    <value>Normale prioriteit</value>
+  </data>
 </root>

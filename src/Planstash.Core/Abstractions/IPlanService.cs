@@ -13,9 +13,10 @@ public interface IPlanService
         int limit = 25,
         string? cursor = null,
         bool includeMissing = false,
-        string? group = null);
+        string? group = null,
+        string? priority = null);
 
-    /// <summary>Every plan, newest id first. For the desktop list, which filters in memory.</summary>
+    /// <summary>Every plan in <see cref="PlanOrder"/> order. For the desktop list, which filters in memory.</summary>
     IReadOnlyList<PlanSummary> AllPlans();
 
     /// <summary>

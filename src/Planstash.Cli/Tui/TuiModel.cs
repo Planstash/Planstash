@@ -6,7 +6,7 @@ using Planstash.Core.Models;
 namespace Planstash.Cli.Tui;
 
 /// <summary>What the terminal screen shows and does, without any terminal code.</summary>
-internal sealed class TuiModel(IPlanService plans)
+internal sealed class TuiModel(IPlanService plans, IRelationService relations)
 {
     private static readonly string?[] Filters =
         [null, PlanStatus.Open, PlanStatus.InProgress, PlanStatus.Closed, PlanStatus.Cancelled, PlanStatus.Unknown];
@@ -15,6 +15,8 @@ internal sealed class TuiModel(IPlanService plans)
 
     public string Search { get; set; } = "";
 
+    public bool HighOnly { get; private set; }
+
     public string? Filter => Filters[_filter];
 
     public IReadOnlyList<PlanSummary> Plans { get; private set; } = [];
@@ -22,10 +24,10 @@ internal sealed class TuiModel(IPlanService plans)
     public string Message { get; private set; } = "";
 
     public IReadOnlyList<string> Rows => Plans
-        .Select(p => $"{p.Id,-7} {p.Status,-11} {Cut(p.Repo ?? "-", 14),-14} {p.Title}")
+        .Select(p => $"{p.Id,-7} {p.Status,-11} {(p.Priority == PlanPriority.High ? "↑" : " ")} {Cut(p.Repo ?? "-", 14),-14} {p.Title}")
         .ToList();
 
-    public string Title => $"Planstash · {Filter ?? "all"} · {Plans.Count}";
+    public string Title => $"Planstash · {Filter ?? "all"}{(HighOnly ? " · high" : "")} · {Plans.Count}";
 
     public void Reload()
     {
@@ -33,6 +35,7 @@ internal sealed class TuiModel(IPlanService plans)
         Plans = plans.AllPlans()
             .Where(p => p.Availability != Availability.Missing
                 && (Filter is null || p.Status == Filter)
+                && (!HighOnly || p.Priority == PlanPriority.High)
                 && (Search.Trim().Length == 0 || inText.Contains(p.Id)
                     || new[] { p.Id, p.Title, p.Repo, p.Path }.Any(f =>
                         f?.Contains(Search.Trim(), StringComparison.CurrentCultureIgnoreCase) == true)))
@@ -42,6 +45,29 @@ internal sealed class TuiModel(IPlanService plans)
     public void NextFilter()
     {
         _filter = (_filter + 1) % Filters.Length;
+        Reload();
+    }
+
+    public void ToggleHighOnly()
+    {
+        HighOnly = !HighOnly;
+        Reload();
+    }
+
+    public void TogglePriority(int index)
+    {
+        if (index < 0 || index >= Plans.Count) return;
+        var plan = Plans[index];
+        var next = plan.Priority == PlanPriority.High ? PlanPriority.Normal : PlanPriority.High;
+        try
+        {
+            relations.SetPriority(plan.Id, next);
+            Message = $"{plan.Id}: {next} priority";
+        }
+        catch (PlanstashException e)
+        {
+            Message = e.Message;
+        }
         Reload();
     }
 

@@ -238,6 +238,12 @@ public sealed partial class MainWindow : Window
         if (rows.Count > 0 && sender is MenuItem { Tag: string status }) _model.SetMany(rows, status);
     }
 
+    private void PrioritizeSelected(object? sender, RoutedEventArgs e)
+    {
+        var rows = PlanList.SelectedItems!.OfType<PlanRow>().ToList();
+        if (rows.Count > 0 && sender is MenuItem { Tag: string priority }) _model.SetPriorityMany(rows, priority);
+    }
+
     private void OpenSource(object? sender, RoutedEventArgs e)
     {
         if (_model.SelectedSourceFile() is not { } path)

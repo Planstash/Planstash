@@ -3,7 +3,7 @@ using Planstash.Core.Abstractions;
 
 namespace Planstash.Cli.Commands;
 
-internal sealed class TuiCommand(IPlanService plans) : ICliCommand
+internal sealed class TuiCommand(IPlanService plans, IRelationService relations) : ICliCommand
 {
     public Task<int> RunAsync(string[] args)
     {
@@ -13,7 +13,7 @@ internal sealed class TuiCommand(IPlanService plans) : ICliCommand
             Console.Error.WriteLine("planstash tui needs a terminal.");
             return Task.FromResult(1);
         }
-        TuiScreen.Run(new TuiModel(plans));
+        TuiScreen.Run(new TuiModel(plans, relations));
         return Task.FromResult(0);
     }
 }

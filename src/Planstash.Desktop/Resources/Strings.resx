@@ -688,4 +688,7 @@
   <data name="StartAtLoginUnavailable" xml:space="preserve">
     <value>Available in the installed app.</value>
   </data>
+  <data name="NormalPriority" xml:space="preserve">
+    <value>Normal priority</value>
+  </data>
 </root>

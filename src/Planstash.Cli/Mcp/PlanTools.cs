@@ -22,7 +22,7 @@ public sealed class PlanTools(
         });
 
     [McpServerTool(Name = "list_plans", ReadOnly = true)]
-    [Description("List or search plans. Bodies are not included; call get_plan. If a title matches several plans, ask the user which id.")]
+    [Description("List or search plans, unfinished high priority ones first, then the newest. Bodies are not included; call get_plan. If a title matches several plans, ask the user which id.")]
     public CallToolResult ListPlans(
         long? repo_id = null,
         [Description("Any of open, in_progress, closed, cancelled, unknown.")] string[]? status = null,
@@ -31,14 +31,15 @@ public sealed class PlanTools(
         string? cursor = null,
         [Description("Also list plans whose file no longer exists.")] bool include_missing = false,
         [Description("Your working folder (absolute). Lists the plans of the repository containing it; do not combine with repo_id.")] string? path = null,
-        [Description("Only plans in this group.")] string? group = null) =>
+        [Description("Only plans in this group.")] string? group = null,
+        [Description("Only plans of this priority: normal or high.")] string? priority = null) =>
         ToolResults.Run(() =>
         {
             var stale = Refresh();
             var repository = path is null ? null : repositories.FindRepository(path);
             if (repository is not null && repo_id is not null && repo_id != repository.Id)
                 throw new PlanstashException("invalid_input", "Pass either path or repo_id, not both.");
-            var page = plans.ListPlans(repository?.Id ?? repo_id, status, query, limit, cursor, include_missing, group);
+            var page = plans.ListPlans(repository?.Id ?? repo_id, status, query, limit, cursor, include_missing, group, priority);
             return new
             {
                 repository,

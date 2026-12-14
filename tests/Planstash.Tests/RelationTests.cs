@@ -75,6 +75,24 @@ public sealed class RelationTests : IDisposable
     }
 
     [Fact]
+    public void UnfinishedHighPriorityPlansLeadTheListAcrossPages()
+    {
+        var third = _catalog.Plans.SavePlan("Release", "x").Id;
+        _catalog.Relations.SetPriority(_backend, PlanPriority.High);
+
+        var first = _catalog.Plans.ListPlans(limit: 1);
+        var second = _catalog.Plans.ListPlans(limit: 1, cursor: first.NextCursor);
+        var last = _catalog.Plans.ListPlans(limit: 1, cursor: second.NextCursor);
+        Assert.Equal([_backend, third, _frontend], new[] { first, second, last }.Select(p => Assert.Single(p.Plans).Id));
+        Assert.Null(last.NextCursor);
+        Assert.Equal(_backend, Assert.Single(_catalog.Plans.ListPlans(priority: PlanPriority.High).Plans).Id);
+
+        // Finished work does not stay on top.
+        _catalog.Plans.SetStatus(_backend, PlanStatus.Closed, Plan(_backend).Revision);
+        Assert.Equal([third, _frontend, _backend], _catalog.Plans.AllPlans().Select(p => p.Id));
+    }
+
+    [Fact]
     public void PriorityChangesAreRecordedOnce()
     {
         _catalog.Relations.SetPriority(_backend, PlanPriority.High, "mcp:claude");

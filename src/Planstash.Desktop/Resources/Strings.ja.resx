@@ -688,4 +688,7 @@
   <data name="StartAtLoginUnavailable" xml:space="preserve">
     <value>インストール版アプリで利用できます。</value>
   </data>
+  <data name="NormalPriority" xml:space="preserve">
+    <value>通常の優先度</value>
+  </data>
 </root>

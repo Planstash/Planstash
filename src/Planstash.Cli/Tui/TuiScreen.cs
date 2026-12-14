@@ -10,7 +10,7 @@ namespace Planstash.Cli.Tui;
 /// <summary>The Terminal.Gui layout over <see cref="TuiModel"/>: a list, the selected plan and a search box.</summary>
 internal static class TuiScreen
 {
-    private const string Keys = "o open  p in progress  c closed  x cancelled  f filter  / search  r reload  q quit";
+    private const string Keys = "o open  p progress  c closed  x cancel  h/H priority  f filter  / search  r reload  q quit";
 
     public static void Run(TuiModel model)
     {
@@ -64,6 +64,16 @@ internal static class TuiScreen
                 case "p": Change(PlanStatus.InProgress); break;
                 case "c": Change(PlanStatus.Closed); break;
                 case "x": Change(PlanStatus.Cancelled); break;
+                case "h":
+                    selected = list.SelectedItem ?? 0;
+                    model.TogglePriority(selected);
+                    Show();
+                    break;
+                case "H":
+                    model.ToggleHighOnly();
+                    selected = 0;
+                    Show();
+                    break;
                 case "f":
                     model.NextFilter();
                     selected = 0;
