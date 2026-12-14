@@ -757,4 +757,10 @@
   <data name="GraphLegend" xml:space="preserve">
     <value>Arrows point to the plan that waits. Faded plans are outside this selection.</value>
   </data>
+  <data name="LastCommit" xml:space="preserve">
+    <value>Last commit: {0}</value>
+  </data>
+  <data name="ClaimQuiet" xml:space="preserve">
+    <value>No commit for 2 days · last commit: {0}</value>
+  </data>
 </root>

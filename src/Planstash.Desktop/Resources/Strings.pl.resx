@@ -757,4 +757,10 @@
   <data name="GraphLegend" xml:space="preserve">
     <value>Strzałki wskazują plan, który czeka. Wyblakłe plany są spoza tego wyboru.</value>
   </data>
+  <data name="LastCommit" xml:space="preserve">
+    <value>Ostatni commit: {0}</value>
+  </data>
+  <data name="ClaimQuiet" xml:space="preserve">
+    <value>Brak commitów od 2 dni · ostatni commit: {0}</value>
+  </data>
 </root>

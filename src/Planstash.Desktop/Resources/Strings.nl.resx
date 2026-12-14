@@ -757,4 +757,10 @@
   <data name="GraphLegend" xml:space="preserve">
     <value>Pijlen wijzen naar het plan dat wacht. Vage plannen vallen buiten deze selectie.</value>
   </data>
+  <data name="LastCommit" xml:space="preserve">
+    <value>Laatste commit: {0}</value>
+  </data>
+  <data name="ClaimQuiet" xml:space="preserve">
+    <value>Al 2 dagen geen commit · laatste commit: {0}</value>
+  </data>
 </root>

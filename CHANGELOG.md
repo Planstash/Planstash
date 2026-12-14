@@ -9,6 +9,7 @@ Notable changes are listed here. The format follows [Keep a Changelog](https://k
 - Optional bug fix, feature, migration and research templates, each with a checklist and acceptance criteria, in the new plan window and `save_plan`.
 - A dependency graph of a group, a repository or every plan, highlighting the plan that blocks the most others.
 - Unfinished high priority plans come first in every list. Filter by priority in the sidebar, the terminal UI (`h`, `H`), `planstash list --priority` and `list_plans`, and set it with `planstash priority`.
+- The claim banner shows the time of the last commit on the claimed branch or worktree, and marks a claim with no commit for 2 days.
 - MCP prompts to take over a plan, write a handoff and create a plan for the current repository.
 - `next_plan` and `planstash next` show the plans nobody holds and nothing blocks, best first.
 - Free tags on plans: filter by them in the sidebar, the terminal UI, `planstash list --tag` and `list_plans`, and set them in the app, with `planstash tag` or `set_plan_details`.

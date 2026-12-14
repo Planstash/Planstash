@@ -757,4 +757,10 @@
   <data name="GraphLegend" xml:space="preserve">
     <value>As setas apontam para o plano que espera. Os planos esbatidos estão fora desta seleção.</value>
   </data>
+  <data name="LastCommit" xml:space="preserve">
+    <value>Último commit: {0}</value>
+  </data>
+  <data name="ClaimQuiet" xml:space="preserve">
+    <value>Sem commits há 2 dias · último commit: {0}</value>
+  </data>
 </root>

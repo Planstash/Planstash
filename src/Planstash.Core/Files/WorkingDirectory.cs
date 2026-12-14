@@ -10,6 +10,12 @@ internal static class WorkingDirectory
         path.Equals(folder, PathComparison)
         || path.StartsWith(Path.TrimEndingDirectorySeparator(folder) + Path.DirectorySeparatorChar, PathComparison);
 
+    /// <summary>Compares the text of two paths; nothing is read from disk.</summary>
+    public static bool IsSame(string path, string other) =>
+        Path.IsPathFullyQualified(path) && !path.Contains('\0') && Normalize(path).Equals(Normalize(other), PathComparison);
+
+    private static string Normalize(string path) => Path.TrimEndingDirectorySeparator(Path.GetFullPath(path));
+
     /// <summary>For a folder in a Git worktree, the main working copy it belongs to; otherwise null.</summary>
     public static string? MainCheckout(string path)
     {

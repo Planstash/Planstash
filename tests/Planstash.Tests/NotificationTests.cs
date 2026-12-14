@@ -26,7 +26,7 @@ public sealed class NotificationTests : IDisposable
     private MainViewModel Model(ISettingsStore? settings = null)
     {
         var model = new MainViewModel(
-            _catalog.Plans, _catalog.Repositories, _catalog.Accesses, _catalog.Scans, _catalog.Claims, _catalog.Relations, settings);
+            _catalog.Plans, _catalog.Repositories, _catalog.Accesses, _catalog.Scans, _catalog.Claims, _catalog.Relations, _catalog.Commits, settings);
         model.Noticed += _noticed.Add;
         return model;
     }

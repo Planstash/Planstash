@@ -312,7 +312,19 @@
               <DockPanel>
                 <Button DockPanel.Dock="Right" Content="{l10n:Loc ReleaseClaim}" Command="{Binding ReleaseClaimCommand}"
                         Background="Transparent" FontSize="12" FontWeight="SemiBold" />
-                <TextBlock Text="{Binding ClaimText}" FontSize="12" VerticalAlignment="Center" TextWrapping="Wrap" />
+                <StackPanel VerticalAlignment="Center">
+                  <TextBlock Text="{Binding ClaimText}" FontSize="12" TextWrapping="Wrap" />
+                  <TextBlock x:Name="CommitLine" Text="{Binding CommitText}" FontSize="11" TextWrapping="Wrap"
+                             IsVisible="{Binding CommitText, Converter={x:Static ObjectConverters.IsNotNull}}"
+                             Classes="muted" Classes.quiet="{Binding IsQuiet}">
+                    <TextBlock.Styles>
+                      <Style Selector="TextBlock.quiet">
+                        <Setter Property="Foreground" Value="{DynamicResource WarnInkBrush}" />
+                        <Setter Property="FontWeight" Value="SemiBold" />
+                      </Style>
+                    </TextBlock.Styles>
+                  </TextBlock>
+                </StackPanel>
               </DockPanel>
             </Border>
             <Border IsVisible="{Binding Relations.BlockedText, Converter={x:Static ObjectConverters.IsNotNull}}"

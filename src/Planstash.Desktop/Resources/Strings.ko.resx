@@ -757,4 +757,10 @@
   <data name="GraphLegend" xml:space="preserve">
     <value>화살표는 기다리는 계획을 가리킵니다. 흐린 계획은 이 선택 범위 밖에 있습니다.</value>
   </data>
+  <data name="LastCommit" xml:space="preserve">
+    <value>마지막 커밋: {0}</value>
+  </data>
+  <data name="ClaimQuiet" xml:space="preserve">
+    <value>2일 동안 커밋 없음 · 마지막 커밋: {0}</value>
+  </data>
 </root>

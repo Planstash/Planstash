@@ -757,4 +757,10 @@
   <data name="GraphLegend" xml:space="preserve">
     <value>Стрелки указывают на план, который ждёт. Бледные планы не входят в эту выборку.</value>
   </data>
+  <data name="LastCommit" xml:space="preserve">
+    <value>Последний коммит: {0}</value>
+  </data>
+  <data name="ClaimQuiet" xml:space="preserve">
+    <value>Нет коммитов уже 2 дня · последний коммит: {0}</value>
+  </data>
 </root>

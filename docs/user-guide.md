@@ -42,6 +42,12 @@ The **Activity** window opens on what was started and closed today or in 7 or 30
 
 The quick note window opens from the tray icon, or with a system-wide shortcut while the app runs: Control+Option+N on macOS, Ctrl+Alt+N on Windows. Change it or turn it off in **Settings > General**. A shortcut needs two modifier keys, and one the system reports as taken is refused; macOS does not report every clash with other apps. The first line becomes the new plan's title; Cmd/Ctrl+Enter saves.
 
+## Claimed plans
+
+A plan an agent holds shows who has it, with **Release claim** beside it. Under it is the time of the last commit on the branch the agent reported or, if Git does not know that branch, in its worktree. The line is marked when there has been no commit for 2 days, counted from the start of the claim if that is later.
+
+Git is only read, and only inside the plan's tracked repository: the reported branch and folder are compared with what Git lists there and never passed to it. No time is shown for a plan without a repository, or for a branch and folder the repository does not have.
+
 ## Lost files
 
 A moved file with unchanged content keeps its plan. Otherwise a **Missing files** entry appears in the sidebar; it lists only those plans. Select one and link it to the newly found file. It keeps its id, history and notes.

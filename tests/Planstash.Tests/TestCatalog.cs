@@ -33,6 +33,8 @@ internal sealed class TestCatalog : IDisposable
         command.ExecuteNonQuery();
     }
 
+    public ICommitService Commits => _services.GetRequiredService<ICommitService>();
+
     public IPlanService Plans => _services.GetRequiredService<IPlanService>();
 
     public IRepositoryService Repositories => _services.GetRequiredService<IRepositoryService>();

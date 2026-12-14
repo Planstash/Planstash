@@ -757,4 +757,10 @@
   <data name="GraphLegend" xml:space="preserve">
     <value>Le frecce puntano al piano in attesa. I piani sbiaditi sono fuori da questa selezione.</value>
   </data>
+  <data name="LastCommit" xml:space="preserve">
+    <value>Ultimo commit: {0}</value>
+  </data>
+  <data name="ClaimQuiet" xml:space="preserve">
+    <value>Nessun commit da 2 giorni · ultimo commit: {0}</value>
+  </data>
 </root>

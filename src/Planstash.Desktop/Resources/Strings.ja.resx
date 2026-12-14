@@ -757,4 +757,10 @@
   <data name="GraphLegend" xml:space="preserve">
     <value>矢印は待っている側の計画を指します。薄い計画はこの選択の範囲外です。</value>
   </data>
+  <data name="LastCommit" xml:space="preserve">
+    <value>最後のコミット: {0}</value>
+  </data>
+  <data name="ClaimQuiet" xml:space="preserve">
+    <value>2日間コミットがありません · 最後のコミット: {0}</value>
+  </data>
 </root>

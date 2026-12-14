@@ -9,7 +9,11 @@ public sealed class CommandLineLinkTests : IDisposable
     {
         public List<string[]> Runs { get; } = [];
 
-        public void Run(string program, params string[] arguments) => Runs.Add(arguments);
+        public string Run(string program, params string[] arguments)
+        {
+            Runs.Add(arguments);
+            return "";
+        }
     }
 
     private readonly string _temp = Directory.CreateTempSubdirectory("planstash-path-").FullName;

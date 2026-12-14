@@ -82,7 +82,7 @@ public sealed class PlanLinkTests : IDisposable
         using var catalog = new TestCatalog(Path.Combine(_temp, "planstash.db"));
         var plan = catalog.Plans.SavePlan("Shared", "x");
         var model = new MainViewModel(
-            catalog.Plans, catalog.Repositories, catalog.Accesses, catalog.Scans, catalog.Claims, catalog.Relations);
+            catalog.Plans, catalog.Repositories, catalog.Accesses, catalog.Scans, catalog.Claims, catalog.Relations, catalog.Commits);
 
         model.Reveal(plan.Id);
         Assert.Equal(plan.Id, model.Selected?.Id);

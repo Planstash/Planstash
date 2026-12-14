@@ -757,4 +757,10 @@
   <data name="GraphLegend" xml:space="preserve">
     <value>Oklar bekleyen planı gösterir. Soluk planlar bu seçimin dışındadır.</value>
   </data>
+  <data name="LastCommit" xml:space="preserve">
+    <value>Son commit: {0}</value>
+  </data>
+  <data name="ClaimQuiet" xml:space="preserve">
+    <value>2 gündür commit yok · son commit: {0}</value>
+  </data>
 </root>

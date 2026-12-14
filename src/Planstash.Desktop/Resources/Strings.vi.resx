@@ -757,4 +757,10 @@
   <data name="GraphLegend" xml:space="preserve">
     <value>Mũi tên chỉ đến kế hoạch đang chờ. Kế hoạch mờ nằm ngoài lựa chọn này.</value>
   </data>
+  <data name="LastCommit" xml:space="preserve">
+    <value>Commit gần nhất: {0}</value>
+  </data>
+  <data name="ClaimQuiet" xml:space="preserve">
+    <value>Không có commit trong 2 ngày · commit gần nhất: {0}</value>
+  </data>
 </root>

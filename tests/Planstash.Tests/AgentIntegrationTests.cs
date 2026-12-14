@@ -128,7 +128,11 @@ public sealed class AgentIntegrationTests : IDisposable
     {
         public List<string> Calls { get; } = [];
 
-        public void Run(string program, params string[] arguments) => Calls.Add(string.Join(' ', arguments));
+        public string Run(string program, params string[] arguments)
+        {
+            Calls.Add(string.Join(' ', arguments));
+            return "";
+        }
     }
 
     [Fact]

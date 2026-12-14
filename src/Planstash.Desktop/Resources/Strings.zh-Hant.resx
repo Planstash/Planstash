@@ -757,4 +757,10 @@
   <data name="GraphLegend" xml:space="preserve">
     <value>箭頭指向正在等待的計畫。淡色計畫不在目前範圍內。</value>
   </data>
+  <data name="LastCommit" xml:space="preserve">
+    <value>最後一次提交：{0}</value>
+  </data>
+  <data name="ClaimQuiet" xml:space="preserve">
+    <value>已 2 天沒有提交 · 最後一次提交：{0}</value>
+  </data>
 </root>

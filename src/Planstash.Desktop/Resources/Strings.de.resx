@@ -757,4 +757,10 @@
   <data name="GraphLegend" xml:space="preserve">
     <value>Pfeile zeigen auf den wartenden Plan. Blasse Pläne liegen außerhalb dieser Auswahl.</value>
   </data>
+  <data name="LastCommit" xml:space="preserve">
+    <value>Letzter Commit: {0}</value>
+  </data>
+  <data name="ClaimQuiet" xml:space="preserve">
+    <value>Seit 2 Tagen kein Commit · letzter Commit: {0}</value>
+  </data>
 </root>

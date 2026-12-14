@@ -757,4 +757,10 @@
   <data name="GraphLegend" xml:space="preserve">
     <value>Les flèches pointent vers le plan qui attend. Les plans estompés sont hors de cette sélection.</value>
   </data>
+  <data name="LastCommit" xml:space="preserve">
+    <value>Dernier commit : {0}</value>
+  </data>
+  <data name="ClaimQuiet" xml:space="preserve">
+    <value>Aucun commit depuis 2 jours · dernier commit : {0}</value>
+  </data>
 </root>

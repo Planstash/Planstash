@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Planstash.Core.Abstractions;
+using Planstash.Core.Agents;
 using Planstash.Core.Configuration;
 using Planstash.Core.Data;
 using Planstash.Core.Scanning;
@@ -18,6 +19,8 @@ public static class ServiceCollectionExtensions
             .AddSingleton<IAccessLog, AccessLog>()
             .AddSingleton<IClaimService, ClaimService>()
             .AddSingleton<IActivityService, ActivityService>()
+            .AddSingleton<ICommitService>(provider => new CommitService(
+                provider.GetRequiredService<CatalogDatabase>(), new ProcessRunner(TimeSpan.FromSeconds(5))))
             .AddSingleton<IBackupService, BackupService>()
             .AddSingleton<IScanService, ScanService>()
             .AddSingleton<IScanRuleService, ScanRuleService>()

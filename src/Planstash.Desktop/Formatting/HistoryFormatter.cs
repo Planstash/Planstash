@@ -52,6 +52,9 @@ public static class HistoryFormatter
         return Localizer.Format(claim.IsStale ? Strings.ClaimStale : Strings.ClaimActive, Actor(claim.Actor), what, until);
     }
 
+    public static string Commit(ClaimCommit commit) => Localizer.Format(commit.IsQuiet ? Strings.ClaimQuiet : Strings.LastCommit,
+        commit.CommittedAt.ToLocalTime().ToString("d MMM yyyy HH:mm", Strings.Culture));
+
     public static string Date(string utc) => Local(utc, "d MMM yyyy HH:mm");
 
     public static string Day(string utc) => Local(utc, "dddd, d MMMM");

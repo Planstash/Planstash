@@ -757,4 +757,10 @@
   <data name="GraphLegend" xml:space="preserve">
     <value>तीर उस योजना की ओर हैं जो प्रतीक्षा करती है। धुंधली योजनाएँ इस चयन से बाहर हैं।</value>
   </data>
+  <data name="LastCommit" xml:space="preserve">
+    <value>आख़िरी कमिट: {0}</value>
+  </data>
+  <data name="ClaimQuiet" xml:space="preserve">
+    <value>2 दिनों से कोई कमिट नहीं · आख़िरी कमिट: {0}</value>
+  </data>
 </root>

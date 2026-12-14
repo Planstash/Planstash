@@ -757,4 +757,10 @@
   <data name="GraphLegend" xml:space="preserve">
     <value>Panah mengarah ke rencana yang menunggu. Rencana yang pudar berada di luar pilihan ini.</value>
   </data>
+  <data name="LastCommit" xml:space="preserve">
+    <value>Commit terakhir: {0}</value>
+  </data>
+  <data name="ClaimQuiet" xml:space="preserve">
+    <value>Tidak ada commit selama 2 hari · commit terakhir: {0}</value>
+  </data>
 </root>

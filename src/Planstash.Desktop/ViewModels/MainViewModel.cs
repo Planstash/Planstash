@@ -23,6 +23,8 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly IScanService _scans;
     private readonly IClaimService _claims;
     private readonly IRelationService _relations;
+    private readonly ICommitService _commits;
+    private (string Id, string ClaimedAt, ClaimCommit? Commit, DateTime CheckedAt)? _commit;
     private IReadOnlyList<PlanSummary> _all = [];
     private long _sequence = -1;
     private bool _reloading;
@@ -35,10 +37,11 @@ public sealed partial class MainViewModel : ObservableObject
 
     public MainViewModel(
         IPlanService plans, IRepositoryService repositories, IAccessLog accessLog, IScanService scans, IClaimService claims,
-        IRelationService relations, ISettingsStore? settings = null)
+        IRelationService relations, ICommitService commits, ISettingsStore? settings = null)
     {
         _notices = new(id => claims.ListNotes(id));
         _relations = relations;
+        _commits = commits;
         Relations = new(relations);
         Relations.Changed += error =>
         {
@@ -133,6 +136,9 @@ public sealed partial class MainViewModel : ObservableObject
     public ObservableCollection<LogLine> Notes { get; } = [];
 
     [ObservableProperty] public partial string? ClaimText { get; set; }
+    [ObservableProperty] public partial string? CommitText { get; set; }
+    [ObservableProperty] public partial bool IsQuiet { get; set; }
+    public Task CommitLookup { get; private set; } = Task.CompletedTask;
     [ObservableProperty] public partial bool IsLost { get; set; }
     [ObservableProperty] public partial FilterOption? RelinkTarget { get; set; }
     public ObservableCollection<FilterOption> RelinkTargets { get; } = [];
@@ -171,7 +177,16 @@ public sealed partial class MainViewModel : ObservableObject
             && string.CompareOrdinal(claim.ExpiresAt, DateTime.UtcNow.ToString("O", CultureInfo.InvariantCulture)) < 0);
         if (_repositories.ChangeSequence() != _sequence || expired) Reload();
         // Reads do not bump the change sequence, so the open plan's list is refreshed on its own.
-        else if (Selected is { } row) ShowAccesses(_accessLog.ListAccesses(row.Plan.Id));
+        else if (Selected is { } row)
+        {
+            ShowAccesses(_accessLog.ListAccesses(row.Plan.Id));
+            // Neither do commits, and asking Git every tick would be wasteful.
+            if (_commit is { } last && DateTime.UtcNow - last.CheckedAt > TimeSpan.FromMinutes(1))
+            {
+                _commit = last with { CheckedAt = DateTime.UtcNow };
+                CommitLookup = ShowCommitAsync(row.Plan);
+            }
+        }
     });
 
     private void ShowAccesses(IReadOnlyList<PlanAccess> accesses)
@@ -308,6 +323,8 @@ public sealed partial class MainViewModel : ObservableObject
         Accesses.Clear();
         Notes.Clear();
         ClaimText = null;
+        CommitText = null;
+        IsQuiet = false;
         IsLost = false;
         RelinkTargets.Clear();
         if (Selected is null) Relations.Clear();
@@ -338,12 +355,39 @@ public sealed partial class MainViewModel : ObservableObject
             foreach (var e in detail.History) History.Add(HistoryFormatter.Event(e));
             foreach (var note in _claims.ListNotes(plan.Id)) Notes.Add(HistoryFormatter.Note(note));
             ClaimText = plan.Claim is { } claim ? HistoryFormatter.Claim(claim) : null;
+            // What is already known stays on screen while Git is asked again.
+            if (_commit is { } known && known.Id == plan.Id && known.ClaimedAt == plan.Claim?.ClaimedAt) ShowCommit(known.Commit);
+            else _commit = null;
+            CommitLookup = ShowCommitAsync(plan);
             Relations.Show(detail, _all);
             IsLost = plan.Source == PlanSource.File && plan.Availability == Availability.Missing;
             foreach (var candidate in _plans.RelinkCandidates(plan.Id))
                 RelinkTargets.Add(new(candidate.Id, $"{candidate.Path} · {candidate.Title}"));
             ShowAccesses(detail.Accesses);
         });
+    }
+
+    private async Task ShowCommitAsync(PlanSummary plan)
+    {
+        if (plan.Claim is not { } claim) return;
+        try
+        {
+            var commit = await Task.Run(() => _commits.LastCommit(plan));
+            // Another plan or claim may be showing by now.
+            if (Selected?.Plan is not { } shown || shown.Id != plan.Id || shown.Claim?.ClaimedAt != claim.ClaimedAt) return;
+            _commit = (plan.Id, claim.ClaimedAt, commit, DateTime.UtcNow);
+            ShowCommit(commit);
+        }
+        catch (Exception e) when (IsCatalogError(e))
+        {
+            Message = e.Message;
+        }
+    }
+
+    private void ShowCommit(ClaimCommit? commit)
+    {
+        IsQuiet = commit?.IsQuiet == true;
+        CommitText = commit is null ? null : HistoryFormatter.Commit(commit);
     }
 
     [ObservableProperty] public partial int MissingCount { get; set; }

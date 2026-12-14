@@ -757,4 +757,10 @@
   <data name="GraphLegend" xml:space="preserve">
     <value>Las flechas apuntan al plan que espera. Los planes atenuados están fuera de esta selección.</value>
   </data>
+  <data name="LastCommit" xml:space="preserve">
+    <value>Último commit: {0}</value>
+  </data>
+  <data name="ClaimQuiet" xml:space="preserve">
+    <value>Sin commits desde hace 2 días · último commit: {0}</value>
+  </data>
 </root>

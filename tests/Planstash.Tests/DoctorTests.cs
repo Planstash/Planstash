@@ -14,7 +14,7 @@ public sealed class DoctorTests : IDisposable
 
     private sealed class NoQuarantine : IProcessRunner
     {
-        public void Run(string program, params string[] arguments) => throw new IOException("no attribute");
+        public string Run(string program, params string[] arguments) => throw new IOException("no attribute");
     }
 
     private static IReadOnlyList<DoctorCheck> Examine(string database, IMcpBinaryInstaller installer, Func<string, string> versionOf) =>
