@@ -56,6 +56,10 @@ dotnet_naming_style.pascal.capitalization = pascal_case
 # Parameter names are the MCP tool contract, which is snake_case.
 dotnet_diagnostic.CA1707.severity = none
 
+[src/Planstash.Cli/Mcp/StandupTools.cs]
+# Parameter names are the MCP tool contract, which is snake_case.
+dotnet_diagnostic.CA1707.severity = none
+
 [tests/**.cs]
 # Test names read as sentences.
 dotnet_diagnostic.CA1707.severity = none

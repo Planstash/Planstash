@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Planstash.Core.Abstractions;
@@ -51,6 +52,11 @@ public sealed partial class ActivityWindow : Window
     private void OnLanguageChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName == nameof(Localizer.Culture)) _model.Refresh();
+    }
+
+    private async void CopyStandup(object? sender, RoutedEventArgs e)
+    {
+        if (Clipboard is { } clipboard) await clipboard.SetTextAsync(_model.StandupMarkdown());
     }
 
     private void OpenRepository(object? sender, RoutedEventArgs e)

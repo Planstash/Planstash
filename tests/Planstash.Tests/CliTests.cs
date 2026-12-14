@@ -94,4 +94,15 @@ public sealed class CliTests : IDisposable
         Assert.Equal(0, await Run("decisions", "--state", "all", "--repo", Path.Combine(tracked, "api")));
         Assert.Equal(2, await Run("decisions", "--state", "bogus"));
     }
+
+    [Fact]
+    public async Task TheStandupTakesASpanOrADateAndRefusesTheRest()
+    {
+        using (var catalog = new TestCatalog(Database)) catalog.Plans.SavePlan("Shipped today", "x");
+
+        Assert.Equal(0, await Run("standup"));
+        Assert.Equal(0, await Run("standup", "--since", "2026-12-14", "--json"));
+        Assert.Equal(1, await Run("standup", "--since", "yesterday"));
+        Assert.Equal(2, await Run("standup", "--bogus"));
+    }
 }

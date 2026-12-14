@@ -12,11 +12,15 @@ internal sealed class TestCatalog : IDisposable
     private readonly ServiceProvider _services;
     private readonly string _databasePath;
 
-    public TestCatalog(string databasePath)
+    public TestCatalog(string databasePath, TimeProvider? clock = null)
     {
         _databasePath = databasePath;
-        _services = new ServiceCollection().AddPlanstashCore(databasePath).BuildServiceProvider();
+        var services = new ServiceCollection();
+        if (clock is not null) services.AddSingleton(clock);
+        _services = services.AddPlanstashCore(databasePath).BuildServiceProvider();
     }
+
+    public IStandupService Standup => _services.GetRequiredService<IStandupService>();
 
     public IProfileService Profiles => _services.GetRequiredService<IProfileService>();
 

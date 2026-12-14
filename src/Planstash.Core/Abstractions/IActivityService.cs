@@ -7,9 +7,9 @@ public interface IActivityService
 {
     /// <summary>
     /// Newest first, including plans of removed folders. Reads and first sightings of files are left out
-    /// unless asked for.
+    /// unless asked for. With <paramref name="since"/>, only what happened at or after it.
     /// </summary>
-    IReadOnlyList<ActivityEntry> Recent(bool includeReadsAndFound = false, int limit = 500);
+    IReadOnlyList<ActivityEntry> Recent(bool includeReadsAndFound = false, int limit = 500, DateTimeOffset? since = null);
 
     /// <summary>
     /// Counts for today and the previous <paramref name="days"/> - 1 days in local time. The daily series

@@ -3,13 +3,15 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Planstash.Core.Abstractions;
 using Planstash.Core.Models;
+using Planstash.Core.Services;
 using Planstash.Desktop.Formatting;
 using Planstash.Desktop.Localization;
 using Planstash.Desktop.Resources;
 
 namespace Planstash.Desktop.ViewModels;
 
-public sealed partial class ActivityViewModel(IActivityService activity, IAgentScorecard scorecard, IConflictService conflicts, DecisionsViewModel decisions) : ObservableObject
+public sealed partial class ActivityViewModel(IActivityService activity, IAgentScorecard scorecard, IConflictService conflicts, DecisionsViewModel decisions,
+    IStandupService standup) : ObservableObject
 {
     private const int PageSize = 50;
     private const double ChartHeight = 120;
@@ -83,6 +85,13 @@ public sealed partial class ActivityViewModel(IActivityService activity, IAgentS
         Summarize();
         Filter();
         Decisions.Refresh();
+    }
+
+    /// <summary>The standup for the selected period, as Markdown.</summary>
+    public string StandupMarkdown()
+    {
+        var days = int.Parse(Period?.Value ?? "7", System.Globalization.CultureInfo.InvariantCulture);
+        return StandupFormatter.Markdown(standup.Report(StandupWindow.StartOfDays(days, DateTimeOffset.Now)));
     }
 
     [RelayCommand]

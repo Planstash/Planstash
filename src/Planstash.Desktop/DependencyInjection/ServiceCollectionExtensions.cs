@@ -54,7 +54,8 @@ public static class ServiceCollectionExtensions
                 provider.GetRequiredService<IScanService>(), provider.GetRequiredService<IScanRuleService>(), root)))
             .AddSingleton<Func<Action<string>, Action<long?>, ActivityWindow>>(provider => (openPlan, openRepository) =>
                 new ActivityWindow(new ActivityViewModel(provider.GetRequiredService<IActivityService>(), provider.GetRequiredService<IAgentScorecard>(), provider.GetRequiredService<IConflictService>(),
-                    new DecisionsViewModel(provider.GetRequiredService<IDecisionService>(), provider.GetRequiredService<IRepositoryService>())),
+                    new DecisionsViewModel(provider.GetRequiredService<IDecisionService>(), provider.GetRequiredService<IRepositoryService>()),
+                    provider.GetRequiredService<IStandupService>()),
                     provider.GetRequiredService<IRepositoryService>(), openPlan, openRepository))
             .AddSingleton<Func<Action<string>, GraphWindow>>(provider => openPlan =>
                 new GraphWindow(new GraphViewModel(provider.GetRequiredService<IRelationService>(),

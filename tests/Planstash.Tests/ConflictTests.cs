@@ -311,7 +311,7 @@ public sealed class ConflictTests : IDisposable
         Assert.Contains("src/view.cs", detail.ConflictText);
 
         var overview = new ActivityViewModel(_catalog.Activity, _catalog.Scorecard, _catalog.Conflicts,
-            new DecisionsViewModel(_catalog.Decisions, _catalog.Repositories));
+            new DecisionsViewModel(_catalog.Decisions, _catalog.Repositories), _catalog.Standup);
         overview.Refresh();
         var row = Assert.Single(overview.Repositories);
         Assert.Equal(1, row.Overlaps);

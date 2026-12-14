@@ -23,7 +23,7 @@ internal sealed class McpCommand : ICliCommand
         builder.Services.AddSingleton(new AgentSession(args is [_, var profile] ? profile : null));
         builder.Services.AddPlanstashCore();
         builder.Services.AddMcpServer(o => o.ServerInstructions = ServerInstructions.Text).WithStdioServerTransport()
-            .WithTools<PlanTools>().WithPrompts<PlanPrompts>();
+            .WithTools<PlanTools>().WithTools<StandupTools>().WithPrompts<PlanPrompts>();
 
         var host = builder.Build();
         // Open the catalog now so that a problem with it is reported at startup, not on the first call.

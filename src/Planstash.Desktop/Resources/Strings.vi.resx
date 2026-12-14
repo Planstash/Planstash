@@ -961,4 +961,7 @@
   <data name="NotifyQuestion" xml:space="preserve">
     <value>Một kế hoạch đang chờ bạn</value>
   </data>
+  <data name="CopyStandup" xml:space="preserve">
+    <value>Sao chép standup</value>
+  </data>
 </root>

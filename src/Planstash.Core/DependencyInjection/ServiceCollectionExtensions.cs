@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Planstash.Core.Abstractions;
 using Planstash.Core.Agents;
 using Planstash.Core.Configuration;
@@ -12,8 +13,11 @@ namespace Planstash.Core.DependencyInjection;
 public static class ServiceCollectionExtensions
 {
     /// <summary>Registers the catalog services over one SQLite file.</summary>
-    public static IServiceCollection AddPlanstashCore(this IServiceCollection services, string? databasePath = null) =>
-        services
+    public static IServiceCollection AddPlanstashCore(this IServiceCollection services, string? databasePath = null)
+    {
+        // A clock registered before this call, as tests do, is kept.
+        services.TryAddSingleton(TimeProvider.System);
+        return services
             .AddSingleton(provider => new CatalogDatabase(
                 databasePath ?? PlanstashPaths.DefaultDatabasePath(), provider.GetService<AgentSession>()))
             .AddSingleton<IProfileService>(provider => new ProfileService(
@@ -26,6 +30,7 @@ public static class ServiceCollectionExtensions
             .AddSingleton<IQuestionService, QuestionService>()
             .AddSingleton<IActivityService, ActivityService>()
             .AddSingleton<IAgentScorecard, AgentScorecardService>()
+            .AddSingleton<IStandupService, StandupService>()
             .AddSingleton<ICommitService>(provider => new CommitService(
                 provider.GetRequiredService<CatalogDatabase>(), new ProcessRunner(TimeSpan.FromSeconds(5))))
             .AddSingleton<IResumeService, ResumeService>()
@@ -40,4 +45,5 @@ public static class ServiceCollectionExtensions
             .AddSingleton<IRelationService, RelationService>()
             .AddSingleton<ISplitService, SplitService>()
             .AddTransient<IRootWatcher, RootWatcher>();
+    }
 }

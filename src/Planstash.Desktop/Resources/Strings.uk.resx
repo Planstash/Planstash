@@ -961,4 +961,7 @@
   <data name="NotifyQuestion" xml:space="preserve">
     <value>План очікує на вашу відповідь</value>
   </data>
+  <data name="CopyStandup" xml:space="preserve">
+    <value>Копіювати standup</value>
+  </data>
 </root>

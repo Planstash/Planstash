@@ -6,23 +6,24 @@ using Planstash.Core.Models;
 
 namespace Planstash.Core.Services;
 
-internal sealed class ActivityService(CatalogDatabase database) : IActivityService
+internal sealed class ActivityService(CatalogDatabase database, TimeProvider clock) : IActivityService
 {
     private static readonly TimeSpan StuckAfter = TimeSpan.FromDays(7);
 
     /// <summary>One record of any kind, before it is joined with its plan.</summary>
     private sealed record Item(string At, string Actor, string Kind, long PlanId, string? From, string? To, string? Detail);
 
-    public IReadOnlyList<ActivityEntry> Recent(bool includeReadsAndFound = false, int limit = 500)
+    public IReadOnlyList<ActivityEntry> Recent(bool includeReadsAndFound = false, int limit = 500, DateTimeOffset? since = null)
     {
         using var db = database.Open();
-        return Join(db, Items(db, since: null, includeReadsAndFound, Math.Clamp(limit, 1, 5000)));
+        var sinceText = since?.UtcDateTime.ToString("O", CultureInfo.InvariantCulture);
+        return Join(db, Items(db, sinceText, includeReadsAndFound, Math.Clamp(limit, 1, 5000)));
     }
 
     public ActivitySummary Summarize(int days)
     {
         days = Math.Clamp(days, 1, 366);
-        var today = DateOnly.FromDateTime(DateTime.Now);
+        var today = DateOnly.FromDateTime(clock.GetLocalNow().DateTime);
         var periodStart = today.AddDays(1 - days);
         var seriesStart = today.AddDays(1 - Math.Max(days, 7));
         var since = seriesStart.ToDateTime(TimeOnly.MinValue, DateTimeKind.Local).ToUniversalTime()
@@ -102,6 +103,12 @@ internal sealed class ActivityService(CatalogDatabase database) : IActivityServi
 
     private static List<ActivityEntry> Join(PlanstashDbContext db, List<Item> items)
     {
+        // A client limited by a profile sees history only of the plans it may see.
+        if (db.Scope.RepoIds is not null)
+        {
+            var inScope = PlanQueries.Scoped(db, db.Plans).Select(p => p.Id).ToHashSet();
+            items = items.Where(i => inScope.Contains(i.PlanId)).ToList();
+        }
         var ids = items.Select(i => i.PlanId).Distinct().ToList();
         var plans = db.Plans.Where(p => ids.Contains(p.Id))
             .Select(p => new
@@ -122,17 +129,17 @@ internal sealed class ActivityService(CatalogDatabase database) : IActivityServi
     }
 
     // Started: a plan created by a person or agent, or reopened, or first given an open status.
-    private static bool IsOpening(ActivityEntry e) =>
+    internal static bool IsOpening(ActivityEntry e) =>
         e.Kind == ActivityKind.Status
         && e.To is PlanStatus.Open or PlanStatus.InProgress
         && e.From is null or PlanStatus.Closed or PlanStatus.Cancelled or PlanStatus.Unknown;
 
-    private static bool IsClosing(ActivityEntry e) =>
+    internal static bool IsClosing(ActivityEntry e) =>
         e.Kind == ActivityKind.Status && e.To == PlanStatus.Closed && e.From is not null;
 
-    private static List<StuckPlan> Stuck(List<PlanSummary> plans)
+    private List<StuckPlan> Stuck(List<PlanSummary> plans)
     {
-        var limit = DateTime.UtcNow - StuckAfter;
+        var limit = clock.GetUtcNow().UtcDateTime - StuckAfter;
         return plans
             .Where(p => p.Status is not (PlanStatus.Closed or PlanStatus.Cancelled))
             .Select(p => new StuckPlan(p,

@@ -30,6 +30,7 @@ try
         "next" => ActivatorUtilities.CreateInstance<NextCommand>(services),
         "agents" => ActivatorUtilities.CreateInstance<AgentsCommand>(services),
         "conflicts" => ActivatorUtilities.CreateInstance<ConflictsCommand>(services),
+        "standup" => ActivatorUtilities.CreateInstance<StandupCommand>(services),
         "priority" => ActivatorUtilities.CreateInstance<PriorityCommand>(services),
         "stale" => ActivatorUtilities.CreateInstance<StaleCommand>(services),
         "split" => ActivatorUtilities.CreateInstance<SplitCommand>(services),
@@ -55,6 +56,7 @@ try
             planstash agents --stats [--days <n>] [--json]
             planstash stale
             planstash conflicts
+            planstash standup [--since 24h|7d|<date>] [--repo <folder>] [--json]
             planstash priority <PL-id> normal|high
             planstash split <PL-id> --by-heading 1-6 [--group <name>] [--chain]
             planstash archive-after [<days>]
