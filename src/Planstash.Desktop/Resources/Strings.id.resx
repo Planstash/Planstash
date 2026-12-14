@@ -835,4 +835,43 @@
   <data name="SimilarLine" xml:space="preserve">
     <value>{0}: {1} ({2}, {3}% mirip)</value>
   </data>
+  <data name="Scorecard" xml:space="preserve">
+    <value>Skor agen</value>
+  </data>
+  <data name="ScorecardNote" xml:space="preserve">
+    <value>Nama agen dilaporkan sendiri oleh setiap klien, jadi angka ini menunjukkan apa yang dicatat setiap nama, bukan siapa yang mengerjakannya.</value>
+  </data>
+  <data name="ScorecardEmpty" xml:space="preserve">
+    <value>Tidak ada agen yang menutup, mengklaim, atau menyerahkan plan dalam periode ini.</value>
+  </data>
+  <data name="ScorecardAgent" xml:space="preserve">
+    <value>Agen</value>
+  </data>
+  <data name="ScorecardReopenRate" xml:space="preserve">
+    <value>Tingkat buka ulang</value>
+  </data>
+  <data name="ScorecardReopened" xml:space="preserve">
+    <value>Dibuka ulang</value>
+  </data>
+  <data name="ScorecardHandoffs" xml:space="preserve">
+    <value>Serah terima</value>
+  </data>
+  <data name="ScorecardShort" xml:space="preserve">
+    <value>Serah terima singkat</value>
+  </data>
+  <data name="ScorecardStale" xml:space="preserve">
+    <value>Klaim kedaluwarsa</value>
+  </data>
+  <data name="ScorecardMedian" xml:space="preserve">
+    <value>Median hingga ditutup</value>
+  </data>
+  <data name="DurationMinutes" xml:space="preserve">
+    <value>{0} mnt</value>
+  </data>
+  <data name="DurationHours" xml:space="preserve">
+    <value>{0} jam</value>
+  </data>
+  <data name="DurationDays" xml:space="preserve">
+    <value>{0} hari</value>
+  </data>
 </root>

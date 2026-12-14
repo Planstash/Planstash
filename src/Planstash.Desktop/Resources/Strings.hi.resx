@@ -835,4 +835,43 @@
   <data name="SimilarLine" xml:space="preserve">
     <value>{0}: {1} ({2}, {3}% मिलता-जुलता)</value>
   </data>
+  <data name="Scorecard" xml:space="preserve">
+    <value>एजेंट के अनुसार स्कोरकार्ड</value>
+  </data>
+  <data name="ScorecardNote" xml:space="preserve">
+    <value>एजेंट के नाम हर क्लाइंट खुद बताता है, इसलिए ये आंकड़े बताते हैं कि हर नाम ने क्या दर्ज किया, न कि काम किसने किया।</value>
+  </data>
+  <data name="ScorecardEmpty" xml:space="preserve">
+    <value>इस अवधि में किसी एजेंट ने कोई प्लान बंद, क्लेम या हैंडऑफ़ नहीं किया।</value>
+  </data>
+  <data name="ScorecardAgent" xml:space="preserve">
+    <value>एजेंट</value>
+  </data>
+  <data name="ScorecardReopenRate" xml:space="preserve">
+    <value>दोबारा खोलने की दर</value>
+  </data>
+  <data name="ScorecardReopened" xml:space="preserve">
+    <value>दोबारा खोले गए</value>
+  </data>
+  <data name="ScorecardHandoffs" xml:space="preserve">
+    <value>हैंडऑफ़</value>
+  </data>
+  <data name="ScorecardShort" xml:space="preserve">
+    <value>छोटे हैंडऑफ़</value>
+  </data>
+  <data name="ScorecardStale" xml:space="preserve">
+    <value>पुराने क्लेम</value>
+  </data>
+  <data name="ScorecardMedian" xml:space="preserve">
+    <value>बंद होने तक का मध्यिका समय</value>
+  </data>
+  <data name="DurationMinutes" xml:space="preserve">
+    <value>{0} मिनट</value>
+  </data>
+  <data name="DurationHours" xml:space="preserve">
+    <value>{0} घंटे</value>
+  </data>
+  <data name="DurationDays" xml:space="preserve">
+    <value>{0} दिन</value>
+  </data>
 </root>

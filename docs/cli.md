@@ -53,6 +53,14 @@ planstash next [--path <folder>] [--limit <n>]
 
 Plans nobody holds and nothing blocks: open ones, and work in progress that was released or whose claim expired. High priority comes first, then handed over work, then what unblocks most, then the oldest. `--path` keeps to the repository containing the folder; `--limit` is 1-20, default 5.
 
+## agents
+
+```text
+planstash agents --stats [--days <n>] [--json]
+```
+
+A scorecard per agent name for the last `--days` days (default 7, 1-366): plans closed, closures reopened later, handoffs left, short handoffs (the same rule `release_plan` uses), stale claims (ended without a handoff from their holder, or still past their expiry) and the median time from claim to close. Agent names are self-reported by each client, so the figures show what each name recorded. `--json` prints the same figures as an object with `agents`.
+
 ## priority
 
 ```text

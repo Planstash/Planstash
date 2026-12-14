@@ -835,4 +835,43 @@
   <data name="SimilarLine" xml:space="preserve">
     <value>{0}: {1} ({2}, схожість {3}%)</value>
   </data>
+  <data name="Scorecard" xml:space="preserve">
+    <value>Підсумки за агентами</value>
+  </data>
+  <data name="ScorecardNote" xml:space="preserve">
+    <value>Імена агентів вказує кожен клієнт сам, тож ці цифри показують, що записало кожне ім'я, а не хто виконав роботу.</value>
+  </data>
+  <data name="ScorecardEmpty" xml:space="preserve">
+    <value>За цей період жоден агент не закрив, не взяв і не передав план.</value>
+  </data>
+  <data name="ScorecardAgent" xml:space="preserve">
+    <value>Агент</value>
+  </data>
+  <data name="ScorecardReopenRate" xml:space="preserve">
+    <value>Частка повторно відкритих</value>
+  </data>
+  <data name="ScorecardReopened" xml:space="preserve">
+    <value>Повторно відкрито</value>
+  </data>
+  <data name="ScorecardHandoffs" xml:space="preserve">
+    <value>Передачі</value>
+  </data>
+  <data name="ScorecardShort" xml:space="preserve">
+    <value>Короткі передачі</value>
+  </data>
+  <data name="ScorecardStale" xml:space="preserve">
+    <value>Прострочені захоплення</value>
+  </data>
+  <data name="ScorecardMedian" xml:space="preserve">
+    <value>Медіана до закриття</value>
+  </data>
+  <data name="DurationMinutes" xml:space="preserve">
+    <value>{0} хв</value>
+  </data>
+  <data name="DurationHours" xml:space="preserve">
+    <value>{0} год</value>
+  </data>
+  <data name="DurationDays" xml:space="preserve">
+    <value>{0} дн.</value>
+  </data>
 </root>

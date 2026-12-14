@@ -9,7 +9,7 @@ using Planstash.Desktop.Resources;
 
 namespace Planstash.Desktop.ViewModels;
 
-public sealed partial class ActivityViewModel(IActivityService activity) : ObservableObject
+public sealed partial class ActivityViewModel(IActivityService activity, IAgentScorecard scorecard) : ObservableObject
 {
     private const int PageSize = 50;
     private const double ChartHeight = 120;
@@ -23,6 +23,7 @@ public sealed partial class ActivityViewModel(IActivityService activity) : Obser
     public ObservableCollection<DayBar> Days { get; } = [];
     public ObservableCollection<ActorRow> Actors { get; } = [];
     public ObservableCollection<StuckRow> Stuck { get; } = [];
+    public ObservableCollection<AgentScoreRow> Scorecard { get; } = [];
     public ObservableCollection<FilterOption> Agents { get; } = [];
     public ObservableCollection<FilterOption> Repos { get; } = [];
     public ObservableCollection<FilterOption> Kinds { get; } = [];
@@ -39,6 +40,7 @@ public sealed partial class ActivityViewModel(IActivityService activity) : Obser
     [ObservableProperty] public partial int StuckCount { get; set; }
     [ObservableProperty] public partial bool HasMore { get; set; }
     [ObservableProperty] public partial bool HasNoFeed { get; set; }
+    [ObservableProperty] public partial bool HasNoScorecard { get; set; }
     [ObservableProperty] public partial int Peak { get; set; }
 
     partial void OnPeriodChanged(FilterOption? value) => Summarize();
@@ -113,6 +115,23 @@ public sealed partial class ActivityViewModel(IActivityService activity) : Obser
         Fill(Actors, actors.Select(a => new ActorRow(a.Name, a.Actions, a.Closed, busiest)));
         Fill(Stuck, summary.Stuck.Select(s => new StuckRow(s.Plan.Id, s.Plan.Title,
             Localizer.Format(s.HasStaleClaim ? Strings.StuckClaim : Strings.StuckIdle, HistoryFormatter.Date(s.LastActivityAt)))));
+
+        var scores = scorecard.Scorecard(int.Parse(days, System.Globalization.CultureInfo.InvariantCulture)).ToList();
+        Fill(Scorecard, scores.Select(s => ScoreRow(s)));
+        HasNoScorecard = scores.Count == 0;
+    }
+
+    // Several client names can stand for one agent, but each keeps its own row here.
+    private static AgentScoreRow ScoreRow(AgentScore s) => new(HistoryFormatter.Actor(s.Agent), s.PlansClosed,
+        s.ClosuresReopened, s.ReopenRate is { } rate ? $"{Math.Round(rate * 100).ToString("0", Strings.Culture)}%" : "-",
+        s.HandoffsReleased, s.ShortHandoffs, s.StaleClaims,
+        s.MedianClaimToClose is { } median ? Duration(median) : "-");
+
+    private static string Duration(TimeSpan span)
+    {
+        if (span.TotalHours < 1) return Localizer.Format(Strings.DurationMinutes, Math.Max(1, Math.Round(span.TotalMinutes)));
+        if (span.TotalDays < 2) return Localizer.Format(Strings.DurationHours, span.TotalHours.ToString("0.#", Strings.Culture));
+        return Localizer.Format(Strings.DurationDays, span.TotalDays.ToString("0.#", Strings.Culture));
     }
 
     private void Filter()

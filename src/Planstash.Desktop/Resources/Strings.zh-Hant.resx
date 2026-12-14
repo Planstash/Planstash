@@ -835,4 +835,43 @@
   <data name="SimilarLine" xml:space="preserve">
     <value>{0}：{1}（{2}，{3}% 相似）</value>
   </data>
+  <data name="Scorecard" xml:space="preserve">
+    <value>代理評分表</value>
+  </data>
+  <data name="ScorecardNote" xml:space="preserve">
+    <value>代理名稱由各用戶端自行填寫，因此這些數字反映的是每個名稱記錄的內容，而非實際完成工作的人。</value>
+  </data>
+  <data name="ScorecardEmpty" xml:space="preserve">
+    <value>此期間沒有代理關閉、認領或交接計畫。</value>
+  </data>
+  <data name="ScorecardAgent" xml:space="preserve">
+    <value>代理</value>
+  </data>
+  <data name="ScorecardReopenRate" xml:space="preserve">
+    <value>重新開啟率</value>
+  </data>
+  <data name="ScorecardReopened" xml:space="preserve">
+    <value>已重新開啟</value>
+  </data>
+  <data name="ScorecardHandoffs" xml:space="preserve">
+    <value>交接</value>
+  </data>
+  <data name="ScorecardShort" xml:space="preserve">
+    <value>簡短交接</value>
+  </data>
+  <data name="ScorecardStale" xml:space="preserve">
+    <value>過期認領</value>
+  </data>
+  <data name="ScorecardMedian" xml:space="preserve">
+    <value>關閉的中位時長</value>
+  </data>
+  <data name="DurationMinutes" xml:space="preserve">
+    <value>{0} 分鐘</value>
+  </data>
+  <data name="DurationHours" xml:space="preserve">
+    <value>{0} 小時</value>
+  </data>
+  <data name="DurationDays" xml:space="preserve">
+    <value>{0} 天</value>
+  </data>
 </root>

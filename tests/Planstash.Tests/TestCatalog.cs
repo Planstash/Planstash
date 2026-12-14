@@ -24,6 +24,8 @@ internal sealed class TestCatalog : IDisposable
 
     public IActivityService Activity => _services.GetRequiredService<IActivityService>();
 
+    public IAgentScorecard Scorecard => _services.GetRequiredService<IAgentScorecard>();
+
     public IBackupService Backups => _services.GetRequiredService<IBackupService>();
 
     /// <summary>Moves every claim's end into the past, instead of waiting for it.</summary>
@@ -39,6 +41,17 @@ internal sealed class TestCatalog : IDisposable
     public ICommitService Commits => _services.GetRequiredService<ICommitService>();
 
     public IResumeService Resume => _services.GetRequiredService<IResumeService>();
+
+    /// <summary>Dates every claim's start that many days back, so that claim-to-close times can be measured.</summary>
+    public void AgeClaimLog(int days)
+    {
+        using var connection = new SqliteConnection($"Data Source={_databasePath};Pooling=False");
+        connection.Open();
+        using var command = connection.CreateCommand();
+        command.CommandText = "UPDATE claim_log SET at = $at";
+        command.Parameters.AddWithValue("$at", DateTime.UtcNow.AddDays(-days).ToString("O", CultureInfo.InvariantCulture));
+        command.ExecuteNonQuery();
+    }
 
     /// <summary>Dates every status change that many days back, instead of waiting.</summary>
     public void AgeHistory(int days)

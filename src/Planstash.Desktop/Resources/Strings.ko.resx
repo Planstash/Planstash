@@ -835,4 +835,43 @@
   <data name="SimilarLine" xml:space="preserve">
     <value>{0}: {1} ({2}, {3}% 유사)</value>
   </data>
+  <data name="Scorecard" xml:space="preserve">
+    <value>에이전트 스코어카드</value>
+  </data>
+  <data name="ScorecardNote" xml:space="preserve">
+    <value>에이전트 이름은 각 클라이언트가 직접 입력하므로, 이 수치는 각 이름이 기록한 내용이지 실제 작업자를 뜻하지 않습니다.</value>
+  </data>
+  <data name="ScorecardEmpty" xml:space="preserve">
+    <value>이 기간에 플랜을 닫거나, 점유하거나, 인계한 에이전트가 없습니다.</value>
+  </data>
+  <data name="ScorecardAgent" xml:space="preserve">
+    <value>에이전트</value>
+  </data>
+  <data name="ScorecardReopenRate" xml:space="preserve">
+    <value>재오픈 비율</value>
+  </data>
+  <data name="ScorecardReopened" xml:space="preserve">
+    <value>재오픈됨</value>
+  </data>
+  <data name="ScorecardHandoffs" xml:space="preserve">
+    <value>인계</value>
+  </data>
+  <data name="ScorecardShort" xml:space="preserve">
+    <value>짧은 인계</value>
+  </data>
+  <data name="ScorecardStale" xml:space="preserve">
+    <value>만료된 점유</value>
+  </data>
+  <data name="ScorecardMedian" xml:space="preserve">
+    <value>완료까지 중앙값</value>
+  </data>
+  <data name="DurationMinutes" xml:space="preserve">
+    <value>{0}분</value>
+  </data>
+  <data name="DurationHours" xml:space="preserve">
+    <value>{0}시간</value>
+  </data>
+  <data name="DurationDays" xml:space="preserve">
+    <value>{0}일</value>
+  </data>
 </root>

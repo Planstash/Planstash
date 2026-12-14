@@ -47,6 +47,16 @@ public sealed class CliTests : IDisposable
     }
 
     [Fact]
+    public async Task TheAgentScorecardTakesOnlyItsOwnOptions()
+    {
+        Assert.Equal(2, await Run("agents"));
+        Assert.Equal(2, await Run("agents", "--stats", "--days", "0"));
+        Assert.Equal(2, await Run("agents", "--stats", "--days", "soon"));
+        Assert.Equal(2, await Run("agents", "--stats", "--bogus"));
+        Assert.Equal(0, await Run("agents", "--stats", "--days", "30", "--json"));
+    }
+
+    [Fact]
     public async Task TheArchiveAgeIsKeptInTheCatalog()
     {
         Assert.Equal(0, await Run("archive-after", "7"));

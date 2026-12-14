@@ -835,4 +835,43 @@
   <data name="SimilarLine" xml:space="preserve">
     <value>{0}: {1} ({2}, giống {3}%)</value>
   </data>
+  <data name="Scorecard" xml:space="preserve">
+    <value>Bảng điểm theo tác nhân</value>
+  </data>
+  <data name="ScorecardNote" xml:space="preserve">
+    <value>Tên tác nhân do từng client tự khai, nên các số liệu này cho biết mỗi tên đã ghi nhận gì, chứ không phải ai đã làm việc.</value>
+  </data>
+  <data name="ScorecardEmpty" xml:space="preserve">
+    <value>Không có tác nhân nào đóng, nhận hoặc bàn giao kế hoạch trong giai đoạn này.</value>
+  </data>
+  <data name="ScorecardAgent" xml:space="preserve">
+    <value>Tác nhân</value>
+  </data>
+  <data name="ScorecardReopenRate" xml:space="preserve">
+    <value>Tỷ lệ mở lại</value>
+  </data>
+  <data name="ScorecardReopened" xml:space="preserve">
+    <value>Đã mở lại</value>
+  </data>
+  <data name="ScorecardHandoffs" xml:space="preserve">
+    <value>Bàn giao</value>
+  </data>
+  <data name="ScorecardShort" xml:space="preserve">
+    <value>Bàn giao ngắn</value>
+  </data>
+  <data name="ScorecardStale" xml:space="preserve">
+    <value>Nhận việc quá hạn</value>
+  </data>
+  <data name="ScorecardMedian" xml:space="preserve">
+    <value>Trung vị đến khi đóng</value>
+  </data>
+  <data name="DurationMinutes" xml:space="preserve">
+    <value>{0} phút</value>
+  </data>
+  <data name="DurationHours" xml:space="preserve">
+    <value>{0} giờ</value>
+  </data>
+  <data name="DurationDays" xml:space="preserve">
+    <value>{0} ngày</value>
+  </data>
 </root>

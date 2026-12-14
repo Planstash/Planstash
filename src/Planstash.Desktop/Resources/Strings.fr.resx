@@ -835,4 +835,43 @@
   <data name="SimilarLine" xml:space="preserve">
     <value>{0} : {1} ({2}, {3} % semblable)</value>
   </data>
+  <data name="Scorecard" xml:space="preserve">
+    <value>Bilan par agent</value>
+  </data>
+  <data name="ScorecardNote" xml:space="preserve">
+    <value>Les noms des agents sont déclarés par chaque client : ces chiffres montrent ce que chaque nom a enregistré, pas qui a fait le travail.</value>
+  </data>
+  <data name="ScorecardEmpty" xml:space="preserve">
+    <value>Aucun agent n'a clos, pris ni transmis de plan sur cette période.</value>
+  </data>
+  <data name="ScorecardAgent" xml:space="preserve">
+    <value>Agent</value>
+  </data>
+  <data name="ScorecardReopenRate" xml:space="preserve">
+    <value>Taux de réouverture</value>
+  </data>
+  <data name="ScorecardReopened" xml:space="preserve">
+    <value>Rouverts</value>
+  </data>
+  <data name="ScorecardHandoffs" xml:space="preserve">
+    <value>Transmissions</value>
+  </data>
+  <data name="ScorecardShort" xml:space="preserve">
+    <value>Transmissions courtes</value>
+  </data>
+  <data name="ScorecardStale" xml:space="preserve">
+    <value>Prises périmées</value>
+  </data>
+  <data name="ScorecardMedian" xml:space="preserve">
+    <value>Médiane jusqu'à la clôture</value>
+  </data>
+  <data name="DurationMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="DurationHours" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="DurationDays" xml:space="preserve">
+    <value>{0} j</value>
+  </data>
 </root>

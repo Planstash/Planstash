@@ -835,4 +835,43 @@
   <data name="SimilarLine" xml:space="preserve">
     <value>{0}: {1} ({2}, %{3} benzer)</value>
   </data>
+  <data name="Scorecard" xml:space="preserve">
+    <value>Ajan karnesi</value>
+  </data>
+  <data name="ScorecardNote" xml:space="preserve">
+    <value>Ajan adlarını her istemci kendisi bildirir; bu rakamlar her adın kaydettiğini gösterir, işi kimin yaptığını değil.</value>
+  </data>
+  <data name="ScorecardEmpty" xml:space="preserve">
+    <value>Bu dönemde hiçbir ajan bir planı kapatmadı, üstlenmedi ya da devretmedi.</value>
+  </data>
+  <data name="ScorecardAgent" xml:space="preserve">
+    <value>Ajan</value>
+  </data>
+  <data name="ScorecardReopenRate" xml:space="preserve">
+    <value>Yeniden açılma oranı</value>
+  </data>
+  <data name="ScorecardReopened" xml:space="preserve">
+    <value>Yeniden açıldı</value>
+  </data>
+  <data name="ScorecardHandoffs" xml:space="preserve">
+    <value>Devirler</value>
+  </data>
+  <data name="ScorecardShort" xml:space="preserve">
+    <value>Kısa devirler</value>
+  </data>
+  <data name="ScorecardStale" xml:space="preserve">
+    <value>Süresi dolan üstlenmeler</value>
+  </data>
+  <data name="ScorecardMedian" xml:space="preserve">
+    <value>Kapatmaya kadar medyan</value>
+  </data>
+  <data name="DurationMinutes" xml:space="preserve">
+    <value>{0} dk</value>
+  </data>
+  <data name="DurationHours" xml:space="preserve">
+    <value>{0} sa</value>
+  </data>
+  <data name="DurationDays" xml:space="preserve">
+    <value>{0} g</value>
+  </data>
 </root>

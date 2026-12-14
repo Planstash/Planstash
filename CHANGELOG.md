@@ -23,6 +23,7 @@ Notable changes are listed here. The format follows [Keep a Changelog](https://k
 - Desktop notifications when an agent releases a plan, a plan stops being blocked or a claim goes stale (macOS and Windows). Turn them off in Settings.
 - Opening the app again shows the running one instead of starting a second copy.
 - `planstash://plan/PL-<n>` links open the desktop app on that plan (macOS app and Windows installer).
+- A scorecard per agent name in the Activity window and `planstash agents --stats [--days <n>] [--json]`: plans closed, closures reopened later, handoffs and short handoffs, stale claims and median claim-to-close time, for today, 7 or 30 days. Names are self-reported.
 
 ## [0.1.1] - 2026-12-08
 

@@ -1,5 +1,4 @@
 using System.Security.Cryptography;
-using System.Text.RegularExpressions;
 using Planstash.Core.Abstractions;
 using Planstash.Core.Data;
 using Planstash.Core.Data.Entities;
@@ -8,13 +7,10 @@ using Planstash.Core.Models;
 
 namespace Planstash.Core.Services;
 
-internal sealed partial class ClaimService(CatalogDatabase database) : IClaimService
+internal sealed class ClaimService(CatalogDatabase database) : IClaimService
 {
     private const int MaxNoteLength = 4000;
     private const int MaxLabelLength = 120;
-    private const int MinHandoffLength = 80;
-    // Done, stopped, next.
-    private const int MinHandoffParts = 3;
 
     public ClaimResult Claim(string id, ClaimRequest request, string actor)
     {
@@ -163,17 +159,11 @@ internal sealed partial class ClaimService(CatalogDatabase database) : IClaimSer
         db.AddEvent(plan, from, to, actor, null);
     }
 
-    // Notes come in any language, so only the shape is checked: long enough, and several sentences or lines.
     private static string? HandoffWarning(string note) =>
-        note.Trim().Length >= MinHandoffLength
-        && PartBreaks().Split(note).Count(part => part.Any(char.IsLetter)) >= MinHandoffParts
+        HandoffNotes.IsComplete(note)
             ? null
             : "The plan is released, but the handoff note looks incomplete. Say what was done, where it stopped and what is next, "
               + "each in its own sentence or line. Add the fuller note with add_plan_note (kind handoff).";
-
-    // A full stop inside a file name or version number does not end a sentence.
-    [GeneratedRegex(@"[\r\n]+|[.!?;؟]+(?=\s|$)|[。！？；]+")]
-    private static partial Regex PartBreaks();
 
     private static string Until(int minutes) => DateTime.UtcNow.AddMinutes(minutes).ToString("O");
 

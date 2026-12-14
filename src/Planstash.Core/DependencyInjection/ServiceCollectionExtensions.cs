@@ -23,6 +23,7 @@ public static class ServiceCollectionExtensions
             .AddSingleton<IAccessLog, AccessLog>()
             .AddSingleton<IClaimService, ClaimService>()
             .AddSingleton<IActivityService, ActivityService>()
+            .AddSingleton<IAgentScorecard, AgentScorecardService>()
             .AddSingleton<ICommitService>(provider => new CommitService(
                 provider.GetRequiredService<CatalogDatabase>(), new ProcessRunner(TimeSpan.FromSeconds(5))))
             .AddSingleton<IResumeService, ResumeService>()

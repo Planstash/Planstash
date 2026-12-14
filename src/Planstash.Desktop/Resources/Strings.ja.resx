@@ -835,4 +835,43 @@
   <data name="SimilarLine" xml:space="preserve">
     <value>{0}: {1}（{2}、{3}% 類似）</value>
   </data>
+  <data name="Scorecard" xml:space="preserve">
+    <value>エージェント別スコア</value>
+  </data>
+  <data name="ScorecardNote" xml:space="preserve">
+    <value>エージェント名は各クライアントが自己申告するため、この数値は各名前が記録した内容を示すもので、作業者を示すものではありません。</value>
+  </data>
+  <data name="ScorecardEmpty" xml:space="preserve">
+    <value>この期間に、プランを完了、確保、引き継ぎしたエージェントはいません。</value>
+  </data>
+  <data name="ScorecardAgent" xml:space="preserve">
+    <value>エージェント</value>
+  </data>
+  <data name="ScorecardReopenRate" xml:space="preserve">
+    <value>再オープン率</value>
+  </data>
+  <data name="ScorecardReopened" xml:space="preserve">
+    <value>再オープン</value>
+  </data>
+  <data name="ScorecardHandoffs" xml:space="preserve">
+    <value>引き継ぎ</value>
+  </data>
+  <data name="ScorecardShort" xml:space="preserve">
+    <value>短い引き継ぎ</value>
+  </data>
+  <data name="ScorecardStale" xml:space="preserve">
+    <value>期限切れの確保</value>
+  </data>
+  <data name="ScorecardMedian" xml:space="preserve">
+    <value>完了までの中央値</value>
+  </data>
+  <data name="DurationMinutes" xml:space="preserve">
+    <value>{0} 分</value>
+  </data>
+  <data name="DurationHours" xml:space="preserve">
+    <value>{0} 時間</value>
+  </data>
+  <data name="DurationDays" xml:space="preserve">
+    <value>{0} 日</value>
+  </data>
 </root>
