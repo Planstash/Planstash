@@ -91,6 +91,31 @@ public sealed class McpTests : IDisposable
     }
 
     [Fact]
+    public async Task PromptsWalkThroughTheHandoffRoutine()
+    {
+        await using var claude = await Connect("claude");
+        var prompts = await claude.ListPromptsAsync();
+        Assert.Equal(["create_plan", "take_over_plan", "write_handoff"], prompts.Select(p => p.Name).Order());
+
+        async Task<string> Get(string name, Dictionary<string, object?>? arguments = null)
+        {
+            var message = Assert.Single((await claude.GetPromptAsync(name, arguments)).Messages);
+            Assert.Equal(Role.User, message.Role);
+            return Assert.IsType<TextContentBlock>(message.Content).Text;
+        }
+
+        var takeOver = await Get("take_over_plan", new() { ["id"] = "PL-7" });
+        Assert.Contains("get_plan with id \"PL-7\"", takeOver);
+        Assert.Contains("claim_plan", takeOver);
+        Assert.Contains("resume", takeOver);
+        Assert.Contains("release_plan", await Get("write_handoff"));
+        Assert.Contains("the plan PL-7", await Get("write_handoff", new() { ["id"] = "PL-7" }));
+        var create = await Get("create_plan", new() { ["goal"] = "Add dark mode" });
+        Assert.Contains("save_plan", create);
+        Assert.Contains("Add dark mode", create);
+    }
+
+    [Fact]
     public async Task TwoClientsShareOneCatalog()
     {
         await using var codex = await Connect("codex");

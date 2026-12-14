@@ -7,7 +7,7 @@ using Planstash.Core.DependencyInjection;
 
 namespace Planstash.Cli.Commands;
 
-/// <summary>Serves the MCP tools over stdio. Builds its own host so that stdout carries only the protocol.</summary>
+/// <summary>Serves the MCP tools and prompts over stdio. Builds its own host so that stdout carries only the protocol.</summary>
 internal sealed class McpCommand : ICliCommand
 {
     public async Task<int> RunAsync(string[] args)
@@ -19,7 +19,8 @@ internal sealed class McpCommand : ICliCommand
         builder.Logging.AddConsole(o => o.LogToStandardErrorThreshold = LogLevel.Trace);
         builder.Logging.SetMinimumLevel(LogLevel.Warning);
         builder.Services.AddPlanstashCore();
-        builder.Services.AddMcpServer(o => o.ServerInstructions = ServerInstructions.Text).WithStdioServerTransport().WithTools<PlanTools>();
+        builder.Services.AddMcpServer(o => o.ServerInstructions = ServerInstructions.Text).WithStdioServerTransport()
+            .WithTools<PlanTools>().WithPrompts<PlanPrompts>();
 
         var host = builder.Build();
         // Open the catalog now so that a problem with it is reported at startup, not on the first call.

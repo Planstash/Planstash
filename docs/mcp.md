@@ -19,6 +19,16 @@
 | `link_plans` | `id` `depends_on` `remove?` | Add or remove a dependency; cycles are refused |
 | `set_plan_details` | `id` `priority?` `group?` `add_tags?` `remove_tags?` | Priority (`normal`, `high`), group and tags |
 
+## Prompts
+
+Clients that support MCP prompts list these, often as slash commands.
+
+| Prompt | Arguments (`?` optional) | Purpose |
+| --- | --- | --- |
+| `take_over_plan` | `id` | Read, claim and continue a plan |
+| `write_handoff` | `id?` | End the claim with a handoff note |
+| `create_plan` | `goal?` | Write a plan for the current repository and save it |
+
 ## Plans of the current project
 
 Pass the agent's working folder as `path` to `list_plans` to get the plans of the tracked repository that contains it. A Git worktree counts as its main checkout.
