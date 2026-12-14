@@ -119,7 +119,8 @@ internal sealed partial class ClaimService(CatalogDatabase database) : IClaimSer
                 throw new PlanstashException("claim_lost",
                     "This session no longer holds the plan. Call get_plan; leave a note with add_plan_note if nobody holds it.");
 
-            ClaimStore.AddNote(db, key, actor, claim.SessionLabel, NoteKind.Handoff, note.Trim(), null, null);
+            // The branch and commit stay with the handoff: they are all that remains of the claim once it is released.
+            ClaimStore.AddNote(db, key, actor, claim.SessionLabel, NoteKind.Handoff, note.Trim(), claim.Branch, claim.HeadCommit);
             db.Claims.Remove(claim);
             if (status is not null && status != plan.Status) ChangeStatus(db, key, plan.Status, status, actor);
             db.SaveChanges();

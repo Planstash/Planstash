@@ -12,7 +12,8 @@ public sealed class PlanPrompts
     public static string TakeOver([Description("PL-<number>")] string id) => $"""
         Take over the plan {id} in Planstash.
 
-        1. Call get_plan with id "{id}" and read "resume": who holds it and the last handoff note. If the text
+        1. Call get_plan with id "{id}" and resume set to true, and read "resume": who holds it, the last handoff
+           note, recent progress, the git state of its branch and what changed since you last read it. If the text
            has a next_offset, read the rest. If it has "blocked_by", tell me before starting.
         2. Call claim_plan before you start, with a session_label, your worktree path and branch. Keep the
            claim_token; if you lose it, claim again with resume. If another session holds the plan, tell me

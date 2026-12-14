@@ -10,7 +10,8 @@ internal static class ServerInstructions
         When the user asks what to do next without naming a plan, call next_plan with the same "path".
 
         When the user asks you to work on a plan:
-        1. Call get_plan and read "resume": who holds it and the last handoff note.
+        1. Call get_plan with resume set to true and read "resume": who holds it, the last handoff note, recent
+           progress notes, the commits and changed files of its branch, and what changed since you last read it.
         2. Call claim_plan before you start, with your worktree path. Keep the claim_token; if you lose it, claim
            again with resume. If the plan is claimed by another session,
            tell the user; take it over only if they ask.

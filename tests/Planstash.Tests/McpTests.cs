@@ -73,6 +73,23 @@ public sealed class McpTests : IDisposable
     }
 
     [Fact]
+    public async Task GetPlanCanAlsoShowWhatToPickUp()
+    {
+        await using var codex = await Connect("codex");
+        var id = (await Call(codex, "save_plan", new { title = "Login", markdown = "# Login" })).GetProperty("id").GetString();
+        var token = (await Call(codex, "claim_plan", new { id, session_label = "codex login" })).GetProperty("claim_token").GetString();
+        await Call(codex, "add_plan_note", new { id, body = "Wrote the form.", kind = "progress", claim_token = token });
+
+        var plain = await Call(codex, "get_plan", new { id });
+        Assert.False(plain.GetProperty("resume").TryGetProperty("work", out _));
+
+        var resumed = await Call(codex, "get_plan", new { id, resume = true });
+        var resume = resumed.GetProperty("resume");
+        Assert.Equal("Wrote the form.", resume.GetProperty("work")[0].GetProperty("body").GetString());
+        Assert.False(resume.GetProperty("truncated").GetBoolean());
+    }
+
+    [Fact]
     public async Task OneAgentSeesWhatTheApiItWaitsForLeftBehind()
     {
         await using var codex = await Connect("codex");

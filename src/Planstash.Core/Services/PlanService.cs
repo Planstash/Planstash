@@ -162,7 +162,7 @@ internal sealed class PlanService(CatalogDatabase database) : IPlanService
             Relations.DependenciesOf(db, key), Relations.DependentsOf(db, key));
     }
 
-    public PlanChanges? ChangesSinceRead(string id)
+    public PlanChanges? ChangesSinceRead(string id, string? actor = null)
     {
         var key = PlanId.Parse(id);
         using var db = database.Open();
@@ -175,7 +175,8 @@ internal sealed class PlanService(CatalogDatabase database) : IPlanService
         var versions = db.Versions.Where(v => v.PlanId == key).OrderByDescending(v => v.Id)
             .Select(v => new { v.At, v.Text })
             .ToList();
-        var read = db.Accesses.Where(a => a.PlanId == key).OrderByDescending(a => a.Id).Select(a => a.At).FirstOrDefault();
+        var read = db.Accesses.Where(a => a.PlanId == key && (actor == null || a.Actor == actor))
+            .OrderByDescending(a => a.Id).Select(a => a.At).FirstOrDefault();
         if (read is null)
         {
             foreach (var version in versions)

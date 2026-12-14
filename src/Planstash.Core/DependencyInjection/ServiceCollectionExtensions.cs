@@ -25,6 +25,7 @@ public static class ServiceCollectionExtensions
             .AddSingleton<IActivityService, ActivityService>()
             .AddSingleton<ICommitService>(provider => new CommitService(
                 provider.GetRequiredService<CatalogDatabase>(), new ProcessRunner(TimeSpan.FromSeconds(5))))
+            .AddSingleton<IResumeService, ResumeService>()
             .AddSingleton<IBackupService, BackupService>()
             .AddSingleton<IScanService, ScanService>()
             .AddSingleton<IScanRuleService, ScanRuleService>()

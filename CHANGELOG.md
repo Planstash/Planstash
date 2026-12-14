@@ -10,6 +10,7 @@ Notable changes are listed here. The format follows [Keep a Changelog](https://k
 - Optional bug fix, feature, migration and research templates, each with a checklist and acceptance criteria, in the new plan window and `save_plan`.
 - A dependency graph of a group, a repository or every plan, highlighting the plan that blocks the most others.
 - Plans closed or cancelled for 30 days leave the default lists for an archive with its own filter (sidebar, terminal UI `f`, `planstash list --archived`, `list_plans` with `archived`). Searching still finds them. Change the age or turn it off in **Settings > General** or with `planstash archive-after`.
+- `get_plan` with `resume` set to true also returns what to pick up: recent progress and decision notes, the commits and changed files of the claimed branch or worktree (read from Git, capped), the handoffs of the plans it waits for, and the text changed since that agent last read the plan. A released plan's handoff keeps the branch and commit of its claim.
 - Profiles limit which repositories an agent connection sees and whether it may read, work on or manage plans. Set them in **Settings > Profiles** or with `planstash profile`. They are not authentication or a security boundary.
 - Unfinished high priority plans come first in every list. Filter by priority in the sidebar, the terminal UI (`h`, `H`), `planstash list --priority` and `list_plans`, and set it with `planstash priority`.
 - The claim banner shows the time of the last commit on the claimed branch or worktree, and marks a claim with no commit for 2 days.

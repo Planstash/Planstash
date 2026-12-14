@@ -9,7 +9,7 @@
 | `list_repositories` | `query?` | Tracked repositories with their ids |
 | `list_plans` | `repo_id?` `path?` `status?` `query?` `group?` `priority?` `tags?` `limit?` `cursor?` `include_missing?` `archived?` | List or search plans, without bodies |
 | `next_plan` | `path?` `repo_id?` `limit?` | Plans nobody holds and nothing blocks, best first |
-| `get_plan` | `id` `max_chars?` `offset?` `include_history?` `include_reads?` | Claim, last handoff, dependencies, text and history |
+| `get_plan` | `id` `max_chars?` `offset?` `include_history?` `include_reads?` `resume?` | Claim, last handoff, dependencies, text and history; with `resume`, also what to pick up |
 | `save_plan` | `title` `markdown?` `repo_id?` `request_id?` `template?` `if_similar?` | Save a new plan in the catalog (no file is written); warns about similar open plans |
 | `update_plan` | `id` `markdown` `expected_revision` `title?` `claim_token?` | Replace the text of a plan saved in Planstash |
 | `set_plan_status` | `id` `status` `expected_revision` `note?` `claim_token?` | Change the status |
@@ -49,7 +49,7 @@ Pass the agent's working folder as `path` to `list_plans` to get the plans of th
 
 The server sends this as MCP instructions:
 
-1. `get_plan`: read who holds it and the last handoff.
+1. `get_plan` with `resume` set to true: read who holds it, the last handoff, recent progress, the commits and changed files of its branch, and what changed since you last read it.
 2. `claim_plan`: keep the `claim_token`. If it is lost, claim again with `resume`.
 3. `add_plan_note` with kind `progress` after each meaningful step.
 4. `release_plan` with what was done, where it stopped and what is next.
@@ -80,6 +80,8 @@ A profile limits one connection: which repositories it sees and what it may chan
 ## Limits and errors
 
 `list_plans` returns 25 plans by default (up to 100) with `next_cursor`. Plans closed or cancelled long ago (30 days unless changed) are archived: listed with `archived`, and found by `query`. `get_plan` returns up to 20,000 characters; read the rest with `offset`. Reads are recorded and kept for 90 days.
+
+With `resume`, `get_plan` adds at most 5 progress and decision notes (600 characters each), 10 commits, 50 changed files, 60 changed diff lines and the handoffs of 5 dependencies. `resume.truncated` is true when any of these was cut. Git is only read for a branch or worktree that Git lists in the tracked repository, and each Git call is limited to 5 seconds. A released plan shows its last handoff's branch and the commits on it, but no files, because its worktree is no longer recorded.
 
 A failed call returns `error`, `message`, `retryable` and `current_revision`. Error codes include `invalid_input`, `not_found`, `conflict` (read the plan again), `claimed`, `claim_lost`, `forbidden` (the profile does not allow it), `busy` (retry), `not_initialized` and `upgrade_required`.
 

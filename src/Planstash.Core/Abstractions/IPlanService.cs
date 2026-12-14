@@ -42,9 +42,9 @@ public interface IPlanService
 
     /// <summary>
     /// How the text differs from what an agent last read, or from the previous version when no agent has read it.
-    /// Null when there is nothing to show.
+    /// With <paramref name="actor"/>, only that agent's reads count. Null when there is nothing to show.
     /// </summary>
-    PlanChanges? ChangesSinceRead(string id);
+    PlanChanges? ChangesSinceRead(string id, string? actor = null);
 
     /// <summary>
     /// Files a lost plan could now be: plans of the same repository found on disk that nobody has worked with.

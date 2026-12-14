@@ -38,6 +38,8 @@ internal sealed class TestCatalog : IDisposable
 
     public ICommitService Commits => _services.GetRequiredService<ICommitService>();
 
+    public IResumeService Resume => _services.GetRequiredService<IResumeService>();
+
     /// <summary>Dates every status change that many days back, instead of waiting.</summary>
     public void AgeHistory(int days)
     {

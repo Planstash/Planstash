@@ -13,7 +13,7 @@ namespace Planstash.Cli.Mcp;
 [McpServerToolType]
 public sealed class PlanTools(
     IPlanService plans, IRepositoryService repositories, IAccessLog accessLog, IScanService scans, IClaimService claims,
-    IRelationService relations, IProfileService profiles)
+    IRelationService relations, IProfileService profiles, IResumeService resumes)
 {
     [McpServerTool(Name = "list_repositories", ReadOnly = true)]
     [Description("List the tracked repositories with their ids.")]
@@ -86,13 +86,30 @@ public sealed class PlanTools(
         [Description("Most characters of the text to return, 0 for none. Default 20000.")] int max_chars = 20000,
         [Description("Where in the text to start, to read the rest of a long plan.")] int offset = 0,
         [Description("Also return the status history.")] bool include_history = true,
-        [Description("Also return which agents read the plan.")] bool include_reads = false) =>
+        [Description("Also return which agents read the plan.")] bool include_reads = false,
+        [Description("Also return what to pick up: recent progress and decision notes, the commits and changed files of the claimed branch or worktree, the handoffs of the plans it waits for, and the text changed since you last read it. Default false.")] bool resume = false) =>
         ToolResults.Run(() =>
         {
             var stale = Refresh();
+            // Measured before this read is recorded, or the read would hide what changed since the last one.
+            var changes = resume ? plans.ChangesSinceRead(id, Actor(server)) : null;
             accessLog.RecordAccess(id, Actor(server));
             var detail = plans.GetPlan(id);
-            var resume = new { detail.Plan.Claim, detail.LastHandoff, recent_notes = detail.Notes, hint = Hint(detail.Plan.Claim) };
+            var pack = resume ? resumes.Build(detail, changes) : null;
+            object resumeBlock = pack is null
+                ? new { detail.Plan.Claim, detail.LastHandoff, recent_notes = detail.Notes, hint = Hint(detail.Plan.Claim) }
+                : new
+                {
+                    detail.Plan.Claim,
+                    detail.LastHandoff,
+                    recent_notes = detail.Notes,
+                    hint = Hint(detail.Plan.Claim),
+                    work = pack.Work,
+                    git = pack.Git,
+                    dependency_handoffs = pack.Dependencies,
+                    changes_since_read = pack.Changes,
+                    truncated = pack.Truncated,
+                };
             // The resume block comes before the body so that it is seen even when the plan is long.
             var text = detail.Markdown ?? "";
             var start = Math.Clamp(offset, 0, text.Length);
@@ -100,7 +117,7 @@ public sealed class PlanTools(
             return new
             {
                 detail.Plan,
-                resume,
+                resume = resumeBlock,
                 detail.Dependencies,
                 detail.Dependents,
                 markdown = detail.Markdown is null ? null : text.Substring(start, length),
