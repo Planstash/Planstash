@@ -703,4 +703,22 @@
   <data name="NoSuchPlan" xml:space="preserve">
     <value>Nenhum plano com o id {0}.</value>
   </data>
+  <data name="Template" xml:space="preserve">
+    <value>Modelo</value>
+  </data>
+  <data name="TemplateNone" xml:space="preserve">
+    <value>Nenhum</value>
+  </data>
+  <data name="TemplateBugFix" xml:space="preserve">
+    <value>Correção de bug</value>
+  </data>
+  <data name="TemplateFeature" xml:space="preserve">
+    <value>Funcionalidade</value>
+  </data>
+  <data name="TemplateMigration" xml:space="preserve">
+    <value>Migração</value>
+  </data>
+  <data name="TemplateResearch" xml:space="preserve">
+    <value>Pesquisa</value>
+  </data>
 </root>

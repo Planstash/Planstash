@@ -2,6 +2,7 @@ using System.ComponentModel;
 using ModelContextProtocol.Protocol;
 using ModelContextProtocol.Server;
 using Planstash.Core.Abstractions;
+using Planstash.Core.Documents;
 using Planstash.Core.Exceptions;
 using Planstash.Core.Models;
 
@@ -113,10 +114,11 @@ public sealed class PlanTools(
     public CallToolResult SavePlan(
         McpServer server,
         string title,
-        string markdown,
+        [Description("The plan text. Required unless template is given.")] string? markdown = null,
         long? repo_id = null,
-        [Description("Reuse the same value when retrying, so the plan is not created twice.")] string? request_id = null) =>
-        ToolResults.Run(() => plans.SavePlan(title, markdown, repo_id, request_id, Actor(server)));
+        [Description("Reuse the same value when retrying, so the plan is not created twice.")] string? request_id = null,
+        [Description("Optional: bug_fix, feature, migration or research. Adds that '## Checklist' and '## Acceptance criteria' to markdown, unless it has them; without markdown the plan is just these.")] string? template = null) =>
+        ToolResults.Run(() => plans.SavePlan(title, Body(markdown, template), repo_id, request_id, Actor(server)));
 
     [McpServerTool(Name = "set_plan_status", Destructive = false, Idempotent = true)]
     [Description("Change a plan's status. Read the plan first and pass its revision.")]
@@ -209,6 +211,15 @@ public sealed class PlanTools(
             if (tagging) plan = relations.ChangeTags(id, add_tags, remove_tags, Actor(server));
             return plan!;
         });
+
+    private static string Body(string? markdown, string? template)
+    {
+        if (string.IsNullOrEmpty(template))
+            return markdown ?? throw new PlanstashException("invalid_input", "Pass markdown or template.");
+        return PlanTemplates.All.Contains(template)
+            ? PlanTemplates.Apply(template, markdown ?? "")
+            : throw new PlanstashException("invalid_input", $"template must be one of: {string.Join(", ", PlanTemplates.All)}.");
+    }
 
     private static string? Hint(PlanClaim? claim) => claim switch
     {

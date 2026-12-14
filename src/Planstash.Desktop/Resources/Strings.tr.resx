@@ -703,4 +703,22 @@
   <data name="NoSuchPlan" xml:space="preserve">
     <value>{0} kimlikli bir plan yok.</value>
   </data>
+  <data name="Template" xml:space="preserve">
+    <value>Şablon</value>
+  </data>
+  <data name="TemplateNone" xml:space="preserve">
+    <value>Yok</value>
+  </data>
+  <data name="TemplateBugFix" xml:space="preserve">
+    <value>Hata düzeltme</value>
+  </data>
+  <data name="TemplateFeature" xml:space="preserve">
+    <value>Özellik</value>
+  </data>
+  <data name="TemplateMigration" xml:space="preserve">
+    <value>Taşıma</value>
+  </data>
+  <data name="TemplateResearch" xml:space="preserve">
+    <value>Araştırma</value>
+  </data>
 </root>

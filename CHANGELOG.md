@@ -6,6 +6,7 @@ Notable changes are listed here. The format follows [Keep a Changelog](https://k
 
 ### Added
 
+- Optional bug fix, feature, migration and research templates, each with a checklist and acceptance criteria, in the new plan window and `save_plan`.
 - Unfinished high priority plans come first in every list. Filter by priority in the sidebar, the terminal UI (`h`, `H`), `planstash list --priority` and `list_plans`, and set it with `planstash priority`.
 - MCP prompts to take over a plan, write a handoff and create a plan for the current repository.
 - `next_plan` and `planstash next` show the plans nobody holds and nothing blocks, best first.

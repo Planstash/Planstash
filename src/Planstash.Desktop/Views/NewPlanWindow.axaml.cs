@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Planstash.Core.Documents;
 using Planstash.Desktop.Resources;
 using Planstash.Desktop.ViewModels;
 
@@ -8,6 +9,8 @@ namespace Planstash.Desktop.Views;
 public sealed partial class NewPlanWindow : Window
 {
     private readonly MainViewModel _model;
+    private string _typed = "";
+    private string? _filled;
 
     public NewPlanWindow(MainViewModel model)
     {
@@ -21,8 +24,27 @@ public sealed partial class NewPlanWindow : Window
         RepoBox.ItemsSource = repos;
         RepoBox.SelectedItem = repos.FirstOrDefault(r => r.Id == model.SelectedRepo?.Id) ?? repos[0];
 
+        // In the order of PlanTemplates.All, after "None".
+        TemplateBox.ItemsSource = new[]
+        {
+            Strings.TemplateNone, Strings.TemplateBugFix, Strings.TemplateFeature, Strings.TemplateMigration, Strings.TemplateResearch,
+        };
+        TemplateBox.SelectedIndex = 0;
+        TemplateBox.SelectionChanged += (_, _) => FillFromTemplate();
+
         TitleBox.TextChanged += (_, _) => SaveButton.IsEnabled = !string.IsNullOrWhiteSpace(TitleBox.Text);
         Opened += (_, _) => TitleBox.Focus();
+    }
+
+    private void FillFromTemplate()
+    {
+        // An untouched template is swapped for the next one; an edited text is kept and added to.
+        var current = BodyBox.Text ?? "";
+        if (current != _filled) _typed = current;
+        _filled = TemplateBox.SelectedIndex > 0
+            ? PlanTemplates.Apply(PlanTemplates.All[TemplateBox.SelectedIndex - 1], _typed)
+            : _typed;
+        BodyBox.Text = _filled;
     }
 
     private void Cancel(object? sender, RoutedEventArgs e) => Close();

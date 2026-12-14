@@ -18,6 +18,10 @@ Adding a folder first shows its repositories and Markdown files, with common pla
 
 Removing a folder hides its plans and keeps their history. Adding it again brings them back.
 
+## Templates
+
+The new plan window can start from a template: bug fix, feature, migration or research. It adds a checklist and acceptance criteria to the text, ready to edit; the template text is in English. A section your text already has is not added again. Choosing another template replaces one you have not edited. Agents can do the same with [`save_plan`](mcp.md#templates).
+
 ## Dependencies, priority, groups and tags
 
 A plan can wait for others, also across repositories, for example a screen waiting for its API. Until they are finished it shows as blocked. That is a warning, not a lock, and cycles are refused. Plans can be marked high priority and grouped. Set these in the **Relations** tab, or let an agent use `link_plans` and `set_plan_details`. Priority can also be set for several selected plans from their right-click menu. Unfinished high priority plans come first in every list, and **High priority** in the sidebar shows only them. To get the next thing to do, ask an agent (`next_plan`) or run `planstash next`.

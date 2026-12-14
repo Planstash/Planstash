@@ -703,4 +703,22 @@
   <data name="NoSuchPlan" xml:space="preserve">
     <value>Tidak ada rencana dengan id {0}.</value>
   </data>
+  <data name="Template" xml:space="preserve">
+    <value>Templat</value>
+  </data>
+  <data name="TemplateNone" xml:space="preserve">
+    <value>Tidak ada</value>
+  </data>
+  <data name="TemplateBugFix" xml:space="preserve">
+    <value>Perbaikan bug</value>
+  </data>
+  <data name="TemplateFeature" xml:space="preserve">
+    <value>Fitur</value>
+  </data>
+  <data name="TemplateMigration" xml:space="preserve">
+    <value>Migrasi</value>
+  </data>
+  <data name="TemplateResearch" xml:space="preserve">
+    <value>Riset</value>
+  </data>
 </root>

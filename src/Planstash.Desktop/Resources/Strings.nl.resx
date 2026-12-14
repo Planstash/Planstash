@@ -703,4 +703,22 @@
   <data name="NoSuchPlan" xml:space="preserve">
     <value>Geen plan met id {0}.</value>
   </data>
+  <data name="Template" xml:space="preserve">
+    <value>Sjabloon</value>
+  </data>
+  <data name="TemplateNone" xml:space="preserve">
+    <value>Geen</value>
+  </data>
+  <data name="TemplateBugFix" xml:space="preserve">
+    <value>Bugfix</value>
+  </data>
+  <data name="TemplateFeature" xml:space="preserve">
+    <value>Functie</value>
+  </data>
+  <data name="TemplateMigration" xml:space="preserve">
+    <value>Migratie</value>
+  </data>
+  <data name="TemplateResearch" xml:space="preserve">
+    <value>Onderzoek</value>
+  </data>
 </root>

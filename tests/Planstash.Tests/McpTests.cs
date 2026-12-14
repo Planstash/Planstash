@@ -77,6 +77,25 @@ public sealed class McpTests : IDisposable
     }
 
     [Fact]
+    public async Task APlanCanBeSavedFromATemplate()
+    {
+        await using var claude = await Connect("claude");
+        async Task<string?> Saved(object arguments)
+        {
+            var id = (await Call(claude, "save_plan", arguments)).GetProperty("id").GetString();
+            return (await Call(claude, "get_plan", new { id })).GetProperty("markdown").GetString();
+        }
+
+        Assert.StartsWith("## Checklist", await Saved(new { title = "Empty", template = "research" }));
+        Assert.StartsWith("Move it.\n\n## Checklist", await Saved(new { title = "Move", markdown = "Move it.", template = "migration" }));
+
+        var unknown = await Call(claude, "save_plan", new { title = "Bad", template = "chore" }, expectError: true);
+        Assert.Equal("invalid_input", unknown.GetProperty("error").GetString());
+        var neither = await Call(claude, "save_plan", new { title = "Bad" }, expectError: true);
+        Assert.Equal("invalid_input", neither.GetProperty("error").GetString());
+    }
+
+    [Fact]
     public async Task LongPlansAreReadInPartsAndReadsAreLeftOutByDefault()
     {
         await using var claude = await Connect("claude");

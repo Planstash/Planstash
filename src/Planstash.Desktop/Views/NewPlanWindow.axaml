@@ -9,14 +9,18 @@
   <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,*,Auto" Margin="24,20" RowSpacing="6">
     <TextBlock Text="{l10n:Loc Title}" FontSize="12" FontWeight="SemiBold" />
     <TextBox Grid.Row="1" x:Name="TitleBox" Margin="0,0,0,8" />
-    <TextBlock Grid.Row="2" Text="{l10n:Loc Repository}" FontSize="12" FontWeight="SemiBold" />
-    <ComboBox Grid.Row="3" x:Name="RepoBox" HorizontalAlignment="Stretch" Margin="0,0,0,8">
-      <ComboBox.ItemTemplate>
-        <DataTemplate x:DataType="vm:RepoOption">
-          <TextBlock Text="{Binding Label}" />
-        </DataTemplate>
-      </ComboBox.ItemTemplate>
-    </ComboBox>
+    <Grid Grid.Row="2" Grid.RowSpan="2" ColumnDefinitions="*,200" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="6">
+      <TextBlock Text="{l10n:Loc Repository}" FontSize="12" FontWeight="SemiBold" />
+      <ComboBox Grid.Row="1" x:Name="RepoBox" HorizontalAlignment="Stretch" Margin="0,0,0,8">
+        <ComboBox.ItemTemplate>
+          <DataTemplate x:DataType="vm:RepoOption">
+            <TextBlock Text="{Binding Label}" />
+          </DataTemplate>
+        </ComboBox.ItemTemplate>
+      </ComboBox>
+      <TextBlock Grid.Column="1" Text="{l10n:Loc Template}" FontSize="12" FontWeight="SemiBold" />
+      <ComboBox Grid.Row="1" Grid.Column="1" x:Name="TemplateBox" HorizontalAlignment="Stretch" Margin="0,0,0,8" />
+    </Grid>
     <TextBlock Grid.Row="4" Text="{l10n:Loc MarkdownPlan}" FontSize="12" FontWeight="SemiBold" />
     <TextBox Grid.Row="5" x:Name="BodyBox" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top"
              FontFamily="{StaticResource MonoFont}" FontSize="12" />

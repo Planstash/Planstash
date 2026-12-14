@@ -703,4 +703,22 @@
   <data name="NoSuchPlan" xml:space="preserve">
     <value>Không có kế hoạch nào với mã {0}.</value>
   </data>
+  <data name="Template" xml:space="preserve">
+    <value>Mẫu</value>
+  </data>
+  <data name="TemplateNone" xml:space="preserve">
+    <value>Không có</value>
+  </data>
+  <data name="TemplateBugFix" xml:space="preserve">
+    <value>Sửa lỗi</value>
+  </data>
+  <data name="TemplateFeature" xml:space="preserve">
+    <value>Tính năng</value>
+  </data>
+  <data name="TemplateMigration" xml:space="preserve">
+    <value>Di chuyển</value>
+  </data>
+  <data name="TemplateResearch" xml:space="preserve">
+    <value>Nghiên cứu</value>
+  </data>
 </root>

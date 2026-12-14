@@ -10,7 +10,7 @@
 | `list_plans` | `repo_id?` `path?` `status?` `query?` `group?` `priority?` `tags?` `limit?` `cursor?` `include_missing?` | List or search plans, without bodies |
 | `next_plan` | `path?` `repo_id?` `limit?` | Plans nobody holds and nothing blocks, best first |
 | `get_plan` | `id` `max_chars?` `offset?` `include_history?` `include_reads?` | Claim, last handoff, dependencies, text and history |
-| `save_plan` | `title` `markdown` `repo_id?` `request_id?` | Save a new plan in the catalog (no file is written) |
+| `save_plan` | `title` `markdown?` `repo_id?` `request_id?` `template?` | Save a new plan in the catalog (no file is written) |
 | `update_plan` | `id` `markdown` `expected_revision` `title?` `claim_token?` | Replace the text of a plan saved in Planstash |
 | `set_plan_status` | `id` `status` `expected_revision` `note?` `claim_token?` | Change the status |
 | `claim_plan` | `id` `session_label` `branch?` `worktree?` `head_commit?` `ttl_minutes?` `takeover?` `claim_token?` `resume?` | Take a plan before working on it |
@@ -18,6 +18,10 @@
 | `release_plan` | `id` `claim_token` `note` `status?` | End the claim with a handoff |
 | `link_plans` | `id` `depends_on` `remove?` | Add or remove a dependency; cycles are refused |
 | `set_plan_details` | `id` `priority?` `group?` `add_tags?` `remove_tags?` | Priority (`normal`, `high`), group and tags |
+
+## Templates
+
+`save_plan` takes an optional `template`: `bug_fix`, `feature`, `migration` or `research`. Its `## Checklist` and `## Acceptance criteria` are added after `markdown`, except a section `markdown` already has. With a template, `markdown` can be left out.
 
 ## Prompts
 

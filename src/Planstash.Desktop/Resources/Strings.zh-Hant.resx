@@ -703,4 +703,22 @@
   <data name="NoSuchPlan" xml:space="preserve">
     <value>沒有 ID 為 {0} 的計畫。</value>
   </data>
+  <data name="Template" xml:space="preserve">
+    <value>範本</value>
+  </data>
+  <data name="TemplateNone" xml:space="preserve">
+    <value>無</value>
+  </data>
+  <data name="TemplateBugFix" xml:space="preserve">
+    <value>錯誤修正</value>
+  </data>
+  <data name="TemplateFeature" xml:space="preserve">
+    <value>新功能</value>
+  </data>
+  <data name="TemplateMigration" xml:space="preserve">
+    <value>遷移</value>
+  </data>
+  <data name="TemplateResearch" xml:space="preserve">
+    <value>研究</value>
+  </data>
 </root>

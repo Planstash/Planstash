@@ -703,4 +703,22 @@
   <data name="NoSuchPlan" xml:space="preserve">
     <value>ID가 {0}인 계획이 없습니다.</value>
   </data>
+  <data name="Template" xml:space="preserve">
+    <value>템플릿</value>
+  </data>
+  <data name="TemplateNone" xml:space="preserve">
+    <value>없음</value>
+  </data>
+  <data name="TemplateBugFix" xml:space="preserve">
+    <value>버그 수정</value>
+  </data>
+  <data name="TemplateFeature" xml:space="preserve">
+    <value>기능</value>
+  </data>
+  <data name="TemplateMigration" xml:space="preserve">
+    <value>마이그레이션</value>
+  </data>
+  <data name="TemplateResearch" xml:space="preserve">
+    <value>조사</value>
+  </data>
 </root>
