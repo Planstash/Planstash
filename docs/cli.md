@@ -10,7 +10,9 @@ The `planstash` binary works on the same catalog as the desktop app. From a sour
 | [`set-status`](#set-status) | Change a plan's status |
 | [`priority`](#priority) | Change a plan's priority |
 | [`tag`](#tag) | Add and remove tags |
+| [`archive-after`](#archive-after) | Set when finished plans are archived |
 | [`backup`](#backup) | Create, list and restore catalog backups |
+| [`profile`](#profile) | Limit what agent connections see and change |
 | [`tui`](#tui) | Interactive terminal list |
 | [`mcp`](#mcp) | Run the MCP server over stdio |
 | [`doctor`](#doctor) | Check an installation |
@@ -120,15 +122,18 @@ Needs an interactive terminal.
 | Key | Action |
 | --- | --- |
 | `o` `p` `c` `x` | Set open, in progress, closed, cancelled |
-| `f` | Cycle the status filter |
-| `/` | Search titles and text |
+| `h` | Toggle high priority |
+| `H` | Show only high priority |
+| `t` | Add and remove tags, typed as `backend -draft` |
+| `f` | Cycle the status filter, including the archive |
+| `/` | Search titles, tags and text |
 | `r` | Reload |
 | `q`, `Esc` | Quit |
 
 ## mcp
 
 ```text
-planstash mcp
+planstash mcp [--profile <name>]
 ```
 
 Started by an MCP client, not by hand. Standard output carries only the protocol; diagnostics go to standard error. See the [MCP reference](mcp.md).

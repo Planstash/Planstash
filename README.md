@@ -15,10 +15,7 @@
 
 </div>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/main-dark.png">
-  <img src="docs/images/main-light.png" alt="The Planstash window: status and repository filters, the plan list, and a plan an agent is working on">
-</picture>
+<img src="docs/images/main-dark.png" alt="The Planstash window: status, repository, group and tag filters, the plan list, and a plan an agent is working on">
 
 ## Why
 
@@ -30,9 +27,14 @@ Plans written with coding agents end up scattered across repositories, and the n
 
 ## Features
 
-- **One list** with status, repository and group filters, full-text search and checklist progress.
-- **Handoffs:** an agent claims a plan, leaves progress notes and releases it with a note for the next one.
+- **One list** with status, repository, group, tag and priority filters, full-text search and checklist progress.
+- **Handoffs:** an agent claims a plan, leaves progress notes and releases it with a note for the next one. The claim shows the last commit.
+- **What is next:** the plans nobody holds and nothing blocks, best first.
 - **Dependencies, priority, groups and tags**, also across repositories, with a dependency graph that shows what blocks the most.
+- **Changes to a plan's text** since an agent last read it, and **templates** for new plans.
+- **Archive** for plans finished long ago.
+- **Agent profiles** that limit which repositories a connection sees and what it may change.
+- **`planstash://` links** that open a plan, and **MCP prompts** to take over and hand off.
 - **Activity** per repository and agent, including work that looks stuck.
 - **Triage** for old or unclassified plans, and a **quick note** shortcut.
 - **Backups**, daily and before every upgrade or restore.
@@ -46,6 +48,8 @@ Plans written with coding agents end up scattered across repositories, and the n
 | <img src="docs/images/activity.png" alt="Activity overview: started and closed work, stuck plans and work per agent"> | <img src="docs/images/activity-repositories.png" alt="One card per repository with its status share, working agents and blocked plans"> |
 | **Recent actions** | **Triage** |
 | <img src="docs/images/activity-actions.png" alt="What agents and you did, grouped by day"> | <img src="docs/images/triage.png" alt="Triage shows one plan at a time with why it is asked about"> |
+
+<img src="docs/images/dependency-graph.png" alt="The dependency graph, with the plan that blocks the most others highlighted">
 
 ## Install
 
