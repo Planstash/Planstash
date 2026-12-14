@@ -904,4 +904,13 @@
   <data name="SplitNoSections" xml:space="preserve">
     <value>इस योजना में स्तर 2 के शीर्षक (##) नहीं हैं।</value>
   </data>
+  <data name="ConflictLine" xml:space="preserve">
+    <value>{0} के साथ फ़ाइलें साझा करता है, जिसे {1} संभाल रहा है: {2}</value>
+  </data>
+  <data name="ConflictMore" xml:space="preserve">
+    <value>और {0} अन्य</value>
+  </data>
+  <data name="RepoOverlaps" xml:space="preserve">
+    <value>फ़ाइलें साझा करने वाले दावे: {0}</value>
+  </data>
 </root>

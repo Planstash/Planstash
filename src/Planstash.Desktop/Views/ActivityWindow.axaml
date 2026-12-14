@@ -271,6 +271,8 @@
                       </StackPanel>
                     </DockPanel>
                     <controls:StatusBar Open="{Binding Open}" InProgress="{Binding InProgress}" Unknown="{Binding Unknown}" />
+                    <TextBlock Text="{Binding OverlapText}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource WarnInkBrush}"
+                               IsVisible="{Binding OverlapText, Converter={x:Static ObjectConverters.IsNotNull}}" />
                     <WrapPanel Classes="legend" ItemSpacing="18" LineSpacing="6">
                       <StackPanel Orientation="Horizontal" Spacing="6">
                         <controls:StatusDot Status="in_progress" VerticalAlignment="Center" />

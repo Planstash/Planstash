@@ -26,6 +26,7 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly ICommitService _commits;
     private readonly IStalenessService? _staleness;
     private IReadOnlyDictionary<string, PlanStaleness> _judged = new Dictionary<string, PlanStaleness>();
+    private readonly IConflictService? _conflicts;
     private (string Id, string ClaimedAt, ClaimCommit? Commit, DateTime CheckedAt)? _commit;
     private IReadOnlyList<PlanSummary> _all = [];
     private long _sequence = -1;
@@ -39,12 +40,13 @@ public sealed partial class MainViewModel : ObservableObject
 
     public MainViewModel(
         IPlanService plans, IRepositoryService repositories, IAccessLog accessLog, IScanService scans, IClaimService claims,
-        IRelationService relations, ICommitService commits, ISettingsStore? settings = null, IStalenessService? staleness = null)
+        IRelationService relations, ICommitService commits, ISettingsStore? settings = null, IStalenessService? staleness = null, IConflictService? conflicts = null)
     {
         _staleness = staleness;
         _notices = new(id => claims.ListNotes(id));
         _relations = relations;
         _commits = commits;
+        _conflicts = conflicts;
         Relations = new(relations);
         Relations.Changed += error =>
         {
@@ -175,6 +177,8 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty] public partial string? CommitText { get; set; }
     [ObservableProperty] public partial bool IsQuiet { get; set; }
     public Task CommitLookup { get; private set; } = Task.CompletedTask;
+    [ObservableProperty] public partial string? ConflictText { get; set; }
+    public Task ConflictLookup { get; private set; } = Task.CompletedTask;
     [ObservableProperty] public partial bool IsLost { get; set; }
     [ObservableProperty] public partial string? OutdatedText { get; set; }
     [ObservableProperty] public partial FilterOption? RelinkTarget { get; set; }
@@ -249,6 +253,7 @@ public sealed partial class MainViewModel : ObservableObject
             {
                 _commit = last with { CheckedAt = DateTime.UtcNow };
                 CommitLookup = ShowCommitAsync(row.Plan);
+                ConflictLookup = ShowConflictsAsync(row.Plan);
             }
         }
     });
@@ -425,6 +430,7 @@ public sealed partial class MainViewModel : ObservableObject
         HasChanges = false;
         ClaimText = null;
         CommitText = null;
+        ConflictText = null;
         IsQuiet = false;
         IsLost = false;
         OutdatedText = null;
@@ -461,6 +467,7 @@ public sealed partial class MainViewModel : ObservableObject
             if (_commit is { } known && known.Id == plan.Id && known.ClaimedAt == plan.Claim?.ClaimedAt) ShowCommit(known.Commit);
             else _commit = null;
             CommitLookup = ShowCommitAsync(plan);
+            ConflictLookup = ShowConflictsAsync(plan);
             Relations.Show(detail, _all);
             IsLost = plan.Source == PlanSource.File && plan.Availability == Availability.Missing;
             OutdatedText = OutdatedFor(plan.Id);
@@ -493,6 +500,22 @@ public sealed partial class MainViewModel : ObservableObject
             if (Selected?.Plan is not { } shown || shown.Id != plan.Id || shown.Claim?.ClaimedAt != claim.ClaimedAt) return;
             _commit = (plan.Id, claim.ClaimedAt, commit, DateTime.UtcNow);
             ShowCommit(commit);
+        }
+        catch (Exception e) when (IsCatalogError(e))
+        {
+            Message = e.Message;
+        }
+    }
+
+    private async Task ShowConflictsAsync(PlanSummary plan)
+    {
+        if (_conflicts is null) return;
+        try
+        {
+            IReadOnlyList<PlanConflict> found = plan.Claim is null ? [] : await Task.Run(() => _conflicts.ForPlan(plan.Id));
+            // Another plan may be showing by now.
+            if (Selected?.Plan is not { } shown || shown.Id != plan.Id) return;
+            ConflictText = found.Count == 0 ? null : string.Join(Environment.NewLine, found.Select(HistoryFormatter.Conflict));
         }
         catch (Exception e) when (IsCatalogError(e))
         {

@@ -9,7 +9,7 @@ using Planstash.Desktop.Resources;
 
 namespace Planstash.Desktop.ViewModels;
 
-public sealed partial class ActivityViewModel(IActivityService activity, IAgentScorecard scorecard) : ObservableObject
+public sealed partial class ActivityViewModel(IActivityService activity, IAgentScorecard scorecard, IConflictService conflicts) : ObservableObject
 {
     private const int PageSize = 50;
     private const double ChartHeight = 120;
@@ -75,7 +75,9 @@ public sealed partial class ActivityViewModel(IActivityService activity, IAgentS
         Kind = Kinds.FirstOrDefault(o => o.Value == kind) ?? Kinds[0];
         _loading = false;
 
-        Fill(Repositories, activity.Repositories().Select(r => new RepositoryStatusRow(r)));
+        var overlaps = conflicts.Overlaps().GroupBy(o => o.RepoId).ToDictionary(g => g.Key, g => g.Count());
+        Fill(Repositories, activity.Repositories().Select(r => new RepositoryStatusRow(r,
+            r.RepoId is { } repo ? overlaps.GetValueOrDefault(repo) : 0)));
         Summarize();
         Filter();
     }

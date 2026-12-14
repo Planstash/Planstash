@@ -53,6 +53,10 @@ internal sealed class TestCatalog : IDisposable
         command.ExecuteNonQuery();
     }
 
+    public IChangedFiles Changes => _services.GetRequiredService<IChangedFiles>();
+
+    public IConflictService Conflicts => _services.GetRequiredService<IConflictService>();
+
     /// <summary>Dates every status change that many days back, instead of waiting.</summary>
     public void AgeHistory(int days)
     {

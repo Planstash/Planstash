@@ -904,4 +904,13 @@
   <data name="SplitNoSections" xml:space="preserve">
     <value>Dit plan heeft geen koppen van niveau 2 (##).</value>
   </data>
+  <data name="ConflictLine" xml:space="preserve">
+    <value>Deelt bestanden met {0}, vastgehouden door {1}: {2}</value>
+  </data>
+  <data name="ConflictMore" xml:space="preserve">
+    <value>en {0} meer</value>
+  </data>
+  <data name="RepoOverlaps" xml:space="preserve">
+    <value>Claims met gedeelde bestanden: {0}</value>
+  </data>
 </root>

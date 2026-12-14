@@ -64,6 +64,8 @@ A plan an agent holds shows who has it, with **Release claim** beside it. Under 
 
 Git is only read, and only inside the plan's tracked repository: the reported branch and folder are compared with what Git lists there and never passed to it. No time is shown for a plan without a repository, or for a branch and folder the repository does not have.
 
+When another claimed plan in the same repository has changed some of the same files, its warning is shown under the claim, with that plan, its agent and the shared files. The files are what each claim changed since it was made, committed or not. **Repositories** in the Activity window marks such a repository, and `planstash conflicts` lists every overlap.
+
 ## Outdated plans
 
 An open or in-progress plan that names files of its repository, in backticks or as links, is checked against the code. Two of those files gone, or four gone or changed since the plan was last edited, marks it **May be outdated** in the list, and its detail lists the files. Changes are the commits on the checked-out branch. Planstash only reads the files and Git's history; nothing is written. Use [`planstash stale`](cli.md#stale) to list them in the terminal.

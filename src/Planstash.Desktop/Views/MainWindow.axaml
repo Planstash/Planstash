@@ -344,6 +344,11 @@
                 </StackPanel>
               </DockPanel>
             </Border>
+            <Border x:Name="ConflictBanner" IsVisible="{Binding ConflictText, Converter={x:Static ObjectConverters.IsNotNull}}"
+                    Background="{DynamicResource SelectionBrush}" CornerRadius="8" Padding="12,4">
+              <TextBlock Text="{Binding ConflictText}" FontSize="12" FontWeight="SemiBold" TextWrapping="Wrap"
+                         Foreground="{DynamicResource WarnInkBrush}" />
+            </Border>
             <Border IsVisible="{Binding Relations.BlockedText, Converter={x:Static ObjectConverters.IsNotNull}}"
                     Background="{DynamicResource WarnBackBrush}" CornerRadius="8" Padding="12,8">
               <TextBlock Text="{Binding Relations.BlockedText}" Foreground="{DynamicResource WarnInkBrush}" FontSize="12" TextWrapping="Wrap" />

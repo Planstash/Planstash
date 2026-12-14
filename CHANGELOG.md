@@ -17,6 +17,7 @@ Notable changes are listed here. The format follows [Keep a Changelog](https://k
 - The claim banner shows the time of the last commit on the claimed branch or worktree, and marks a claim with no commit for 2 days.
 - MCP prompts to take over a plan, write a handoff and create a plan for the current repository.
 - `next_plan` and `planstash next` show the plans nobody holds and nothing blocks, best first.
+- Claims that change the same files warn each other: `claim_plan` and `get_plan` list them under `conflicts`, the plan window shows a warning, the Activity window marks the repository, and `planstash conflicts` lists every overlap. The files are what each claimed work changed since its claim, committed or not. Git is only read, with a short time limit, and answers are kept until the next scan.
 - Free tags on plans: filter by them in the sidebar, the terminal UI, `planstash list --tag` and `list_plans`, and set them in the app, with `planstash tag` or `set_plan_details`.
 - `release_plan` warns when the handoff note is too short to say what was done, where it stopped and what is next.
 - **Show changes** in a plan's detail shows the lines that changed since an agent last read it. The last 10 texts of each plan are kept.

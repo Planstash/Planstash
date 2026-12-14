@@ -904,4 +904,13 @@
   <data name="SplitNoSections" xml:space="preserve">
     <value>Rencana ini tidak punya judul level 2 (##).</value>
   </data>
+  <data name="ConflictLine" xml:space="preserve">
+    <value>Berbagi berkas dengan {0}, dipegang oleh {1}: {2}</value>
+  </data>
+  <data name="ConflictMore" xml:space="preserve">
+    <value>dan {0} lainnya</value>
+  </data>
+  <data name="RepoOverlaps" xml:space="preserve">
+    <value>Klaim yang berbagi berkas: {0}</value>
+  </data>
 </root>

@@ -904,4 +904,13 @@
   <data name="SplitNoSections" xml:space="preserve">
     <value>Este plano não tem títulos de nível 2 (##).</value>
   </data>
+  <data name="ConflictLine" xml:space="preserve">
+    <value>Partilha ficheiros com {0}, em posse de {1}: {2}</value>
+  </data>
+  <data name="ConflictMore" xml:space="preserve">
+    <value>e mais {0}</value>
+  </data>
+  <data name="RepoOverlaps" xml:space="preserve">
+    <value>Reivindicações que partilham ficheiros: {0}</value>
+  </data>
 </root>

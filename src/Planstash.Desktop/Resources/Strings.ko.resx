@@ -904,4 +904,13 @@
   <data name="SplitNoSections" xml:space="preserve">
     <value>이 계획에는 2단계 제목(##)이 없습니다.</value>
   </data>
+  <data name="ConflictLine" xml:space="preserve">
+    <value>{0}과(와) 파일을 공유함 (담당: {1}): {2}</value>
+  </data>
+  <data name="ConflictMore" xml:space="preserve">
+    <value>외 {0}개</value>
+  </data>
+  <data name="RepoOverlaps" xml:space="preserve">
+    <value>파일을 공유하는 작업: {0}</value>
+  </data>
 </root>

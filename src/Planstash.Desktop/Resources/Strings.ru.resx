@@ -904,4 +904,13 @@
   <data name="SplitNoSections" xml:space="preserve">
     <value>В этом плане нет заголовков второго уровня (##).</value>
   </data>
+  <data name="ConflictLine" xml:space="preserve">
+    <value>Меняет те же файлы, что {0} ({1}): {2}</value>
+  </data>
+  <data name="ConflictMore" xml:space="preserve">
+    <value>и ещё {0}</value>
+  </data>
+  <data name="RepoOverlaps" xml:space="preserve">
+    <value>Захваты с общими файлами: {0}</value>
+  </data>
 </root>

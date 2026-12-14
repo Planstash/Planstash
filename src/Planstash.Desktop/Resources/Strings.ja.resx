@@ -904,4 +904,13 @@
   <data name="SplitNoSections" xml:space="preserve">
     <value>このプランにはレベル2の見出し (##) がありません。</value>
   </data>
+  <data name="ConflictLine" xml:space="preserve">
+    <value>{0} と同じファイルを変更中（担当: {1}）: {2}</value>
+  </data>
+  <data name="ConflictMore" xml:space="preserve">
+    <value>ほか {0} 件</value>
+  </data>
+  <data name="RepoOverlaps" xml:space="preserve">
+    <value>ファイルを共有する作業中のプラン: {0}</value>
+  </data>
 </root>

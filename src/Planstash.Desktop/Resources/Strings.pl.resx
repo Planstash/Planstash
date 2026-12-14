@@ -904,4 +904,13 @@
   <data name="SplitNoSections" xml:space="preserve">
     <value>Ten plan nie ma nagłówków poziomu 2 (##).</value>
   </data>
+  <data name="ConflictLine" xml:space="preserve">
+    <value>Współdzieli pliki z {0}, prowadzi {1}: {2}</value>
+  </data>
+  <data name="ConflictMore" xml:space="preserve">
+    <value>i {0} więcej</value>
+  </data>
+  <data name="RepoOverlaps" xml:space="preserve">
+    <value>Zadania współdzielące pliki: {0}</value>
+  </data>
 </root>

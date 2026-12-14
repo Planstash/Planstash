@@ -27,6 +27,7 @@ try
         "set-status" => ActivatorUtilities.CreateInstance<SetStatusCommand>(services),
         "next" => ActivatorUtilities.CreateInstance<NextCommand>(services),
         "agents" => ActivatorUtilities.CreateInstance<AgentsCommand>(services),
+        "conflicts" => ActivatorUtilities.CreateInstance<ConflictsCommand>(services),
         "priority" => ActivatorUtilities.CreateInstance<PriorityCommand>(services),
         "stale" => ActivatorUtilities.CreateInstance<StaleCommand>(services),
         "split" => ActivatorUtilities.CreateInstance<SplitCommand>(services),
@@ -50,6 +51,7 @@ try
             planstash next [--path <folder>] [--limit <n>]
             planstash agents --stats [--days <n>] [--json]
             planstash stale
+            planstash conflicts
             planstash priority <PL-id> normal|high
             planstash split <PL-id> --by-heading 1-6 [--group <name>] [--chain]
             planstash archive-after [<days>]

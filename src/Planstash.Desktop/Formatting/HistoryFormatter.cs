@@ -59,6 +59,14 @@ public static class HistoryFormatter
         return Localizer.Format(claim.IsStale ? Strings.ClaimStale : Strings.ClaimActive, Actor(claim.Actor), what, until);
     }
 
+    public static string Conflict(PlanConflict conflict)
+    {
+        var more = conflict.SharedCount > conflict.SharedFiles.Count
+            ? ", " + Localizer.Format(Strings.ConflictMore, conflict.SharedCount - conflict.SharedFiles.Count)
+            : "";
+        return Localizer.Format(Strings.ConflictLine, conflict.PlanId, Actor(conflict.Owner), string.Join(", ", conflict.SharedFiles) + more);
+    }
+
     public static string Commit(ClaimCommit commit) => Localizer.Format(commit.IsQuiet ? Strings.ClaimQuiet : Strings.LastCommit,
         commit.CommittedAt.ToLocalTime().ToString("d MMM yyyy HH:mm", Strings.Culture));
 

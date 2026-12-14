@@ -9,11 +9,11 @@
 | `list_repositories` | `query?` | Tracked repositories with their ids |
 | `list_plans` | `repo_id?` `path?` `status?` `query?` `group?` `priority?` `tags?` `limit?` `cursor?` `include_missing?` `archived?` `stale_only?` | List or search plans, without bodies |
 | `next_plan` | `path?` `repo_id?` `limit?` | Plans nobody holds and nothing blocks, best first |
-| `get_plan` | `id` `max_chars?` `offset?` `include_history?` `include_reads?` `resume?` | Claim, last handoff, dependencies, text, history and `staleness`; with `resume`, also what to pick up |
+| `get_plan` | `id` `max_chars?` `offset?` `include_history?` `include_reads?` `resume?` | Claim, last handoff, dependencies, text, history, `staleness` and `conflicts`; with `resume`, also what to pick up |
 | `save_plan` | `title` `markdown?` `repo_id?` `request_id?` `template?` `if_similar?` | Save a new plan in the catalog (no file is written); warns about similar open plans |
 | `update_plan` | `id` `markdown` `expected_revision` `title?` `claim_token?` | Replace the text of a plan saved in Planstash |
 | `set_plan_status` | `id` `status` `expected_revision` `note?` `claim_token?` | Change the status |
-| `claim_plan` | `id` `session_label` `branch?` `worktree?` `head_commit?` `ttl_minutes?` `takeover?` `claim_token?` `resume?` | Take a plan before working on it |
+| `claim_plan` | `id` `session_label` `branch?` `worktree?` `head_commit?` `ttl_minutes?` `takeover?` `claim_token?` `resume?` | Take a plan before working on it; returns `conflicts` too |
 | `add_plan_note` | `id` `body` `kind?` `claim_token?` `branch?` `head_commit?` | Leave a `handoff`, `progress` or `decision` note |
 | `release_plan` | `id` `claim_token` `note` `status?` | End the claim with a handoff |
 | `link_plans` | `id` `depends_on` `remove?` | Add or remove a dependency; cycles are refused |
@@ -85,6 +85,8 @@ A profile limits one connection: which repositories it sees and what it may chan
 - History records `mcp:<profile>/<client name>`.
 
 ## Limits and errors
+
+`conflicts` in `claim_plan` and `get_plan` lists the other claimed plans of the same repository that changed some of the same files since their claims, committed or not: each with its plan id, owner, session label and up to 10 shared files. Git is read in the reported worktree, up to 20 claims per repository and 5 seconds per Git command; answers are kept until the next scan. An empty list means no overlap, or that Git could not tell.
 
 `list_plans` returns 25 plans by default (up to 100) with `next_cursor`. Plans closed or cancelled long ago (30 days unless changed) are archived: listed with `archived`, and found by `query`. `get_plan` returns up to 20,000 characters; read the rest with `offset`. Reads are recorded and kept for 90 days.
 

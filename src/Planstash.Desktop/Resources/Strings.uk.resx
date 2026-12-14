@@ -904,4 +904,13 @@
   <data name="SplitNoSections" xml:space="preserve">
     <value>У цьому плані немає заголовків другого рівня (##).</value>
   </data>
+  <data name="ConflictLine" xml:space="preserve">
+    <value>Має спільні файли з {0}, веде {1}: {2}</value>
+  </data>
+  <data name="ConflictMore" xml:space="preserve">
+    <value>і ще {0}</value>
+  </data>
+  <data name="RepoOverlaps" xml:space="preserve">
+    <value>Захоплення зі спільними файлами: {0}</value>
+  </data>
 </root>

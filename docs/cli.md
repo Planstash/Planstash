@@ -8,6 +8,7 @@ The `planstash` binary works on the same catalog as the desktop app. From a sour
 | [`list`](#list) | List plans |
 | [`next`](#next) | Show what to work on next |
 | [`stale`](#stale) | List plans the code has moved past |
+| [`conflicts`](#conflicts) | List claimed plans that change the same files |
 | [`set-status`](#set-status) | Change a plan's status |
 | [`priority`](#priority) | Change a plan's priority |
 | [`split`](#split) | Split a plan into one plan per section under a heading |
@@ -70,6 +71,14 @@ planstash stale
 ```
 
 Open and in-progress plans that may be outdated: two or more of the repository paths they name are missing, or four or more are missing or changed since the plan was last edited. Each is followed by its counts and the paths, up to ten of each. Changes are the commits on the checked-out branch of the plan's repository. Nothing is written.
+
+## conflicts
+
+```text
+planstash conflicts
+```
+
+Pairs of claimed plans in one repository whose work changed the same files since their claims, committed or uncommitted. Each pair names both plans and their agents, then up to 10 shared files.
 
 ## priority
 

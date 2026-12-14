@@ -29,6 +29,9 @@ public static class ServiceCollectionExtensions
             .AddSingleton<IResumeService, ResumeService>()
             .AddSingleton<IStalenessService>(provider => new StalenessService(
                 provider.GetRequiredService<CatalogDatabase>(), new ProcessRunner(TimeSpan.FromSeconds(5))))
+            .AddSingleton<IChangedFiles>(provider => new ChangedFiles(
+                provider.GetRequiredService<CatalogDatabase>(), new ProcessRunner(TimeSpan.FromSeconds(5))))
+            .AddSingleton<IConflictService, ConflictService>()
             .AddSingleton<IBackupService, BackupService>()
             .AddSingleton<IScanService, ScanService>()
             .AddSingleton<IScanRuleService, ScanRuleService>()

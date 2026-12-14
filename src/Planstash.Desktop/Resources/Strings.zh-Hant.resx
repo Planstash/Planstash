@@ -904,4 +904,13 @@
   <data name="SplitNoSections" xml:space="preserve">
     <value>此計畫沒有二級標題（##）。</value>
   </data>
+  <data name="ConflictLine" xml:space="preserve">
+    <value>與 {0} 共用檔案，由 {1} 持有：{2}</value>
+  </data>
+  <data name="ConflictMore" xml:space="preserve">
+    <value>等 {0} 個</value>
+  </data>
+  <data name="RepoOverlaps" xml:space="preserve">
+    <value>共用檔案的認領：{0}</value>
+  </data>
 </root>
