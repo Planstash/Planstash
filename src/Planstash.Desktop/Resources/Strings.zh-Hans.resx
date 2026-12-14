@@ -874,4 +874,16 @@
   <data name="DurationDays" xml:space="preserve">
     <value>{0} 天</value>
   </data>
+  <data name="OutdatedBadge" xml:space="preserve">
+    <value>可能已过时</value>
+  </data>
+  <data name="OutdatedDetail" xml:space="preserve">
+    <value>代码已经超前于此计划：{1} 个被引用的文件中有 {0} 个缺失，{2} 个在上次编辑后有改动。</value>
+  </data>
+  <data name="OutdatedMissing" xml:space="preserve">
+    <value>缺失：{0}</value>
+  </data>
+  <data name="OutdatedChanged" xml:space="preserve">
+    <value>已更改：{0}</value>
+  </data>
 </root>

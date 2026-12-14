@@ -874,4 +874,16 @@
   <data name="DurationDays" xml:space="preserve">
     <value>{0} d</value>
   </data>
+  <data name="OutdatedBadge" xml:space="preserve">
+    <value>May be outdated</value>
+  </data>
+  <data name="OutdatedDetail" xml:space="preserve">
+    <value>The code has moved on: {0} of {1} referenced files are missing and {2} changed since the last edit.</value>
+  </data>
+  <data name="OutdatedMissing" xml:space="preserve">
+    <value>Missing: {0}</value>
+  </data>
+  <data name="OutdatedChanged" xml:space="preserve">
+    <value>Changed: {0}</value>
+  </data>
 </root>

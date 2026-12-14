@@ -15,7 +15,7 @@ using Planstash.Core.Similarity;
 
 namespace Planstash.Core.Services;
 
-internal sealed class PlanService(CatalogDatabase database) : IPlanService
+internal sealed class PlanService(CatalogDatabase database, IStalenessService staleness) : IPlanService
 {
     private readonly ConcurrentDictionary<long, (string Hash, string Body)> _bodies = new();
 
@@ -54,7 +54,8 @@ internal sealed class PlanService(CatalogDatabase database) : IPlanService
         string? group = null,
         string? priority = null,
         IReadOnlyCollection<string>? tags = null,
-        bool archived = false)
+        bool archived = false,
+        bool stale = false)
     {
         var wanted = (tags ?? []).Select(TagNames.Normalize).ToList();
         if (priority is not null && !PlanPriority.All.Contains(priority))
@@ -79,6 +80,11 @@ internal sealed class PlanService(CatalogDatabase database) : IPlanService
                 && wanted.All(p.Tags.Contains)
                 && (CatalogRules.Matches(query, p.Title, p.Repo, p.Path) || inText.Contains(p.Id)))
             .ToList();
+        if (stale)
+        {
+            var judged = staleness.ForPlans(all);
+            all = all.Where(p => judged.TryGetValue(p.Id, out var s) && s.MayBeOutdated).ToList();
+        }
         var rest = all.Where(p => PlanOrder.Rank(p) < after.Rank
             || (PlanOrder.Rank(p) == after.Rank && PlanId.Parse(p.Id) < after.Id)).ToList();
         var page = rest.Take(limit).ToList();

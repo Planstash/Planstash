@@ -874,4 +874,16 @@
   <data name="DurationDays" xml:space="preserve">
     <value>{0}일</value>
   </data>
+  <data name="OutdatedBadge" xml:space="preserve">
+    <value>오래되었을 수 있음</value>
+  </data>
+  <data name="OutdatedDetail" xml:space="preserve">
+    <value>코드가 이 계획보다 앞서 나갔습니다. 참조된 파일 {1}개 중 {0}개가 없고, {2}개는 마지막 편집 이후 바뀌었습니다.</value>
+  </data>
+  <data name="OutdatedMissing" xml:space="preserve">
+    <value>없음: {0}</value>
+  </data>
+  <data name="OutdatedChanged" xml:space="preserve">
+    <value>변경됨: {0}</value>
+  </data>
 </root>

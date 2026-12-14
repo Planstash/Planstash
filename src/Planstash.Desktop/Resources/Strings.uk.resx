@@ -874,4 +874,16 @@
   <data name="DurationDays" xml:space="preserve">
     <value>{0} дн.</value>
   </data>
+  <data name="OutdatedBadge" xml:space="preserve">
+    <value>Можливо, застарів</value>
+  </data>
+  <data name="OutdatedDetail" xml:space="preserve">
+    <value>Код пішов далі: із {1} згаданих файлів відсутні {0}, ще {2} змінилися після останнього редагування.</value>
+  </data>
+  <data name="OutdatedMissing" xml:space="preserve">
+    <value>Відсутні: {0}</value>
+  </data>
+  <data name="OutdatedChanged" xml:space="preserve">
+    <value>Змінені: {0}</value>
+  </data>
 </root>

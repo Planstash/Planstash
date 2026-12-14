@@ -66,6 +66,8 @@ internal sealed class TestCatalog : IDisposable
 
     public IPlanService Plans => _services.GetRequiredService<IPlanService>();
 
+    public IStalenessService Staleness => _services.GetRequiredService<IStalenessService>();
+
     public IRepositoryService Repositories => _services.GetRequiredService<IRepositoryService>();
 
     public IAccessLog Accesses => _services.GetRequiredService<IAccessLog>();

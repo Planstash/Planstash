@@ -874,4 +874,16 @@
   <data name="DurationDays" xml:space="preserve">
     <value>{0} g</value>
   </data>
+  <data name="OutdatedBadge" xml:space="preserve">
+    <value>Güncel olmayabilir</value>
+  </data>
+  <data name="OutdatedDetail" xml:space="preserve">
+    <value>Kod plandan ilerledi: anılan {1} dosyadan {0} tanesi yok, {2} tanesi son düzenlemeden beri değişti.</value>
+  </data>
+  <data name="OutdatedMissing" xml:space="preserve">
+    <value>Eksik: {0}</value>
+  </data>
+  <data name="OutdatedChanged" xml:space="preserve">
+    <value>Değişen: {0}</value>
+  </data>
 </root>

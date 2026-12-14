@@ -7,6 +7,7 @@ The `planstash` binary works on the same catalog as the desktop app. From a sour
 | [`scan <folder>`](#scan) | Track a folder and read its plans |
 | [`list`](#list) | List plans |
 | [`next`](#next) | Show what to work on next |
+| [`stale`](#stale) | List plans the code has moved past |
 | [`set-status`](#set-status) | Change a plan's status |
 | [`priority`](#priority) | Change a plan's priority |
 | [`tag`](#tag) | Add and remove tags |
@@ -60,6 +61,14 @@ planstash agents --stats [--days <n>] [--json]
 ```
 
 A scorecard per agent name for the last `--days` days (default 7, 1-366): plans closed, closures reopened later, handoffs left, short handoffs (the same rule `release_plan` uses), stale claims (ended without a handoff from their holder, or still past their expiry) and the median time from claim to close. Agent names are self-reported by each client, so the figures show what each name recorded. `--json` prints the same figures as an object with `agents`.
+
+## stale
+
+```text
+planstash stale
+```
+
+Open and in-progress plans that may be outdated: two or more of the repository paths they name are missing, or four or more are missing or changed since the plan was last edited. Each is followed by its counts and the paths, up to ten of each. Changes are the commits on the checked-out branch of the plan's repository. Nothing is written.
 
 ## priority
 

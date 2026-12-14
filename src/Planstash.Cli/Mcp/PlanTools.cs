@@ -13,7 +13,7 @@ namespace Planstash.Cli.Mcp;
 [McpServerToolType]
 public sealed class PlanTools(
     IPlanService plans, IRepositoryService repositories, IAccessLog accessLog, IScanService scans, IClaimService claims,
-    IRelationService relations, IProfileService profiles, IResumeService resumes)
+    IRelationService relations, IProfileService profiles, IResumeService resumes, IStalenessService staleness)
 {
     [McpServerTool(Name = "list_repositories", ReadOnly = true)]
     [Description("List the tracked repositories with their ids.")]
@@ -37,14 +37,15 @@ public sealed class PlanTools(
         [Description("Only plans in this group.")] string? group = null,
         [Description("Only plans of this priority: normal or high.")] string? priority = null,
         [Description("Only plans that have all of these tags.")] string[]? tags = null,
-        [Description("Only the archive: plans closed or cancelled long ago.")] bool archived = false) =>
+        [Description("Only the archive: plans closed or cancelled long ago.")] bool archived = false,
+        [Description("Only open or in-progress plans that may be outdated: referenced files are missing or changed since the plan was last edited. See get_plan for the paths.")] bool stale_only = false) =>
         ToolResults.Run(() =>
         {
             var stale = Refresh();
             var repository = path is null ? null : repositories.FindRepository(path);
             if (repository is not null && repo_id is not null && repo_id != repository.Id)
                 throw new PlanstashException("invalid_input", "Pass either path or repo_id, not both.");
-            var page = plans.ListPlans(repository?.Id ?? repo_id, status, query, limit, cursor, include_missing, group, priority, tags, archived);
+            var page = plans.ListPlans(repository?.Id ?? repo_id, status, query, limit, cursor, include_missing, group, priority, tags, archived, stale_only);
             return new
             {
                 repository,
@@ -125,6 +126,8 @@ public sealed class PlanTools(
                 next_offset = start + length < text.Length ? start + length : (int?)null,
                 history = include_history ? detail.History : null,
                 reads = include_reads ? detail.Accesses : null,
+                // Null unless the plan is open or in progress and names files of its repository.
+                staleness = staleness.ForPlans([detail.Plan]).GetValueOrDefault(detail.Plan.Id),
                 stale,
             };
         });

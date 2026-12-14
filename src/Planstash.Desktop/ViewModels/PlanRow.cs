@@ -39,6 +39,12 @@ public sealed record PlanRow(PlanSummary Plan)
         }
     }
 
+    /// <summary>How far the code has moved past the plan. Set for open and in-progress plans that name files.</summary>
+    public PlanStaleness? Staleness { get; init; }
+
+    /// <summary>Shown on a plan whose referenced files say the code has moved past it.</summary>
+    public string? Outdated => Staleness is { MayBeOutdated: true } ? Strings.OutdatedBadge : null;
+
     public string? Warning => Plan.Availability switch
     {
         Availability.Missing => Strings.FileMissing,

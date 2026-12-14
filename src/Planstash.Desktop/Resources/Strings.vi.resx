@@ -874,4 +874,16 @@
   <data name="DurationDays" xml:space="preserve">
     <value>{0} ngày</value>
   </data>
+  <data name="OutdatedBadge" xml:space="preserve">
+    <value>Có thể đã lỗi thời</value>
+  </data>
+  <data name="OutdatedDetail" xml:space="preserve">
+    <value>Mã nguồn đã thay đổi: {0} trên {1} tệp được tham chiếu bị thiếu và {2} tệp đã đổi từ lần sửa cuối.</value>
+  </data>
+  <data name="OutdatedMissing" xml:space="preserve">
+    <value>Thiếu: {0}</value>
+  </data>
+  <data name="OutdatedChanged" xml:space="preserve">
+    <value>Đã đổi: {0}</value>
+  </data>
 </root>

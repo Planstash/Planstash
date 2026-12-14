@@ -874,4 +874,16 @@
   <data name="DurationDays" xml:space="preserve">
     <value>{0} hari</value>
   </data>
+  <data name="OutdatedBadge" xml:space="preserve">
+    <value>Mungkin sudah usang</value>
+  </data>
+  <data name="OutdatedDetail" xml:space="preserve">
+    <value>Kode sudah berubah: {0} dari {1} file yang dirujuk hilang dan {2} berubah sejak terakhir diedit.</value>
+  </data>
+  <data name="OutdatedMissing" xml:space="preserve">
+    <value>Hilang: {0}</value>
+  </data>
+  <data name="OutdatedChanged" xml:space="preserve">
+    <value>Berubah: {0}</value>
+  </data>
 </root>

@@ -874,4 +874,16 @@
   <data name="DurationDays" xml:space="preserve">
     <value>{0} d</value>
   </data>
+  <data name="OutdatedBadge" xml:space="preserve">
+    <value>Mogelijk verouderd</value>
+  </data>
+  <data name="OutdatedDetail" xml:space="preserve">
+    <value>De code is verder gegaan: {0} van {1} genoemde bestanden ontbreken en {2} zijn gewijzigd sinds de laatste bewerking.</value>
+  </data>
+  <data name="OutdatedMissing" xml:space="preserve">
+    <value>Ontbreekt: {0}</value>
+  </data>
+  <data name="OutdatedChanged" xml:space="preserve">
+    <value>Gewijzigd: {0}</value>
+  </data>
 </root>

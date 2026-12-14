@@ -62,6 +62,10 @@ A plan an agent holds shows who has it, with **Release claim** beside it. Under 
 
 Git is only read, and only inside the plan's tracked repository: the reported branch and folder are compared with what Git lists there and never passed to it. No time is shown for a plan without a repository, or for a branch and folder the repository does not have.
 
+## Outdated plans
+
+An open or in-progress plan that names files of its repository, in backticks or as links, is checked against the code. Two of those files gone, or four gone or changed since the plan was last edited, marks it **May be outdated** in the list, and its detail lists the files. Changes are the commits on the checked-out branch. Planstash only reads the files and Git's history; nothing is written. Use [`planstash stale`](cli.md#stale) to list them in the terminal.
+
 ## Lost files
 
 A moved file with unchanged content keeps its plan. Otherwise a **Missing files** entry appears in the sidebar; it lists only those plans. Select one and link it to the newly found file. It keeps its id, history and notes.

@@ -24,6 +24,8 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly IClaimService _claims;
     private readonly IRelationService _relations;
     private readonly ICommitService _commits;
+    private readonly IStalenessService? _staleness;
+    private IReadOnlyDictionary<string, PlanStaleness> _judged = new Dictionary<string, PlanStaleness>();
     private (string Id, string ClaimedAt, ClaimCommit? Commit, DateTime CheckedAt)? _commit;
     private IReadOnlyList<PlanSummary> _all = [];
     private long _sequence = -1;
@@ -37,8 +39,9 @@ public sealed partial class MainViewModel : ObservableObject
 
     public MainViewModel(
         IPlanService plans, IRepositoryService repositories, IAccessLog accessLog, IScanService scans, IClaimService claims,
-        IRelationService relations, ICommitService commits, ISettingsStore? settings = null)
+        IRelationService relations, ICommitService commits, ISettingsStore? settings = null, IStalenessService? staleness = null)
     {
+        _staleness = staleness;
         _notices = new(id => claims.ListNotes(id));
         _relations = relations;
         _commits = commits;
@@ -173,6 +176,7 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty] public partial bool IsQuiet { get; set; }
     public Task CommitLookup { get; private set; } = Task.CompletedTask;
     [ObservableProperty] public partial bool IsLost { get; set; }
+    [ObservableProperty] public partial string? OutdatedText { get; set; }
     [ObservableProperty] public partial FilterOption? RelinkTarget { get; set; }
     public ObservableCollection<FilterOption> RelinkTargets { get; } = [];
     public ObservableCollection<string> Folders { get; } = [];
@@ -287,6 +291,7 @@ public sealed partial class MainViewModel : ObservableObject
     {
         _sequence = _repositories.ChangeSequence();
         _all = _plans.AllPlans();
+        _judged = _staleness?.ForPlans(_all) ?? _judged;
 
         _reloading = true;
         try
@@ -398,7 +403,7 @@ public sealed partial class MainViewModel : ObservableObject
                 && (string.IsNullOrWhiteSpace(Search)
                     || inText!.Contains(p.Id)
                     || new[] { p.Title, p.Repo, p.Path }.Concat(p.Tags.Select(t => $"#{t}")).Any(f => f is not null && compare.IndexOf(f, Search.Trim(), CompareOptions.IgnoreCase) >= 0)))
-            .Select(p => new PlanRow(p))
+            .Select(p => new PlanRow(p) { Staleness = _judged.GetValueOrDefault(p.Id) })
             .ToList();
 
         RowsReplacing?.Invoke();
@@ -422,6 +427,7 @@ public sealed partial class MainViewModel : ObservableObject
         CommitText = null;
         IsQuiet = false;
         IsLost = false;
+        OutdatedText = null;
         RelinkTargets.Clear();
         if (Selected is null) Relations.Clear();
         HasSelection = Selected is not null;
@@ -457,11 +463,24 @@ public sealed partial class MainViewModel : ObservableObject
             CommitLookup = ShowCommitAsync(plan);
             Relations.Show(detail, _all);
             IsLost = plan.Source == PlanSource.File && plan.Availability == Availability.Missing;
+            OutdatedText = OutdatedFor(plan.Id);
             foreach (var candidate in _plans.RelinkCandidates(plan.Id))
                 RelinkTargets.Add(new(candidate.Id, $"{candidate.Path} · {candidate.Title}"));
             ShowAccesses(detail.Accesses);
             LoadChanges(plan.Id);
         });
+    }
+
+    private string? OutdatedFor(string id)
+    {
+        if (_judged.GetValueOrDefault(id) is not { MayBeOutdated: true } staleness) return null;
+        var lines = new List<string>
+        {
+            Localizer.Format(Strings.OutdatedDetail, staleness.Missing, staleness.Referenced, staleness.Changed),
+        };
+        if (staleness.MissingPaths.Count > 0) lines.Add(Localizer.Format(Strings.OutdatedMissing, string.Join(", ", staleness.MissingPaths)));
+        if (staleness.ChangedPaths.Count > 0) lines.Add(Localizer.Format(Strings.OutdatedChanged, string.Join(", ", staleness.ChangedPaths)));
+        return string.Join('\n', lines);
     }
 
     private async Task ShowCommitAsync(PlanSummary plan)

@@ -28,6 +28,7 @@ try
         "next" => ActivatorUtilities.CreateInstance<NextCommand>(services),
         "agents" => ActivatorUtilities.CreateInstance<AgentsCommand>(services),
         "priority" => ActivatorUtilities.CreateInstance<PriorityCommand>(services),
+        "stale" => ActivatorUtilities.CreateInstance<StaleCommand>(services),
         "archive-after" => ActivatorUtilities.CreateInstance<ArchiveAfterCommand>(services),
         "tag" => ActivatorUtilities.CreateInstance<TagCommand>(services),
         "profile" => ActivatorUtilities.CreateInstance<ProfileCommand>(services),
@@ -47,6 +48,7 @@ try
             planstash list [--status <status>] [--query <text>] [--priority <priority>] [--group <name>] [--tag <tag>]... [--archived]
             planstash next [--path <folder>] [--limit <n>]
             planstash agents --stats [--days <n>] [--json]
+            planstash stale
             planstash priority <PL-id> normal|high
             planstash archive-after [<days>]
             planstash tag <PL-id> +<tag>|-<tag>...
