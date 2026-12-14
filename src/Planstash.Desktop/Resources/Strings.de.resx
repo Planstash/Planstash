@@ -937,4 +937,28 @@
   <data name="RestoreDecision" xml:space="preserve">
     <value>Wiederherstellen</value>
   </data>
+  <data name="WaitingForYou" xml:space="preserve">
+    <value>Wartet auf Sie</value>
+  </data>
+  <data name="WaitingBanner" xml:space="preserve">
+    <value>Wartet auf Sie: {0}</value>
+  </data>
+  <data name="QuestionsTab" xml:space="preserve">
+    <value>Fragen</value>
+  </data>
+  <data name="QuestionAsked" xml:space="preserve">
+    <value>Gefragt von {0} · {1}</value>
+  </data>
+  <data name="QuestionAnswered" xml:space="preserve">
+    <value>Beantwortet von {0} · {1}</value>
+  </data>
+  <data name="AnswerHint" xml:space="preserve">
+    <value>Frage beantworten</value>
+  </data>
+  <data name="AnswerAction" xml:space="preserve">
+    <value>Antworten</value>
+  </data>
+  <data name="NotifyQuestion" xml:space="preserve">
+    <value>Ein Plan wartet auf Sie</value>
+  </data>
 </root>

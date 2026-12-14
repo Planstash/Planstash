@@ -937,4 +937,28 @@
   <data name="RestoreDecision" xml:space="preserve">
     <value>복원</value>
   </data>
+  <data name="WaitingForYou" xml:space="preserve">
+    <value>답변 대기 중</value>
+  </data>
+  <data name="WaitingBanner" xml:space="preserve">
+    <value>답변 대기 중: {0}</value>
+  </data>
+  <data name="QuestionsTab" xml:space="preserve">
+    <value>질문</value>
+  </data>
+  <data name="QuestionAsked" xml:space="preserve">
+    <value>{0} 질문 · {1}</value>
+  </data>
+  <data name="QuestionAnswered" xml:space="preserve">
+    <value>{0} 답변 · {1}</value>
+  </data>
+  <data name="AnswerHint" xml:space="preserve">
+    <value>질문에 답하기</value>
+  </data>
+  <data name="AnswerAction" xml:space="preserve">
+    <value>답변</value>
+  </data>
+  <data name="NotifyQuestion" xml:space="preserve">
+    <value>계획이 답변을 기다리고 있습니다</value>
+  </data>
 </root>

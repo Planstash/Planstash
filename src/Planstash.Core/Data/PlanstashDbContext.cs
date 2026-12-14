@@ -27,6 +27,7 @@ internal sealed class PlanstashDbContext(DbContextOptions<PlanstashDbContext> op
     public DbSet<MetaEntity> Meta => Set<MetaEntity>();
     public DbSet<RepoRuleEntity> RepoRules => Set<RepoRuleEntity>();
     public DbSet<ProfileEntity> Profiles => Set<ProfileEntity>();
+    public DbSet<QuestionEntity> Questions => Set<QuestionEntity>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -132,6 +133,12 @@ internal sealed class PlanstashDbContext(DbContextOptions<PlanstashDbContext> op
             e.Property(x => x.Name).UseCollation("NOCASE");
             e.HasIndex(x => x.Name).IsUnique();
             e.HasMany(x => x.Repos).WithOne().HasForeignKey(x => x.ProfileId).OnDelete(DeleteBehavior.Cascade);
+        });
+        modelBuilder.Entity<QuestionEntity>(e =>
+        {
+            e.ToTable("plan_questions");
+            e.HasOne(x => x.Plan).WithMany().HasForeignKey(x => x.PlanId).OnDelete(DeleteBehavior.Restrict);
+            e.HasIndex(x => new { x.PlanId, x.Id }, "plan_questions_plan");
         });
         modelBuilder.Entity<ProfileRepoEntity>(e =>
         {

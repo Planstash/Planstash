@@ -7,10 +7,11 @@
 | Tool | Parameters (`?` optional) | Purpose |
 | --- | --- | --- |
 | `list_repositories` | `query?` | Tracked repositories with their ids |
-| `list_plans` | `repo_id?` `path?` `status?` `query?` `group?` `priority?` `tags?` `limit?` `cursor?` `include_missing?` `archived?` `stale_only?` | List or search plans, without bodies |
+| `list_plans` | `repo_id?` `path?` `status?` `query?` `group?` `priority?` `tags?` `limit?` `cursor?` `include_missing?` `archived?` `stale_only?` `waiting?` | List or search plans, without bodies |
 | `list_decisions` | `repo_id?` `path?` `query?` `state?` `limit?` `cursor?` | Decisions recorded on plans, newest first; `state` is `active` (default), `superseded` or `all` |
 | `next_plan` | `path?` `repo_id?` `limit?` | Plans nobody holds and nothing blocks, best first |
-| `get_plan` | `id` `max_chars?` `offset?` `include_history?` `include_reads?` `resume?` | Claim, last handoff, dependencies, text, history, `staleness` and `conflicts`; with `resume`, also what to pick up |
+| `get_plan` | `id` `max_chars?` `offset?` `include_history?` `include_reads?` `resume?` | Claim, last handoff, questions, dependencies, text, history, `staleness` and `conflicts`; with `resume`, also what to pick up |
+| `ask_user` | `id` `question` `claim_token?` | Ask the user a question; the plan waits for the answer |
 | `save_plan` | `title` `markdown?` `repo_id?` `request_id?` `template?` `if_similar?` | Save a new plan in the catalog (no file is written); warns about similar open plans |
 | `update_plan` | `id` `markdown` `expected_revision` `title?` `claim_token?` | Replace the text of a plan saved in Planstash |
 | `set_plan_status` | `id` `status` `expected_revision` `note?` `claim_token?` | Change the status |
@@ -26,6 +27,12 @@
 `split_plan` takes 1 to 50 parts. Each part has a `title` and either `markdown` (its own text) or `heading` (the section of the source under that heading, including its sub-sections). The source and the new plans go in one group: `group_name` names it, otherwise the source's group or one named after the source. `chain` makes each part wait for the one before it. A note on the source lists the new plans. The source file is never changed.
 
 A heading that occurs twice in the source is refused; pass that part's text as `markdown` instead. Reuse `request_id` when retrying: the same request with the same parts returns the plans already made, and different parts with that id are refused. A claimed source needs its `claim_token`.
+
+## Questions for the user
+
+When an agent cannot decide something only the user knows, it calls `ask_user` with one question and stops that part of the work. The plan then shows as **Waiting for you** in the app, and `list_plans` with `waiting` lists it. The user answers in the plan's detail, or with `planstash answer`.
+
+`get_plan` returns `questions` before the text: the open ones, then the five most recently answered. An answer carries who answered and when, and the next agent reads it there. A question on a plan another session holds needs that session's `claim_token`, like any other write.
 
 ## Templates
 
@@ -75,7 +82,7 @@ A profile limits one connection: which repositories it sees and what it may chan
 | Access | Allows |
 | --- | --- |
 | `read` | `list_repositories`, `list_plans`, `list_decisions`, `next_plan`, `get_plan` |
-| `work` | also `save_plan`, `update_plan`, `claim_plan`, `add_plan_note`, `release_plan` (to finish a claimed plan, with status `closed`) |
+| `work` | also `save_plan`, `update_plan`, `claim_plan`, `add_plan_note`, `release_plan`, `ask_user` (to finish a claimed plan, with status `closed`) |
 | `manage` | also `set_plan_status`, `set_plan_details`, `link_plans`, `split_plan`, and reopening or cancelling on release |
 
 - A connection without `--profile` gets the default profile, or everything when no default is set.

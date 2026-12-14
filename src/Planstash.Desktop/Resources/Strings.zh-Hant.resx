@@ -937,4 +937,28 @@
   <data name="RestoreDecision" xml:space="preserve">
     <value>復原</value>
   </data>
+  <data name="WaitingForYou" xml:space="preserve">
+    <value>等待您回覆</value>
+  </data>
+  <data name="WaitingBanner" xml:space="preserve">
+    <value>等待您回覆：{0}</value>
+  </data>
+  <data name="QuestionsTab" xml:space="preserve">
+    <value>問題</value>
+  </data>
+  <data name="QuestionAsked" xml:space="preserve">
+    <value>{0} 提問 · {1}</value>
+  </data>
+  <data name="QuestionAnswered" xml:space="preserve">
+    <value>{0} 回覆 · {1}</value>
+  </data>
+  <data name="AnswerHint" xml:space="preserve">
+    <value>回覆問題</value>
+  </data>
+  <data name="AnswerAction" xml:space="preserve">
+    <value>回覆</value>
+  </data>
+  <data name="NotifyQuestion" xml:space="preserve">
+    <value>有一個計畫在等待您回覆</value>
+  </data>
 </root>

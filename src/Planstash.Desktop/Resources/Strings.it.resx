@@ -937,4 +937,28 @@
   <data name="RestoreDecision" xml:space="preserve">
     <value>Ripristina</value>
   </data>
+  <data name="WaitingForYou" xml:space="preserve">
+    <value>In attesa di te</value>
+  </data>
+  <data name="WaitingBanner" xml:space="preserve">
+    <value>In attesa di te: {0}</value>
+  </data>
+  <data name="QuestionsTab" xml:space="preserve">
+    <value>Domande</value>
+  </data>
+  <data name="QuestionAsked" xml:space="preserve">
+    <value>Chiesto da {0} · {1}</value>
+  </data>
+  <data name="QuestionAnswered" xml:space="preserve">
+    <value>Risposto da {0} · {1}</value>
+  </data>
+  <data name="AnswerHint" xml:space="preserve">
+    <value>Rispondi alla domanda</value>
+  </data>
+  <data name="AnswerAction" xml:space="preserve">
+    <value>Rispondi</value>
+  </data>
+  <data name="NotifyQuestion" xml:space="preserve">
+    <value>Un piano è in attesa di te</value>
+  </data>
 </root>

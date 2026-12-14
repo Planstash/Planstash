@@ -147,6 +147,14 @@
                 </Grid>
               </ToggleButton>
 
+              <ToggleButton x:Name="WaitingFilter" Classes="nav" IsChecked="{Binding WaitingOnly}" IsVisible="{Binding ShowWaitingFilter}">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="9">
+                  <TextBlock Text="●" Width="8" TextAlignment="Center" Foreground="{DynamicResource WarnInkBrush}" />
+                  <TextBlock Grid.Column="1" Text="{l10n:Loc WaitingForYou}" />
+                  <TextBlock Grid.Column="2" Text="{Binding WaitingCount}" Foreground="{DynamicResource MutedBrush}" />
+                </Grid>
+              </ToggleButton>
+
               <ToggleButton x:Name="ArchiveFilter" Classes="nav" IsChecked="{Binding ShowArchived}" IsVisible="{Binding ShowArchiveFilter}">
                 <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="9">
                   <Path Data="M0,0 H8 V2 H0 Z M1,3 H7 V8 H1 Z" Fill="{DynamicResource MutedBrush}" Width="8" Height="8" VerticalAlignment="Center" />
@@ -324,6 +332,14 @@
                     Background="{DynamicResource WarnBackBrush}" CornerRadius="8" Padding="12,8">
               <TextBlock Text="{Binding OutdatedText}" Foreground="{DynamicResource WarnInkBrush}" FontSize="12" TextWrapping="Wrap" />
             </Border>
+            <Border IsVisible="{Binding IsWaiting}" Background="{DynamicResource WarnBackBrush}" CornerRadius="8" Padding="12,6">
+              <WrapPanel ItemSpacing="8" LineSpacing="6">
+                <TextBlock Text="{Binding WaitingText}" Foreground="{DynamicResource WarnInkBrush}" FontSize="12"
+                           VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="520" />
+                <TextBox Width="360" PlaceholderText="{l10n:Loc AnswerHint}" Text="{Binding AnswerText}" />
+                <Button Content="{l10n:Loc AnswerAction}" Command="{Binding AnswerQuestionCommand}" FontSize="12" />
+              </WrapPanel>
+            </Border>
             <Border x:Name="ClaimBanner" IsVisible="{Binding ClaimText, Converter={x:Static ObjectConverters.IsNotNull}}"
                     Background="{DynamicResource SelectionBrush}" CornerRadius="8" Padding="12,4">
               <DockPanel>
@@ -372,6 +388,21 @@
                 <Setter Property="MinHeight" Value="32" />
               </Style>
             </TabControl.Styles>
+            <TabItem Header="{l10n:Loc QuestionsTab}">
+              <ScrollViewer>
+                <ItemsControl ItemsSource="{Binding Questions}" Margin="12,6">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:QuestionRow">
+                      <StackPanel Margin="0,3" Spacing="2">
+                        <TextBlock Classes="muted" Text="{Binding Meta}" />
+                        <SelectableTextBlock Text="{Binding Text}" FontSize="12" FontWeight="Normal" TextWrapping="Wrap" />
+                        <SelectableTextBlock Text="{Binding Answer}" IsVisible="{Binding HasAnswer}" FontSize="12" FontWeight="Normal" TextWrapping="Wrap" />
+                      </StackPanel>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </ScrollViewer>
+            </TabItem>
             <TabItem Header="{l10n:Loc HandoffNotes}">
               <ScrollViewer>
                 <ItemsControl x:Name="NoteList" ItemsSource="{Binding Notes}" Margin="12,6">

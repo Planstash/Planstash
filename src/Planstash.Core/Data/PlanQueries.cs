@@ -47,6 +47,7 @@ internal static class PlanQueries
             p.Claim,
             Tags = p.Tags.Select(t => t.Name).ToList(),
             LastNoteAt = p.Notes.Max(n => (string?)n.At),
+            Waiting = db.Questions.Any(q => q.PlanId == p.Id && q.AnsweredAt == null),
             // When the plan last went from unfinished to finished, so that closed to cancelled keeps the date.
             Finished = db.Events
                 .Where(e => e.PlanId == p.Id && (e.ToStatus == "closed" || e.ToStatus == "cancelled")
@@ -85,7 +86,7 @@ internal static class PlanQueries
                 && string.CompareOrdinal(finishedAt, cutoff) <= 0;
             return new PlanSummary(PlanId.Format(p.Id), p.Title, x.RepoId, x.Repo, status, p.FileStatus, p.Source, p.RelPath,
                 p.Availability, p.Revision, p.UpdatedAt, claim, x.LastNoteAt, p.TasksDone, p.TasksTotal, p.Priority, x.Group,
-                blockedBy, x.Tags.Order(StringComparer.Ordinal).ToArray(), archived);
+                blockedBy, x.Tags.Order(StringComparer.Ordinal).ToArray(), archived, x.Waiting);
         })
         .ToList();
     }

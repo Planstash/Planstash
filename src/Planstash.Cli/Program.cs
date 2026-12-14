@@ -26,6 +26,7 @@ try
         "list" => ActivatorUtilities.CreateInstance<ListCommand>(services),
         "decisions" => ActivatorUtilities.CreateInstance<DecisionsCommand>(services),
         "set-status" => ActivatorUtilities.CreateInstance<SetStatusCommand>(services),
+        "answer" => ActivatorUtilities.CreateInstance<AnswerCommand>(services),
         "next" => ActivatorUtilities.CreateInstance<NextCommand>(services),
         "agents" => ActivatorUtilities.CreateInstance<AgentsCommand>(services),
         "conflicts" => ActivatorUtilities.CreateInstance<ConflictsCommand>(services),
@@ -48,7 +49,7 @@ try
     if (code == 2)
         Console.Error.WriteLine("""
             planstash scan <folder>
-            planstash list [--status <status>] [--query <text>] [--priority <priority>] [--group <name>] [--tag <tag>]... [--archived]
+            planstash list [--status <status>] [--query <text>] [--priority <priority>] [--group <name>] [--tag <tag>]... [--archived] [--waiting]
             planstash decisions [--repo <id or folder>] [--query <text>] [--state active|superseded|all]
             planstash next [--path <folder>] [--limit <n>]
             planstash agents --stats [--days <n>] [--json]
@@ -59,6 +60,7 @@ try
             planstash archive-after [<days>]
             planstash tag <PL-id> +<tag>|-<tag>...
             planstash set-status <PL-id> <status> [--note <text>]
+            planstash answer <PL-id> <text> [--question <number>]
             planstash backup create [--to <file>] | list | restore <file or name> [--yes]
             planstash tui
             planstash profile list | delete <name> | default <name>|none

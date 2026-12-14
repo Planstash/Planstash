@@ -27,6 +27,7 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly IStalenessService? _staleness;
     private IReadOnlyDictionary<string, PlanStaleness> _judged = new Dictionary<string, PlanStaleness>();
     private readonly IConflictService? _conflicts;
+    private readonly IQuestionService _questions;
     private (string Id, string ClaimedAt, ClaimCommit? Commit, DateTime CheckedAt)? _commit;
     private IReadOnlyList<PlanSummary> _all = [];
     private long _sequence = -1;
@@ -40,8 +41,9 @@ public sealed partial class MainViewModel : ObservableObject
 
     public MainViewModel(
         IPlanService plans, IRepositoryService repositories, IAccessLog accessLog, IScanService scans, IClaimService claims,
-        IRelationService relations, ICommitService commits, ISettingsStore? settings = null, IStalenessService? staleness = null, IConflictService? conflicts = null)
+        IRelationService relations, ICommitService commits, IQuestionService questions, ISettingsStore? settings = null, IStalenessService? staleness = null, IConflictService? conflicts = null)
     {
+        _questions = questions;
         _staleness = staleness;
         _notices = new(id => claims.ListNotes(id));
         _relations = relations;
@@ -162,6 +164,7 @@ public sealed partial class MainViewModel : ObservableObject
     public ObservableCollection<LogLine> History { get; } = [];
     public ObservableCollection<LogLine> Accesses { get; } = [];
     public ObservableCollection<LogLine> Notes { get; } = [];
+    public ObservableCollection<QuestionRow> Questions { get; } = [];
     public ObservableCollection<DiffRow> Changes { get; } = [];
 
     private const int MaxDiffRows = 1000;
@@ -206,6 +209,12 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty] public partial bool IsScanning { get; set; }
     [ObservableProperty] public partial bool HasSelection { get; set; }
     [ObservableProperty] public partial bool CanUseSourceStatus { get; set; }
+    [ObservableProperty] public partial bool WaitingOnly { get; set; }
+    [ObservableProperty] public partial int WaitingCount { get; set; }
+    [ObservableProperty] public partial bool ShowWaitingFilter { get; set; }
+    [ObservableProperty] public partial bool IsWaiting { get; set; }
+    [ObservableProperty] public partial string WaitingText { get; set; } = "";
+    [ObservableProperty] public partial string AnswerText { get; set; } = "";
 
     partial void OnSelectedRepoChanged(RepoOption? value) => ApplyFilter();
     partial void OnSearchChanged(string value) => ApplyFilter();
@@ -235,6 +244,7 @@ public sealed partial class MainViewModel : ObservableObject
         ApplyFilter();
     }
     partial void OnHighOnlyChanged(bool value) => ApplyFilter();
+    partial void OnWaitingOnlyChanged(bool value) => ApplyFilter();
     partial void OnSelectedChanged(PlanRow? value) => ShowDetail();
 
     /// <summary>Reloads when any process, including an MCP server, has written to the catalog.</summary>
@@ -384,6 +394,9 @@ public sealed partial class MainViewModel : ObservableObject
             return;
         }
 
+        WaitingCount = scope.Count(p => p.Waiting && p.Availability != Availability.Missing && !p.Archived);
+        ShowWaitingFilter = WaitingOnly || WaitingCount > 0;
+
         ArchivedCount = scope.Count(p => p.Archived && p.Availability != Availability.Missing);
         ShowArchiveFilter = ArchivedCount > 0;
         if (ShowArchived && ArchivedCount == 0)
@@ -405,6 +418,7 @@ public sealed partial class MainViewModel : ObservableObject
                     && (ShowArchived ? p.Archived : !p.Archived || inText is not null))
                 && (status is null || p.Status == status)
                 && (!HighOnly || p.Priority == PlanPriority.High)
+                && (!WaitingOnly || p.Waiting)
                 && (string.IsNullOrWhiteSpace(Search)
                     || inText!.Contains(p.Id)
                     || new[] { p.Title, p.Repo, p.Path }.Concat(p.Tags.Select(t => $"#{t}")).Any(f => f is not null && compare.IndexOf(f, Search.Trim(), CompareOptions.IgnoreCase) >= 0)))
@@ -435,6 +449,9 @@ public sealed partial class MainViewModel : ObservableObject
         IsLost = false;
         OutdatedText = null;
         RelinkTargets.Clear();
+        Questions.Clear();
+        IsWaiting = false;
+        WaitingText = "";
         if (Selected is null) Relations.Clear();
         HasSelection = Selected is not null;
         if (Selected is null)
@@ -446,7 +463,7 @@ public sealed partial class MainViewModel : ObservableObject
         }
 
         // A background refresh of the same plan must not discard a half-typed note.
-        if (_noteFor != Selected.Plan.Id) (Note, ShowChanges) = ("", false);
+        if (_noteFor != Selected.Plan.Id) (Note, ShowChanges, AnswerText) = ("", false, "");
         _noteFor = Selected.Plan.Id;
 
         Try(() =>
@@ -461,6 +478,9 @@ public sealed partial class MainViewModel : ObservableObject
                 : $"{plan.Id}  ·  {plan.Repo}/{plan.Path}";
             FileStatusText = CanUseSourceStatus ? Localizer.Format(Strings.FileStatusIs, Localizer.Status(plan.SourceStatus!)) : null;
             foreach (var e in detail.History) History.Add(HistoryFormatter.Event(e));
+            foreach (var question in detail.Questions) Questions.Add(new(question));
+            if (detail.Questions.FirstOrDefault(q => q.AnsweredAt is null) is { } open)
+                (IsWaiting, WaitingText) = (true, Localizer.Format(Strings.WaitingBanner, open.Text));
             foreach (var note in _claims.ListNotes(plan.Id)) Notes.Add(HistoryFormatter.Note(note));
             ClaimText = plan.Claim is { } claim ? HistoryFormatter.Claim(claim) : null;
             // What is already known stays on screen while Git is asked again.
@@ -584,6 +604,15 @@ public sealed partial class MainViewModel : ObservableObject
     {
         if (Selected is not { } row) return;
         Try(() => _claims.ForceRelease(row.Plan.Id));
+        Reload();
+    }
+
+    [RelayCommand]
+    private void AnswerQuestion()
+    {
+        if (Selected is not { } row || string.IsNullOrWhiteSpace(AnswerText)) return;
+        Try(() => _questions.Answer(row.Plan.Id, AnswerText.Trim(), null, "user"));
+        AnswerText = "";
         Reload();
     }
 

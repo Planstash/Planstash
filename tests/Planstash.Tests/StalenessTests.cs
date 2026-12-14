@@ -131,7 +131,7 @@ public sealed class StalenessTests : IDisposable
     {
         var id = Plan("`src/Gone.cs` and `src/Vanished.cs`");
         var model = new MainViewModel(_catalog.Plans, _catalog.Repositories, _catalog.Accesses, _catalog.Scans,
-            _catalog.Claims, _catalog.Relations, _catalog.Commits, null, _catalog.Staleness);
+            _catalog.Claims, _catalog.Relations, _catalog.Commits, _catalog.Questions, null, _catalog.Staleness);
 
         model.Selected = model.Rows.Single(r => r.Id == id);
 

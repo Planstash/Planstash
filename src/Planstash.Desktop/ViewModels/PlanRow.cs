@@ -30,6 +30,7 @@ public sealed record PlanRow(PlanSummary Plan)
         {
             var parts = new[]
             {
+                Plan.Waiting ? $"● {Strings.WaitingForYou}" : null,
                 Plan.Priority == PlanPriority.High ? $"↑ {Strings.High}" : null,
                 Plan.BlockedBy.Count > 0 ? $"⛔ {Strings.Blocked}" : null,
                 Plan.Group,

@@ -26,7 +26,7 @@ public sealed class NotificationTests : IDisposable
     private MainViewModel Model(ISettingsStore? settings = null)
     {
         var model = new MainViewModel(
-            _catalog.Plans, _catalog.Repositories, _catalog.Accesses, _catalog.Scans, _catalog.Claims, _catalog.Relations, _catalog.Commits, settings);
+            _catalog.Plans, _catalog.Repositories, _catalog.Accesses, _catalog.Scans, _catalog.Claims, _catalog.Relations, _catalog.Commits, _catalog.Questions, settings);
         model.Noticed += _noticed.Add;
         return model;
     }
@@ -175,5 +175,21 @@ public sealed class NotificationTests : IDisposable
         Assert.DoesNotContain(mac.ArgumentList.SkipLast(1), a => a.Contains(hostile));
         Assert.Equal(hostile, windows.Environment["PLANSTASH_BODY"]);
         Assert.DoesNotContain(windows.ArgumentList, a => a.Contains(hostile));
+    }
+
+    [Fact]
+    public void AQuestionForTheUserIsReportedOnce()
+    {
+        var plan = _catalog.Plans.SavePlan("Parser", "x");
+        var model = Model();
+        model.Reload();
+
+        _catalog.Questions.Ask(plan.Id, "Which parser?", actor: Agent);
+        model.ReloadIfChanged();
+        model.Reload();
+
+        var notice = Assert.Single(_noticed);
+        Assert.Equal(Strings.NotifyQuestion, notice.Title);
+        Assert.Equal($"{plan.Id} · Parser", notice.Body);
     }
 }

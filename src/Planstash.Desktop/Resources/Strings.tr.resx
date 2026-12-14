@@ -937,4 +937,28 @@
   <data name="RestoreDecision" xml:space="preserve">
     <value>Geri al</value>
   </data>
+  <data name="WaitingForYou" xml:space="preserve">
+    <value>Sizi bekliyor</value>
+  </data>
+  <data name="WaitingBanner" xml:space="preserve">
+    <value>Sizi bekliyor: {0}</value>
+  </data>
+  <data name="QuestionsTab" xml:space="preserve">
+    <value>Sorular</value>
+  </data>
+  <data name="QuestionAsked" xml:space="preserve">
+    <value>{0} tarafından soruldu · {1}</value>
+  </data>
+  <data name="QuestionAnswered" xml:space="preserve">
+    <value>{0} tarafından yanıtlandı · {1}</value>
+  </data>
+  <data name="AnswerHint" xml:space="preserve">
+    <value>Soruyu yanıtlayın</value>
+  </data>
+  <data name="AnswerAction" xml:space="preserve">
+    <value>Yanıtla</value>
+  </data>
+  <data name="NotifyQuestion" xml:space="preserve">
+    <value>Bir plan sizi bekliyor</value>
+  </data>
 </root>

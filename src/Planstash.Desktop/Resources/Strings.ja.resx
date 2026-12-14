@@ -937,4 +937,28 @@
   <data name="RestoreDecision" xml:space="preserve">
     <value>元に戻す</value>
   </data>
+  <data name="WaitingForYou" xml:space="preserve">
+    <value>あなたの回答待ち</value>
+  </data>
+  <data name="WaitingBanner" xml:space="preserve">
+    <value>あなたの回答待ち: {0}</value>
+  </data>
+  <data name="QuestionsTab" xml:space="preserve">
+    <value>質問</value>
+  </data>
+  <data name="QuestionAsked" xml:space="preserve">
+    <value>{0} が質問 · {1}</value>
+  </data>
+  <data name="QuestionAnswered" xml:space="preserve">
+    <value>{0} が回答 · {1}</value>
+  </data>
+  <data name="AnswerHint" xml:space="preserve">
+    <value>質問に回答</value>
+  </data>
+  <data name="AnswerAction" xml:space="preserve">
+    <value>回答</value>
+  </data>
+  <data name="NotifyQuestion" xml:space="preserve">
+    <value>プランがあなたの回答を待っています</value>
+  </data>
 </root>

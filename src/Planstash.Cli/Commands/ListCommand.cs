@@ -14,9 +14,9 @@ internal sealed class ListCommand(IPlanService plans) : ICliCommand
             var page = plans.ListPlans(statuses: status is null ? null : [status], query: CommandOptions.Value(args, "--query"),
                 limit: 100, cursor: cursor, group: CommandOptions.Value(args, "--group"),
                 priority: CommandOptions.Value(args, "--priority"), tags: CommandOptions.Values(args, "--tag"),
-                archived: args.Contains("--archived"));
+                archived: args.Contains("--archived"), waiting: args.Contains("--waiting"));
             foreach (var p in page.Plans)
-                Console.WriteLine($"{p.Id,-7} {p.Status,-11} {(p.Priority == PlanPriority.High ? "high" : "-"),-6} {p.Repo ?? "-",-24} {p.Title}{string.Concat(p.Tags.Select(t => $" #{t}"))}");
+                Console.WriteLine($"{p.Id,-7} {p.Status,-11} {(p.Priority == PlanPriority.High ? "high" : "-"),-6} {p.Repo ?? "-",-24} {p.Title}{string.Concat(p.Tags.Select(t => $" #{t}"))}{(p.Waiting ? " (waiting for you)" : "")}");
             cursor = page.NextCursor;
         } while (cursor is not null);
         return Task.FromResult(0);

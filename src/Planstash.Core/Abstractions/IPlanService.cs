@@ -17,7 +17,8 @@ public interface IPlanService
         string? priority = null,
         IReadOnlyCollection<string>? tags = null,
         bool archived = false,
-        bool stale = false);
+        bool stale = false,
+        bool waiting = false);
 
     /// <summary>Days a plan stays in the lists after it is closed or cancelled. Zero means it is never archived.</summary>
     int ArchiveAfterDays();

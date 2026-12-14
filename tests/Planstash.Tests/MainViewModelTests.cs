@@ -17,7 +17,7 @@ public sealed class MainViewModelTests : IDisposable
     }
 
     private MainViewModel Model() => new(
-        _catalog.Plans, _catalog.Repositories, _catalog.Accesses, _catalog.Scans, _catalog.Claims, _catalog.Relations, _catalog.Commits);
+        _catalog.Plans, _catalog.Repositories, _catalog.Accesses, _catalog.Scans, _catalog.Claims, _catalog.Relations, _catalog.Commits, _catalog.Questions);
 
     [Fact]
     public void AStatusConflictKeepsTheTypedNote()

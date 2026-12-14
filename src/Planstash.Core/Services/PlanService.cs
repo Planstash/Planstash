@@ -55,7 +55,8 @@ internal sealed class PlanService(CatalogDatabase database, IStalenessService st
         string? priority = null,
         IReadOnlyCollection<string>? tags = null,
         bool archived = false,
-        bool stale = false)
+        bool stale = false,
+        bool waiting = false)
     {
         var wanted = (tags ?? []).Select(TagNames.Normalize).ToList();
         if (priority is not null && !PlanPriority.All.Contains(priority))
@@ -77,6 +78,7 @@ internal sealed class PlanService(CatalogDatabase database, IStalenessService st
                 // A search looks everywhere; without one the archive is a list of its own.
                 && (archived ? p.Archived : !p.Archived || !string.IsNullOrWhiteSpace(query))
                 && (priority is null || p.Priority == priority)
+                && (!waiting || p.Waiting)
                 && wanted.All(p.Tags.Contains)
                 && (CatalogRules.Matches(query, p.Title, p.Repo, p.Path) || inText.Contains(p.Id)))
             .ToList();
@@ -165,7 +167,7 @@ internal sealed class PlanService(CatalogDatabase database, IStalenessService st
             .ToList();
         return new(plan, body, history, AccessLog.Read(db, key), ClaimStore.Notes(db, key, 5),
             ClaimStore.Notes(db, key, 1, NoteKind.Handoff).FirstOrDefault(),
-            Relations.DependenciesOf(db, key), Relations.DependentsOf(db, key));
+            Relations.DependenciesOf(db, key), Relations.DependentsOf(db, key), QuestionStore.ForPlan(db, key));
     }
 
     public PlanChanges? ChangesSinceRead(string id, string? actor = null)
@@ -250,7 +252,7 @@ internal sealed class PlanService(CatalogDatabase database, IStalenessService st
     private static IQueryable<PlanEntity> Untouched(PlanstashDbContext db) =>
         PlanQueries.Visible(db).AsNoTracking().Where(p => p.Source == PlanSource.File && p.Availability == Availability.Ok
             && p.LocalStatus == null && p.GroupId == null && p.Priority == PlanPriority.Normal && !p.Tags.Any()
-            && p.Claim == null && !p.Notes.Any() && !db.ClaimLog.Any(c => c.PlanId == p.Id)
+            && p.Claim == null && !p.Notes.Any() && !db.ClaimLog.Any(c => c.PlanId == p.Id) && !db.Questions.Any(q => q.PlanId == p.Id)
             && !db.Links.Any(l => l.PlanId == p.Id || l.DependsOnId == p.Id));
 
     public PlanSummary SavePlan(string title, string markdown, long? repoId = null, string? requestId = null, string actor = "user") =>

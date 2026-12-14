@@ -59,6 +59,8 @@ internal sealed class TestCatalog : IDisposable
 
     public IConflictService Conflicts => _services.GetRequiredService<IConflictService>();
 
+    public IQuestionService Questions => _services.GetRequiredService<IQuestionService>();
+
     /// <summary>Dates every status change that many days back, instead of waiting.</summary>
     public void AgeHistory(int days)
     {

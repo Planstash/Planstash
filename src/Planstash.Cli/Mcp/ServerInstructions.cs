@@ -25,6 +25,10 @@ internal static class ServerInstructions
         plans under "dependencies" with the notes their workers left (API contract, branch, commit). When you
         split work across repositories, link the plans with link_plans and put them in one group.
 
+        When you need a decision or a fact only the user has, call ask_user with one clear question and tell the
+        user what you asked; then stop work on that part. get_plan lists "questions": an open one is still
+        waiting for the user, an answered one is their answer, so read it before you continue.
+
         The user may limit this connection with a profile. A "forbidden" answer, or a plan or repository that is
         not found, is final: tell the user and do not work around it. To finish a plan you claimed, call
         release_plan with status "closed".

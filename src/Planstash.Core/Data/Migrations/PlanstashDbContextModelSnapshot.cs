@@ -14,7 +14,7 @@ partial class PlanstashDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261214224614_AddNoteSupersession";
+    public override string LastMigrationId => "20261215025400_AddPlanQuestions";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -454,6 +454,51 @@ partial class PlanstashDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("profile_repos");
             });
 
+        modelBuilder.Entity("Planstash.Core.Data.Entities.QuestionEntity", b =>
+            {
+                b.Property<long>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("id");
+
+                b.Property<string>("Actor")
+                    .IsRequired()
+                    .HasColumnType("TEXT")
+                    .HasColumnName("actor");
+
+                b.Property<string>("Answer")
+                    .HasColumnType("TEXT")
+                    .HasColumnName("answer");
+
+                b.Property<string>("AnsweredAt")
+                    .HasColumnType("TEXT")
+                    .HasColumnName("answered_at");
+
+                b.Property<string>("AnsweredBy")
+                    .HasColumnType("TEXT")
+                    .HasColumnName("answered_by");
+
+                b.Property<string>("At")
+                    .IsRequired()
+                    .HasColumnType("TEXT")
+                    .HasColumnName("at");
+
+                b.Property<long>("PlanId")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("plan_id");
+
+                b.Property<string>("Text")
+                    .IsRequired()
+                    .HasColumnType("TEXT")
+                    .HasColumnName("text");
+
+                b.HasKey("Id");
+
+                b.HasIndex(new[] { "PlanId", "Id" }, "plan_questions_plan");
+
+                b.ToTable("plan_questions");
+            });
+
         modelBuilder.Entity("Planstash.Core.Data.Entities.RepoEntity", b =>
             {
                 b.Property<long>("Id")
@@ -707,6 +752,17 @@ partial class PlanstashDbContextModelSnapshot : ModelSnapshot
                     .HasForeignKey("ProfileId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
+            });
+
+        modelBuilder.Entity("Planstash.Core.Data.Entities.QuestionEntity", b =>
+            {
+                b.HasOne("Planstash.Core.Data.Entities.PlanEntity", "Plan")
+                    .WithMany()
+                    .HasForeignKey("PlanId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("Plan");
             });
 
         modelBuilder.Entity("Planstash.Core.Data.Entities.RepoEntity", b =>

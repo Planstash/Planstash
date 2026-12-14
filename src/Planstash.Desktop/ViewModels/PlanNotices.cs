@@ -35,6 +35,7 @@ internal sealed class PlanNotices(Func<string, IReadOnlyList<PlanNote>> notes)
                 && plan.Status is not (PlanStatus.Closed or PlanStatus.Cancelled)
                 && old.BlockedBy.All(_known.ContainsKey))
                 found.Add(new(Strings.NotifyUnblocked, body));
+            if (plan.Waiting && !old.Waiting) found.Add(new(Strings.NotifyQuestion, body));
             if (plan.Claim is { IsStale: true } && old.Claim is not { IsStale: true })
                 found.Add(new(Strings.NotifyStale, body));
         }

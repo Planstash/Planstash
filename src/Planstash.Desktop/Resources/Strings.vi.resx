@@ -937,4 +937,28 @@
   <data name="RestoreDecision" xml:space="preserve">
     <value>Khôi phục</value>
   </data>
+  <data name="WaitingForYou" xml:space="preserve">
+    <value>Đang chờ bạn</value>
+  </data>
+  <data name="WaitingBanner" xml:space="preserve">
+    <value>Đang chờ bạn: {0}</value>
+  </data>
+  <data name="QuestionsTab" xml:space="preserve">
+    <value>Câu hỏi</value>
+  </data>
+  <data name="QuestionAsked" xml:space="preserve">
+    <value>{0} hỏi · {1}</value>
+  </data>
+  <data name="QuestionAnswered" xml:space="preserve">
+    <value>{0} trả lời · {1}</value>
+  </data>
+  <data name="AnswerHint" xml:space="preserve">
+    <value>Trả lời câu hỏi</value>
+  </data>
+  <data name="AnswerAction" xml:space="preserve">
+    <value>Trả lời</value>
+  </data>
+  <data name="NotifyQuestion" xml:space="preserve">
+    <value>Một kế hoạch đang chờ bạn</value>
+  </data>
 </root>

@@ -304,13 +304,14 @@ public sealed class ConflictTests : IDisposable
         Scan();
 
         var detail = new MainViewModel(_catalog.Plans, _catalog.Repositories, _catalog.Accesses, _catalog.Scans,
-            _catalog.Claims, _catalog.Relations, _catalog.Commits, conflicts: _catalog.Conflicts);
+            _catalog.Claims, _catalog.Relations, _catalog.Commits, _catalog.Questions, conflicts: _catalog.Conflicts);
         detail.Selected = detail.Rows.Single(r => r.Id == b);
         await detail.ConflictLookup;
         Assert.Contains(a, detail.ConflictText);
         Assert.Contains("src/view.cs", detail.ConflictText);
 
-        var overview = new ActivityViewModel(_catalog.Activity, _catalog.Conflicts);
+        var overview = new ActivityViewModel(_catalog.Activity, _catalog.Scorecard, _catalog.Conflicts,
+            new DecisionsViewModel(_catalog.Decisions, _catalog.Repositories));
         overview.Refresh();
         var row = Assert.Single(overview.Repositories);
         Assert.Equal(1, row.Overlaps);

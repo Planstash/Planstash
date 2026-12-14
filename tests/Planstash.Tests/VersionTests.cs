@@ -186,7 +186,7 @@ public sealed class VersionTests : IDisposable
         var plan = _catalog.Plans.SavePlan("a", "one");
         Update(plan.Id, "two");
         var model = new MainViewModel(
-            _catalog.Plans, _catalog.Repositories, _catalog.Accesses, _catalog.Scans, _catalog.Claims, _catalog.Relations, _catalog.Commits);
+            _catalog.Plans, _catalog.Repositories, _catalog.Accesses, _catalog.Scans, _catalog.Claims, _catalog.Relations, _catalog.Commits, _catalog.Questions);
 
         model.Selected = Assert.Single(model.Rows);
         model.ShowChanges = true;

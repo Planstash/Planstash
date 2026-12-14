@@ -14,7 +14,8 @@ namespace Planstash.Cli.Mcp;
 public sealed class PlanTools(
     IPlanService plans, IRepositoryService repositories, IAccessLog accessLog, IScanService scans, IClaimService claims,
     IRelationService relations, ISplitService splits, IProfileService profiles, IResumeService resumes, IStalenessService staleness,
-    IConflictService conflicts, IDecisionService decisions)
+    IConflictService conflicts, IDecisionService decisions,
+    IQuestionService questions)
 {
     [McpServerTool(Name = "list_repositories", ReadOnly = true)]
     [Description("List the tracked repositories with their ids.")]
@@ -39,14 +40,15 @@ public sealed class PlanTools(
         [Description("Only plans of this priority: normal or high.")] string? priority = null,
         [Description("Only plans that have all of these tags.")] string[]? tags = null,
         [Description("Only the archive: plans closed or cancelled long ago.")] bool archived = false,
-        [Description("Only open or in-progress plans that may be outdated: referenced files are missing or changed since the plan was last edited. See get_plan for the paths.")] bool stale_only = false) =>
+        [Description("Only open or in-progress plans that may be outdated: referenced files are missing or changed since the plan was last edited. See get_plan for the paths.")] bool stale_only = false,
+        [Description("Only plans waiting for the user's answer to a question from ask_user.")] bool waiting = false) =>
         ToolResults.Run(() =>
         {
             var stale = Refresh();
             var repository = path is null ? null : repositories.FindRepository(path);
             if (repository is not null && repo_id is not null && repo_id != repository.Id)
                 throw new PlanstashException("invalid_input", "Pass either path or repo_id, not both.");
-            var page = plans.ListPlans(repository?.Id ?? repo_id, status, query, limit, cursor, include_missing, group, priority, tags, archived, stale_only);
+            var page = plans.ListPlans(repository?.Id ?? repo_id, status, query, limit, cursor, include_missing, group, priority, tags, archived, stale_only, waiting);
             return new
             {
                 repository,
@@ -147,6 +149,7 @@ public sealed class PlanTools(
                     truncated = pack.Truncated,
                 };
             var shared = conflicts.ForPlan(id);
+            // Questions come before the body too: an open one means the user must answer before the work goes on.
             // The resume block comes before the body so that it is seen even when the plan is long.
             var text = detail.Markdown ?? "";
             var start = Math.Clamp(offset, 0, text.Length);
@@ -158,6 +161,7 @@ public sealed class PlanTools(
                 detail.Dependencies,
                 detail.Dependents,
                 conflicts = shared,
+                questions = detail.Questions,
                 markdown = detail.Markdown is null ? null : text.Substring(start, length),
                 // Set when text remains: ask again with this offset.
                 next_offset = start + length < text.Length ? start + length : (int?)null,
@@ -245,6 +249,15 @@ public sealed class PlanTools(
         [Description("What was done, where it stopped, what is next, each in its own sentence or line.")] string note,
         [Description("Optional new status; 'closed' only when the work is finished. Omit to leave it in progress.")] string? status = null) =>
         ToolResults.Run(() => claims.Release(id, claim_token, note, status, Actor(server)));
+
+    [McpServerTool(Name = "ask_user", Destructive = false)]
+    [Description("Ask the user a question about a plan you cannot answer yourself. The plan then shows as waiting for the user until they answer; the answer appears in get_plan's questions for the next session. Stop and tell the user what you asked. Pass claim_token when you hold the plan.")]
+    public CallToolResult AskUser(
+        McpServer server,
+        [Description("PL-<number>")] string id,
+        [Description("One clear question. Say what you need to know and why it blocks the work.")] string question,
+        [Description("Required when another session holds a live claim on the plan; pass yours when you hold it.")] string? claim_token = null) =>
+        ToolResults.Run(() => questions.Ask(id, question, claim_token, Actor(server)));
 
     [McpServerTool(Name = "link_plans", Destructive = false, Idempotent = true)]
     [Description("Say that a plan waits for another, also across repositories (e.g. frontend waits for the API). Cycles are refused.")]

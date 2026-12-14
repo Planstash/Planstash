@@ -937,4 +937,28 @@
   <data name="RestoreDecision" xml:space="preserve">
     <value>Pulihkan</value>
   </data>
+  <data name="WaitingForYou" xml:space="preserve">
+    <value>Menunggu Anda</value>
+  </data>
+  <data name="WaitingBanner" xml:space="preserve">
+    <value>Menunggu Anda: {0}</value>
+  </data>
+  <data name="QuestionsTab" xml:space="preserve">
+    <value>Pertanyaan</value>
+  </data>
+  <data name="QuestionAsked" xml:space="preserve">
+    <value>Ditanyakan oleh {0} · {1}</value>
+  </data>
+  <data name="QuestionAnswered" xml:space="preserve">
+    <value>Dijawab oleh {0} · {1}</value>
+  </data>
+  <data name="AnswerHint" xml:space="preserve">
+    <value>Jawab pertanyaan</value>
+  </data>
+  <data name="AnswerAction" xml:space="preserve">
+    <value>Jawab</value>
+  </data>
+  <data name="NotifyQuestion" xml:space="preserve">
+    <value>Sebuah rencana menunggu Anda</value>
+  </data>
 </root>

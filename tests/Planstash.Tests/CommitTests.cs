@@ -129,7 +129,7 @@ public sealed class CommitTests : IDisposable
     {
         _catalog.Claims.Claim(_id, new("session", Branch: "main"), "mcp:codex");
         var model = new MainViewModel(_catalog.Plans, _catalog.Repositories, _catalog.Accesses, _catalog.Scans,
-            _catalog.Claims, _catalog.Relations, _catalog.Commits);
+            _catalog.Claims, _catalog.Relations, _catalog.Commits, _catalog.Questions);
 
         model.Selected = model.Rows.Single(r => r.Id == _id);
         await model.CommitLookup;

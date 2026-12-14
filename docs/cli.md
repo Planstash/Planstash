@@ -10,6 +10,7 @@ The `planstash` binary works on the same catalog as the desktop app. From a sour
 | [`stale`](#stale) | List plans the code has moved past |
 | [`conflicts`](#conflicts) | List claimed plans that change the same files |
 | [`set-status`](#set-status) | Change a plan's status |
+| [`answer`](#answer) | Answer a question an agent asked |
 | [`priority`](#priority) | Change a plan's priority |
 | [`split`](#split) | Split a plan into one plan per section under a heading |
 | [`tag`](#tag) | Add and remove tags |
@@ -34,7 +35,7 @@ Finds the repositories under `<folder>` (up to 5 levels deep), reads their plan 
 ## list
 
 ```text
-planstash list [--status <status>] [--query <text>] [--priority <priority>] [--group <name>] [--tag <tag>]... [--archived]
+planstash list [--status <status>] [--query <text>] [--priority <priority>] [--group <name>] [--tag <tag>]... [--archived] [--waiting]
 ```
 
 | Option | Value |
@@ -45,6 +46,7 @@ planstash list [--status <status>] [--query <text>] [--priority <priority>] [--g
 | `--group` | Only the plans of this group |
 | `--tag` | Only the plans with this tag; repeat it to require several |
 | `--archived` | Only the archive |
+| `--waiting` | Only the plans waiting for your answer |
 
 Columns: id, status, priority, repository, title. Unfinished high priority plans come first, then the newest. Archived plans are left out unless `--query` or `--archived` is given.
 
@@ -101,6 +103,18 @@ planstash split <PL-id> --by-heading 1-6 [--group <name>] [--chain]
 ```
 
 Makes one plan per section under the headings of that level (`--by-heading 2` for `##`), each with the section's text and the heading as its title. The new plans and the source go in one group: `--group` names it, otherwise the source's group or one named after the source. `--chain` makes each plan wait for the one before it. A note on the source lists the new plans. The source file is not changed. Text before the first heading stays with the source only.
+
+## answer
+
+```text
+planstash answer <PL-id> <text> [--question <number>]
+```
+
+Answers the oldest open question of the plan, or the one with `--question`. The plan stops waiting once no question is open.
+
+```bash
+planstash answer PL-5 "Keep the old endpoint until v2."
+```
 
 ## set-status
 

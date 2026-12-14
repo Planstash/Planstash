@@ -937,4 +937,28 @@
   <data name="RestoreDecision" xml:space="preserve">
     <value>Herstellen</value>
   </data>
+  <data name="WaitingForYou" xml:space="preserve">
+    <value>Wacht op u</value>
+  </data>
+  <data name="WaitingBanner" xml:space="preserve">
+    <value>Wacht op u: {0}</value>
+  </data>
+  <data name="QuestionsTab" xml:space="preserve">
+    <value>Vragen</value>
+  </data>
+  <data name="QuestionAsked" xml:space="preserve">
+    <value>Gevraagd door {0} · {1}</value>
+  </data>
+  <data name="QuestionAnswered" xml:space="preserve">
+    <value>Beantwoord door {0} · {1}</value>
+  </data>
+  <data name="AnswerHint" xml:space="preserve">
+    <value>Beantwoord de vraag</value>
+  </data>
+  <data name="AnswerAction" xml:space="preserve">
+    <value>Antwoorden</value>
+  </data>
+  <data name="NotifyQuestion" xml:space="preserve">
+    <value>Een plan wacht op u</value>
+  </data>
 </root>
