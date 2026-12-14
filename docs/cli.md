@@ -6,6 +6,7 @@ The `planstash` binary works on the same catalog as the desktop app. From a sour
 | --- | --- |
 | [`scan <folder>`](#scan) | Track a folder and read its plans |
 | [`list`](#list) | List plans |
+| [`next`](#next) | Show what to work on next |
 | [`set-status`](#set-status) | Change a plan's status |
 | [`priority`](#priority) | Change a plan's priority |
 | [`backup`](#backup) | Create, list and restore catalog backups |
@@ -38,6 +39,14 @@ planstash list [--status <status>] [--query <text>] [--priority <priority>] [--g
 | `--group` | Only the plans of this group |
 
 Columns: id, status, priority, repository, title. Unfinished high priority plans come first, then the newest.
+
+## next
+
+```text
+planstash next [--path <folder>] [--limit <n>]
+```
+
+Plans nobody holds and nothing blocks: open ones, and work in progress that was released or whose claim expired. High priority comes first, then handed over work, then what unblocks most, then the oldest. `--path` keeps to the repository containing the folder; `--limit` is 1-20, default 5.
 
 ## priority
 

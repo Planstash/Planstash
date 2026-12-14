@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | `list_repositories` | `query?` | Tracked repositories with their ids |
 | `list_plans` | `repo_id?` `path?` `status?` `query?` `group?` `priority?` `limit?` `cursor?` `include_missing?` | List or search plans, without bodies |
+| `next_plan` | `path?` `repo_id?` `limit?` | Plans nobody holds and nothing blocks, best first |
 | `get_plan` | `id` `max_chars?` `offset?` `include_history?` `include_reads?` | Claim, last handoff, dependencies, text and history |
 | `save_plan` | `title` `markdown` `repo_id?` `request_id?` | Save a new plan in the catalog (no file is written) |
 | `update_plan` | `id` `markdown` `expected_revision` `title?` `claim_token?` | Replace the text of a plan saved in Planstash |

@@ -16,6 +16,12 @@ public interface IPlanService
         string? group = null,
         string? priority = null);
 
+    /// <summary>
+    /// Plans nobody holds and nothing blocks: open ones, and work in progress that was released or whose claim
+    /// expired. High priority first, then handed over work, then what unblocks most, then the oldest.
+    /// </summary>
+    IReadOnlyList<ReadyPlan> ReadyPlans(long? repoId = null, int limit = 1);
+
     /// <summary>Every plan in <see cref="PlanOrder"/> order. For the desktop list, which filters in memory.</summary>
     IReadOnlyList<PlanSummary> AllPlans();
 

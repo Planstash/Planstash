@@ -7,6 +7,7 @@ internal static class ServerInstructions
         Planstash holds the user's plans and is shared by several coding agents, so work can move between them.
 
         To see the plans of the project you are in, call list_plans with "path" set to your working folder.
+        When the user asks what to do next without naming a plan, call next_plan with the same "path".
 
         When the user asks you to work on a plan:
         1. Call get_plan and read "resume": who holds it and the last handoff note.

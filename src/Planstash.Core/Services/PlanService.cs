@@ -87,6 +87,32 @@ internal sealed class PlanService(CatalogDatabase database) : IPlanService
     private static List<PlanSummary> Ordered(IEnumerable<PlanSummary> plans) =>
         plans.OrderByDescending(PlanOrder.Rank).ThenByDescending(p => PlanId.Parse(p.Id)).ToList();
 
+    public IReadOnlyList<ReadyPlan> ReadyPlans(long? repoId = null, int limit = 1)
+    {
+        if (limit is < 1 or > 20) throw Invalid("limit must be between 1 and 20.");
+        using var db = database.Open();
+        CatalogRules.RequireInitialized(db);
+        var all = PlanQueries.Summaries(PlanQueries.Visible(db));
+        var unblocks = all.SelectMany(p => p.BlockedBy).CountBy(id => id).ToDictionary();
+        var handoffs = db.Notes.Where(n => n.Kind == NoteKind.Handoff).Select(n => n.PlanId).Distinct().ToHashSet();
+
+        return all
+            .Where(p => (repoId is null || p.RepoId == repoId)
+                && p.Availability == Availability.Ok
+                && p.BlockedBy.Count == 0
+                && p.Claim is null or { IsStale: true })
+            .Select(p => new ReadyPlan(p,
+                p.Status == PlanStatus.InProgress && (p.Claim is not null || handoffs.Contains(PlanId.Parse(p.Id))),
+                unblocks.GetValueOrDefault(p.Id)))
+            .Where(r => r.Plan.Status == PlanStatus.Open || r.HandedOver)
+            .OrderByDescending(r => PlanOrder.Rank(r.Plan))
+            .ThenByDescending(r => r.HandedOver)
+            .ThenByDescending(r => r.Unblocks)
+            .ThenBy(r => PlanId.Parse(r.Plan.Id))
+            .Take(limit)
+            .ToList();
+    }
+
     public IReadOnlyList<PlanSummary> AllPlans()
     {
         using var db = database.Open();

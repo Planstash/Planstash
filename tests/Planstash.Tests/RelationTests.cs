@@ -93,6 +93,31 @@ public sealed class RelationTests : IDisposable
     }
 
     [Fact]
+    public void WhatIsNextSkipsHeldAndBlockedPlansAndPrefersHandedOverWork()
+    {
+        string[] Next() => _catalog.Plans.ReadyPlans(limit: 20).Select(r => r.Plan.Id).ToArray();
+        var third = _catalog.Plans.SavePlan("Release", "x").Id;
+        _catalog.Relations.AddDependency(_frontend, _backend);
+        // The API goes first: another plan waits for it.
+        Assert.Equal([_backend, third], Next());
+        Assert.Equal(1, _catalog.Plans.ReadyPlans()[0].Unblocks);
+
+        var claim = _catalog.Claims.Claim(third, new("release session"), "mcp:codex");
+        Assert.Equal([_backend], Next());
+
+        _catalog.Claims.Release(third, claim.ClaimToken, "half done", null, "mcp:codex");
+        Assert.Equal([third, _backend], Next());
+        Assert.True(_catalog.Plans.ReadyPlans()[0].HandedOver);
+
+        _catalog.Relations.SetPriority(_backend, PlanPriority.High);
+        Assert.Equal([_backend, third], Next());
+
+        // Set in progress by hand, without a handoff: somebody may be on it.
+        _catalog.Plans.SetStatus(_backend, PlanStatus.InProgress, Plan(_backend).Revision);
+        Assert.Equal([third], Next());
+    }
+
+    [Fact]
     public void PriorityChangesAreRecordedOnce()
     {
         _catalog.Relations.SetPriority(_backend, PlanPriority.High, "mcp:claude");
