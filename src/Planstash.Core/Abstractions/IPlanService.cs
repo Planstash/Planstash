@@ -14,7 +14,8 @@ public interface IPlanService
         string? cursor = null,
         bool includeMissing = false,
         string? group = null,
-        string? priority = null);
+        string? priority = null,
+        IReadOnlyCollection<string>? tags = null);
 
     /// <summary>
     /// Plans nobody holds and nothing blocks: open ones, and work in progress that was released or whose claim

@@ -27,6 +27,7 @@ try
         "set-status" => ActivatorUtilities.CreateInstance<SetStatusCommand>(services),
         "next" => ActivatorUtilities.CreateInstance<NextCommand>(services),
         "priority" => ActivatorUtilities.CreateInstance<PriorityCommand>(services),
+        "tag" => ActivatorUtilities.CreateInstance<TagCommand>(services),
         "backup" => ActivatorUtilities.CreateInstance<BackupCommand>(services),
         "tui" => ActivatorUtilities.CreateInstance<TuiCommand>(services),
         "mcp" => new McpCommand(),
@@ -40,9 +41,10 @@ try
     if (code == 2)
         Console.Error.WriteLine("""
             planstash scan <folder>
-            planstash list [--status <status>] [--query <text>] [--priority <priority>] [--group <name>]
+            planstash list [--status <status>] [--query <text>] [--priority <priority>] [--group <name>] [--tag <tag>]...
             planstash next [--path <folder>] [--limit <n>]
             planstash priority <PL-id> normal|high
+            planstash tag <PL-id> +<tag>|-<tag>...
             planstash set-status <PL-id> <status> [--note <text>]
             planstash backup create [--to <file>] | list | restore <file or name> [--yes]
             planstash tui

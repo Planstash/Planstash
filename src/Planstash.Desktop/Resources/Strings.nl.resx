@@ -691,4 +691,13 @@
   <data name="NormalPriority" xml:space="preserve">
     <value>Normale prioriteit</value>
   </data>
+  <data name="TagsLabel" xml:space="preserve">
+    <value>Tags</value>
+  </data>
+  <data name="AllTags" xml:space="preserve">
+    <value>Alle tags</value>
+  </data>
+  <data name="TagsHint" xml:space="preserve">
+    <value>Tags, gescheiden door komma's</value>
+  </data>
 </root>

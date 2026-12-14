@@ -51,8 +51,10 @@ internal sealed class PlanService(CatalogDatabase database) : IPlanService
         string? cursor = null,
         bool includeMissing = false,
         string? group = null,
-        string? priority = null)
+        string? priority = null,
+        IReadOnlyCollection<string>? tags = null)
     {
+        var wanted = (tags ?? []).Select(TagNames.Normalize).ToList();
         if (priority is not null && !PlanPriority.All.Contains(priority))
             throw Invalid($"priority must be one of: {string.Join(", ", PlanPriority.All)}.");
         if (limit is < 1 or > 100) throw Invalid("limit must be between 1 and 100.");
@@ -70,6 +72,7 @@ internal sealed class PlanService(CatalogDatabase database) : IPlanService
                 && (statuses is not { Count: > 0 } || statuses.Contains(p.Status))
                 && (includeMissing || p.Availability != Availability.Missing)
                 && (priority is null || p.Priority == priority)
+                && wanted.All(p.Tags.Contains)
                 && (CatalogRules.Matches(query, p.Title, p.Repo, p.Path) || inText.Contains(p.Id)))
             .ToList();
         var rest = all.Where(p => PlanOrder.Rank(p) < after.Rank
@@ -185,7 +188,7 @@ internal sealed class PlanService(CatalogDatabase database) : IPlanService
     // Found by a scan and never worked with: dropping such a record loses nothing a person or agent did.
     private static IQueryable<PlanEntity> Untouched(PlanstashDbContext db) =>
         PlanQueries.Visible(db).AsNoTracking().Where(p => p.Source == PlanSource.File && p.Availability == Availability.Ok
-            && p.LocalStatus == null && p.GroupId == null && p.Priority == PlanPriority.Normal
+            && p.LocalStatus == null && p.GroupId == null && p.Priority == PlanPriority.Normal && !p.Tags.Any()
             && p.Claim == null && !p.Notes.Any() && !db.ClaimLog.Any(c => c.PlanId == p.Id)
             && !db.Links.Any(l => l.PlanId == p.Id || l.DependsOnId == p.Id));
 

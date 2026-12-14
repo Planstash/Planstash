@@ -8,6 +8,7 @@ Notable changes are listed here. The format follows [Keep a Changelog](https://k
 
 - Unfinished high priority plans come first in every list. Filter by priority in the sidebar, the terminal UI (`h`, `H`), `planstash list --priority` and `list_plans`, and set it with `planstash priority`.
 - `next_plan` and `planstash next` show the plans nobody holds and nothing blocks, best first.
+- Free tags on plans: filter by them in the sidebar, the terminal UI, `planstash list --tag` and `list_plans`, and set them in the app, with `planstash tag` or `set_plan_details`.
 - Start at login, hidden behind the tray icon (macOS and Windows).
 - Opening the app again shows the running one instead of starting a second copy.
 

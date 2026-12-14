@@ -12,9 +12,11 @@ Adding a folder first shows its repositories and Markdown files, with common pla
 
 Removing a folder hides its plans and keeps their history. Adding it again brings them back.
 
-## Dependencies, priority and groups
+## Dependencies, priority, groups and tags
 
 A plan can wait for others, also across repositories, for example a screen waiting for its API. Until they are finished it shows as blocked. That is a warning, not a lock, and cycles are refused. Plans can be marked high priority and grouped. Set these in the **Relations** tab, or let an agent use `link_plans` and `set_plan_details`. Priority can also be set for several selected plans from their right-click menu. Unfinished high priority plans come first in every list, and **High priority** in the sidebar shows only them. To get the next thing to do, ask an agent (`next_plan`) or run `planstash next`.
+
+Tags such as `backend` or `bug` say what a plan is about; priority is not a tag. A plan has up to 8 of them, each one word of letters, digits, `-` or `_`. Type them in the **Relations** tab, use `planstash tag` or press `t` in the terminal UI. The sidebar then filters by tag, and searching `#bug` finds it too.
 
 ## Activity
 

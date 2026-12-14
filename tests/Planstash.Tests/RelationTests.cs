@@ -118,6 +118,25 @@ public sealed class RelationTests : IDisposable
     }
 
     [Fact]
+    public void TagsAreNormalizedFilterTheListAndAreNotAPriority()
+    {
+        _catalog.Relations.ChangeTags(_backend, ["#Backend", "api", "backend"]);
+        _catalog.Relations.ChangeTags(_backend, ["api"]);
+        Assert.Equal(["api", "backend"], Plan(_backend).Tags);
+        Assert.Single(_catalog.Claims.ListNotes(_backend), n => n.Kind == NoteKind.Change);
+        Assert.Equal(_backend, Assert.Single(_catalog.Plans.ListPlans(tags: ["API", "backend"]).Plans).Id);
+        Assert.Empty(_catalog.Plans.ListPlans(tags: ["api", "web"]).Plans);
+
+        foreach (var bad in new[] { "high", "two words", "", new string('x', 33) })
+            Assert.Equal("invalid_input",
+                Assert.Throws<PlanstashException>(() => _catalog.Relations.ChangeTags(_backend, [bad])).Code);
+        Assert.Throws<PlanstashException>(() => _catalog.Relations.ChangeTags(_backend, [.. Enumerable.Range(0, 7).Select(i => $"t{i}")]));
+
+        _catalog.Relations.ChangeTags(_backend, remove: ["API", "backend"]);
+        Assert.Empty(Plan(_backend).Tags);
+    }
+
+    [Fact]
     public void PriorityChangesAreRecordedOnce()
     {
         _catalog.Relations.SetPriority(_backend, PlanPriority.High, "mcp:claude");

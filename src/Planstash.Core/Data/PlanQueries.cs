@@ -23,6 +23,7 @@ internal static class PlanQueries
             Repo = p.Repo != null && p.Repo.Root.RemovedAt == null ? p.Repo.Name : null,
             Group = p.Group != null ? p.Group.Name : null,
             p.Claim,
+            Tags = p.Tags.Select(t => t.Name).ToList(),
             LastNoteAt = p.Notes.Max(n => (string?)n.At),
             // Unfinished, visible plans this one waits for.
             BlockedBy = p.Dependencies
@@ -48,7 +49,7 @@ internal static class PlanQueries
                 : x.BlockedBy.Order().Select(PlanId.Format).ToArray();
             return new PlanSummary(PlanId.Format(p.Id), p.Title, x.RepoId, x.Repo, status, p.FileStatus, p.Source, p.RelPath,
                 p.Availability, p.Revision, p.UpdatedAt, claim, x.LastNoteAt, p.TasksDone, p.TasksTotal, p.Priority, x.Group,
-                blockedBy);
+                blockedBy, x.Tags.Order(StringComparer.Ordinal).ToArray());
         })
         .ToList();
 

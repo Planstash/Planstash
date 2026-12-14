@@ -691,4 +691,13 @@
   <data name="NormalPriority" xml:space="preserve">
     <value>Ưu tiên bình thường</value>
   </data>
+  <data name="TagsLabel" xml:space="preserve">
+    <value>Thẻ</value>
+  </data>
+  <data name="AllTags" xml:space="preserve">
+    <value>Tất cả thẻ</value>
+  </data>
+  <data name="TagsHint" xml:space="preserve">
+    <value>Các thẻ, cách nhau bằng dấu phẩy</value>
+  </data>
 </root>

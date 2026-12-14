@@ -691,4 +691,13 @@
   <data name="NormalPriority" xml:space="preserve">
     <value>一般優先順序</value>
   </data>
+  <data name="TagsLabel" xml:space="preserve">
+    <value>標籤</value>
+  </data>
+  <data name="AllTags" xml:space="preserve">
+    <value>所有標籤</value>
+  </data>
+  <data name="TagsHint" xml:space="preserve">
+    <value>標籤，以逗號分隔</value>
+  </data>
 </root>

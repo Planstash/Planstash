@@ -9,11 +9,12 @@ using Planstash.Desktop.Resources;
 
 namespace Planstash.Desktop.ViewModels;
 
-/// <summary>Priority, group and dependencies of the selected plan.</summary>
+/// <summary>Priority, group, tags and dependencies of the selected plan.</summary>
 public sealed partial class RelationsViewModel(IRelationService relations) : ObservableObject
 {
     private string? _id;
     private bool _loading;
+    private IReadOnlyList<string> _tags = [];
 
     /// <summary>Raised after a change, with an error message when it was refused.</summary>
     public event Action<string?>? Changed;
@@ -25,6 +26,7 @@ public sealed partial class RelationsViewModel(IRelationService relations) : Obs
 
     [ObservableProperty] public partial bool IsHighPriority { get; set; }
     [ObservableProperty] public partial string GroupName { get; set; } = "";
+    [ObservableProperty] public partial string TagText { get; set; } = "";
     [ObservableProperty] public partial string NewDependency { get; set; } = "";
     [ObservableProperty] public partial string? BlockedText { get; set; }
 
@@ -38,6 +40,9 @@ public sealed partial class RelationsViewModel(IRelationService relations) : Obs
         IsHighPriority = plan.Priority == PlanPriority.High;
         if (!same || GroupName.Length == 0) GroupName = plan.Group ?? "";
         if (!same) NewDependency = "";
+        // Unchanged text follows the plan, also when an agent tags it; typed text stays.
+        if (!same || TagText == string.Join(", ", _tags)) TagText = string.Join(", ", plan.Tags);
+        _tags = plan.Tags;
         Fill(Dependencies, detail.Dependencies.Select(d => new RelationRow(d)));
         Fill(Dependents, detail.Dependents.Select(d => new RelationRow(d)));
         Fill(Candidates, all.Where(p => p.Id != plan.Id && p.Availability != Availability.Missing)
@@ -64,6 +69,14 @@ public sealed partial class RelationsViewModel(IRelationService relations) : Obs
 
     [RelayCommand]
     private void SetGroup() => Apply(id => relations.SetGroup(id, GroupName));
+
+    [RelayCommand]
+    private void SetTags()
+    {
+        var wanted = TagNames.Split(TagText);
+        var current = _tags;
+        Apply(id => relations.ChangeTags(id, wanted.Except(current).ToList(), current.Except(wanted).ToList()));
+    }
 
     [RelayCommand]
     private void AddDependency()

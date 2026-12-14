@@ -7,7 +7,7 @@
 | Tool | Parameters (`?` optional) | Purpose |
 | --- | --- | --- |
 | `list_repositories` | `query?` | Tracked repositories with their ids |
-| `list_plans` | `repo_id?` `path?` `status?` `query?` `group?` `priority?` `limit?` `cursor?` `include_missing?` | List or search plans, without bodies |
+| `list_plans` | `repo_id?` `path?` `status?` `query?` `group?` `priority?` `tags?` `limit?` `cursor?` `include_missing?` | List or search plans, without bodies |
 | `next_plan` | `path?` `repo_id?` `limit?` | Plans nobody holds and nothing blocks, best first |
 | `get_plan` | `id` `max_chars?` `offset?` `include_history?` `include_reads?` | Claim, last handoff, dependencies, text and history |
 | `save_plan` | `title` `markdown` `repo_id?` `request_id?` | Save a new plan in the catalog (no file is written) |
@@ -17,7 +17,7 @@
 | `add_plan_note` | `id` `body` `kind?` `claim_token?` `branch?` `head_commit?` | Leave a `handoff`, `progress` or `decision` note |
 | `release_plan` | `id` `claim_token` `note` `status?` | End the claim with a handoff |
 | `link_plans` | `id` `depends_on` `remove?` | Add or remove a dependency; cycles are refused |
-| `set_plan_details` | `id` `priority?` `group?` | Priority (`normal`, `high`) and group |
+| `set_plan_details` | `id` `priority?` `group?` `add_tags?` `remove_tags?` | Priority (`normal`, `high`), group and tags |
 
 ## Plans of the current project
 

@@ -18,6 +18,7 @@ internal sealed class PlanstashDbContext(DbContextOptions<PlanstashDbContext> op
     public DbSet<NoteEntity> Notes => Set<NoteEntity>();
     public DbSet<LinkEntity> Links => Set<LinkEntity>();
     public DbSet<GroupEntity> Groups => Set<GroupEntity>();
+    public DbSet<TagEntity> Tags => Set<TagEntity>();
     public DbSet<ScanLeaseEntity> ScanLeases => Set<ScanLeaseEntity>();
     public DbSet<MetaEntity> Meta => Set<MetaEntity>();
     public DbSet<RepoRuleEntity> RepoRules => Set<RepoRuleEntity>();
@@ -49,6 +50,7 @@ internal sealed class PlanstashDbContext(DbContextOptions<PlanstashDbContext> op
             e.HasOne(x => x.Group).WithMany().HasForeignKey(x => x.GroupId).OnDelete(DeleteBehavior.Restrict);
             e.HasOne(x => x.Claim).WithOne().HasForeignKey<ClaimEntity>(x => x.PlanId).OnDelete(DeleteBehavior.Restrict);
             e.HasMany(x => x.Notes).WithOne(x => x.Plan).HasForeignKey(x => x.PlanId).OnDelete(DeleteBehavior.Restrict);
+            e.HasMany(x => x.Tags).WithOne().HasForeignKey(x => x.PlanId).OnDelete(DeleteBehavior.Restrict);
             e.HasMany(x => x.Dependencies).WithOne().HasForeignKey(x => x.PlanId).OnDelete(DeleteBehavior.Restrict);
         });
         modelBuilder.Entity<EventEntity>(e =>
@@ -89,6 +91,11 @@ internal sealed class PlanstashDbContext(DbContextOptions<PlanstashDbContext> op
             e.ToTable("plan_groups");
             e.Property(x => x.Name).UseCollation("NOCASE");
             e.HasIndex(x => x.Name).IsUnique();
+        });
+        modelBuilder.Entity<TagEntity>(e =>
+        {
+            e.ToTable("plan_tags");
+            e.HasKey(x => new { x.PlanId, x.Name });
         });
         modelBuilder.Entity<ScanLeaseEntity>(e =>
         {

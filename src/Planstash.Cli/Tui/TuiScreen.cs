@@ -10,7 +10,7 @@ namespace Planstash.Cli.Tui;
 /// <summary>The Terminal.Gui layout over <see cref="TuiModel"/>: a list, the selected plan and a search box.</summary>
 internal static class TuiScreen
 {
-    private const string Keys = "o open  p progress  c closed  x cancel  h/H priority  f filter  / search  r reload  q quit";
+    private const string Keys = "o open  p progress  c closed  x cancel  h/H priority  t tags  f filter  / search  r reload  q quit";
 
     public static void Run(TuiModel model)
     {
@@ -20,7 +20,10 @@ internal static class TuiScreen
         var list = new ListView { X = 0, Y = 1, Width = Dim.Percent(55), Height = Dim.Fill(1) };
         var detail = new Markdown { X = Pos.Right(list) + 1, Y = 1, Width = Dim.Fill(), Height = Dim.Fill(1), CanFocus = true };
         var status = new Label { X = 0, Y = Pos.AnchorEnd(1), Width = Dim.Fill(), Text = Keys };
-        window.Add(new Label { X = 0, Y = 0, Text = "Search:" }, search, list, detail, status);
+        // Replaces the key line while tags are typed.
+        var tagLabel = new Label { X = 0, Y = Pos.AnchorEnd(1), Text = "Tags (a -b):", Visible = false };
+        var tags = new TextField { X = 13, Y = Pos.AnchorEnd(1), Width = Dim.Fill(), Visible = false };
+        window.Add(new Label { X = 0, Y = 0, Text = "Search:" }, search, list, detail, status, tagLabel, tags);
 
         var selected = 0;
         void ShowDetail() => detail.Text = model.Detail(list.SelectedItem ?? -1);
@@ -31,6 +34,14 @@ internal static class TuiScreen
             window.Title = model.Title;
             status.Text = model.Message.Length > 0 ? $"{model.Message}   {Keys}" : Keys;
             ShowDetail();
+        }
+        void EditTags(bool editing)
+        {
+            tags.Visible = tagLabel.Visible = editing;
+            status.Visible = !editing;
+            tags.Text = "";
+            if (editing) tags.SetFocus();
+            else list.SetFocus();
         }
         void Change(string value)
         {
@@ -50,6 +61,19 @@ internal static class TuiScreen
         // Handled at the application, before the list uses letters to jump and before Esc quits.
         app.Keyboard.KeyDown += (_, key) =>
         {
+            if (tags.HasFocus)
+            {
+                if (key != Key.Enter && key != Key.Esc) return;
+                if (key == Key.Enter)
+                {
+                    selected = list.SelectedItem ?? 0;
+                    model.ChangeTags(selected, tags.Text);
+                }
+                EditTags(false);
+                Show();
+                key.Handled = true;
+                return;
+            }
             if (search.HasFocus)
             {
                 if (key != Key.Enter && key != Key.Esc && key != Key.CursorDown) return;
@@ -74,6 +98,7 @@ internal static class TuiScreen
                     selected = 0;
                     Show();
                     break;
+                case "t" when model.Plans.Count > 0: EditTags(true); break;
                 case "f":
                     model.NextFilter();
                     selected = 0;

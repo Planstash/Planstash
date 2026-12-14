@@ -691,4 +691,13 @@
   <data name="NormalPriority" xml:space="preserve">
     <value>Normalny priorytet</value>
   </data>
+  <data name="TagsLabel" xml:space="preserve">
+    <value>Tagi</value>
+  </data>
+  <data name="AllTags" xml:space="preserve">
+    <value>Wszystkie tagi</value>
+  </data>
+  <data name="TagsHint" xml:space="preserve">
+    <value>Tagi oddzielone przecinkami</value>
+  </data>
 </root>

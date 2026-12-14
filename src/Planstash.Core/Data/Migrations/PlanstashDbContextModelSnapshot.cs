@@ -14,7 +14,7 @@ partial class PlanstashDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261207133740_Initial";
+    public override string LastMigrationId => "20261214221153_AddPlanTags";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -512,6 +512,21 @@ partial class PlanstashDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("scan_lease");
             });
 
+        modelBuilder.Entity("Planstash.Core.Data.Entities.TagEntity", b =>
+            {
+                b.Property<long>("PlanId")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("plan_id");
+
+                b.Property<string>("Name")
+                    .HasColumnType("TEXT")
+                    .HasColumnName("name");
+
+                b.HasKey("PlanId", "Name");
+
+                b.ToTable("plan_tags");
+            });
+
         modelBuilder.Entity("Planstash.Core.Data.Entities.AccessEntity", b =>
             {
                 b.HasOne("Planstash.Core.Data.Entities.PlanEntity", "Plan")
@@ -610,6 +625,15 @@ partial class PlanstashDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("Root");
             });
 
+        modelBuilder.Entity("Planstash.Core.Data.Entities.TagEntity", b =>
+            {
+                b.HasOne("Planstash.Core.Data.Entities.PlanEntity", null)
+                    .WithMany("Tags")
+                    .HasForeignKey("PlanId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+            });
+
         modelBuilder.Entity("Planstash.Core.Data.Entities.PlanEntity", b =>
             {
                 b.Navigation("Claim");
@@ -617,6 +641,8 @@ partial class PlanstashDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("Dependencies");
 
                 b.Navigation("Notes");
+
+                b.Navigation("Tags");
             });
 #pragma warning restore 612, 618
     }

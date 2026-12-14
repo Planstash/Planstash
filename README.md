@@ -32,7 +32,7 @@ Plans written with coding agents end up scattered across repositories, and the n
 
 - **One list** with status, repository and group filters, full-text search and checklist progress.
 - **Handoffs:** an agent claims a plan, leaves progress notes and releases it with a note for the next one.
-- **Dependencies, priority and groups**, also across repositories.
+- **Dependencies, priority, groups and tags**, also across repositories.
 - **Activity** per repository and agent, including work that looks stuck.
 - **Triage** for old or unclassified plans, and a **quick note** shortcut.
 - **Backups**, daily and before every upgrade or restore.

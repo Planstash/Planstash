@@ -41,6 +41,34 @@ internal sealed class RelationService(CatalogDatabase database) : IRelationServi
         });
     }
 
+    public PlanSummary ChangeTags(
+        string id, IReadOnlyCollection<string>? add = null, IReadOnlyCollection<string>? remove = null, string actor = "user")
+    {
+        var adding = (add ?? []).Select(TagNames.Normalize).Distinct().ToList();
+        var removing = (remove ?? []).Select(TagNames.Normalize).ToHashSet();
+        foreach (var tag in adding)
+        {
+            if (!TagNames.IsValid(tag))
+                throw Invalid($"'{tag}' is not a tag: use up to {TagNames.MaxLength} letters, digits, '-' or '_'.");
+            if (PlanPriority.All.Contains(tag)) throw Invalid($"'{tag}' is a priority; set the priority instead.");
+        }
+        return Change(id, actor, (db, key) =>
+        {
+            var current = db.Tags.Where(t => t.PlanId == key).ToList();
+            var dropped = current.Where(t => removing.Contains(t.Name)).ToList();
+            var kept = current.Select(t => t.Name).Except(dropped.Select(t => t.Name)).ToHashSet();
+            var added = adding.Where(t => !kept.Contains(t)).ToList();
+            if (dropped.Count == 0 && added.Count == 0) return null;
+            if (kept.Count + added.Count > TagNames.MaxPerPlan) throw Invalid($"A plan has at most {TagNames.MaxPerPlan} tags.");
+
+            // A tag removed and added in one call stays as it was.
+            db.Tags.RemoveRange(dropped.Where(t => !added.Contains(t.Name)));
+            db.Tags.AddRange(added.Where(t => dropped.All(d => d.Name != t)).Select(t => new TagEntity { PlanId = key, Name = t }));
+            var names = kept.Concat(added).Order(StringComparer.Ordinal).ToList();
+            return names.Count == 0 ? "Tags removed." : $"Tags: {string.Join(", ", names)}.";
+        });
+    }
+
     public PlanSummary SetGroup(string id, string? group, string actor = "user")
     {
         var name = group?.Trim() ?? "";

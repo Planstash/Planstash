@@ -108,6 +108,12 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty] public partial bool HasGroups { get; set; }
 
     partial void OnSelectedGroupChanged(GroupOption? value) => ApplyFilter();
+
+    public ObservableCollection<TagOption> Tags { get; } = [];
+    [ObservableProperty] public partial TagOption? SelectedTag { get; set; }
+    [ObservableProperty] public partial bool HasTags { get; set; }
+
+    partial void OnSelectedTagChanged(TagOption? value) => ApplyFilter();
     public ObservableCollection<PlanRow> Rows { get; } = [];
     public ObservableCollection<LogLine> History { get; } = [];
     public ObservableCollection<LogLine> Accesses { get; } = [];
@@ -214,6 +220,14 @@ public sealed partial class MainViewModel : ObservableObject
         Groups.Add(new(null, Strings.AllGroups, ""));
         foreach (var g in groups) Groups.Add(new(g.Name, g.Name, $"{g.Done}/{g.Total}"));
         SelectedGroup = Groups.FirstOrDefault(g => g.Name == group) ?? Groups[0];
+
+        var tag = SelectedTag?.Name;
+        var tags = present.SelectMany(p => p.Tags).CountBy(t => t).OrderBy(t => t.Key, StringComparer.CurrentCulture).ToList();
+        HasTags = tags.Count > 0;
+        Tags.Clear();
+        Tags.Add(new(null, Strings.AllTags, null));
+        foreach (var (name, count) in tags) Tags.Add(new(name, $"#{name}", count));
+        SelectedTag = Tags.FirstOrDefault(t => t.Name == tag) ?? Tags[0];
     }
 
     [RelayCommand]
@@ -233,7 +247,8 @@ public sealed partial class MainViewModel : ObservableObject
     {
         if (_reloading) return;
         var scope = _all.Where(p => (SelectedRepo?.Id is not { } id || p.RepoId == id)
-            && (SelectedGroup?.Name is not { } group || string.Equals(p.Group, group, StringComparison.OrdinalIgnoreCase))).ToList();
+            && (SelectedGroup?.Name is not { } group || string.Equals(p.Group, group, StringComparison.OrdinalIgnoreCase))
+            && (SelectedTag?.Name is not { } tag || p.Tags.Contains(tag))).ToList();
         foreach (var counter in Counters)
             counter.Count = scope.Count(p => (counter.Value == "" || p.Status == counter.Value) && p.Availability != Availability.Missing);
         MissingCount = scope.Count(p => p.Availability == Availability.Missing);
@@ -255,7 +270,7 @@ public sealed partial class MainViewModel : ObservableObject
                 && (!HighOnly || p.Priority == PlanPriority.High)
                 && (string.IsNullOrWhiteSpace(Search)
                     || inText!.Contains(p.Id)
-                    || new[] { p.Title, p.Repo, p.Path }.Any(f => f is not null && compare.IndexOf(f, Search.Trim(), CompareOptions.IgnoreCase) >= 0)))
+                    || new[] { p.Title, p.Repo, p.Path }.Concat(p.Tags.Select(t => $"#{t}")).Any(f => f is not null && compare.IndexOf(f, Search.Trim(), CompareOptions.IgnoreCase) >= 0)))
             .Select(p => new PlanRow(p))
             .ToList();
 
@@ -439,6 +454,7 @@ public sealed partial class MainViewModel : ObservableObject
         ShowMissing = false;
         HighOnly = false;
         SelectedGroup = Groups.FirstOrDefault();
+        SelectedTag = Tags.FirstOrDefault();
         SelectedRepo = Repos.FirstOrDefault(r => r.Id == repoId) ?? Repos.FirstOrDefault();
         ApplyFilter();
     }
@@ -453,6 +469,7 @@ public sealed partial class MainViewModel : ObservableObject
         ShowMissing = _all.Any(p => p.Id == id && p.Availability == Availability.Missing);
         SelectedRepo = Repos.FirstOrDefault();
         SelectedGroup = Groups.FirstOrDefault();
+        SelectedTag = Tags.FirstOrDefault();
         ApplyFilter();
         Selected = Rows.FirstOrDefault(r => r.Id == id);
     }

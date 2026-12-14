@@ -18,4 +18,5 @@ public sealed record PlanSummary(
     int TasksTotal,
     string Priority,
     string? Group,
-    IReadOnlyList<string> BlockedBy);
+    IReadOnlyList<string> BlockedBy,
+    IReadOnlyList<string> Tags);

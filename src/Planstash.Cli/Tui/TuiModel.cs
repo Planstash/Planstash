@@ -24,7 +24,7 @@ internal sealed class TuiModel(IPlanService plans, IRelationService relations)
     public string Message { get; private set; } = "";
 
     public IReadOnlyList<string> Rows => Plans
-        .Select(p => $"{p.Id,-7} {p.Status,-11} {(p.Priority == PlanPriority.High ? "↑" : " ")} {Cut(p.Repo ?? "-", 14),-14} {p.Title}")
+        .Select(p => $"{p.Id,-7} {p.Status,-11} {(p.Priority == PlanPriority.High ? "↑" : " ")} {Cut(p.Repo ?? "-", 14),-14} {p.Title}{Hashtags(p)}")
         .ToList();
 
     public string Title => $"Planstash · {Filter ?? "all"}{(HighOnly ? " · high" : "")} · {Plans.Count}";
@@ -37,7 +37,7 @@ internal sealed class TuiModel(IPlanService plans, IRelationService relations)
                 && (Filter is null || p.Status == Filter)
                 && (!HighOnly || p.Priority == PlanPriority.High)
                 && (Search.Trim().Length == 0 || inText.Contains(p.Id)
-                    || new[] { p.Id, p.Title, p.Repo, p.Path }.Any(f =>
+                    || new[] { p.Id, p.Title, p.Repo, p.Path, Hashtags(p) }.Any(f =>
                         f?.Contains(Search.Trim(), StringComparison.CurrentCultureIgnoreCase) == true)))
             .ToList();
     }
@@ -82,6 +82,7 @@ internal sealed class TuiModel(IPlanService plans, IRelationService relations)
             {
                 string.Join("  ·  ", new[] { plan.Id, plan.Status, plan.Repo, plan.Path }.OfType<string>()),
             };
+            if (plan.Tags.Count > 0) lines.Add(Hashtags(plan).Trim());
             if (plan.Claim is { } claim)
                 lines.Add($"{(claim.IsStale ? "Stale claim" : "Held")}: {claim.SessionLabel} ({claim.Actor})");
             if (plan.BlockedBy.Count > 0) lines.Add($"Blocked by {string.Join(", ", plan.BlockedBy)}");
@@ -115,6 +116,28 @@ internal sealed class TuiModel(IPlanService plans, IRelationService relations)
         }
         Reload();
     }
+
+    /// <summary>Adds and removes tags as typed: "backend -old".</summary>
+    public void ChangeTags(int index, string text)
+    {
+        if (index < 0 || index >= Plans.Count) return;
+        var words = text.Split([',', ' '], StringSplitOptions.RemoveEmptyEntries);
+        if (words.Length == 0) return;
+        try
+        {
+            var changed = relations.ChangeTags(Plans[index].Id,
+                words.Where(w => w[0] != '-').Select(w => w.TrimStart('+')).ToList(),
+                words.Where(w => w[0] == '-').Select(w => w[1..]).ToList());
+            Message = $"{changed.Id}:{Hashtags(changed)}";
+        }
+        catch (PlanstashException e)
+        {
+            Message = e.Message;
+        }
+        Reload();
+    }
+
+    private static string Hashtags(PlanSummary plan) => string.Concat(plan.Tags.Select(t => $" #{t}"));
 
     private static string Cut(string text, int length) => text.Length <= length ? text : text[..(length - 1)] + "…";
 }

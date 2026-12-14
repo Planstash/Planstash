@@ -26,6 +26,7 @@ internal sealed class PlanEntity
     public long? GroupId { get; set; }
     public GroupEntity? Group { get; set; }
     public ClaimEntity? Claim { get; set; }
+    public ICollection<TagEntity> Tags { get; } = [];
     public ICollection<NoteEntity> Notes { get; } = [];
     public ICollection<LinkEntity> Dependencies { get; } = [];
 }

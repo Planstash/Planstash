@@ -32,14 +32,15 @@ public sealed class PlanTools(
         [Description("Also list plans whose file no longer exists.")] bool include_missing = false,
         [Description("Your working folder (absolute). Lists the plans of the repository containing it; do not combine with repo_id.")] string? path = null,
         [Description("Only plans in this group.")] string? group = null,
-        [Description("Only plans of this priority: normal or high.")] string? priority = null) =>
+        [Description("Only plans of this priority: normal or high.")] string? priority = null,
+        [Description("Only plans that have all of these tags.")] string[]? tags = null) =>
         ToolResults.Run(() =>
         {
             var stale = Refresh();
             var repository = path is null ? null : repositories.FindRepository(path);
             if (repository is not null && repo_id is not null && repo_id != repository.Id)
                 throw new PlanstashException("invalid_input", "Pass either path or repo_id, not both.");
-            var page = plans.ListPlans(repository?.Id ?? repo_id, status, query, limit, cursor, include_missing, group, priority);
+            var page = plans.ListPlans(repository?.Id ?? repo_id, status, query, limit, cursor, include_missing, group, priority, tags);
             return new
             {
                 repository,
@@ -189,19 +190,23 @@ public sealed class PlanTools(
             : relations.AddDependency(id, depends_on, Actor(server)));
 
     [McpServerTool(Name = "set_plan_details", Destructive = false, Idempotent = true)]
-    [Description("Set a plan's priority and the group of related plans it belongs to. Omitted values stay.")]
+    [Description("Set a plan's priority, tags and the group of related plans it belongs to. Omitted values stay.")]
     public CallToolResult SetPlanDetails(
         McpServer server,
         string id,
         [Description("normal or high.")] string? priority = null,
-        [Description("Group name, e.g. 'Payment flow'; empty text removes it from its group.")] string? group = null) =>
+        [Description("Group name, e.g. 'Payment flow'; empty text removes it from its group.")] string? group = null,
+        [Description("Tags to add, e.g. 'backend'. Priority is not a tag.")] string[]? add_tags = null,
+        string[]? remove_tags = null) =>
         ToolResults.Run(() =>
         {
-            if (priority is null && group is null)
-                throw new PlanstashException("invalid_input", "Pass priority, group or both.");
+            var tagging = add_tags is { Length: > 0 } || remove_tags is { Length: > 0 };
+            if (priority is null && group is null && !tagging)
+                throw new PlanstashException("invalid_input", "Pass priority, group or tags.");
             PlanSummary? plan = null;
             if (priority is not null) plan = relations.SetPriority(id, priority, Actor(server));
             if (group is not null) plan = relations.SetGroup(id, group, Actor(server));
+            if (tagging) plan = relations.ChangeTags(id, add_tags, remove_tags, Actor(server));
             return plan!;
         });
 

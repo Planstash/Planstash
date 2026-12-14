@@ -9,6 +9,7 @@ The `planstash` binary works on the same catalog as the desktop app. From a sour
 | [`next`](#next) | Show what to work on next |
 | [`set-status`](#set-status) | Change a plan's status |
 | [`priority`](#priority) | Change a plan's priority |
+| [`tag`](#tag) | Add and remove tags |
 | [`backup`](#backup) | Create, list and restore catalog backups |
 | [`tui`](#tui) | Interactive terminal list |
 | [`mcp`](#mcp) | Run the MCP server over stdio |
@@ -28,7 +29,7 @@ Finds the repositories under `<folder>` (up to 5 levels deep), reads their plan 
 ## list
 
 ```text
-planstash list [--status <status>] [--query <text>] [--priority <priority>] [--group <name>]
+planstash list [--status <status>] [--query <text>] [--priority <priority>] [--group <name>] [--tag <tag>]...
 ```
 
 | Option | Value |
@@ -37,6 +38,7 @@ planstash list [--status <status>] [--query <text>] [--priority <priority>] [--g
 | `--query` | Searches title, repository name, path and plan text |
 | `--priority` | `normal` or `high` |
 | `--group` | Only the plans of this group |
+| `--tag` | Only the plans with this tag; repeat it to require several |
 
 Columns: id, status, priority, repository, title. Unfinished high priority plans come first, then the newest.
 
@@ -64,6 +66,16 @@ planstash set-status <PL-id> <status> [--note <text>]
 
 ```bash
 planstash set-status PL-5 closed --note "Shipped"
+```
+
+## tag
+
+```text
+planstash tag <PL-id> +<tag>|-<tag>...
+```
+
+```bash
+planstash tag PL-5 +backend -draft
 ```
 
 ## backup
