@@ -775,4 +775,19 @@
   <data name="ArchiveNever" xml:space="preserve">
     <value>しない</value>
   </data>
+  <data name="ShowChanges" xml:space="preserve">
+    <value>変更を表示</value>
+  </data>
+  <data name="ChangesSinceRead" xml:space="preserve">
+    <value>エージェントがプランを最後に読んでからの変更 ({0})</value>
+  </data>
+  <data name="ChangesSincePrevious" xml:space="preserve">
+    <value>前のバージョンからの変更 ({0})</value>
+  </data>
+  <data name="ChangesSinceOldest" xml:space="preserve">
+    <value>保存されている最も古いバージョンからの変更 ({0})</value>
+  </data>
+  <data name="MoreChangedLines" xml:space="preserve">
+    <value>他 {0} 行は表示されていません</value>
+  </data>
 </root>

@@ -775,4 +775,19 @@
   <data name="ArchiveNever" xml:space="preserve">
     <value>안 함</value>
   </data>
+  <data name="ShowChanges" xml:space="preserve">
+    <value>변경 사항 보기</value>
+  </data>
+  <data name="ChangesSinceRead" xml:space="preserve">
+    <value>에이전트가 계획을 마지막으로 읽은 이후의 변경 사항 ({0})</value>
+  </data>
+  <data name="ChangesSincePrevious" xml:space="preserve">
+    <value>이전 버전 이후의 변경 사항 ({0})</value>
+  </data>
+  <data name="ChangesSinceOldest" xml:space="preserve">
+    <value>보관된 가장 오래된 버전 이후의 변경 사항 ({0})</value>
+  </data>
+  <data name="MoreChangedLines" xml:space="preserve">
+    <value>{0}줄 더 표시되지 않음</value>
+  </data>
 </root>

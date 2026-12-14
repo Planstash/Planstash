@@ -174,9 +174,9 @@ internal sealed class ScanService(CatalogDatabase database) : IScanService
         var result = db.Repos.Where(r => r.RootId == rootId).Select(r => r.Path).ToList()
             .ToDictionary(p => p, _ => new List<KnownPlan>());
         var plans = db.Plans.AsNoTracking().Where(p => p.Source == "file" && p.Repo!.RootId == rootId)
-            .Select(p => new { Repository = p.Repo!.Path, Plan = p })
+            .Select(p => new { Repository = p.Repo!.Path, Plan = p, HasVersion = db.Versions.Any(v => v.PlanId == p.Id) })
             .ToList();
-        foreach (var row in plans) result[row.Repository].Add(KnownPlan.From(row.Plan));
+        foreach (var row in plans) result[row.Repository].Add(KnownPlan.From(row.Plan, row.HasVersion));
         return result;
     }
 }

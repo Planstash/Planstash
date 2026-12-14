@@ -14,6 +14,7 @@ internal sealed class PlanstashDbContext(DbContextOptions<PlanstashDbContext> op
     public DbSet<RepoEntity> Repos => Set<RepoEntity>();
     public DbSet<PlanEntity> Plans => Set<PlanEntity>();
     public DbSet<EventEntity> Events => Set<EventEntity>();
+    public DbSet<VersionEntity> Versions => Set<VersionEntity>();
     public DbSet<AccessEntity> Accesses => Set<AccessEntity>();
     public DbSet<ClaimEntity> Claims => Set<ClaimEntity>();
     public DbSet<ClaimLogEntity> ClaimLog => Set<ClaimLogEntity>();
@@ -59,6 +60,12 @@ internal sealed class PlanstashDbContext(DbContextOptions<PlanstashDbContext> op
         {
             e.ToTable("events");
             e.HasOne(x => x.Plan).WithMany().HasForeignKey(x => x.PlanId).OnDelete(DeleteBehavior.Restrict);
+        });
+        modelBuilder.Entity<VersionEntity>(e =>
+        {
+            e.ToTable("plan_versions");
+            e.HasOne(x => x.Plan).WithMany().HasForeignKey(x => x.PlanId).OnDelete(DeleteBehavior.Cascade);
+            e.HasIndex(x => new { x.PlanId, x.Id }, "plan_versions_plan");
         });
         modelBuilder.Entity<AccessEntity>(e =>
         {

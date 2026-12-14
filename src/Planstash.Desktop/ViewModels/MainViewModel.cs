@@ -157,6 +157,16 @@ public sealed partial class MainViewModel : ObservableObject
     public ObservableCollection<LogLine> History { get; } = [];
     public ObservableCollection<LogLine> Accesses { get; } = [];
     public ObservableCollection<LogLine> Notes { get; } = [];
+    public ObservableCollection<DiffRow> Changes { get; } = [];
+
+    private const int MaxDiffRows = 1000;
+
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(IsDiffShown))] public partial bool HasChanges { get; set; }
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(IsDiffShown))] public partial bool ShowChanges { get; set; }
+    [ObservableProperty] public partial string ChangesText { get; set; } = "";
+    [ObservableProperty] public partial string? MoreChangesText { get; set; }
+
+    public bool IsDiffShown => HasChanges && ShowChanges;
 
     [ObservableProperty] public partial string? ClaimText { get; set; }
     [ObservableProperty] public partial string? CommitText { get; set; }
@@ -229,7 +239,7 @@ public sealed partial class MainViewModel : ObservableObject
         // Reads do not bump the change sequence, so the open plan's list is refreshed on its own.
         else if (Selected is { } row)
         {
-            ShowAccesses(_accessLog.ListAccesses(row.Plan.Id));
+            if (ShowAccesses(_accessLog.ListAccesses(row.Plan.Id))) LoadChanges(row.Plan.Id);
             // Neither do commits, and asking Git every tick would be wasteful.
             if (_commit is { } last && DateTime.UtcNow - last.CheckedAt > TimeSpan.FromMinutes(1))
             {
@@ -239,12 +249,32 @@ public sealed partial class MainViewModel : ObservableObject
         }
     });
 
-    private void ShowAccesses(IReadOnlyList<PlanAccess> accesses)
+    private void LoadChanges(string id)
+    {
+        var changes = _plans.ChangesSinceRead(id);
+        var rows = changes?.Lines.Take(MaxDiffRows).Select(l => new DiffRow(l.Kind, l.Text)).ToList() ?? [];
+        ChangesText = changes is null ? "" : Localizer.Format(changes.Since switch
+        {
+            ChangeBase.AgentRead => Strings.ChangesSinceRead,
+            ChangeBase.PreviousVersion => Strings.ChangesSincePrevious,
+            _ => Strings.ChangesSinceOldest,
+        }, HistoryFormatter.Date(changes.At));
+        MoreChangesText = changes?.Lines.Count > MaxDiffRows
+            ? Localizer.Format(Strings.MoreChangedLines, changes.Lines.Count - MaxDiffRows)
+            : null;
+        HasChanges = rows.Count > 0;
+        if (rows.SequenceEqual(Changes)) return;
+        Changes.Clear();
+        foreach (var row in rows) Changes.Add(row);
+    }
+
+    private bool ShowAccesses(IReadOnlyList<PlanAccess> accesses)
     {
         var lines = accesses.Select(a => new LogLine(HistoryFormatter.Date(a.At), Localizer.Format(Strings.Read, HistoryFormatter.Actor(a.Actor)))).ToList();
-        if (lines.SequenceEqual(Accesses)) return;
+        if (lines.SequenceEqual(Accesses)) return false;
         Accesses.Clear();
         foreach (var line in lines) Accesses.Add(line);
+        return true;
     }
 
     public event Action? RowsReplacing;
@@ -386,6 +416,8 @@ public sealed partial class MainViewModel : ObservableObject
         History.Clear();
         Accesses.Clear();
         Notes.Clear();
+        Changes.Clear();
+        HasChanges = false;
         ClaimText = null;
         CommitText = null;
         IsQuiet = false;
@@ -402,7 +434,7 @@ public sealed partial class MainViewModel : ObservableObject
         }
 
         // A background refresh of the same plan must not discard a half-typed note.
-        if (_noteFor != Selected.Plan.Id) Note = "";
+        if (_noteFor != Selected.Plan.Id) (Note, ShowChanges) = ("", false);
         _noteFor = Selected.Plan.Id;
 
         Try(() =>
@@ -428,6 +460,7 @@ public sealed partial class MainViewModel : ObservableObject
             foreach (var candidate in _plans.RelinkCandidates(plan.Id))
                 RelinkTargets.Add(new(candidate.Id, $"{candidate.Path} · {candidate.Title}"));
             ShowAccesses(detail.Accesses);
+            LoadChanges(plan.Id);
         });
     }
 

@@ -112,6 +112,7 @@ internal sealed class ScanResultWriter(CatalogDatabase database)
             db.Plans.Add(plan);
             db.SaveChanges();
             db.AddEvent(plan.Id, null, document.Status ?? PlanStatus.Unknown, "file", null);
+            VersionStore.Record(db, plan.Id, file.Text!);
             counts.Added++;
             counts.Changes++;
         }
@@ -143,6 +144,7 @@ internal sealed class ScanResultWriter(CatalogDatabase database)
         var statusChanged = before != after;
         var content = plan.ContentHash != file.Hash;
         var reappeared = plan.Availability != Availability.Ok;
+        VersionStore.Record(db, plan.Id, file.Text!);
 
         // Reading an unchanged file again must not make old work look recent.
         if (content) plan.UpdatedAt = Modified(file);

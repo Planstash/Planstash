@@ -14,7 +14,7 @@ partial class PlanstashDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261214221153_AddPlanTags";
+    public override string LastMigrationId => "20261214222309_AddPlanVersions";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -527,6 +527,39 @@ partial class PlanstashDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("plan_tags");
             });
 
+        modelBuilder.Entity("Planstash.Core.Data.Entities.VersionEntity", b =>
+            {
+                b.Property<long>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("id");
+
+                b.Property<string>("At")
+                    .IsRequired()
+                    .HasColumnType("TEXT")
+                    .HasColumnName("at");
+
+                b.Property<string>("Hash")
+                    .IsRequired()
+                    .HasColumnType("TEXT")
+                    .HasColumnName("hash");
+
+                b.Property<long>("PlanId")
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("plan_id");
+
+                b.Property<string>("Text")
+                    .IsRequired()
+                    .HasColumnType("TEXT")
+                    .HasColumnName("text");
+
+                b.HasKey("Id");
+
+                b.HasIndex(new[] { "PlanId", "Id" }, "plan_versions_plan");
+
+                b.ToTable("plan_versions");
+            });
+
         modelBuilder.Entity("Planstash.Core.Data.Entities.AccessEntity", b =>
             {
                 b.HasOne("Planstash.Core.Data.Entities.PlanEntity", "Plan")
@@ -632,6 +665,17 @@ partial class PlanstashDbContextModelSnapshot : ModelSnapshot
                     .HasForeignKey("PlanId")
                     .OnDelete(DeleteBehavior.Restrict)
                     .IsRequired();
+            });
+
+        modelBuilder.Entity("Planstash.Core.Data.Entities.VersionEntity", b =>
+            {
+                b.HasOne("Planstash.Core.Data.Entities.PlanEntity", "Plan")
+                    .WithMany()
+                    .HasForeignKey("PlanId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Plan");
             });
 
         modelBuilder.Entity("Planstash.Core.Data.Entities.PlanEntity", b =>

@@ -161,6 +161,34 @@ internal sealed class PlanService(CatalogDatabase database) : IPlanService
             Relations.DependenciesOf(db, key), Relations.DependentsOf(db, key));
     }
 
+    public PlanChanges? ChangesSinceRead(string id)
+    {
+        var key = PlanId.Parse(id);
+        using var db = database.Open();
+        var plan = PlanQueries.Find(db, key);
+        var body = plan.Source == PlanSource.File
+            ? SafePath.TryRead(RepositoryPath(db, plan), plan.Path!)
+            : db.Plans.Where(p => p.Id == key).Select(p => p.Markdown).Single();
+        if (body is null) return null;
+
+        var versions = db.Versions.Where(v => v.PlanId == key).OrderByDescending(v => v.Id)
+            .Select(v => new { v.At, v.Text })
+            .ToList();
+        var read = db.Accesses.Where(a => a.PlanId == key).OrderByDescending(a => a.Id).Select(a => a.At).FirstOrDefault();
+        if (read is null)
+        {
+            foreach (var version in versions)
+                if (LineDiff.Compare(version.Text, body) is { Count: > 0 } changed)
+                    return new(ChangeBase.PreviousVersion, version.At, changed);
+            return null;
+        }
+
+        var seen = versions.FirstOrDefault(v => string.CompareOrdinal(v.At, read) <= 0);
+        var from = seen ?? versions.LastOrDefault();
+        if (from is null || LineDiff.Compare(from.Text, body) is not { Count: > 0 } lines) return null;
+        return seen is null ? new(ChangeBase.OldestKept, from.At, lines) : new(ChangeBase.AgentRead, read, lines);
+    }
+
     public IReadOnlyList<PlanSummary> RelinkCandidates(string id)
     {
         var key = PlanId.Parse(id);
@@ -189,6 +217,8 @@ internal sealed class PlanService(CatalogDatabase database) : IPlanService
             // Reads of the file under its new record still happened.
             db.Accesses.Where(a => a.PlanId == foundKey).ExecuteUpdate(s => s.SetProperty(a => a.PlanId, key));
             db.Events.Where(e => e.PlanId == foundKey).ExecuteDelete();
+            db.Versions.Where(v => v.PlanId == foundKey).ExecuteUpdate(s => s.SetProperty(v => v.PlanId, key));
+            VersionStore.Trim(db, key);
             db.Plans.Where(p => p.Id == foundKey).ExecuteDelete();
 
             (plan.RelPath, plan.ContentHash, plan.Size, plan.Mtime) = (found.RelPath, found.ContentHash, found.Size, found.Mtime);
@@ -251,6 +281,7 @@ internal sealed class PlanService(CatalogDatabase database) : IPlanService
             db.Plans.Add(plan);
             db.SaveChanges();
             db.AddEvent(plan.Id, null, PlanStatus.Open, actor, null);
+            VersionStore.Record(db, plan.Id, markdown);
             db.SaveChanges();
             db.Touch();
             return PlanQueries.Find(db, plan.Id);
@@ -277,6 +308,9 @@ internal sealed class PlanService(CatalogDatabase database) : IPlanService
                     retryable: true, currentRevision: plan.Revision);
 
             var counted = PlanDocument.Parse(markdown, next);
+            // A plan saved before versions were kept still has its old text to compare with.
+            VersionStore.Record(db, key, entity.Markdown!);
+            VersionStore.Record(db, key, markdown);
             (entity.Title, entity.Markdown) = (next, markdown);
             (entity.TasksDone, entity.TasksTotal) = (counted.TasksDone, counted.TasksTotal);
             entity.Revision++;

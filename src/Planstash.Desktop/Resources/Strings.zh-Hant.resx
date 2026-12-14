@@ -775,4 +775,19 @@
   <data name="ArchiveNever" xml:space="preserve">
     <value>永不</value>
   </data>
+  <data name="ShowChanges" xml:space="preserve">
+    <value>顯示變更</value>
+  </data>
+  <data name="ChangesSinceRead" xml:space="preserve">
+    <value>自代理上次讀取此計畫以來的變更（{0}）</value>
+  </data>
+  <data name="ChangesSincePrevious" xml:space="preserve">
+    <value>自上一版本以來的變更（{0}）</value>
+  </data>
+  <data name="ChangesSinceOldest" xml:space="preserve">
+    <value>自保留的最舊版本以來的變更（{0}）</value>
+  </data>
+  <data name="MoreChangedLines" xml:space="preserve">
+    <value>另有 {0} 行未顯示</value>
+  </data>
 </root>

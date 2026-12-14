@@ -54,7 +54,7 @@ internal static class RepositoryWalker
                 {
                     var mtime = file.LastWriteTimeUtc.Ticks;
                     if (byPath.TryGetValue(relative, out var old) && old.Size == file.Length && old.Mtime == mtime
-                        && old.Availability == Availability.Ok)
+                        && old.Availability == Availability.Ok && old.HasVersion)
                     {
                         files.Add(new(relative, old.Hash, file.Length, mtime, null));
                     }
@@ -66,8 +66,9 @@ internal static class RepositoryWalker
                     else
                     {
                         var bytes = File.ReadAllBytes(file.FullName);
-                        var document = PlanDocument.Parse(Encoding.UTF8.GetString(bytes), Path.GetFileNameWithoutExtension(file.Name));
-                        files.Add(new(relative, Convert.ToHexString(SHA256.HashData(bytes)), file.Length, mtime, document));
+                        var text = Encoding.UTF8.GetString(bytes);
+                        var document = PlanDocument.Parse(text, Path.GetFileNameWithoutExtension(file.Name));
+                        files.Add(new(relative, Convert.ToHexString(SHA256.HashData(bytes)), file.Length, mtime, document, text));
                     }
                 }
                 catch (Exception e) when (e is IOException or UnauthorizedAccessException)

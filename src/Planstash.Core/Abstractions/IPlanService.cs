@@ -41,6 +41,12 @@ public interface IPlanService
     PlanDetail GetPlan(string id);
 
     /// <summary>
+    /// How the text differs from what an agent last read, or from the previous version when no agent has read it.
+    /// Null when there is nothing to show.
+    /// </summary>
+    PlanChanges? ChangesSinceRead(string id);
+
+    /// <summary>
     /// Files a lost plan could now be: plans of the same repository found on disk that nobody has worked with.
     /// Empty unless the plan's file is missing.
     /// </summary>

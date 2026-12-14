@@ -775,4 +775,19 @@
   <data name="ArchiveNever" xml:space="preserve">
     <value>Ніколи</value>
   </data>
+  <data name="ShowChanges" xml:space="preserve">
+    <value>Показати зміни</value>
+  </data>
+  <data name="ChangesSinceRead" xml:space="preserve">
+    <value>Зміни відтоді, як агент востаннє читав план ({0})</value>
+  </data>
+  <data name="ChangesSincePrevious" xml:space="preserve">
+    <value>Зміни від попередньої версії ({0})</value>
+  </data>
+  <data name="ChangesSinceOldest" xml:space="preserve">
+    <value>Зміни від найстарішої збереженої версії ({0})</value>
+  </data>
+  <data name="MoreChangedLines" xml:space="preserve">
+    <value>Не показано рядків: {0}</value>
+  </data>
 </root>

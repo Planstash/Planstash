@@ -278,6 +278,8 @@
           <StackPanel Spacing="10">
             <DockPanel>
               <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+                <ToggleButton x:Name="ChangesToggle" Content="{l10n:Loc ShowChanges}" IsChecked="{Binding ShowChanges}"
+                              IsVisible="{Binding HasChanges}" FontSize="12" />
                 <Button Content="{l10n:Loc OpenInEditor}" Click="OpenSource" FontSize="12" />
                 <Button Content="{l10n:Loc Export}" Click="Export" FontSize="12" />
               </StackPanel>
@@ -458,7 +460,29 @@
         </Border>
 
         <ScrollViewer HorizontalScrollBarVisibility="Disabled">
-          <controls:MarkdownView Text="{Binding Markdown}" Margin="28,24" MaxWidth="680" HorizontalAlignment="Left" FontSize="14" />
+          <Panel>
+            <controls:MarkdownView Text="{Binding Markdown}" IsVisible="{Binding !IsDiffShown}" Margin="28,24" MaxWidth="680"
+                                   HorizontalAlignment="Left" FontSize="14" />
+            <StackPanel x:Name="ChangesView" IsVisible="{Binding IsDiffShown}" Margin="28,24" Spacing="10">
+              <TextBlock Classes="muted" FontSize="12" Text="{Binding ChangesText}" TextWrapping="Wrap" />
+              <ItemsControl x:Name="ChangeList" ItemsSource="{Binding Changes}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:DiffRow">
+                    <Panel>
+                      <Border Background="#332E9E5B" IsVisible="{Binding IsAdded}" />
+                      <Border Background="#33D64545" IsVisible="{Binding IsRemoved}" />
+                      <Grid ColumnDefinitions="20,*" Margin="6,1">
+                        <TextBlock Classes="mono" FontSize="12" Text="{Binding Marker}" />
+                        <SelectableTextBlock Grid.Column="1" Classes="mono" FontSize="12" Text="{Binding Text}" TextWrapping="Wrap" />
+                      </Grid>
+                    </Panel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <TextBlock Classes="muted" FontSize="12" Text="{Binding MoreChangesText}"
+                         IsVisible="{Binding MoreChangesText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            </StackPanel>
+          </Panel>
         </ScrollViewer>
       </DockPanel>
     </Grid>

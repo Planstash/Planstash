@@ -775,4 +775,19 @@
   <data name="ArchiveNever" xml:space="preserve">
     <value>Nunca</value>
   </data>
+  <data name="ShowChanges" xml:space="preserve">
+    <value>Mostrar alterações</value>
+  </data>
+  <data name="ChangesSinceRead" xml:space="preserve">
+    <value>Alterações desde que um agente leu o plano pela última vez ({0})</value>
+  </data>
+  <data name="ChangesSincePrevious" xml:space="preserve">
+    <value>Alterações desde a versão anterior ({0})</value>
+  </data>
+  <data name="ChangesSinceOldest" xml:space="preserve">
+    <value>Alterações desde a versão mais antiga guardada ({0})</value>
+  </data>
+  <data name="MoreChangedLines" xml:space="preserve">
+    <value>Mais {0} linhas não mostradas</value>
+  </data>
 </root>

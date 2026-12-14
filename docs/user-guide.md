@@ -24,6 +24,12 @@ Removing a folder hides its plans and keeps their history. Adding it again bring
 
 The new plan window can start from a template: bug fix, feature, migration or research. It adds a checklist and acceptance criteria to the text, ready to edit; the template text is in English. A section your text already has is not added again. Choosing another template replaces one you have not edited. Agents can do the same with [`save_plan`](mcp.md#templates).
 
+## Changes to a plan's text
+
+Planstash keeps the last 10 texts of each plan: what was saved or updated in Planstash, and what a scan read from a file. **Show changes** appears above a plan when its text differs from what an agent last read, and shows the changed lines with a few lines around them. If no agent has read the plan, it compares with the previous version instead. When the text an agent read is no longer kept, the oldest kept one is used.
+
+Versions are stored in the catalog, and so in its backups. A file that changed several times between two scans has one version for all of them. Scanned files are never written to.
+
 ## Dependencies, priority, groups and tags
 
 A plan can wait for others, also across repositories, for example a screen waiting for its API. Until they are finished it shows as blocked. That is a warning, not a lock, and cycles are refused. Plans can be marked high priority and grouped. Set these in the **Relations** tab, or let an agent use `link_plans` and `set_plan_details`. Priority can also be set for several selected plans from their right-click menu. Unfinished high priority plans come first in every list, and **High priority** in the sidebar shows only them. To get the next thing to do, ask an agent (`next_plan`) or run `planstash next`.

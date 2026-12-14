@@ -775,4 +775,19 @@
   <data name="ArchiveNever" xml:space="preserve">
     <value>Tidak pernah</value>
   </data>
+  <data name="ShowChanges" xml:space="preserve">
+    <value>Tampilkan perubahan</value>
+  </data>
+  <data name="ChangesSinceRead" xml:space="preserve">
+    <value>Perubahan sejak agen terakhir membaca rencana ({0})</value>
+  </data>
+  <data name="ChangesSincePrevious" xml:space="preserve">
+    <value>Perubahan sejak versi sebelumnya ({0})</value>
+  </data>
+  <data name="ChangesSinceOldest" xml:space="preserve">
+    <value>Perubahan sejak versi tertua yang disimpan ({0})</value>
+  </data>
+  <data name="MoreChangedLines" xml:space="preserve">
+    <value>{0} baris lagi tidak ditampilkan</value>
+  </data>
 </root>

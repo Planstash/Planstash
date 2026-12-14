@@ -775,4 +775,19 @@
   <data name="ArchiveNever" xml:space="preserve">
     <value>Không bao giờ</value>
   </data>
+  <data name="ShowChanges" xml:space="preserve">
+    <value>Hiện thay đổi</value>
+  </data>
+  <data name="ChangesSinceRead" xml:space="preserve">
+    <value>Thay đổi kể từ lần cuối một tác nhân đọc kế hoạch ({0})</value>
+  </data>
+  <data name="ChangesSincePrevious" xml:space="preserve">
+    <value>Thay đổi kể từ phiên bản trước ({0})</value>
+  </data>
+  <data name="ChangesSinceOldest" xml:space="preserve">
+    <value>Thay đổi kể từ phiên bản cũ nhất còn lưu ({0})</value>
+  </data>
+  <data name="MoreChangedLines" xml:space="preserve">
+    <value>Còn {0} dòng chưa hiển thị</value>
+  </data>
 </root>

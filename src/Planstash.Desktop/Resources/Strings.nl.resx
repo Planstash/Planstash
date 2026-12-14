@@ -775,4 +775,19 @@
   <data name="ArchiveNever" xml:space="preserve">
     <value>Nooit</value>
   </data>
+  <data name="ShowChanges" xml:space="preserve">
+    <value>Wijzigingen tonen</value>
+  </data>
+  <data name="ChangesSinceRead" xml:space="preserve">
+    <value>Wijzigingen sinds een agent het plan voor het laatst las ({0})</value>
+  </data>
+  <data name="ChangesSincePrevious" xml:space="preserve">
+    <value>Wijzigingen sinds de vorige versie ({0})</value>
+  </data>
+  <data name="ChangesSinceOldest" xml:space="preserve">
+    <value>Wijzigingen sinds de oudste bewaarde versie ({0})</value>
+  </data>
+  <data name="MoreChangedLines" xml:space="preserve">
+    <value>Nog {0} regels niet getoond</value>
+  </data>
 </root>

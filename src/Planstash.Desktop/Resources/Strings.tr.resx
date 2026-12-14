@@ -775,4 +775,19 @@
   <data name="ArchiveNever" xml:space="preserve">
     <value>Hiçbir zaman</value>
   </data>
+  <data name="ShowChanges" xml:space="preserve">
+    <value>Değişiklikleri göster</value>
+  </data>
+  <data name="ChangesSinceRead" xml:space="preserve">
+    <value>Bir ajanın planı son okumasından bu yana yapılan değişiklikler ({0})</value>
+  </data>
+  <data name="ChangesSincePrevious" xml:space="preserve">
+    <value>Önceki sürümden bu yana yapılan değişiklikler ({0})</value>
+  </data>
+  <data name="ChangesSinceOldest" xml:space="preserve">
+    <value>Saklanan en eski sürümden bu yana yapılan değişiklikler ({0})</value>
+  </data>
+  <data name="MoreChangedLines" xml:space="preserve">
+    <value>{0} satır daha gösterilmiyor</value>
+  </data>
 </root>
