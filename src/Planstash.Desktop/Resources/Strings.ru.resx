@@ -721,4 +721,19 @@
   <data name="TemplateResearch" xml:space="preserve">
     <value>Исследование</value>
   </data>
+  <data name="Notifications" xml:space="preserve">
+    <value>Уведомления</value>
+  </data>
+  <data name="NotificationsBody" xml:space="preserve">
+    <value>Когда агент освобождает план, план перестаёт быть заблокированным или бронь истекает.</value>
+  </data>
+  <data name="NotifyReleased" xml:space="preserve">
+    <value>{0} освободил план</value>
+  </data>
+  <data name="NotifyUnblocked" xml:space="preserve">
+    <value>План больше не заблокирован</value>
+  </data>
+  <data name="NotifyStale" xml:space="preserve">
+    <value>Бронь истекла</value>
+  </data>
 </root>

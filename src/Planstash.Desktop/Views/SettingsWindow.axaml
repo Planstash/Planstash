@@ -49,6 +49,15 @@
             </StackPanel>
           </DockPanel>
           <Border Height="1" Background="{DynamicResource LineBrush}" />
+          <DockPanel>
+            <CheckBox x:Name="NotificationsBox" DockPanel.Dock="Right" IsChecked="{Binding Notifications}" MinWidth="0"
+                      AutomationProperties.Name="{l10n:Loc Notifications}" VerticalAlignment="Top" />
+            <StackPanel Spacing="3" Margin="0,0,16,0">
+              <TextBlock Text="{l10n:Loc Notifications}" FontWeight="SemiBold" />
+              <TextBlock Classes="muted" Text="{l10n:Loc NotificationsBody}" TextWrapping="Wrap" />
+            </StackPanel>
+          </DockPanel>
+          <Border Height="1" Background="{DynamicResource LineBrush}" />
           <DockPanel x:Name="AutoStartPanel" x:DataType="vm:AutoStartViewModel">
             <CheckBox x:Name="AutoStartBox" DockPanel.Dock="Right" IsChecked="{Binding IsEnabled}" IsEnabled="{Binding IsSupported}" MinWidth="0"
                       AutomationProperties.Name="{l10n:Loc StartAtLogin}" VerticalAlignment="Top" />

@@ -721,4 +721,19 @@
   <data name="TemplateResearch" xml:space="preserve">
     <value>Badanie</value>
   </data>
+  <data name="Notifications" xml:space="preserve">
+    <value>Powiadomienia</value>
+  </data>
+  <data name="NotificationsBody" xml:space="preserve">
+    <value>Gdy agent zwalnia plan, plan przestaje być zablokowany lub rezerwacja wygasa.</value>
+  </data>
+  <data name="NotifyReleased" xml:space="preserve">
+    <value>{0} zwolnił plan</value>
+  </data>
+  <data name="NotifyUnblocked" xml:space="preserve">
+    <value>Plan nie jest już zablokowany</value>
+  </data>
+  <data name="NotifyStale" xml:space="preserve">
+    <value>Rezerwacja wygasła</value>
+  </data>
 </root>

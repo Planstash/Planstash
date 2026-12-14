@@ -721,4 +721,19 @@
   <data name="TemplateResearch" xml:space="preserve">
     <value>Onderzoek</value>
   </data>
+  <data name="Notifications" xml:space="preserve">
+    <value>Meldingen</value>
+  </data>
+  <data name="NotificationsBody" xml:space="preserve">
+    <value>Als een agent een plan vrijgeeft, een plan niet meer geblokkeerd is of een claim verloopt.</value>
+  </data>
+  <data name="NotifyReleased" xml:space="preserve">
+    <value>{0} heeft een plan vrijgegeven</value>
+  </data>
+  <data name="NotifyUnblocked" xml:space="preserve">
+    <value>Een plan is niet meer geblokkeerd</value>
+  </data>
+  <data name="NotifyStale" xml:space="preserve">
+    <value>Een claim is verlopen</value>
+  </data>
 </root>

@@ -721,4 +721,19 @@
   <data name="TemplateResearch" xml:space="preserve">
     <value>Riset</value>
   </data>
+  <data name="Notifications" xml:space="preserve">
+    <value>Notifikasi</value>
+  </data>
+  <data name="NotificationsBody" xml:space="preserve">
+    <value>Saat agen melepas rencana, rencana tidak lagi terhalang, atau klaim kedaluwarsa.</value>
+  </data>
+  <data name="NotifyReleased" xml:space="preserve">
+    <value>{0} melepas sebuah rencana</value>
+  </data>
+  <data name="NotifyUnblocked" xml:space="preserve">
+    <value>Sebuah rencana tidak lagi terhalang</value>
+  </data>
+  <data name="NotifyStale" xml:space="preserve">
+    <value>Sebuah klaim kedaluwarsa</value>
+  </data>
 </root>

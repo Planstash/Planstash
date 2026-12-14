@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Diagnostics;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
@@ -85,6 +86,22 @@ public sealed class TrayService(HotkeyViewModel hotkey) : ITrayService
         _window.Show();
         _window.WindowState = WindowState.Normal;
         _window.Activate();
+    }
+
+    public void Notify(string title, string body)
+    {
+        var start = OperatingSystem.IsMacOS() ? DesktopNotification.Mac(title, body)
+            : OperatingSystem.IsWindows() ? DesktopNotification.Windows(title, body)
+            : null;
+        if (start is null) return;
+        try
+        {
+            using var process = Process.Start(start);
+        }
+        catch (Win32Exception e)
+        {
+            Console.Error.WriteLine(e.Message);
+        }
     }
 
     /// <summary>The app's mark, drawn at run time so it can be a single colour for the menu bar.</summary>

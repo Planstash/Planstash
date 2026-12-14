@@ -87,6 +87,7 @@ public sealed class App : Application
                 note.Activate();
             }
             tray.Attach(window, () => desktop.Shutdown(), QuickNote);
+            model.Noticed += notice => tray.Notify(notice.Title, notice.Body);
             var hotkey = services.GetRequiredService<IGlobalHotkey>();
             var shortcut = services.GetRequiredService<HotkeyViewModel>();
             void RegisterShortcut()

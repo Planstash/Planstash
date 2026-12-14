@@ -721,4 +721,19 @@
   <data name="TemplateResearch" xml:space="preserve">
     <value>調査</value>
   </data>
+  <data name="Notifications" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="NotificationsBody" xml:space="preserve">
+    <value>エージェントがプランの担当を解除したとき、プランのブロックが解けたとき、担当が期限切れになったときに知らせます。</value>
+  </data>
+  <data name="NotifyReleased" xml:space="preserve">
+    <value>{0} がプランの担当を解除しました</value>
+  </data>
+  <data name="NotifyUnblocked" xml:space="preserve">
+    <value>プランのブロックが解けました</value>
+  </data>
+  <data name="NotifyStale" xml:space="preserve">
+    <value>担当が期限切れになりました</value>
+  </data>
 </root>

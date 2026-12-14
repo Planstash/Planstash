@@ -10,6 +10,8 @@ public interface ISettingsStore
 
     bool AutoScan { get; set; }
 
+    bool Notifications { get; set; }
+
     string? Hotkey { get; set; }
 
     /// <summary>One of off, startup, daily (default) or weekly.</summary>

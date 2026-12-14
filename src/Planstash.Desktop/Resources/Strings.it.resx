@@ -721,4 +721,19 @@
   <data name="TemplateResearch" xml:space="preserve">
     <value>Ricerca</value>
   </data>
+  <data name="Notifications" xml:space="preserve">
+    <value>Notifiche</value>
+  </data>
+  <data name="NotificationsBody" xml:space="preserve">
+    <value>Quando un agente rilascia un piano, un piano non è più bloccato o una presa in carico scade.</value>
+  </data>
+  <data name="NotifyReleased" xml:space="preserve">
+    <value>{0} ha rilasciato un piano</value>
+  </data>
+  <data name="NotifyUnblocked" xml:space="preserve">
+    <value>Un piano non è più bloccato</value>
+  </data>
+  <data name="NotifyStale" xml:space="preserve">
+    <value>Una presa in carico è scaduta</value>
+  </data>
 </root>

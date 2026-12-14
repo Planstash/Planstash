@@ -721,4 +721,19 @@
   <data name="TemplateResearch" xml:space="preserve">
     <value>调研</value>
   </data>
+  <data name="Notifications" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="NotificationsBody" xml:space="preserve">
+    <value>当代理释放计划、计划解除阻塞或认领过期时通知。</value>
+  </data>
+  <data name="NotifyReleased" xml:space="preserve">
+    <value>{0} 释放了一个计划</value>
+  </data>
+  <data name="NotifyUnblocked" xml:space="preserve">
+    <value>有计划已解除阻塞</value>
+  </data>
+  <data name="NotifyStale" xml:space="preserve">
+    <value>有认领已过期</value>
+  </data>
 </root>

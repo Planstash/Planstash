@@ -721,4 +721,19 @@
   <data name="TemplateResearch" xml:space="preserve">
     <value>研究</value>
   </data>
+  <data name="Notifications" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="NotificationsBody" xml:space="preserve">
+    <value>當代理釋放計畫、計畫解除阻擋或認領逾期時通知。</value>
+  </data>
+  <data name="NotifyReleased" xml:space="preserve">
+    <value>{0} 釋放了一個計畫</value>
+  </data>
+  <data name="NotifyUnblocked" xml:space="preserve">
+    <value>有計畫已解除阻擋</value>
+  </data>
+  <data name="NotifyStale" xml:space="preserve">
+    <value>有認領已逾期</value>
+  </data>
 </root>

@@ -721,4 +721,19 @@
   <data name="TemplateResearch" xml:space="preserve">
     <value>Nghiên cứu</value>
   </data>
+  <data name="Notifications" xml:space="preserve">
+    <value>Thông báo</value>
+  </data>
+  <data name="NotificationsBody" xml:space="preserve">
+    <value>Khi một tác nhân nhả một kế hoạch, một kế hoạch không còn bị chặn hoặc một lượt nhận việc đã hết hạn.</value>
+  </data>
+  <data name="NotifyReleased" xml:space="preserve">
+    <value>{0} đã nhả một kế hoạch</value>
+  </data>
+  <data name="NotifyUnblocked" xml:space="preserve">
+    <value>Một kế hoạch không còn bị chặn</value>
+  </data>
+  <data name="NotifyStale" xml:space="preserve">
+    <value>Một lượt nhận việc đã hết hạn</value>
+  </data>
 </root>

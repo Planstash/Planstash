@@ -13,6 +13,7 @@ Notable changes are listed here. The format follows [Keep a Changelog](https://k
 - Free tags on plans: filter by them in the sidebar, the terminal UI, `planstash list --tag` and `list_plans`, and set them in the app, with `planstash tag` or `set_plan_details`.
 - `release_plan` warns when the handoff note is too short to say what was done, where it stopped and what is next.
 - Start at login, hidden behind the tray icon (macOS and Windows).
+- Desktop notifications when an agent releases a plan, a plan stops being blocked or a claim goes stale (macOS and Windows). Turn them off in Settings.
 - Opening the app again shows the running one instead of starting a second copy.
 - `planstash://plan/PL-<n>` links open the desktop app on that plan (macOS app and Windows installer).
 

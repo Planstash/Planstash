@@ -9,4 +9,6 @@ public interface ITrayService : IDisposable
     void Attach(Window window, Action quit, Action quickNote);
 
     void Restore();
+
+    void Notify(string title, string body);
 }

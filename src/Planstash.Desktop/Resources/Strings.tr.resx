@@ -721,4 +721,19 @@
   <data name="TemplateResearch" xml:space="preserve">
     <value>Araştırma</value>
   </data>
+  <data name="Notifications" xml:space="preserve">
+    <value>Bildirimler</value>
+  </data>
+  <data name="NotificationsBody" xml:space="preserve">
+    <value>Bir ajan bir planı bıraktığında, bir planın engeli kalktığında veya bir sahipliğin süresi dolduğunda.</value>
+  </data>
+  <data name="NotifyReleased" xml:space="preserve">
+    <value>{0} bir planı bıraktı</value>
+  </data>
+  <data name="NotifyUnblocked" xml:space="preserve">
+    <value>Bir plan artık engelli değil</value>
+  </data>
+  <data name="NotifyStale" xml:space="preserve">
+    <value>Bir sahipliğin süresi doldu</value>
+  </data>
 </root>

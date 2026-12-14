@@ -27,6 +27,9 @@ public sealed partial class MainViewModel : ObservableObject
     private long _sequence = -1;
     private bool _reloading;
     private string? _noteFor;
+    private readonly PlanNotices _notices;
+    private bool _scannedOnce;
+    private bool _catchingUp;
 
     private readonly ISettingsStore? _settings;
 
@@ -34,6 +37,7 @@ public sealed partial class MainViewModel : ObservableObject
         IPlanService plans, IRepositoryService repositories, IAccessLog accessLog, IScanService scans, IClaimService claims,
         IRelationService relations, ISettingsStore? settings = null)
     {
+        _notices = new(id => claims.ListNotes(id));
         _relations = relations;
         Relations = new(relations);
         Relations.Changed += error =>
@@ -51,6 +55,7 @@ public sealed partial class MainViewModel : ObservableObject
             .Select(v => new Counter(v) { IsSelected = v == "" }).ToList();
         Theme = settings?.Theme;
         AutoScan = settings?.AutoScan ?? true;
+        Notifications = settings?.Notifications ?? true;
         Localizer.Instance.Culture = Localizer.Resolve(settings?.Language);
         Language = Localizer.Instance.Culture;
         Translate();
@@ -85,6 +90,7 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty] public partial IReadOnlyList<ThemeOption> ThemeOptions { get; set; } = [];
     [ObservableProperty] public partial ThemeOption? SelectedTheme { get; set; }
     [ObservableProperty] public partial bool AutoScan { get; set; }
+    [ObservableProperty] public partial bool Notifications { get; set; }
 
     partial void OnSelectedThemeChanged(ThemeOption? value)
     {
@@ -97,6 +103,13 @@ public sealed partial class MainViewModel : ObservableObject
     {
         if (_settings is not null && _settings.AutoScan != value) _settings.AutoScan = value;
     }
+
+    partial void OnNotificationsChanged(bool value)
+    {
+        if (_settings is not null && _settings.Notifications != value) _settings.Notifications = value;
+    }
+
+    public event Action<PlanNotice>? Noticed;
 
     public IReadOnlyList<Counter> Counters { get; }
     [ObservableProperty] public partial IReadOnlyList<StatusChoice> StatusChoices { get; set; } = [];
@@ -191,6 +204,11 @@ public sealed partial class MainViewModel : ObservableObject
         }
 
         ApplyFilter();
+
+        // Observed even when nothing is announced, so turning notifications on does not replay what passed.
+        var notices = _notices.Observe(_all);
+        if (!Notifications || _catchingUp) return;
+        foreach (var notice in notices) Noticed?.Invoke(notice);
     }
 
     private void LoadFilters()
@@ -398,6 +416,9 @@ public sealed partial class MainViewModel : ObservableObject
     {
         if (IsScanning) return;
         IsScanning = true;
+        // The first scan finds what changed while the app was closed, which is not news.
+        _catchingUp = !_scannedOnce;
+        _scannedOnce = true;
         try
         {
             var targets = folders ?? _repositories.Roots();
@@ -414,6 +435,7 @@ public sealed partial class MainViewModel : ObservableObject
             IsScanning = false;
         }
         ReloadIfChanged();
+        _catchingUp = false;
     }
 
     private DateTime? _scannedAt;

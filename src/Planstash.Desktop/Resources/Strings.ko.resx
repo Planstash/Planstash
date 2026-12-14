@@ -721,4 +721,19 @@
   <data name="TemplateResearch" xml:space="preserve">
     <value>조사</value>
   </data>
+  <data name="Notifications" xml:space="preserve">
+    <value>알림</value>
+  </data>
+  <data name="NotificationsBody" xml:space="preserve">
+    <value>에이전트가 계획을 해제하거나, 계획의 차단이 풀리거나, 작업 점유가 만료되면 알립니다.</value>
+  </data>
+  <data name="NotifyReleased" xml:space="preserve">
+    <value>{0}이(가) 계획을 해제했습니다</value>
+  </data>
+  <data name="NotifyUnblocked" xml:space="preserve">
+    <value>계획의 차단이 풀렸습니다</value>
+  </data>
+  <data name="NotifyStale" xml:space="preserve">
+    <value>작업 점유가 만료되었습니다</value>
+  </data>
 </root>

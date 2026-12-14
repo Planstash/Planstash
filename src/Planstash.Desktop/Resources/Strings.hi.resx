@@ -721,4 +721,19 @@
   <data name="TemplateResearch" xml:space="preserve">
     <value>शोध</value>
   </data>
+  <data name="Notifications" xml:space="preserve">
+    <value>सूचनाएँ</value>
+  </data>
+  <data name="NotificationsBody" xml:space="preserve">
+    <value>जब कोई एजेंट कोई प्लान छोड़ता है, किसी प्लान की रुकावट हटती है या कोई क्लेम पुराना पड़ जाता है।</value>
+  </data>
+  <data name="NotifyReleased" xml:space="preserve">
+    <value>{0} ने एक प्लान छोड़ा</value>
+  </data>
+  <data name="NotifyUnblocked" xml:space="preserve">
+    <value>एक प्लान अब रुका नहीं है</value>
+  </data>
+  <data name="NotifyStale" xml:space="preserve">
+    <value>एक क्लेम पुराना पड़ गया</value>
+  </data>
 </root>

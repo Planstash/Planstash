@@ -721,4 +721,19 @@
   <data name="TemplateResearch" xml:space="preserve">
     <value>Investigación</value>
   </data>
+  <data name="Notifications" xml:space="preserve">
+    <value>Notificaciones</value>
+  </data>
+  <data name="NotificationsBody" xml:space="preserve">
+    <value>Cuando un agente libera un plan, un plan deja de estar bloqueado o una reserva caduca.</value>
+  </data>
+  <data name="NotifyReleased" xml:space="preserve">
+    <value>{0} ha liberado un plan</value>
+  </data>
+  <data name="NotifyUnblocked" xml:space="preserve">
+    <value>Un plan ya no está bloqueado</value>
+  </data>
+  <data name="NotifyStale" xml:space="preserve">
+    <value>Una reserva ha caducado</value>
+  </data>
 </root>

@@ -2,9 +2,11 @@
 
 ## The window
 
-Closing or minimizing keeps Planstash running behind its menu bar (macOS) or notification area (Windows) icon, and removes it from the Dock or taskbar. Open it again or quit from that icon. While it runs it watches tracked folders for changes. **Settings** (⌘, or Ctrl+,) covers appearance, language, automatic scanning, tracked folders, agents, backups and update checks.
+Closing or minimizing keeps Planstash running behind its menu bar (macOS) or notification area (Windows) icon, and removes it from the Dock or taskbar. Open it again or quit from that icon. While it runs it watches tracked folders for changes. **Settings** (⌘, or Ctrl+,) covers appearance, language, automatic scanning, notifications, tracked folders, agents, backups and update checks.
 
 **Settings > General > Start at login** starts Planstash with your session, behind that icon and without a window. It is off by default and needs the installed app. Opening Planstash while it is running shows its window.
+
+While it runs, Planstash sends a desktop notification when an agent releases a plan, when a plan stops being blocked and when a claim goes stale. Each is sent once, and what happened before the app started is not reported. Turn them off in **Settings > General**. They are shown through AppleScript on macOS and PowerShell on Windows, so the system lists them under **Script Editor** or **Windows PowerShell**: allow notifications for that name if none appear.
 
 ## Links to a plan
 

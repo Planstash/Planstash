@@ -721,4 +721,19 @@
   <data name="TemplateResearch" xml:space="preserve">
     <value>Research</value>
   </data>
+  <data name="Notifications" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="NotificationsBody" xml:space="preserve">
+    <value>When an agent releases a plan, a plan stops being blocked or a claim goes stale.</value>
+  </data>
+  <data name="NotifyReleased" xml:space="preserve">
+    <value>{0} released a plan</value>
+  </data>
+  <data name="NotifyUnblocked" xml:space="preserve">
+    <value>A plan is no longer blocked</value>
+  </data>
+  <data name="NotifyStale" xml:space="preserve">
+    <value>A claim went stale</value>
+  </data>
 </root>
