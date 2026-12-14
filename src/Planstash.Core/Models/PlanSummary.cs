@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace Planstash.Core.Models;
 
 public sealed record PlanSummary(
@@ -19,4 +21,9 @@ public sealed record PlanSummary(
     string Priority,
     string? Group,
     IReadOnlyList<string> BlockedBy,
-    IReadOnlyList<string> Tags);
+    IReadOnlyList<string> Tags)
+{
+    /// <summary>Something the caller should fix, although the change was made. Set only by a release.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Warning { get; init; }
+}

@@ -17,6 +17,8 @@ internal static class ServerInstructions
         3. After each meaningful step, call add_plan_note with kind "progress" and your claim_token.
         4. When you stop for any reason, call release_plan with a note: what was done, where you stopped,
            what is next, and anything the next agent must know. Set status "closed" only if the work is finished.
+           If the result has a "warning", the plan is released but the note looks incomplete: add the fuller
+           note with add_plan_note (kind "handoff").
 
         A plan with "blocked_by" waits for other plans: tell the user before starting it. get_plan shows those
         plans under "dependencies" with the notes their workers left (API contract, branch, commit). When you

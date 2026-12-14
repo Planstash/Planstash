@@ -46,7 +46,9 @@ public sealed class McpTests : IDisposable
         Assert.DoesNotContain(token!, seen.GetRawText());
         Assert.Equal("codex login", seen.GetProperty("resume").GetProperty("claim").GetProperty("session_label").GetString());
 
-        await Call(codex, "release_plan", new { id, claim_token = token, note = "form done, validation next" });
+        var released = await Call(codex, "release_plan", new { id, claim_token = token, note = "form done, validation next" });
+        Assert.Contains("add_plan_note", released.GetProperty("warning").GetString());
+        Assert.False(seen.GetProperty("plan").TryGetProperty("warning", out _));
 
         var resumed = await Call(claude, "get_plan", new { id });
         Assert.Equal("form done, validation next", resumed.GetProperty("resume").GetProperty("last_handoff").GetProperty("body").GetString());

@@ -21,7 +21,10 @@ public interface IClaimService
         string id, string body, string kind = NoteKind.Handoff, string? claimToken = null,
         string? branch = null, string? headCommit = null, string actor = "user");
 
-    /// <summary>Ends a claim with a handoff note and, optionally, a new status.</summary>
+    /// <summary>
+    /// Ends a claim with a handoff note and, optionally, a new status. A note that looks incomplete is still
+    /// accepted; the result then has a <see cref="PlanSummary.Warning"/>.
+    /// </summary>
     PlanSummary Release(string id, string claimToken, string note, string? status = null, string actor = "user");
 
     /// <summary>The user ends whatever claim there is.</summary>

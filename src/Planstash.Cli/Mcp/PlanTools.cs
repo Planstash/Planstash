@@ -169,12 +169,12 @@ public sealed class PlanTools(
         ToolResults.Run(() => claims.AddNote(id, body, kind, claim_token, branch, head_commit, Actor(server)));
 
     [McpServerTool(Name = "release_plan", Destructive = false)]
-    [Description("Stop working on a plan: leaves the handoff note and ends your claim. Call before you finish.")]
+    [Description("Stop working on a plan: leaves the handoff note and ends your claim. Call before you finish. A \"warning\" in the result means the note looks incomplete.")]
     public CallToolResult ReleasePlan(
         McpServer server,
         string id,
         string claim_token,
-        [Description("What was done, where it stopped, what is next.")] string note,
+        [Description("What was done, where it stopped, what is next, each in its own sentence or line.")] string note,
         [Description("Optional new status; 'closed' only when the work is finished. Omit to leave it in progress.")] string? status = null) =>
         ToolResults.Run(() => claims.Release(id, claim_token, note, status, Actor(server)));
 

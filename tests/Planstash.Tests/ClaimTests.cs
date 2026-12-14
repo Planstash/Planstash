@@ -64,6 +64,23 @@ public sealed class ClaimTests : IDisposable
         Assert.Equal("form done, validation next", _catalog.Claims.Claim(_id, new("claude session"), Claude).LastHandoff!.Body);
     }
 
+    [Theory]
+    [InlineData("Form done. Next: tests.", true)]
+    [InlineData("I worked on the login form for a long while today and made quite a lot of progress on it overall", true)]
+    [InlineData("Changed ClaimService.cs and PlanTools.cs for version 0.1.1 of the app, the tests still need work", true)]
+    [InlineData("Giriş formu tamamlandı ve testleri yazıldı. Doğrulama adımında kaldım. Sırada hata mesajları var.", false)]
+    [InlineData("- added the login form and its tests\n- stopped at the validation step\n- next: error messages", false)]
+    public void AThinHandoffNoteIsAcceptedWithAWarning(string note, bool warned)
+    {
+        var claim = _catalog.Claims.Claim(_id, new("codex session"), Codex);
+
+        var released = _catalog.Claims.Release(_id, claim.ClaimToken, note, actor: Codex);
+
+        Assert.Null(released.Claim);
+        Assert.Equal(warned, released.Warning is not null);
+        Assert.Equal(note, _catalog.Claims.ListNotes(_id, 1)[0].Body);
+    }
+
     [Fact]
     public void ClosingEndsTheClaimAndClosedPlansCannotBeClaimed()
     {

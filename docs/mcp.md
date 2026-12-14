@@ -42,6 +42,8 @@ The server sends this as MCP instructions:
 3. `add_plan_note` with kind `progress` after each meaningful step.
 4. `release_plan` with what was done, where it stopped and what is next.
 
+A handoff note shorter than 80 characters, or with fewer than three sentences or lines, is still accepted and the plan is released, but the `release_plan` result has a `warning`. The check does not read the words, so it works in any language. The agent can then add a fuller note with `add_plan_note`.
+
 A claim lasts 120 minutes without a note by default (5–480), then shows as stale. Claims are advisory: they guard writes to Planstash, not the files an agent edits. The lines under **Settings > Agents** can be added to a repository's `AGENTS.md` or `CLAUDE.md`.
 
 ## Limits and errors
