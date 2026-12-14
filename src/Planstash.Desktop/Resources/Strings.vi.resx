@@ -886,4 +886,22 @@
   <data name="OutdatedChanged" xml:space="preserve">
     <value>Đã đổi: {0}</value>
   </data>
+  <data name="SplitByHeadings" xml:space="preserve">
+    <value>Tách theo tiêu đề</value>
+  </data>
+  <data name="SplitHint" xml:space="preserve">
+    <value>Mỗi mục được chọn sẽ thành một kế hoạch riêng, cùng nhóm với kế hoạch này. Kế hoạch này và tệp của nó giữ nguyên; một ghi chú liệt kê các kế hoạch mới.</value>
+  </data>
+  <data name="SplitChain" xml:space="preserve">
+    <value>Mỗi kế hoạch chờ kế hoạch trước</value>
+  </data>
+  <data name="SplitAction" xml:space="preserve">
+    <value>Tách</value>
+  </data>
+  <data name="SplitNothingChecked" xml:space="preserve">
+    <value>Chọn ít nhất một mục.</value>
+  </data>
+  <data name="SplitNoSections" xml:space="preserve">
+    <value>Kế hoạch này không có tiêu đề cấp 2 (##).</value>
+  </data>
 </root>

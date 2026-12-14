@@ -13,7 +13,7 @@ namespace Planstash.Cli.Mcp;
 [McpServerToolType]
 public sealed class PlanTools(
     IPlanService plans, IRepositoryService repositories, IAccessLog accessLog, IScanService scans, IClaimService claims,
-    IRelationService relations, IProfileService profiles, IResumeService resumes, IStalenessService staleness)
+    IRelationService relations, ISplitService splits, IProfileService profiles, IResumeService resumes, IStalenessService staleness)
 {
     [McpServerTool(Name = "list_repositories", ReadOnly = true)]
     [Description("List the tracked repositories with their ids.")]
@@ -215,6 +215,18 @@ public sealed class PlanTools(
         ToolResults.Run(() => remove
             ? relations.RemoveDependency(id, depends_on, Actor(server))
             : relations.AddDependency(id, depends_on, Actor(server)));
+
+    [McpServerTool(Name = "split_plan", Destructive = false)]
+    [Description("Split a large plan into child plans: each part is its own text or the section under a heading of the source. The children and the source go in one group (group_name, else the source's group); chain makes each child wait for the one before it. A note on the source lists the children; the source file is not changed. Reuse request_id when retrying. Needs manage access.")]
+    public CallToolResult SplitPlan(
+        McpServer server,
+        [Description("PL-<number> of the plan to split.")] string id,
+        [Description("1-50 parts. Each needs a title and either markdown (its text) or heading (the section of the source under that heading, e.g. 'Payments').")] SplitPart[] parts,
+        [Description("Name of the group for the source and its parts. Reuses an existing group.")] string? group_name = null,
+        [Description("True makes each part wait for the previous one.")] bool chain = false,
+        [Description("Reuse the same value when retrying, so the plans are not made twice.")] string? request_id = null,
+        [Description("Required when you hold the plan.")] string? claim_token = null) =>
+        ToolResults.Run(() => splits.Split(id, parts, group_name, chain, request_id, claim_token, Actor(server)));
 
     [McpServerTool(Name = "set_plan_details", Destructive = false, Idempotent = true)]
     [Description("Set a plan's priority, tags and the group of related plans it belongs to. Omitted values stay.")]

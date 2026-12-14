@@ -886,4 +886,22 @@
   <data name="OutdatedChanged" xml:space="preserve">
     <value>Изменены: {0}</value>
   </data>
+  <data name="SplitByHeadings" xml:space="preserve">
+    <value>Разделить по заголовкам</value>
+  </data>
+  <data name="SplitHint" xml:space="preserve">
+    <value>Каждый отмеченный раздел становится отдельным планом в той же группе, что и этот план. Этот план и его файл не меняются; заметка перечисляет новые планы.</value>
+  </data>
+  <data name="SplitChain" xml:space="preserve">
+    <value>Каждый план ждёт предыдущего</value>
+  </data>
+  <data name="SplitAction" xml:space="preserve">
+    <value>Разделить</value>
+  </data>
+  <data name="SplitNothingChecked" xml:space="preserve">
+    <value>Отметьте хотя бы один раздел.</value>
+  </data>
+  <data name="SplitNoSections" xml:space="preserve">
+    <value>В этом плане нет заголовков второго уровня (##).</value>
+  </data>
 </root>

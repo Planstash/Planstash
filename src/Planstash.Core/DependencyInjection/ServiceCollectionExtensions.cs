@@ -33,5 +33,6 @@ public static class ServiceCollectionExtensions
             .AddSingleton<IScanService, ScanService>()
             .AddSingleton<IScanRuleService, ScanRuleService>()
             .AddSingleton<IRelationService, RelationService>()
+            .AddSingleton<ISplitService, SplitService>()
             .AddTransient<IRootWatcher, RootWatcher>();
 }

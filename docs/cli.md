@@ -10,6 +10,7 @@ The `planstash` binary works on the same catalog as the desktop app. From a sour
 | [`stale`](#stale) | List plans the code has moved past |
 | [`set-status`](#set-status) | Change a plan's status |
 | [`priority`](#priority) | Change a plan's priority |
+| [`split`](#split) | Split a plan into one plan per section under a heading |
 | [`tag`](#tag) | Add and remove tags |
 | [`archive-after`](#archive-after) | Set when finished plans are archived |
 | [`backup`](#backup) | Create, list and restore catalog backups |
@@ -75,6 +76,14 @@ Open and in-progress plans that may be outdated: two or more of the repository p
 ```text
 planstash priority <PL-id> normal|high
 ```
+
+## split
+
+```text
+planstash split <PL-id> --by-heading 1-6 [--group <name>] [--chain]
+```
+
+Makes one plan per section under the headings of that level (`--by-heading 2` for `##`), each with the section's text and the heading as its title. The new plans and the source go in one group: `--group` names it, otherwise the source's group or one named after the source. `--chain` makes each plan wait for the one before it. A note on the source lists the new plans. The source file is not changed. Text before the first heading stays with the source only.
 
 ## set-status
 

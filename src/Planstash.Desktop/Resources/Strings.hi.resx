@@ -886,4 +886,22 @@
   <data name="OutdatedChanged" xml:space="preserve">
     <value>बदले गए: {0}</value>
   </data>
+  <data name="SplitByHeadings" xml:space="preserve">
+    <value>शीर्षकों के अनुसार विभाजित करें</value>
+  </data>
+  <data name="SplitHint" xml:space="preserve">
+    <value>चिह्नित हर खंड इस योजना के साथ उसी समूह में अपनी योजना बनता है। यह योजना और उसकी फ़ाइल जैसी हैं वैसी ही रहती हैं; एक नोट नई योजनाओं की सूची देता है।</value>
+  </data>
+  <data name="SplitChain" xml:space="preserve">
+    <value>हर योजना पिछली योजना की प्रतीक्षा करती है</value>
+  </data>
+  <data name="SplitAction" xml:space="preserve">
+    <value>विभाजित करें</value>
+  </data>
+  <data name="SplitNothingChecked" xml:space="preserve">
+    <value>कम से कम एक खंड चिह्नित करें।</value>
+  </data>
+  <data name="SplitNoSections" xml:space="preserve">
+    <value>इस योजना में स्तर 2 के शीर्षक (##) नहीं हैं।</value>
+  </data>
 </root>

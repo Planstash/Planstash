@@ -74,6 +74,8 @@ internal sealed class TestCatalog : IDisposable
 
     public IRelationService Relations => _services.GetRequiredService<IRelationService>();
 
+    public ISplitService Splits => _services.GetRequiredService<ISplitService>();
+
     public IScanRuleService Rules => _services.GetRequiredService<IScanRuleService>();
 
     public IScanService Scans => _services.GetRequiredService<IScanService>();

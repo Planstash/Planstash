@@ -886,4 +886,22 @@
   <data name="OutdatedChanged" xml:space="preserve">
     <value>Changed: {0}</value>
   </data>
+  <data name="SplitByHeadings" xml:space="preserve">
+    <value>Split by headings</value>
+  </data>
+  <data name="SplitHint" xml:space="preserve">
+    <value>Each checked section becomes its own plan, in one group with this plan. This plan and its file stay as they are; a note lists the new plans.</value>
+  </data>
+  <data name="SplitChain" xml:space="preserve">
+    <value>Each plan waits for the one before it</value>
+  </data>
+  <data name="SplitAction" xml:space="preserve">
+    <value>Split</value>
+  </data>
+  <data name="SplitNothingChecked" xml:space="preserve">
+    <value>Check at least one section.</value>
+  </data>
+  <data name="SplitNoSections" xml:space="preserve">
+    <value>This plan has no level 2 headings (##).</value>
+  </data>
 </root>

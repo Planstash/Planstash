@@ -58,6 +58,8 @@ public static class ServiceCollectionExtensions
             .AddSingleton<Func<Action<string>, GraphWindow>>(provider => openPlan =>
                 new GraphWindow(new GraphViewModel(provider.GetRequiredService<IRelationService>(),
                     provider.GetRequiredService<IRepositoryService>()), provider.GetRequiredService<IRepositoryService>(), openPlan))
+            .AddSingleton<Func<string, SplitWindow>>(provider => plan =>
+                new SplitWindow(new SplitViewModel(provider.GetRequiredService<ISplitService>(), plan)))
             .AddSingleton<MainWindow>();
 
     private static IAutoStart CreateAutoStart()

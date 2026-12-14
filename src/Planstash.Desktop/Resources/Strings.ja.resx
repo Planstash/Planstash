@@ -886,4 +886,22 @@
   <data name="OutdatedChanged" xml:space="preserve">
     <value>変更あり: {0}</value>
   </data>
+  <data name="SplitByHeadings" xml:space="preserve">
+    <value>見出しで分割</value>
+  </data>
+  <data name="SplitHint" xml:space="preserve">
+    <value>チェックしたセクションごとに、このプランと同じグループの新しいプランになります。このプランとそのファイルは変わりません。新しいプランはメモに一覧されます。</value>
+  </data>
+  <data name="SplitChain" xml:space="preserve">
+    <value>各プランは前のプランを待ちます</value>
+  </data>
+  <data name="SplitAction" xml:space="preserve">
+    <value>分割</value>
+  </data>
+  <data name="SplitNothingChecked" xml:space="preserve">
+    <value>少なくとも1つのセクションをチェックしてください。</value>
+  </data>
+  <data name="SplitNoSections" xml:space="preserve">
+    <value>このプランにはレベル2の見出し (##) がありません。</value>
+  </data>
 </root>

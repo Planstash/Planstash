@@ -886,4 +886,22 @@
   <data name="OutdatedChanged" xml:space="preserve">
     <value>Gewijzigd: {0}</value>
   </data>
+  <data name="SplitByHeadings" xml:space="preserve">
+    <value>Splitsen op koppen</value>
+  </data>
+  <data name="SplitHint" xml:space="preserve">
+    <value>Elke aangevinkte sectie wordt een eigen plan, in dezelfde groep als dit plan. Dit plan en het bestand blijven ongewijzigd; een notitie somt de nieuwe plannen op.</value>
+  </data>
+  <data name="SplitChain" xml:space="preserve">
+    <value>Elk plan wacht op het vorige</value>
+  </data>
+  <data name="SplitAction" xml:space="preserve">
+    <value>Splitsen</value>
+  </data>
+  <data name="SplitNothingChecked" xml:space="preserve">
+    <value>Vink minstens één sectie aan.</value>
+  </data>
+  <data name="SplitNoSections" xml:space="preserve">
+    <value>Dit plan heeft geen koppen van niveau 2 (##).</value>
+  </data>
 </root>

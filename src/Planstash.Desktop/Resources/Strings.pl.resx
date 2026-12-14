@@ -886,4 +886,22 @@
   <data name="OutdatedChanged" xml:space="preserve">
     <value>Zmienione: {0}</value>
   </data>
+  <data name="SplitByHeadings" xml:space="preserve">
+    <value>Podziel według nagłówków</value>
+  </data>
+  <data name="SplitHint" xml:space="preserve">
+    <value>Każda zaznaczona sekcja staje się osobnym planem w tej samej grupie co ten plan. Ten plan i jego plik pozostają bez zmian; notatka wymienia nowe plany.</value>
+  </data>
+  <data name="SplitChain" xml:space="preserve">
+    <value>Każdy plan czeka na poprzedni</value>
+  </data>
+  <data name="SplitAction" xml:space="preserve">
+    <value>Podziel</value>
+  </data>
+  <data name="SplitNothingChecked" xml:space="preserve">
+    <value>Zaznacz co najmniej jedną sekcję.</value>
+  </data>
+  <data name="SplitNoSections" xml:space="preserve">
+    <value>Ten plan nie ma nagłówków poziomu 2 (##).</value>
+  </data>
 </root>

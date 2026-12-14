@@ -57,6 +57,23 @@ public sealed class CliTests : IDisposable
     }
 
     [Fact]
+    public async Task ASplitByHeadingMakesOnePlanPerSection()
+    {
+        using (var catalog = new TestCatalog(Database))
+            catalog.Plans.SavePlan("Payments", "# Payments\n\n## Rules\n\nr\n\n## API\n\na");
+
+        Assert.Equal(0, await Run("split", "PL-1", "--by-heading", "2", "--group", "Payment flow"));
+        Assert.Equal(2, await Run("split", "PL-1", "--by-heading", "seven"));
+        Assert.Equal(2, await Run("split", "PL-1", "--by-heading", "2", "--bogus"));
+        Assert.Equal(1, await Run("split", "PL-1", "--by-heading", "3"));
+
+        using var check = new TestCatalog(Database);
+        var children = check.Plans.AllPlans().Where(p => p.Id != "PL-1").ToList();
+        Assert.Equal(["API", "Rules"], children.Select(c => c.Title).Order());
+        Assert.All(children, c => Assert.Equal("Payment flow", c.Group));
+    }
+
+    [Fact]
     public async Task TheArchiveAgeIsKeptInTheCatalog()
     {
         Assert.Equal(0, await Run("archive-after", "7"));

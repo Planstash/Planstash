@@ -886,4 +886,22 @@
   <data name="OutdatedChanged" xml:space="preserve">
     <value>Modifiés : {0}</value>
   </data>
+  <data name="SplitByHeadings" xml:space="preserve">
+    <value>Scinder par titres</value>
+  </data>
+  <data name="SplitHint" xml:space="preserve">
+    <value>Chaque section cochée devient son propre plan, dans le même groupe que ce plan. Ce plan et son fichier restent inchangés ; une note liste les nouveaux plans.</value>
+  </data>
+  <data name="SplitChain" xml:space="preserve">
+    <value>Chaque plan attend le précédent</value>
+  </data>
+  <data name="SplitAction" xml:space="preserve">
+    <value>Scinder</value>
+  </data>
+  <data name="SplitNothingChecked" xml:space="preserve">
+    <value>Cochez au moins une section.</value>
+  </data>
+  <data name="SplitNoSections" xml:space="preserve">
+    <value>Ce plan n'a pas de titres de niveau 2 (##).</value>
+  </data>
 </root>

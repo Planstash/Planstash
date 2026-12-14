@@ -886,4 +886,22 @@
   <data name="OutdatedChanged" xml:space="preserve">
     <value>已變更：{0}</value>
   </data>
+  <data name="SplitByHeadings" xml:space="preserve">
+    <value>依標題拆分</value>
+  </data>
+  <data name="SplitHint" xml:space="preserve">
+    <value>每個勾選的章節都會成為與本計畫同組的一個新計畫。本計畫及其檔案維持不變；備註會列出新計畫。</value>
+  </data>
+  <data name="SplitChain" xml:space="preserve">
+    <value>每個計畫等待前一個計畫</value>
+  </data>
+  <data name="SplitAction" xml:space="preserve">
+    <value>拆分</value>
+  </data>
+  <data name="SplitNothingChecked" xml:space="preserve">
+    <value>至少勾選一個章節。</value>
+  </data>
+  <data name="SplitNoSections" xml:space="preserve">
+    <value>此計畫沒有二級標題（##）。</value>
+  </data>
 </root>

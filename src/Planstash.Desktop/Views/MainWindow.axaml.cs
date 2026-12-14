@@ -30,6 +30,7 @@ public sealed partial class MainWindow : Window
     private readonly Func<Action<string>, Action<long?>, ActivityWindow> _createActivity;
     private ActivityWindow? _activity;
     private readonly Func<Action<string>, GraphWindow> _createGraph;
+    private readonly Func<string, SplitWindow> _createSplit;
     private GraphWindow? _graph;
     private IRootWatcher? _watcher;
     private DateTime _lastScan = DateTime.MinValue;
@@ -39,9 +40,10 @@ public sealed partial class MainWindow : Window
         AgentsViewModel agents, Func<Action<string>, Action<long?>, ActivityWindow> createActivity, BackupsViewModel backups,
         Func<string, PreviewWindow> createPreview, Func<TriageWindow> createTriage, UpdatesViewModel updates,
         HotkeyViewModel hotkey, CommandLineViewModel commandLine, AutoStartViewModel autoStart,
-        Func<Action<string>, GraphWindow> createGraph, ProfilesViewModel profiles)
+        Func<Action<string>, GraphWindow> createGraph, ProfilesViewModel profiles, Func<string, SplitWindow> createSplit)
     {
         _createGraph = createGraph;
+        _createSplit = createSplit;
         _hotkey = hotkey;
         _commandLine = commandLine;
         _autoStart = autoStart;
@@ -197,6 +199,13 @@ public sealed partial class MainWindow : Window
     private async void OpenTriage(object? sender, RoutedEventArgs e)
     {
         await _createTriage().ShowDialog(this);
+        _model.ReloadIfChanged();
+    }
+
+    private async void OpenSplit(object? sender, RoutedEventArgs e)
+    {
+        if (_model.Selected is not { } row) return;
+        await _createSplit(row.Plan.Id).ShowDialog(this);
         _model.ReloadIfChanged();
     }
 

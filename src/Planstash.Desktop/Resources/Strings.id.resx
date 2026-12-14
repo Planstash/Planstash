@@ -886,4 +886,22 @@
   <data name="OutdatedChanged" xml:space="preserve">
     <value>Berubah: {0}</value>
   </data>
+  <data name="SplitByHeadings" xml:space="preserve">
+    <value>Pisah menurut judul</value>
+  </data>
+  <data name="SplitHint" xml:space="preserve">
+    <value>Setiap bagian yang dicentang menjadi rencana sendiri, dalam grup yang sama dengan rencana ini. Rencana ini dan filenya tidak berubah; catatan mencantumkan rencana baru.</value>
+  </data>
+  <data name="SplitChain" xml:space="preserve">
+    <value>Setiap rencana menunggu rencana sebelumnya</value>
+  </data>
+  <data name="SplitAction" xml:space="preserve">
+    <value>Pisah</value>
+  </data>
+  <data name="SplitNothingChecked" xml:space="preserve">
+    <value>Centang minimal satu bagian.</value>
+  </data>
+  <data name="SplitNoSections" xml:space="preserve">
+    <value>Rencana ini tidak punya judul level 2 (##).</value>
+  </data>
 </root>

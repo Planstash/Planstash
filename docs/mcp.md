@@ -18,6 +18,13 @@
 | `release_plan` | `id` `claim_token` `note` `status?` | End the claim with a handoff |
 | `link_plans` | `id` `depends_on` `remove?` | Add or remove a dependency; cycles are refused |
 | `set_plan_details` | `id` `priority?` `group?` `add_tags?` `remove_tags?` | Priority (`normal`, `high`), group and tags |
+| `split_plan` | `id` `parts` `group_name?` `chain?` `request_id?` `claim_token?` | Make one plan per part, each from its own `markdown` or from the section under a `heading` of the source |
+
+## Splitting a plan
+
+`split_plan` takes 1 to 50 parts. Each part has a `title` and either `markdown` (its own text) or `heading` (the section of the source under that heading, including its sub-sections). The source and the new plans go in one group: `group_name` names it, otherwise the source's group or one named after the source. `chain` makes each part wait for the one before it. A note on the source lists the new plans. The source file is never changed.
+
+A heading that occurs twice in the source is refused; pass that part's text as `markdown` instead. Reuse `request_id` when retrying: the same request with the same parts returns the plans already made, and different parts with that id are refused. A claimed source needs its `claim_token`.
 
 ## Templates
 
@@ -68,7 +75,7 @@ A profile limits one connection: which repositories it sees and what it may chan
 | --- | --- |
 | `read` | `list_repositories`, `list_plans`, `next_plan`, `get_plan` |
 | `work` | also `save_plan`, `update_plan`, `claim_plan`, `add_plan_note`, `release_plan` (to finish a claimed plan, with status `closed`) |
-| `manage` | also `set_plan_status`, `set_plan_details`, `link_plans`, and reopening or cancelling on release |
+| `manage` | also `set_plan_status`, `set_plan_details`, `link_plans`, `split_plan`, and reopening or cancelling on release |
 
 - A connection without `--profile` gets the default profile, or everything when no default is set.
 - A profile that does not exist stops the server.

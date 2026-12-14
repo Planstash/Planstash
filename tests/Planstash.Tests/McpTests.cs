@@ -30,6 +30,28 @@ public sealed class McpTests : IDisposable
     }
 
     [Fact]
+    public async Task SplitPlanMakesItsPartsOnceForARequestId()
+    {
+        await using var codex = await Connect("codex");
+        var id = (await Call(codex, "save_plan", new { title = "Big", markdown = "## A\n\na\n\n## B\n\nb" })).GetProperty("id").GetString();
+        object[] parts = [new { title = "A", heading = "A" }, new { title = "B", markdown = "# B\n\nb" }];
+
+        var first = await Call(codex, "split_plan", new { id, parts, group_name = "Big work", chain = true, request_id = "s1" });
+        var again = await Call(codex, "split_plan", new { id, parts, group_name = "Big work", chain = true, request_id = "s1" });
+
+        var children = first.GetProperty("children").EnumerateArray().ToList();
+        Assert.Equal(["A", "B"], children.Select(c => c.GetProperty("title").GetString()));
+        Assert.Equal("Big work", children[1].GetProperty("group").GetString());
+        Assert.Equal(children[0].GetProperty("id").GetString(), again.GetProperty("children")[0].GetProperty("id").GetString());
+        Assert.Equal(3, (await Call(codex, "list_plans", new { })).GetProperty("total").GetInt32());
+
+        Assert.Equal("conflict", (await Call(codex, "split_plan", new { id, parts = parts[..1], request_id = "s1" }, expectError: true))
+            .GetProperty("error").GetString());
+        Assert.Equal("invalid_input", (await Call(codex, "split_plan", new { id, parts = new[] { new { title = "X" } } }, expectError: true))
+            .GetProperty("error").GetString());
+    }
+
+    [Fact]
     public async Task ListPlansCanShowTheArchive()
     {
         var database = Path.Combine(_temp, "planstash.db");
@@ -176,7 +198,7 @@ public sealed class McpTests : IDisposable
         await using var codex = await Connect("codex");
         await using var claude = await Connect("claude");
         Assert.Equal(["add_plan_note", "claim_plan", "get_plan", "link_plans", "list_plans", "list_repositories", "next_plan", "release_plan", "save_plan",
-            "set_plan_details", "set_plan_status", "update_plan"],
+            "set_plan_details", "set_plan_status", "split_plan", "update_plan"],
             (await claude.ListToolsAsync()).Select(t => t.Name).Order());
 
         var saved = await Call(codex, "save_plan", new { title = "Research", markdown = "# Notes", request_id = "a" });

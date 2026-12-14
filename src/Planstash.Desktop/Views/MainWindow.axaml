@@ -283,6 +283,7 @@
                 <ToggleButton x:Name="ChangesToggle" Content="{l10n:Loc ShowChanges}" IsChecked="{Binding ShowChanges}"
                               IsVisible="{Binding HasChanges}" FontSize="12" />
                 <Button Content="{l10n:Loc OpenInEditor}" Click="OpenSource" FontSize="12" />
+                <Button Content="{l10n:Loc SplitByHeadings}" Click="OpenSplit" FontSize="12" />
                 <Button Content="{l10n:Loc Export}" Click="Export" FontSize="12" />
               </StackPanel>
               <SelectableTextBlock Classes="muted mono" Text="{Binding SourceInfo}" VerticalAlignment="Center" Margin="0,0,8,0" />

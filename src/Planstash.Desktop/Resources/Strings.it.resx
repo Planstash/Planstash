@@ -886,4 +886,22 @@
   <data name="OutdatedChanged" xml:space="preserve">
     <value>Modificati: {0}</value>
   </data>
+  <data name="SplitByHeadings" xml:space="preserve">
+    <value>Dividi per intestazioni</value>
+  </data>
+  <data name="SplitHint" xml:space="preserve">
+    <value>Ogni sezione selezionata diventa un piano a sé, nello stesso gruppo di questo piano. Questo piano e il suo file restano invariati; una nota elenca i nuovi piani.</value>
+  </data>
+  <data name="SplitChain" xml:space="preserve">
+    <value>Ogni piano attende quello precedente</value>
+  </data>
+  <data name="SplitAction" xml:space="preserve">
+    <value>Dividi</value>
+  </data>
+  <data name="SplitNothingChecked" xml:space="preserve">
+    <value>Seleziona almeno una sezione.</value>
+  </data>
+  <data name="SplitNoSections" xml:space="preserve">
+    <value>Questo piano non ha intestazioni di livello 2 (##).</value>
+  </data>
 </root>

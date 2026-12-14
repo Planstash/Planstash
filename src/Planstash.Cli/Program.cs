@@ -29,6 +29,7 @@ try
         "agents" => ActivatorUtilities.CreateInstance<AgentsCommand>(services),
         "priority" => ActivatorUtilities.CreateInstance<PriorityCommand>(services),
         "stale" => ActivatorUtilities.CreateInstance<StaleCommand>(services),
+        "split" => ActivatorUtilities.CreateInstance<SplitCommand>(services),
         "archive-after" => ActivatorUtilities.CreateInstance<ArchiveAfterCommand>(services),
         "tag" => ActivatorUtilities.CreateInstance<TagCommand>(services),
         "profile" => ActivatorUtilities.CreateInstance<ProfileCommand>(services),
@@ -50,6 +51,7 @@ try
             planstash agents --stats [--days <n>] [--json]
             planstash stale
             planstash priority <PL-id> normal|high
+            planstash split <PL-id> --by-heading 1-6 [--group <name>] [--chain]
             planstash archive-after [<days>]
             planstash tag <PL-id> +<tag>|-<tag>...
             planstash set-status <PL-id> <status> [--note <text>]

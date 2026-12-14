@@ -1,0 +1,37 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Planstash.Desktop.ViewModels"
+        xmlns:l10n="using:Planstash.Desktop.Localization"
+        x:Class="Planstash.Desktop.Views.SplitWindow"
+        x:DataType="vm:SplitViewModel"
+        Title="{l10n:Loc SplitByHeadings}"
+        Width="600" Height="560" MinWidth="460" MinHeight="420" WindowStartupLocation="CenterOwner">
+
+  <Grid RowDefinitions="Auto,*,Auto,Auto,Auto" Margin="24,20" RowSpacing="8">
+    <TextBlock Text="{l10n:Loc SplitHint}" Classes="muted" TextWrapping="Wrap" />
+
+    <ListBox Grid.Row="1" ItemsSource="{Binding Sections}" IsVisible="{Binding HasSections}">
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="vm:SplitSectionRow">
+          <CheckBox IsChecked="{Binding IsChecked}">
+            <StackPanel Spacing="2">
+              <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+              <TextBlock Classes="muted" Text="{Binding Preview}" TextTrimming="CharacterEllipsis" FontSize="12" />
+            </StackPanel>
+          </CheckBox>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+    <TextBlock Grid.Row="1" Text="{Binding Notice}" Classes="muted" TextWrapping="Wrap" IsVisible="{Binding !HasSections}"
+               HorizontalAlignment="Center" VerticalAlignment="Center" />
+
+    <TextBox Grid.Row="2" Text="{Binding GroupName}" PlaceholderText="{l10n:Loc GroupLabel}" />
+    <CheckBox Grid.Row="3" Content="{l10n:Loc SplitChain}" IsChecked="{Binding Chain}" />
+
+    <Grid Grid.Row="4" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" Margin="0,8,0,0">
+      <TextBlock x:Name="Hint" Classes="muted" VerticalAlignment="Center" TextWrapping="Wrap" />
+      <Button Grid.Column="1" Content="{l10n:Loc Cancel}" IsCancel="True" Click="Cancel" />
+      <Button Grid.Column="2" Classes="primary" Content="{l10n:Loc SplitAction}" IsEnabled="{Binding HasSections}" Click="Split" />
+    </Grid>
+  </Grid>
+</Window>

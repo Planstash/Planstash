@@ -886,4 +886,22 @@
   <data name="OutdatedChanged" xml:space="preserve">
     <value>Cambiados: {0}</value>
   </data>
+  <data name="SplitByHeadings" xml:space="preserve">
+    <value>Dividir por encabezados</value>
+  </data>
+  <data name="SplitHint" xml:space="preserve">
+    <value>Cada sección marcada se convierte en su propio plan, en el mismo grupo que este plan. Este plan y su archivo no cambian; una nota enumera los nuevos planes.</value>
+  </data>
+  <data name="SplitChain" xml:space="preserve">
+    <value>Cada plan espera al anterior</value>
+  </data>
+  <data name="SplitAction" xml:space="preserve">
+    <value>Dividir</value>
+  </data>
+  <data name="SplitNothingChecked" xml:space="preserve">
+    <value>Marca al menos una sección.</value>
+  </data>
+  <data name="SplitNoSections" xml:space="preserve">
+    <value>Este plan no tiene encabezados de nivel 2 (##).</value>
+  </data>
 </root>

@@ -96,6 +96,7 @@ public sealed class ProfileTests : IDisposable
 
         Assert.Equal("forbidden", await Error(client, "set_plan_status", new { id = _web, status = "closed", expected_revision = 1 }));
         Assert.Equal("forbidden", await Error(client, "set_plan_details", new { id = _web, priority = "high" }));
+        Assert.Equal("forbidden", await Error(client, "split_plan", new { id = _web, parts = new[] { new { title = "Part", markdown = "x" } } }));
 
         var token = (await Call(client, "claim_plan", new { id = _web, session_label = "web" })).GetProperty("claim_token").GetString();
         Assert.Equal("forbidden", await Error(client, "release_plan",

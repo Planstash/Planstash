@@ -886,4 +886,22 @@
   <data name="OutdatedChanged" xml:space="preserve">
     <value>Geändert: {0}</value>
   </data>
+  <data name="SplitByHeadings" xml:space="preserve">
+    <value>Nach Überschriften teilen</value>
+  </data>
+  <data name="SplitHint" xml:space="preserve">
+    <value>Jeder markierte Abschnitt wird ein eigener Plan in derselben Gruppe wie dieser Plan. Dieser Plan und seine Datei bleiben unverändert; eine Notiz nennt die neuen Pläne.</value>
+  </data>
+  <data name="SplitChain" xml:space="preserve">
+    <value>Jeder Plan wartet auf den vorherigen</value>
+  </data>
+  <data name="SplitAction" xml:space="preserve">
+    <value>Teilen</value>
+  </data>
+  <data name="SplitNothingChecked" xml:space="preserve">
+    <value>Markiere mindestens einen Abschnitt.</value>
+  </data>
+  <data name="SplitNoSections" xml:space="preserve">
+    <value>Dieser Plan hat keine Überschriften der Ebene 2 (##).</value>
+  </data>
 </root>

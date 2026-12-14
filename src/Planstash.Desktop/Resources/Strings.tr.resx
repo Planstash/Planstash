@@ -886,4 +886,22 @@
   <data name="OutdatedChanged" xml:space="preserve">
     <value>Değişen: {0}</value>
   </data>
+  <data name="SplitByHeadings" xml:space="preserve">
+    <value>Başlıklara göre böl</value>
+  </data>
+  <data name="SplitHint" xml:space="preserve">
+    <value>İşaretlenen her bölüm, bu planla aynı grupta kendi planı olur. Bu plan ve dosyası olduğu gibi kalır; yeni planları bir not listeler.</value>
+  </data>
+  <data name="SplitChain" xml:space="preserve">
+    <value>Her plan bir öncekini bekler</value>
+  </data>
+  <data name="SplitAction" xml:space="preserve">
+    <value>Böl</value>
+  </data>
+  <data name="SplitNothingChecked" xml:space="preserve">
+    <value>En az bir bölüm işaretleyin.</value>
+  </data>
+  <data name="SplitNoSections" xml:space="preserve">
+    <value>Bu planda 2. düzey başlık (##) yok.</value>
+  </data>
 </root>
