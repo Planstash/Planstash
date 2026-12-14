@@ -913,4 +913,28 @@
   <data name="RepoOverlaps" xml:space="preserve">
     <value>Tareas que comparten archivos: {0}</value>
   </data>
+  <data name="Decisions" xml:space="preserve">
+    <value>Decisiones</value>
+  </data>
+  <data name="SearchDecisions" xml:space="preserve">
+    <value>Buscar decisiones</value>
+  </data>
+  <data name="NoDecisions" xml:space="preserve">
+    <value>Aún no hay decisiones. Los agentes las registran con add_plan_note y kind decision.</value>
+  </data>
+  <data name="DecisionsActive" xml:space="preserve">
+    <value>Vigentes</value>
+  </data>
+  <data name="DecisionsSuperseded" xml:space="preserve">
+    <value>Reemplazadas</value>
+  </data>
+  <data name="DecisionsAll" xml:space="preserve">
+    <value>Todas</value>
+  </data>
+  <data name="MarkSuperseded" xml:space="preserve">
+    <value>Marcar como reemplazada</value>
+  </data>
+  <data name="RestoreDecision" xml:space="preserve">
+    <value>Restaurar</value>
+  </data>
 </root>

@@ -913,4 +913,28 @@
   <data name="RepoOverlaps" xml:space="preserve">
     <value>Các phiên nhận việc chia sẻ tệp: {0}</value>
   </data>
+  <data name="Decisions" xml:space="preserve">
+    <value>Quyết định</value>
+  </data>
+  <data name="SearchDecisions" xml:space="preserve">
+    <value>Tìm quyết định</value>
+  </data>
+  <data name="NoDecisions" xml:space="preserve">
+    <value>Chưa có quyết định nào. Tác tử ghi lại bằng add_plan_note với kind decision.</value>
+  </data>
+  <data name="DecisionsActive" xml:space="preserve">
+    <value>Hiện hành</value>
+  </data>
+  <data name="DecisionsSuperseded" xml:space="preserve">
+    <value>Đã thay thế</value>
+  </data>
+  <data name="DecisionsAll" xml:space="preserve">
+    <value>Tất cả</value>
+  </data>
+  <data name="MarkSuperseded" xml:space="preserve">
+    <value>Đánh dấu đã thay thế</value>
+  </data>
+  <data name="RestoreDecision" xml:space="preserve">
+    <value>Khôi phục</value>
+  </data>
 </root>

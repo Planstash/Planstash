@@ -22,6 +22,7 @@ Notable changes are listed here. The format follows [Keep a Changelog](https://k
 - `release_plan` warns when the handoff note is too short to say what was done, where it stopped and what is next.
 - **Show changes** in a plan's detail shows the lines that changed since an agent last read it. The last 10 texts of each plan are kept.
 - Open and in-progress plans that name repository paths show **May be outdated** when two of those files are gone, or four were gone or changed since the plan was last edited. The plan's detail lists them. `planstash stale` and `list_plans` with `stale_only` list these plans, and `get_plan` returns their counts and paths.
+- Decisions: the notes agents record with kind `decision` are collected per repository, newest first, in the Activity window's **Decisions** tab, with search and a filter for superseded ones. Mark one as superseded (hidden by default). Also `list_decisions` and `planstash decisions`.
 - Start at login, hidden behind the tray icon (macOS and Windows).
 - Desktop notifications when an agent releases a plan, a plan stops being blocked or a claim goes stale (macOS and Windows). Turn them off in Settings.
 - Opening the app again shows the running one instead of starting a second copy.

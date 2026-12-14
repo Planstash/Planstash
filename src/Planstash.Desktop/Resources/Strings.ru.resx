@@ -913,4 +913,28 @@
   <data name="RepoOverlaps" xml:space="preserve">
     <value>Захваты с общими файлами: {0}</value>
   </data>
+  <data name="Decisions" xml:space="preserve">
+    <value>Решения</value>
+  </data>
+  <data name="SearchDecisions" xml:space="preserve">
+    <value>Поиск решений</value>
+  </data>
+  <data name="NoDecisions" xml:space="preserve">
+    <value>Решений пока нет. Агенты записывают их через add_plan_note с kind decision.</value>
+  </data>
+  <data name="DecisionsActive" xml:space="preserve">
+    <value>Действующие</value>
+  </data>
+  <data name="DecisionsSuperseded" xml:space="preserve">
+    <value>Заменённые</value>
+  </data>
+  <data name="DecisionsAll" xml:space="preserve">
+    <value>Все</value>
+  </data>
+  <data name="MarkSuperseded" xml:space="preserve">
+    <value>Пометить как заменённое</value>
+  </data>
+  <data name="RestoreDecision" xml:space="preserve">
+    <value>Восстановить</value>
+  </data>
 </root>

@@ -365,5 +365,57 @@
         </Panel>
       </DockPanel>
     </TabItem>
+
+    <TabItem Header="{l10n:Loc Decisions}">
+      <DockPanel Margin="12,12">
+        <WrapPanel DockPanel.Dock="Top" ItemSpacing="8" LineSpacing="8" Margin="0,0,0,10">
+          <TextBox Text="{Binding Decisions.Query}" PlaceholderText="{l10n:Loc SearchDecisions}" MinWidth="260" />
+          <ComboBox ItemsSource="{Binding Decisions.Repos}" SelectedItem="{Binding Decisions.Repo}">
+            <ComboBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:FilterOption">
+                <TextBlock Text="{Binding Label}" />
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+          <ComboBox ItemsSource="{Binding Decisions.States}" SelectedItem="{Binding Decisions.State}">
+            <ComboBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:FilterOption">
+                <TextBlock Text="{Binding Label}" />
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+        </WrapPanel>
+        <Button DockPanel.Dock="Bottom" Content="{l10n:Loc ShowMore}" Command="{Binding Decisions.ShowMoreCommand}"
+                IsVisible="{Binding Decisions.HasMore}" HorizontalAlignment="Center" Margin="0,8,0,0" />
+        <Panel>
+          <TextBlock Classes="muted" Text="{l10n:Loc NoDecisions}" IsVisible="{Binding Decisions.HasNone}" HorizontalAlignment="Center" Margin="0,40" TextWrapping="Wrap" />
+          <ScrollViewer IsVisible="{Binding !Decisions.HasNone}">
+            <ItemsControl x:Name="DecisionList" ItemsSource="{Binding Decisions.Rows}" Margin="0,0,0,8">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:DecisionRow">
+                  <Border Classes="card" Margin="0,0,0,10">
+                    <StackPanel Spacing="6">
+                      <DockPanel>
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+                          <Border Classes="chip warn" IsVisible="{Binding Superseded}" VerticalAlignment="Center">
+                            <TextBlock Text="{l10n:Loc DecisionsSuperseded}" />
+                          </Border>
+                          <Button Content="{Binding ToggleText}" Click="ToggleSuperseded" FontSize="11" />
+                          <Button Content="{l10n:Loc GoToPlan}" Click="OpenDecision" FontSize="11"
+                                  Background="Transparent" Foreground="{DynamicResource AccentBrush}" FontWeight="SemiBold" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                      </DockPanel>
+                      <TextBlock Text="{Binding Body}" TextWrapping="Wrap" />
+                      <TextBlock Classes="muted" Text="{Binding Meta}" FontSize="11" />
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </Panel>
+      </DockPanel>
+    </TabItem>
   </TabControl>
 </Window>

@@ -913,4 +913,28 @@
   <data name="RepoOverlaps" xml:space="preserve">
     <value>Claim che condividono file: {0}</value>
   </data>
+  <data name="Decisions" xml:space="preserve">
+    <value>Decisioni</value>
+  </data>
+  <data name="SearchDecisions" xml:space="preserve">
+    <value>Cerca decisioni</value>
+  </data>
+  <data name="NoDecisions" xml:space="preserve">
+    <value>Nessuna decisione per ora. Gli agenti le registrano con add_plan_note e kind decision.</value>
+  </data>
+  <data name="DecisionsActive" xml:space="preserve">
+    <value>Attive</value>
+  </data>
+  <data name="DecisionsSuperseded" xml:space="preserve">
+    <value>Sostituite</value>
+  </data>
+  <data name="DecisionsAll" xml:space="preserve">
+    <value>Tutte</value>
+  </data>
+  <data name="MarkSuperseded" xml:space="preserve">
+    <value>Segna come sostituita</value>
+  </data>
+  <data name="RestoreDecision" xml:space="preserve">
+    <value>Ripristina</value>
+  </data>
 </root>

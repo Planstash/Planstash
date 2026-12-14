@@ -22,6 +22,7 @@ public static class ServiceCollectionExtensions
             .AddSingleton<IRepositoryService, RepositoryService>()
             .AddSingleton<IAccessLog, AccessLog>()
             .AddSingleton<IClaimService, ClaimService>()
+            .AddSingleton<IDecisionService, DecisionService>()
             .AddSingleton<IActivityService, ActivityService>()
             .AddSingleton<IAgentScorecard, AgentScorecardService>()
             .AddSingleton<ICommitService>(provider => new CommitService(

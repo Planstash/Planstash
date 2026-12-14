@@ -22,6 +22,8 @@ internal sealed class TestCatalog : IDisposable
 
     public IClaimService Claims => _services.GetRequiredService<IClaimService>();
 
+    public IDecisionService Decisions => _services.GetRequiredService<IDecisionService>();
+
     public IActivityService Activity => _services.GetRequiredService<IActivityService>();
 
     public IAgentScorecard Scorecard => _services.GetRequiredService<IAgentScorecard>();

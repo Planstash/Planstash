@@ -50,7 +50,7 @@ A plan closed or cancelled 30 days ago moves out of the list into **Archived** i
 
 ## Activity
 
-The **Activity** window opens on what was started and closed today or in 7 or 30 days, work that looks stuck and activity per agent. **Repositories** shows each one's standing (open, in progress, unknown, stuck, blocked, last activity, who is working); click one to filter the list. **Recent actions** is a filterable history by day. **Scorecard** gives each agent name's plans closed and how many were reopened later, handoffs left and how many were short, stale claims and the median time from claim to close, for today, 7 or 30 days. Agent names are self-reported. The same figures come from `planstash agents --stats`.
+The **Activity** window opens on what was started and closed today or in 7 or 30 days, work that looks stuck and activity per agent. **Repositories** shows each one's standing (open, in progress, unknown, stuck, blocked, last activity, who is working); click one to filter the list. **Recent actions** is a filterable history by day. **Scorecard** gives each agent name's plans closed and how many were reopened later, handoffs left and how many were short, stale claims and the median time from claim to close, for today, 7 or 30 days. Agent names are self-reported. The same figures come from `planstash agents --stats`. **Decisions** lists the decisions agents recorded on plans, newest first, per repository, with search. Mark one as superseded when a later decision replaces it: it is then hidden unless you show superseded decisions, and **Restore** brings it back.
 
 ## Triage and quick notes
 

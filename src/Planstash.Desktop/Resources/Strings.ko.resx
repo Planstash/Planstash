@@ -913,4 +913,28 @@
   <data name="RepoOverlaps" xml:space="preserve">
     <value>파일을 공유하는 작업: {0}</value>
   </data>
+  <data name="Decisions" xml:space="preserve">
+    <value>결정</value>
+  </data>
+  <data name="SearchDecisions" xml:space="preserve">
+    <value>결정 검색</value>
+  </data>
+  <data name="NoDecisions" xml:space="preserve">
+    <value>아직 결정이 없습니다. 에이전트는 add_plan_note와 kind decision으로 기록합니다.</value>
+  </data>
+  <data name="DecisionsActive" xml:space="preserve">
+    <value>유효</value>
+  </data>
+  <data name="DecisionsSuperseded" xml:space="preserve">
+    <value>대체됨</value>
+  </data>
+  <data name="DecisionsAll" xml:space="preserve">
+    <value>전체</value>
+  </data>
+  <data name="MarkSuperseded" xml:space="preserve">
+    <value>대체됨으로 표시</value>
+  </data>
+  <data name="RestoreDecision" xml:space="preserve">
+    <value>복원</value>
+  </data>
 </root>

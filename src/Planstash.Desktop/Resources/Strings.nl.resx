@@ -913,4 +913,28 @@
   <data name="RepoOverlaps" xml:space="preserve">
     <value>Claims met gedeelde bestanden: {0}</value>
   </data>
+  <data name="Decisions" xml:space="preserve">
+    <value>Beslissingen</value>
+  </data>
+  <data name="SearchDecisions" xml:space="preserve">
+    <value>Beslissingen zoeken</value>
+  </data>
+  <data name="NoDecisions" xml:space="preserve">
+    <value>Nog geen beslissingen. Agents leggen ze vast met add_plan_note en kind decision.</value>
+  </data>
+  <data name="DecisionsActive" xml:space="preserve">
+    <value>Actief</value>
+  </data>
+  <data name="DecisionsSuperseded" xml:space="preserve">
+    <value>Vervangen</value>
+  </data>
+  <data name="DecisionsAll" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="MarkSuperseded" xml:space="preserve">
+    <value>Markeren als vervangen</value>
+  </data>
+  <data name="RestoreDecision" xml:space="preserve">
+    <value>Herstellen</value>
+  </data>
 </root>

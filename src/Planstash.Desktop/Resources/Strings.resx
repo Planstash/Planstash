@@ -913,4 +913,28 @@
   <data name="RepoOverlaps" xml:space="preserve">
     <value>Claims sharing files: {0}</value>
   </data>
+  <data name="Decisions" xml:space="preserve">
+    <value>Decisions</value>
+  </data>
+  <data name="SearchDecisions" xml:space="preserve">
+    <value>Search decisions</value>
+  </data>
+  <data name="NoDecisions" xml:space="preserve">
+    <value>No decisions yet. Agents record one with add_plan_note and kind decision.</value>
+  </data>
+  <data name="DecisionsActive" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="DecisionsSuperseded" xml:space="preserve">
+    <value>Superseded</value>
+  </data>
+  <data name="DecisionsAll" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="MarkSuperseded" xml:space="preserve">
+    <value>Mark superseded</value>
+  </data>
+  <data name="RestoreDecision" xml:space="preserve">
+    <value>Restore</value>
+  </data>
 </root>

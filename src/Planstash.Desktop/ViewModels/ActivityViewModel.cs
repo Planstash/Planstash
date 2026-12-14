@@ -9,7 +9,7 @@ using Planstash.Desktop.Resources;
 
 namespace Planstash.Desktop.ViewModels;
 
-public sealed partial class ActivityViewModel(IActivityService activity, IAgentScorecard scorecard, IConflictService conflicts) : ObservableObject
+public sealed partial class ActivityViewModel(IActivityService activity, IAgentScorecard scorecard, IConflictService conflicts, DecisionsViewModel decisions) : ObservableObject
 {
     private const int PageSize = 50;
     private const double ChartHeight = 120;
@@ -28,6 +28,8 @@ public sealed partial class ActivityViewModel(IActivityService activity, IAgentS
     public ObservableCollection<FilterOption> Repos { get; } = [];
     public ObservableCollection<FilterOption> Kinds { get; } = [];
     public ObservableCollection<FeedRow> Feed { get; } = [];
+
+    public DecisionsViewModel Decisions { get; } = decisions;
 
     [ObservableProperty] public partial FilterOption? Period { get; set; }
     [ObservableProperty] public partial FilterOption? Agent { get; set; }
@@ -80,6 +82,7 @@ public sealed partial class ActivityViewModel(IActivityService activity, IAgentS
             r.RepoId is { } repo ? overlaps.GetValueOrDefault(repo) : 0)));
         Summarize();
         Filter();
+        Decisions.Refresh();
     }
 
     [RelayCommand]

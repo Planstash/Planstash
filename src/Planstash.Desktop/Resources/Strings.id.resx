@@ -913,4 +913,28 @@
   <data name="RepoOverlaps" xml:space="preserve">
     <value>Klaim yang berbagi berkas: {0}</value>
   </data>
+  <data name="Decisions" xml:space="preserve">
+    <value>Keputusan</value>
+  </data>
+  <data name="SearchDecisions" xml:space="preserve">
+    <value>Cari keputusan</value>
+  </data>
+  <data name="NoDecisions" xml:space="preserve">
+    <value>Belum ada keputusan. Agen mencatatnya dengan add_plan_note dan kind decision.</value>
+  </data>
+  <data name="DecisionsActive" xml:space="preserve">
+    <value>Aktif</value>
+  </data>
+  <data name="DecisionsSuperseded" xml:space="preserve">
+    <value>Digantikan</value>
+  </data>
+  <data name="DecisionsAll" xml:space="preserve">
+    <value>Semua</value>
+  </data>
+  <data name="MarkSuperseded" xml:space="preserve">
+    <value>Tandai digantikan</value>
+  </data>
+  <data name="RestoreDecision" xml:space="preserve">
+    <value>Pulihkan</value>
+  </data>
 </root>

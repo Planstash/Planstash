@@ -12,4 +12,5 @@ internal sealed class NoteEntity
     public required string Body { get; set; }
     public string? Branch { get; set; }
     public string? HeadCommit { get; set; }
+    public string? SupersededAt { get; set; }
 }

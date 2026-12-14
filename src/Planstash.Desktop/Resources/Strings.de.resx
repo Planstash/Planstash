@@ -913,4 +913,28 @@
   <data name="RepoOverlaps" xml:space="preserve">
     <value>Aufgaben mit gemeinsamen Dateien: {0}</value>
   </data>
+  <data name="Decisions" xml:space="preserve">
+    <value>Entscheidungen</value>
+  </data>
+  <data name="SearchDecisions" xml:space="preserve">
+    <value>Entscheidungen suchen</value>
+  </data>
+  <data name="NoDecisions" xml:space="preserve">
+    <value>Noch keine Entscheidungen. Agenten halten sie mit add_plan_note und kind decision fest.</value>
+  </data>
+  <data name="DecisionsActive" xml:space="preserve">
+    <value>Aktiv</value>
+  </data>
+  <data name="DecisionsSuperseded" xml:space="preserve">
+    <value>Ersetzt</value>
+  </data>
+  <data name="DecisionsAll" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="MarkSuperseded" xml:space="preserve">
+    <value>Als ersetzt markieren</value>
+  </data>
+  <data name="RestoreDecision" xml:space="preserve">
+    <value>Wiederherstellen</value>
+  </data>
 </root>

@@ -913,4 +913,28 @@
   <data name="RepoOverlaps" xml:space="preserve">
     <value>ファイルを共有する作業中のプラン: {0}</value>
   </data>
+  <data name="Decisions" xml:space="preserve">
+    <value>決定事項</value>
+  </data>
+  <data name="SearchDecisions" xml:space="preserve">
+    <value>決定事項を検索</value>
+  </data>
+  <data name="NoDecisions" xml:space="preserve">
+    <value>まだ決定事項はありません。エージェントは add_plan_note の kind decision で記録します。</value>
+  </data>
+  <data name="DecisionsActive" xml:space="preserve">
+    <value>有効</value>
+  </data>
+  <data name="DecisionsSuperseded" xml:space="preserve">
+    <value>置き換え済み</value>
+  </data>
+  <data name="DecisionsAll" xml:space="preserve">
+    <value>すべて</value>
+  </data>
+  <data name="MarkSuperseded" xml:space="preserve">
+    <value>置き換え済みにする</value>
+  </data>
+  <data name="RestoreDecision" xml:space="preserve">
+    <value>元に戻す</value>
+  </data>
 </root>

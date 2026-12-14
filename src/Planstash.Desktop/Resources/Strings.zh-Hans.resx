@@ -913,4 +913,28 @@
   <data name="RepoOverlaps" xml:space="preserve">
     <value>共享文件的认领：{0}</value>
   </data>
+  <data name="Decisions" xml:space="preserve">
+    <value>决策</value>
+  </data>
+  <data name="SearchDecisions" xml:space="preserve">
+    <value>搜索决策</value>
+  </data>
+  <data name="NoDecisions" xml:space="preserve">
+    <value>还没有决策。代理使用 add_plan_note 并设置 kind decision 记录。</value>
+  </data>
+  <data name="DecisionsActive" xml:space="preserve">
+    <value>有效</value>
+  </data>
+  <data name="DecisionsSuperseded" xml:space="preserve">
+    <value>已被取代</value>
+  </data>
+  <data name="DecisionsAll" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="MarkSuperseded" xml:space="preserve">
+    <value>标记为已取代</value>
+  </data>
+  <data name="RestoreDecision" xml:space="preserve">
+    <value>恢复</value>
+  </data>
 </root>

@@ -48,6 +48,14 @@ planstash list [--status <status>] [--query <text>] [--priority <priority>] [--g
 
 Columns: id, status, priority, repository, title. Unfinished high priority plans come first, then the newest. Archived plans are left out unless `--query` or `--archived` is given.
 
+## decisions
+
+```text
+planstash decisions [--repo <id or folder>] [--query <text>] [--state active|superseded|all]
+```
+
+The decisions agents recorded with `add_plan_note` and kind `decision`, newest first. Each entry has the plan id, date, repository, agent and plan title, with the decision text below it. `--repo` takes a repository id or a folder inside it. Superseded decisions are left out unless `--state` says otherwise; the Activity window's Decisions tab marks them.
+
 ## next
 
 ```text

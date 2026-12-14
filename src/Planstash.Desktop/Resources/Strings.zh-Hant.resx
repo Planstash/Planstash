@@ -913,4 +913,28 @@
   <data name="RepoOverlaps" xml:space="preserve">
     <value>共用檔案的認領：{0}</value>
   </data>
+  <data name="Decisions" xml:space="preserve">
+    <value>決策</value>
+  </data>
+  <data name="SearchDecisions" xml:space="preserve">
+    <value>搜尋決策</value>
+  </data>
+  <data name="NoDecisions" xml:space="preserve">
+    <value>還沒有決策。代理會用 add_plan_note 並設定 kind decision 記錄。</value>
+  </data>
+  <data name="DecisionsActive" xml:space="preserve">
+    <value>有效</value>
+  </data>
+  <data name="DecisionsSuperseded" xml:space="preserve">
+    <value>已被取代</value>
+  </data>
+  <data name="DecisionsAll" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="MarkSuperseded" xml:space="preserve">
+    <value>標記為已取代</value>
+  </data>
+  <data name="RestoreDecision" xml:space="preserve">
+    <value>復原</value>
+  </data>
 </root>

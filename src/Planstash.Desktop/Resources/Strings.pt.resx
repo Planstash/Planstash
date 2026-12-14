@@ -913,4 +913,28 @@
   <data name="RepoOverlaps" xml:space="preserve">
     <value>Reivindicações que partilham ficheiros: {0}</value>
   </data>
+  <data name="Decisions" xml:space="preserve">
+    <value>Decisões</value>
+  </data>
+  <data name="SearchDecisions" xml:space="preserve">
+    <value>Pesquisar decisões</value>
+  </data>
+  <data name="NoDecisions" xml:space="preserve">
+    <value>Ainda não há decisões. Os agentes as registram com add_plan_note e kind decision.</value>
+  </data>
+  <data name="DecisionsActive" xml:space="preserve">
+    <value>Ativas</value>
+  </data>
+  <data name="DecisionsSuperseded" xml:space="preserve">
+    <value>Substituídas</value>
+  </data>
+  <data name="DecisionsAll" xml:space="preserve">
+    <value>Todas</value>
+  </data>
+  <data name="MarkSuperseded" xml:space="preserve">
+    <value>Marcar como substituída</value>
+  </data>
+  <data name="RestoreDecision" xml:space="preserve">
+    <value>Restaurar</value>
+  </data>
 </root>

@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | `list_repositories` | `query?` | Tracked repositories with their ids |
 | `list_plans` | `repo_id?` `path?` `status?` `query?` `group?` `priority?` `tags?` `limit?` `cursor?` `include_missing?` `archived?` `stale_only?` | List or search plans, without bodies |
+| `list_decisions` | `repo_id?` `path?` `query?` `state?` `limit?` `cursor?` | Decisions recorded on plans, newest first; `state` is `active` (default), `superseded` or `all` |
 | `next_plan` | `path?` `repo_id?` `limit?` | Plans nobody holds and nothing blocks, best first |
 | `get_plan` | `id` `max_chars?` `offset?` `include_history?` `include_reads?` `resume?` | Claim, last handoff, dependencies, text, history, `staleness` and `conflicts`; with `resume`, also what to pick up |
 | `save_plan` | `title` `markdown?` `repo_id?` `request_id?` `template?` `if_similar?` | Save a new plan in the catalog (no file is written); warns about similar open plans |
@@ -50,7 +51,7 @@ Clients that support MCP prompts list these, often as slash commands.
 
 ## Plans of the current project
 
-Pass the agent's working folder as `path` to `list_plans` to get the plans of the tracked repository that contains it. A Git worktree counts as its main checkout.
+Pass the agent's working folder as `path` to `list_plans` (or `list_decisions`) to get the plans (or decisions) of the tracked repository that contains it. A Git worktree counts as its main checkout.
 
 ## Handoff routine
 
@@ -73,7 +74,7 @@ A profile limits one connection: which repositories it sees and what it may chan
 
 | Access | Allows |
 | --- | --- |
-| `read` | `list_repositories`, `list_plans`, `next_plan`, `get_plan` |
+| `read` | `list_repositories`, `list_plans`, `list_decisions`, `next_plan`, `get_plan` |
 | `work` | also `save_plan`, `update_plan`, `claim_plan`, `add_plan_note`, `release_plan` (to finish a claimed plan, with status `closed`) |
 | `manage` | also `set_plan_status`, `set_plan_details`, `link_plans`, `split_plan`, and reopening or cancelling on release |
 

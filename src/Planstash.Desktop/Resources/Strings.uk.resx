@@ -913,4 +913,28 @@
   <data name="RepoOverlaps" xml:space="preserve">
     <value>Захоплення зі спільними файлами: {0}</value>
   </data>
+  <data name="Decisions" xml:space="preserve">
+    <value>Рішення</value>
+  </data>
+  <data name="SearchDecisions" xml:space="preserve">
+    <value>Пошук рішень</value>
+  </data>
+  <data name="NoDecisions" xml:space="preserve">
+    <value>Рішень поки немає. Агенти записують їх через add_plan_note з kind decision.</value>
+  </data>
+  <data name="DecisionsActive" xml:space="preserve">
+    <value>Чинні</value>
+  </data>
+  <data name="DecisionsSuperseded" xml:space="preserve">
+    <value>Замінені</value>
+  </data>
+  <data name="DecisionsAll" xml:space="preserve">
+    <value>Усі</value>
+  </data>
+  <data name="MarkSuperseded" xml:space="preserve">
+    <value>Позначити як замінене</value>
+  </data>
+  <data name="RestoreDecision" xml:space="preserve">
+    <value>Відновити</value>
+  </data>
 </root>

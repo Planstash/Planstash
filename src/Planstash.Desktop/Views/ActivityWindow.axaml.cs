@@ -68,6 +68,16 @@ public sealed partial class ActivityWindow : Window
         if (sender is Button { DataContext: FeedRow row }) _openPlan(row.PlanId);
     }
 
+    private void OpenDecision(object? sender, RoutedEventArgs e)
+    {
+        if (sender is Button { DataContext: DecisionRow row }) _openPlan(row.PlanId);
+    }
+
+    private void ToggleSuperseded(object? sender, RoutedEventArgs e)
+    {
+        if (sender is Button { DataContext: DecisionRow row }) _model.Decisions.Toggle(row);
+    }
+
     private void OpenSelected(object? sender, TappedEventArgs e)
     {
         if (FeedList.SelectedItem is FeedRow { CanOpen: true } row) _openPlan(row.PlanId);

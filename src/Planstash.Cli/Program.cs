@@ -24,6 +24,7 @@ try
     {
         "scan" => ActivatorUtilities.CreateInstance<ScanCommand>(services),
         "list" => ActivatorUtilities.CreateInstance<ListCommand>(services),
+        "decisions" => ActivatorUtilities.CreateInstance<DecisionsCommand>(services),
         "set-status" => ActivatorUtilities.CreateInstance<SetStatusCommand>(services),
         "next" => ActivatorUtilities.CreateInstance<NextCommand>(services),
         "agents" => ActivatorUtilities.CreateInstance<AgentsCommand>(services),
@@ -48,6 +49,7 @@ try
         Console.Error.WriteLine("""
             planstash scan <folder>
             planstash list [--status <status>] [--query <text>] [--priority <priority>] [--group <name>] [--tag <tag>]... [--archived]
+            planstash decisions [--repo <id or folder>] [--query <text>] [--state active|superseded|all]
             planstash next [--path <folder>] [--limit <n>]
             planstash agents --stats [--days <n>] [--json]
             planstash stale

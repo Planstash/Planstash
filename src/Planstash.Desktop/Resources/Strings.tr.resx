@@ -913,4 +913,28 @@
   <data name="RepoOverlaps" xml:space="preserve">
     <value>Dosya paylaşan üstlenmeler: {0}</value>
   </data>
+  <data name="Decisions" xml:space="preserve">
+    <value>Kararlar</value>
+  </data>
+  <data name="SearchDecisions" xml:space="preserve">
+    <value>Kararlarda ara</value>
+  </data>
+  <data name="NoDecisions" xml:space="preserve">
+    <value>Henüz karar yok. Ajanlar bunları add_plan_note ve kind decision ile kaydeder.</value>
+  </data>
+  <data name="DecisionsActive" xml:space="preserve">
+    <value>Etkin</value>
+  </data>
+  <data name="DecisionsSuperseded" xml:space="preserve">
+    <value>Yerine geçen</value>
+  </data>
+  <data name="DecisionsAll" xml:space="preserve">
+    <value>Tümü</value>
+  </data>
+  <data name="MarkSuperseded" xml:space="preserve">
+    <value>Yerine geçti olarak işaretle</value>
+  </data>
+  <data name="RestoreDecision" xml:space="preserve">
+    <value>Geri al</value>
+  </data>
 </root>

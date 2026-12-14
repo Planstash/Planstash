@@ -82,4 +82,16 @@ public sealed class CliTests : IDisposable
         Assert.Equal(2, await Run("archive-after", "soon"));
         Assert.Equal(1, await Run("archive-after", "99999"));
     }
+
+    [Fact]
+    public async Task DecisionsListsAndRejectsAnUnknownState()
+    {
+        var tracked = Path.Combine(_temp, "tracked");
+        Directory.CreateDirectory(Path.Combine(tracked, "api", ".git"));
+        Assert.Equal(0, await Run("scan", tracked));
+
+        Assert.Equal(0, await Run("decisions"));
+        Assert.Equal(0, await Run("decisions", "--state", "all", "--repo", Path.Combine(tracked, "api")));
+        Assert.Equal(2, await Run("decisions", "--state", "bogus"));
+    }
 }

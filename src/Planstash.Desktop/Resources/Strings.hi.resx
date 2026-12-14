@@ -913,4 +913,28 @@
   <data name="RepoOverlaps" xml:space="preserve">
     <value>फ़ाइलें साझा करने वाले दावे: {0}</value>
   </data>
+  <data name="Decisions" xml:space="preserve">
+    <value>निर्णय</value>
+  </data>
+  <data name="SearchDecisions" xml:space="preserve">
+    <value>निर्णय खोजें</value>
+  </data>
+  <data name="NoDecisions" xml:space="preserve">
+    <value>अभी कोई निर्णय नहीं। एजेंट add_plan_note और kind decision से इन्हें दर्ज करते हैं।</value>
+  </data>
+  <data name="DecisionsActive" xml:space="preserve">
+    <value>सक्रिय</value>
+  </data>
+  <data name="DecisionsSuperseded" xml:space="preserve">
+    <value>प्रतिस्थापित</value>
+  </data>
+  <data name="DecisionsAll" xml:space="preserve">
+    <value>सभी</value>
+  </data>
+  <data name="MarkSuperseded" xml:space="preserve">
+    <value>प्रतिस्थापित चिह्नित करें</value>
+  </data>
+  <data name="RestoreDecision" xml:space="preserve">
+    <value>पुनर्स्थापित करें</value>
+  </data>
 </root>
