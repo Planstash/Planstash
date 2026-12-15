@@ -309,6 +309,14 @@ public sealed class ConflictTests : IDisposable
         await detail.ConflictLookup;
         Assert.Contains(a, detail.ConflictText);
         Assert.Contains("src/view.cs", detail.ConflictText);
+        // A reload keeps the warning on screen while Git is asked again.
+        var gone = false;
+        detail.PropertyChanged += (_, e) => gone |= e.PropertyName == nameof(detail.Selected) && detail.Selected is not null && detail.ConflictText is null;
+        detail.Reload();
+        Assert.False(gone);
+        Assert.Contains(a, detail.ConflictText);
+        await detail.ConflictLookup;
+        Assert.Contains(a, detail.ConflictText);
 
         var overview = new ActivityViewModel(_catalog.Activity, _catalog.Scorecard, _catalog.Conflicts,
             new DecisionsViewModel(_catalog.Decisions, _catalog.Repositories), _catalog.Standup);

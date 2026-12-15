@@ -29,6 +29,7 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly IConflictService? _conflicts;
     private readonly IQuestionService _questions;
     private (string Id, string ClaimedAt, ClaimCommit? Commit, DateTime CheckedAt)? _commit;
+    private (string Id, string? ClaimedAt, string? Text)? _conflict;
     private IReadOnlyList<PlanSummary> _all = [];
     private long _sequence = -1;
     private bool _reloading;
@@ -499,6 +500,8 @@ public sealed partial class MainViewModel : ObservableObject
             if (_commit is { } known && known.Id == plan.Id && known.ClaimedAt == plan.Claim?.ClaimedAt) ShowCommit(known.Commit);
             else _commit = null;
             CommitLookup = ShowCommitAsync(plan);
+            if (_conflict is { } shared && shared.Id == plan.Id && shared.ClaimedAt == plan.Claim?.ClaimedAt) ConflictText = shared.Text;
+            else _conflict = null;
             ConflictLookup = ShowConflictsAsync(plan);
             Relations.Show(detail, _all);
             IsLost = plan.Source == PlanSource.File && plan.Availability == Availability.Missing;
@@ -586,8 +589,9 @@ public sealed partial class MainViewModel : ObservableObject
         {
             IReadOnlyList<PlanConflict> found = plan.Claim is null ? [] : await Task.Run(() => _conflicts.ForPlan(plan.Id));
             // Another plan may be showing by now.
-            if (Selected?.Plan is not { } shown || shown.Id != plan.Id) return;
+            if (Selected?.Plan is not { } shown || shown.Id != plan.Id || shown.Claim?.ClaimedAt != plan.Claim?.ClaimedAt) return;
             ConflictText = found.Count == 0 ? null : string.Join(Environment.NewLine, found.Select(HistoryFormatter.Conflict));
+            _conflict = (plan.Id, plan.Claim?.ClaimedAt, ConflictText);
         }
         catch (Exception e) when (IsCatalogError(e))
         {
