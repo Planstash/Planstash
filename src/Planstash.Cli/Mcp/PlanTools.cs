@@ -198,8 +198,7 @@ public sealed class PlanTools(
         [Description("Required when you hold the plan.")] string? claim_token = null) =>
         ToolResults.Run(() =>
         {
-            var plan = plans.SetStatus(id, status, expected_revision, note, Actor(server), claim_token);
-            return status == PlanStatus.Closed && verify.CloseWarning(plan.Id) is { } warning ? plan with { Warning = warning } : plan;
+            return WithCloseWarning(plans.SetStatus(id, status, expected_revision, note, Actor(server), claim_token), status);
         });
 
     [McpServerTool(Name = "claim_plan", Destructive = false)]
@@ -246,14 +245,20 @@ public sealed class PlanTools(
         ToolResults.Run(() => claims.AddNote(id, body, kind, claim_token, branch, head_commit, Actor(server)));
 
     [McpServerTool(Name = "release_plan", Destructive = false)]
-    [Description("Stop working on a plan: leaves the handoff note and ends your claim. Call before you finish. A \"warning\" in the result means the note looks incomplete.")]
+    [Description("Stop working on a plan: leaves the handoff note and ends your claim. Call before you finish. A \"warning\" in the result says the note looks incomplete, or that you closed a plan whose verify command has not passed since its last change.")]
     public CallToolResult ReleasePlan(
         McpServer server,
         string id,
         string claim_token,
         [Description("What was done, where it stopped, what is next, each in its own sentence or line.")] string note,
         [Description("Optional new status; 'closed' only when the work is finished. Omit to leave it in progress.")] string? status = null) =>
-        ToolResults.Run(() => claims.Release(id, claim_token, note, status, Actor(server)));
+        ToolResults.Run(() => WithCloseWarning(claims.Release(id, claim_token, note, status, Actor(server)), status));
+
+    /// <summary>Adds what is wrong with the plan's verify check to a warning the plan may already carry.</summary>
+    private PlanSummary WithCloseWarning(PlanSummary plan, string? status) =>
+        status == PlanStatus.Closed && verify.CloseWarning(plan.Id) is { } warning
+            ? plan with { Warning = plan.Warning is { } other ? $"{other} {warning}" : warning }
+            : plan;
 
     [McpServerTool(Name = "ask_user", Destructive = false)]
     [Description("Ask the user a question about a plan you cannot answer yourself. The plan then shows as waiting for the user until they answer; the answer appears in get_plan's questions for the next session. Stop and tell the user what you asked. Pass claim_token when you hold the plan.")]

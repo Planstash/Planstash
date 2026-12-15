@@ -18,7 +18,7 @@
 | `set_plan_status` | `id` `status` `expected_revision` `note?` `claim_token?` | Change the status; closing can return a `warning` about the verify check |
 | `claim_plan` | `id` `session_label` `branch?` `worktree?` `head_commit?` `ttl_minutes?` `takeover?` `claim_token?` `resume?` | Take a plan before working on it; returns `conflicts` too |
 | `add_plan_note` | `id` `body` `kind?` `claim_token?` `branch?` `head_commit?` | Leave a `handoff`, `progress` or `decision` note |
-| `release_plan` | `id` `claim_token` `note` `status?` | End the claim with a handoff |
+| `release_plan` | `id` `claim_token` `note` `status?` | End the claim with a handoff; can return a `warning` about a short note or, when closing, the verify check |
 | `link_plans` | `id` `depends_on` `remove?` | Add or remove a dependency; cycles are refused |
 | `set_plan_details` | `id` `priority?` `group?` `add_tags?` `remove_tags?` | Priority (`normal`, `high`), group and tags |
 | `split_plan` | `id` `parts` `group_name?` `chain?` `request_id?` `claim_token?` | Make one plan per part, each from its own `markdown` or from the section under a `heading` of the source |
@@ -95,7 +95,7 @@ A profile limits one connection: which repositories it sees and what it may chan
 
 ## Definition of done
 
-A plan may declare a `verify:` command. MCP shows it in `get_plan` with the last run (whether it passed, exit code, duration and the end of its output), but never runs it. Only the user runs it, with `planstash verify` or the desktop app. When an agent closes a plan whose check is missing, failed or older than the plan's last change, `set_plan_status` still closes it and returns a `warning` asking the user to run the check.
+A plan may declare a `verify:` command. MCP shows it in `get_plan` with the last run (whether it passed, exit code, duration and the end of its output), but never runs it. Only the user runs it, with `planstash verify` or the desktop app. When an agent closes a plan whose check is missing, failed or older than the plan's last change, `set_plan_status` or `release_plan` still closes it and returns a `warning` asking the user to run the check.
 
 ## Limits and errors
 

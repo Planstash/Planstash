@@ -93,6 +93,24 @@ public sealed class McpTests : IDisposable
         Assert.False(File.Exists(marker));
     }
 
+    [Theory]
+    [InlineData("closed", "Login form and validation are done. Tests pass. Nothing is left; the docs were updated as well.", false, true)]
+    [InlineData("closed", "done", true, true)]
+    [InlineData(null, "Login form and validation are done. Tests are next. Start in LoginTests, which is still empty.", false, false)]
+    public async Task ReleasingAsClosedWarnsAboutTheVerifyCheck(string? status, string note, bool shortNote, bool unverified)
+    {
+        using (var catalog = new TestCatalog(Path.Combine(_temp, "planstash.db")))
+            catalog.Plans.SavePlan("Login", "---\nverify: dotnet test\n---\n# Login");
+        await using var agent = await Connect("codex");
+        var token = (await Call(agent, "claim_plan", new { id = "PL-1", session_label = "login" })).GetProperty("claim_token").GetString();
+
+        var released = await Call(agent, "release_plan", new { id = "PL-1", claim_token = token, note, status });
+
+        var warning = released.TryGetProperty("warning", out var value) ? value.GetString() ?? "" : "";
+        Assert.Equal(shortNote, warning.Contains("add_plan_note", StringComparison.Ordinal));
+        Assert.Equal(unverified, warning.Contains("Closed without a verify run.", StringComparison.Ordinal));
+    }
+
     [Fact]
     public async Task OneAgentContinuesWhereAnotherStopped()
     {
