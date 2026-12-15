@@ -58,6 +58,14 @@ planstash decisions [--repo <id or folder>] [--query <text>] [--state active|sup
 
 The decisions agents recorded with `add_plan_note` and kind `decision`, newest first. Each entry has the plan id, date, repository, agent and plan title, with the decision text below it. `--repo` takes a repository id or a folder inside it. Superseded decisions are left out unless `--state` says otherwise; the Activity window's Decisions tab marks them.
 
+## standup
+
+```text
+planstash standup [--since 24h|7d|<date>] [--repo <folder>] [--json]
+```
+
+What closed, opened, is in progress, stuck (claim expired, or nothing for a week) and blocked, grouped by repository. `--since` takes a span such as `24h` or `7d`, or a local date such as `2026-12-14`; the default is `24h`. `--repo` keeps to the repository containing the folder. Markdown by default; `--json` prints the same report. Read only.
+
 ## next
 
 ```text

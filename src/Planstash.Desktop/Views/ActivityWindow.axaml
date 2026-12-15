@@ -52,14 +52,14 @@
       <ScrollViewer>
         <StackPanel Spacing="14" Margin="12,12,12,16">
           <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-          <Button Content="{l10n:Loc CopyStandup}" Click="CopyStandup" VerticalAlignment="Center" />
-          <ComboBox ItemsSource="{Binding Periods}" SelectedItem="{Binding Period}">
-            <ComboBox.ItemTemplate>
-              <DataTemplate x:DataType="vm:FilterOption">
-                <TextBlock Text="{Binding Label}" />
-              </DataTemplate>
-            </ComboBox.ItemTemplate>
-          </ComboBox>
+            <Button Content="{l10n:Loc CopyStandup}" Click="CopyStandup" VerticalAlignment="Center" />
+            <ComboBox ItemsSource="{Binding Periods}" SelectedItem="{Binding Period}">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:FilterOption">
+                  <TextBlock Text="{Binding Label}" />
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
           </StackPanel>
 
           <UniformGrid Columns="4" ColumnSpacing="12">

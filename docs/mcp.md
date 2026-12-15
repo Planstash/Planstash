@@ -10,6 +10,7 @@
 | `list_plans` | `repo_id?` `path?` `status?` `query?` `group?` `priority?` `tags?` `limit?` `cursor?` `include_missing?` `archived?` `stale_only?` `waiting?` | List or search plans, without bodies |
 | `list_decisions` | `repo_id?` `path?` `query?` `state?` `limit?` `cursor?` | Decisions recorded on plans, newest first; `state` is `active` (default), `superseded` or `all` |
 | `next_plan` | `path?` `repo_id?` `limit?` | Plans nobody holds and nothing blocks, best first |
+| `standup_summary` | `since?` `repo_id?` `path?` | Closed, opened, in progress, stuck and blocked plans since a span (`24h`, `7d`) or a date, by repository; also as `markdown` |
 | `get_plan` | `id` `max_chars?` `offset?` `include_history?` `include_reads?` `resume?` | Claim, last handoff, questions, dependencies, text, history, `staleness` and `conflicts`; with `resume`, also what to pick up |
 | `ask_user` | `id` `question` `claim_token?` | Ask the user a question; the plan waits for the answer |
 | `save_plan` | `title` `markdown?` `repo_id?` `request_id?` `template?` `if_similar?` | Save a new plan in the catalog (no file is written); warns about similar open plans |
@@ -81,7 +82,7 @@ A profile limits one connection: which repositories it sees and what it may chan
 
 | Access | Allows |
 | --- | --- |
-| `read` | `list_repositories`, `list_plans`, `list_decisions`, `next_plan`, `get_plan` |
+| `read` | `list_repositories`, `list_plans`, `list_decisions`, `next_plan`, `get_plan`, `standup_summary` |
 | `work` | also `save_plan`, `update_plan`, `claim_plan`, `add_plan_note`, `release_plan`, `ask_user` (to finish a claimed plan, with status `closed`) |
 | `manage` | also `set_plan_status`, `set_plan_details`, `link_plans`, `split_plan`, and reopening or cancelling on release |
 
