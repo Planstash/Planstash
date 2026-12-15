@@ -90,6 +90,7 @@ public sealed class TrayService(HotkeyViewModel hotkey) : ITrayService
 
     public void Notify(string title, string body)
     {
+        if (OperatingSystem.IsMacOS() && MacNotifications.TryShow(title, body, () => Dispatcher.UIThread.Post(Restore))) return;
         var start = OperatingSystem.IsMacOS() ? DesktopNotification.Mac(title, body)
             : OperatingSystem.IsWindows() ? DesktopNotification.Windows(title, body)
             : null;

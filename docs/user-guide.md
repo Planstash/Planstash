@@ -6,7 +6,7 @@ Closing or minimizing keeps Planstash running behind its menu bar (macOS) or not
 
 **Settings > General > Start at login** starts Planstash with your session, behind that icon and without a window. It is off by default and needs the installed app. Opening Planstash while it is running shows its window.
 
-While it runs, Planstash sends a desktop notification when an agent releases a plan, when a plan stops being blocked, when a claim goes stale and when an agent asks you a question. Each is sent once, and what happened before the app started is not reported. Turn them off in **Settings > General**. They are shown through AppleScript on macOS and PowerShell on Windows, so the system lists them under **Script Editor** or **Windows PowerShell**: allow notifications for that name if none appear.
+While it runs, Planstash sends a desktop notification when an agent releases a plan, when a plan stops being blocked, when a claim goes stale and when an agent asks you a question. Each is sent once, and what happened before the app started is not reported. Turn them off in **Settings > General**. On macOS they carry Planstash's name and icon, and the system asks for permission before the first one; change the answer in **System Settings > Notifications > Planstash**. Clicking one opens the window. Run from source with `dotnet run`, the app has no bundle, so they appear under **Script Editor** instead. On Windows they are shown through PowerShell and listed under **Windows PowerShell**. Allow notifications for that name if none appear.
 
 ## Links to a plan
 
