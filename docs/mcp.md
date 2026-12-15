@@ -11,11 +11,11 @@
 | `list_decisions` | `repo_id?` `path?` `query?` `state?` `limit?` `cursor?` | Decisions recorded on plans, newest first; `state` is `active` (default), `superseded` or `all` |
 | `next_plan` | `path?` `repo_id?` `limit?` | Plans nobody holds and nothing blocks, best first |
 | `standup_summary` | `since?` `repo_id?` `path?` | Closed, opened, in progress, stuck and blocked plans since a span (`24h`, `7d`) or a date, by repository; also as `markdown` |
-| `get_plan` | `id` `max_chars?` `offset?` `include_history?` `include_reads?` `resume?` | Claim, last handoff, questions, dependencies, text, history, `staleness` and `conflicts`; with `resume`, also what to pick up |
+| `get_plan` | `id` `max_chars?` `offset?` `include_history?` `include_reads?` `resume?` | Claim, last handoff, questions, dependencies, text, verify command with its last run, history, `staleness` and `conflicts`; with `resume`, also what to pick up |
 | `ask_user` | `id` `question` `claim_token?` | Ask the user a question; the plan waits for the answer |
 | `save_plan` | `title` `markdown?` `repo_id?` `request_id?` `template?` `if_similar?` | Save a new plan in the catalog (no file is written); warns about similar open plans |
 | `update_plan` | `id` `markdown` `expected_revision` `title?` `claim_token?` | Replace the text of a plan saved in Planstash |
-| `set_plan_status` | `id` `status` `expected_revision` `note?` `claim_token?` | Change the status |
+| `set_plan_status` | `id` `status` `expected_revision` `note?` `claim_token?` | Change the status; closing can return a `warning` about the verify check |
 | `claim_plan` | `id` `session_label` `branch?` `worktree?` `head_commit?` `ttl_minutes?` `takeover?` `claim_token?` `resume?` | Take a plan before working on it; returns `conflicts` too |
 | `add_plan_note` | `id` `body` `kind?` `claim_token?` `branch?` `head_commit?` | Leave a `handoff`, `progress` or `decision` note |
 | `release_plan` | `id` `claim_token` `note` `status?` | End the claim with a handoff |
@@ -92,6 +92,10 @@ A profile limits one connection: which repositories it sees and what it may chan
 - Plans without a repository are hidden unless the profile includes them.
 - Changes to a profile apply to the next call. Changing which profile a connection uses needs an agent restart.
 - History records `mcp:<profile>/<client name>`.
+
+## Definition of done
+
+A plan may declare a `verify:` command. MCP shows it in `get_plan` with the last run (whether it passed, exit code, duration and the end of its output), but never runs it. Only the user runs it, with `planstash verify` or the desktop app. When an agent closes a plan whose check is missing, failed or older than the plan's last change, `set_plan_status` still closes it and returns a `warning` asking the user to run the check.
 
 ## Limits and errors
 

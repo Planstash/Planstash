@@ -69,6 +69,31 @@ public sealed class McpTests : IDisposable
     }
 
     [Fact]
+    public async Task ClosingWarnsWhenTheVerifyCommandNeverRanAndMcpNeverRunsIt()
+    {
+        var marker = Path.Combine(_temp, "ran");
+        var database = Path.Combine(_temp, "planstash.db");
+        using (var catalog = new TestCatalog(database))
+        {
+            var plan = catalog.Plans.SavePlan("Login", $"---\nverify: touch {marker}\n---\n# Login");
+            Assert.Equal(1, plan.Revision);
+        }
+        await using var agent = await Connect("codex");
+
+        var before = await Call(agent, "get_plan", new { id = "PL-1" });
+        Assert.Equal($"touch {marker}", before.GetProperty("verify").GetProperty("command").GetString());
+        Assert.Equal(JsonValueKind.Null, before.GetProperty("verify").GetProperty("last").ValueKind);
+
+        var closed = await Call(agent, "set_plan_status", new { id = "PL-1", status = "closed", expected_revision = 1 });
+        Assert.Equal("closed", closed.GetProperty("status").GetString());
+        Assert.Equal("Closed without a verify run. The user can check it with planstash verify PL-1; the MCP server never runs it.",
+            closed.GetProperty("warning").GetString());
+
+        // Closing and reading never execute the command.
+        Assert.False(File.Exists(marker));
+    }
+
+    [Fact]
     public async Task OneAgentContinuesWhereAnotherStopped()
     {
         await using var codex = await Connect("codex");

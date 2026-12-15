@@ -34,6 +34,12 @@ Planstash keeps the last 10 texts of each plan: what was saved or updated in Pla
 
 Versions are stored in the catalog, and so in its backups. A file that changed several times between two scans has one version for all of them. Scanned files are never written to.
 
+## Definition of done
+
+A plan can say how to check that it is done: add `verify: <command>` to its front matter, for example `verify: dotnet test`. Planstash runs the command in the plan's repository folder, with your permissions, and keeps whether it passed, its exit code, how long it took and the end of its output. A plan saved in Planstash has no file, so give it a command with `planstash verify PL-<n> --set "<command>"`.
+
+The plan detail shows the command and the last run, with **Run check** beside it. Planstash asks you to confirm the exact command first. A run is marked out of date when the plan's text changed after it. Agents can read the command and the result, but they cannot run it; when they close a plan whose check is missing, failed or out of date, they get a warning.
+
 ## Dependencies, priority, groups and tags
 
 A plan can wait for others, also across repositories, for example a screen waiting for its API. Until they are finished it shows as blocked. That is a warning, not a lock, and cycles are refused. Plans can be marked high priority and grouped. Set these in the **Relations** tab, or let an agent use `link_plans` and `set_plan_details`. Priority can also be set for several selected plans from their right-click menu. Unfinished high priority plans come first in every list, and **High priority** in the sidebar shows only them. To get the next thing to do, ask an agent (`next_plan`) or run `planstash next`.

@@ -11,6 +11,7 @@ The `planstash` binary works on the same catalog as the desktop app. From a sour
 | [`conflicts`](#conflicts) | List claimed plans that change the same files |
 | [`set-status`](#set-status) | Change a plan's status |
 | [`answer`](#answer) | Answer a question an agent asked |
+| [`verify`](#verify) | Run a plan's definition-of-done command |
 | [`priority`](#priority) | Change a plan's priority |
 | [`split`](#split) | Split a plan into one plan per section under a heading |
 | [`tag`](#tag) | Add and remove tags |
@@ -135,6 +136,32 @@ planstash set-status <PL-id> <status> [--note <text>]
 ```bash
 planstash set-status PL-5 closed --note "Shipped"
 ```
+
+## verify
+
+```text
+planstash verify <PL-id> [--set <command> | --clear]
+```
+
+Runs the plan's `verify:` command in its repository folder and records whether it passed, its exit code, how long it took and the end of its output. It exits with 0 when the command passed and 1 otherwise. A command that runs longer than 10 minutes is stopped and counts as failed.
+
+A file plan declares its command in the front matter of the file:
+
+```markdown
+---
+title: Login page
+verify: dotnet test tests/Login
+---
+```
+
+A plan saved in Planstash has no file, so store its command with `--set`; `--clear` removes it. A stored command takes precedence over a `verify:` line in the plan's text.
+
+```bash
+planstash verify PL-5
+planstash verify PL-7 --set "npm test"
+```
+
+Agents cannot run the command through MCP. `set_plan_status` with `closed` warns when the last run is missing, failed or older than the plan's last change.
 
 ## archive-after
 
