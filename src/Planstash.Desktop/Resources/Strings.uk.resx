@@ -922,6 +922,9 @@
   <data name="NoDecisions" xml:space="preserve">
     <value>Рішень поки немає. Агенти записують їх через add_plan_note з kind decision.</value>
   </data>
+  <data name="NoMatchingDecisions" xml:space="preserve">
+    <value>Жодне рішення не відповідає цьому фільтру.</value>
+  </data>
   <data name="DecisionsActive" xml:space="preserve">
     <value>Чинні</value>
   </data>

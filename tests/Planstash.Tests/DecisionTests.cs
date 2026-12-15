@@ -4,6 +4,8 @@ using ModelContextProtocol.Protocol;
 using Planstash.Core.Agents;
 using Planstash.Core.Exceptions;
 using Planstash.Core.Models;
+using Planstash.Desktop.Resources;
+using Planstash.Desktop.ViewModels;
 
 namespace Planstash.Tests;
 
@@ -59,6 +61,23 @@ public sealed class DecisionTests : IDisposable
         Assert.Equal(new[] { "api plan", "web plan", "api plan" }, page.Decisions.Select(d => d.PlanTitle));
         Assert.All(page.Decisions, d => Assert.Equal("user", d.Actor));
         Assert.All(page.Decisions, d => Assert.Null(d.SupersededAt));
+    }
+
+    [Fact]
+    public void AnEmptySearchIsNotShownAsNoDecisionsYet()
+    {
+        var model = new DecisionsViewModel(_catalog.Decisions, _catalog.Repositories);
+        model.Refresh();
+        Assert.True(model.HasNone);
+        Assert.Equal(Strings.NoDecisions, model.EmptyText);
+
+        Decide(_api, "Use Postgres for storage");
+        model.Refresh();
+        Assert.False(model.HasNone);
+
+        model.Query = "GraphQL";
+        Assert.True(model.HasNone);
+        Assert.Equal(Strings.NoMatchingDecisions, model.EmptyText);
     }
 
     [Fact]

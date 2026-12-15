@@ -922,6 +922,9 @@
   <data name="NoDecisions" xml:space="preserve">
     <value>還沒有決策。代理會用 add_plan_note 並設定 kind decision 記錄。</value>
   </data>
+  <data name="NoMatchingDecisions" xml:space="preserve">
+    <value>沒有符合此篩選條件的決策。</value>
+  </data>
   <data name="DecisionsActive" xml:space="preserve">
     <value>有效</value>
   </data>

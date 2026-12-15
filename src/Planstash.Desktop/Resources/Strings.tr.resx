@@ -922,6 +922,9 @@
   <data name="NoDecisions" xml:space="preserve">
     <value>Henüz karar yok. Ajanlar bunları add_plan_note ve kind decision ile kaydeder.</value>
   </data>
+  <data name="NoMatchingDecisions" xml:space="preserve">
+    <value>Bu filtreye uyan karar yok.</value>
+  </data>
   <data name="DecisionsActive" xml:space="preserve">
     <value>Etkin</value>
   </data>

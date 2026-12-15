@@ -26,6 +26,7 @@ public sealed partial class DecisionsViewModel(IDecisionService decisions, IRepo
     [ObservableProperty] public partial FilterOption? State { get; set; }
     [ObservableProperty] public partial bool HasMore { get; set; }
     [ObservableProperty] public partial bool HasNone { get; set; }
+    [ObservableProperty] public partial string EmptyText { get; set; } = "";
 
     partial void OnQueryChanged(string? value) => Restart();
     partial void OnRepoChanged(FilterOption? value) => Restart();
@@ -85,6 +86,9 @@ public sealed partial class DecisionsViewModel(IDecisionService decisions, IRepo
         }
         HasMore = _cursor is not null;
         HasNone = Rows.Count == 0;
+        EmptyText = string.IsNullOrWhiteSpace(Query) && repoId is null && filter != DecisionFilter.Superseded
+            ? Strings.NoDecisions
+            : Strings.NoMatchingDecisions;
     }
 
     private static DecisionRow Row(DecisionNote d)

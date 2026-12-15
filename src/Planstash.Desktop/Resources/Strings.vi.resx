@@ -922,6 +922,9 @@
   <data name="NoDecisions" xml:space="preserve">
     <value>Chưa có quyết định nào. Tác tử ghi lại bằng add_plan_note với kind decision.</value>
   </data>
+  <data name="NoMatchingDecisions" xml:space="preserve">
+    <value>Không có quyết định nào khớp bộ lọc.</value>
+  </data>
   <data name="DecisionsActive" xml:space="preserve">
     <value>Hiện hành</value>
   </data>

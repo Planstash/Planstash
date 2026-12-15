@@ -922,6 +922,9 @@
   <data name="NoDecisions" xml:space="preserve">
     <value>Brak decyzji. Agenci zapisują je przez add_plan_note i kind decision.</value>
   </data>
+  <data name="NoMatchingDecisions" xml:space="preserve">
+    <value>Żadna decyzja nie pasuje do tego filtra.</value>
+  </data>
   <data name="DecisionsActive" xml:space="preserve">
     <value>Aktywne</value>
   </data>

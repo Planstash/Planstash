@@ -922,6 +922,9 @@
   <data name="NoDecisions" xml:space="preserve">
     <value>아직 결정이 없습니다. 에이전트는 add_plan_note와 kind decision으로 기록합니다.</value>
   </data>
+  <data name="NoMatchingDecisions" xml:space="preserve">
+    <value>이 필터에 맞는 결정이 없습니다.</value>
+  </data>
   <data name="DecisionsActive" xml:space="preserve">
     <value>유효</value>
   </data>

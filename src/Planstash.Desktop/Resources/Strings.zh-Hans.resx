@@ -922,6 +922,9 @@
   <data name="NoDecisions" xml:space="preserve">
     <value>还没有决策。代理使用 add_plan_note 并设置 kind decision 记录。</value>
   </data>
+  <data name="NoMatchingDecisions" xml:space="preserve">
+    <value>没有符合此筛选条件的决策。</value>
+  </data>
   <data name="DecisionsActive" xml:space="preserve">
     <value>有效</value>
   </data>

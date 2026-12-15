@@ -391,7 +391,7 @@
         <Button DockPanel.Dock="Bottom" Content="{l10n:Loc ShowMore}" Command="{Binding Decisions.ShowMoreCommand}"
                 IsVisible="{Binding Decisions.HasMore}" HorizontalAlignment="Center" Margin="0,8,0,0" />
         <Panel>
-          <TextBlock Classes="muted" Text="{l10n:Loc NoDecisions}" IsVisible="{Binding Decisions.HasNone}" HorizontalAlignment="Center" Margin="0,40" TextWrapping="Wrap" />
+          <TextBlock Classes="muted" Text="{Binding Decisions.EmptyText}" IsVisible="{Binding Decisions.HasNone}" HorizontalAlignment="Center" Margin="0,40" TextWrapping="Wrap" />
           <ScrollViewer IsVisible="{Binding !Decisions.HasNone}">
             <ItemsControl x:Name="DecisionList" ItemsSource="{Binding Decisions.Rows}" Margin="0,0,0,8">
               <ItemsControl.ItemTemplate>

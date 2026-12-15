@@ -922,6 +922,9 @@
   <data name="NoDecisions" xml:space="preserve">
     <value>अभी कोई निर्णय नहीं। एजेंट add_plan_note और kind decision से इन्हें दर्ज करते हैं।</value>
   </data>
+  <data name="NoMatchingDecisions" xml:space="preserve">
+    <value>इस फ़िल्टर से कोई निर्णय मेल नहीं खाता।</value>
+  </data>
   <data name="DecisionsActive" xml:space="preserve">
     <value>सक्रिय</value>
   </data>

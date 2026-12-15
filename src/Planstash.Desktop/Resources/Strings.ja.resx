@@ -922,6 +922,9 @@
   <data name="NoDecisions" xml:space="preserve">
     <value>まだ決定事項はありません。エージェントは add_plan_note の kind decision で記録します。</value>
   </data>
+  <data name="NoMatchingDecisions" xml:space="preserve">
+    <value>この条件に一致する決定事項はありません。</value>
+  </data>
   <data name="DecisionsActive" xml:space="preserve">
     <value>有効</value>
   </data>
