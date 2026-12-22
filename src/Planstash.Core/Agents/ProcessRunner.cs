@@ -8,27 +8,44 @@ namespace Planstash.Core.Agents;
 
 public sealed class ProcessRunner(TimeSpan? timeout = null) : IProcessRunner
 {
+    private static readonly TimeSpan OutputGrace = TimeSpan.FromSeconds(2);
+
     public string Run(string program, params string[] arguments)
     {
+        var (exitCode, output, error, _) = Execute(new ProcessStartInfo(program, arguments), timeout ?? TimeSpan.FromSeconds(30));
+        if (exitCode is null) throw new IOException($"{program} did not finish in time.");
+        return exitCode == 0 ? output : throw new IOException($"{error}{output}".Trim());
+    }
+
+    public ProcessResult Capture(string program, IReadOnlyList<string> arguments, string workingDirectory, TimeSpan timeout)
+    {
+        var (exitCode, output, error, duration) =
+            Execute(new ProcessStartInfo(program, arguments) { WorkingDirectory = workingDirectory }, timeout);
+        return new(exitCode, exitCode is null, $"{output}{error}", duration);
+    }
+
+    private static (int? ExitCode, string Output, string Error, TimeSpan Duration) Execute(ProcessStartInfo start, TimeSpan limit)
+    {
+        start.RedirectStandardInput = true;
+        start.RedirectStandardOutput = true;
+        start.RedirectStandardError = true;
+        start.StandardOutputEncoding = Encoding.UTF8;
+        start.StandardErrorEncoding = Encoding.UTF8;
         try
         {
-            var start = new ProcessStartInfo(program, arguments)
-            {
-                RedirectStandardError = true,
-                RedirectStandardOutput = true,
-                StandardOutputEncoding = Encoding.UTF8,
-            };
-            using var process = Process.Start(start) ?? throw new IOException($"{program} did not start.");
-            var output = process.StandardOutput.ReadToEndAsync();
-            var error = process.StandardError.ReadToEndAsync();
-            if (!process.WaitForExit(timeout ?? TimeSpan.FromSeconds(30)))
+            var watch = Stopwatch.StartNew();
+            using var process = Process.Start(start) ?? throw new IOException($"{start.FileName} did not start.");
+            process.StandardInput.Close();
+            var output = new Collected(process.StandardOutput);
+            var error = new Collected(process.StandardError);
+            var finished = process.WaitForExit(limit);
+            if (!finished)
             {
                 process.Kill(entireProcessTree: true);
-                throw new IOException($"{program} did not finish in time.");
+                process.WaitForExit();
             }
-            if (process.ExitCode != 0)
-                throw new IOException($"{error.GetAwaiter().GetResult()}{output.GetAwaiter().GetResult()}".Trim());
-            return output.GetAwaiter().GetResult();
+            Task.WaitAll([output.Completion, error.Completion], OutputGrace);
+            return (finished ? process.ExitCode : null, output.Text, error.Text, watch.Elapsed);
         }
         catch (Win32Exception e)
         {
@@ -36,36 +53,34 @@ public sealed class ProcessRunner(TimeSpan? timeout = null) : IProcessRunner
         }
     }
 
-    public ProcessResult Capture(string program, IReadOnlyList<string> arguments, string workingDirectory, TimeSpan timeout)
+    private sealed class Collected
     {
-        try
+        private readonly StringBuilder _text = new();
+
+        public Collected(StreamReader reader) => Completion = ReadAsync(reader);
+
+        public Task Completion { get; }
+
+        public string Text
         {
-            var start = new ProcessStartInfo(program)
+            get
             {
-                WorkingDirectory = workingDirectory,
-                RedirectStandardError = true,
-                RedirectStandardOutput = true,
-                StandardOutputEncoding = Encoding.UTF8,
-                StandardErrorEncoding = Encoding.UTF8,
-            };
-            foreach (var argument in arguments) start.ArgumentList.Add(argument);
-            var watch = Stopwatch.StartNew();
-            using var process = Process.Start(start) ?? throw new IOException($"{program} did not start.");
-            var output = process.StandardOutput.ReadToEndAsync();
-            var error = process.StandardError.ReadToEndAsync();
-            if (!process.WaitForExit(timeout))
-            {
-                process.Kill(entireProcessTree: true);
-                process.WaitForExit();
-                return new(null, true, $"{output.GetAwaiter().GetResult()}{error.GetAwaiter().GetResult()}", watch.Elapsed);
+                lock (_text) return _text.ToString();
             }
-            // Waits for the readers too, so that the output of a finished process is complete.
-            var text = $"{output.GetAwaiter().GetResult()}{error.GetAwaiter().GetResult()}";
-            return new(process.ExitCode, false, text, watch.Elapsed);
         }
-        catch (Win32Exception e)
+
+        private async Task ReadAsync(StreamReader reader)
         {
-            throw new IOException(e.Message, e);
+            var buffer = new char[4096];
+            try
+            {
+                int read;
+                while ((read = await reader.ReadAsync(buffer).ConfigureAwait(false)) > 0)
+                    lock (_text) _text.Append(buffer, 0, read);
+            }
+            catch (Exception e) when (e is IOException or ObjectDisposedException or OperationCanceledException)
+            {
+            }
         }
     }
 }
