@@ -35,6 +35,7 @@ public sealed partial class MainWindow : Window
     private readonly Func<string, SplitWindow> _createSplit;
     private GraphWindow? _graph;
     private IRootWatcher? _watcher;
+    private string? _shown;
     private DateTime _lastScan = DateTime.MinValue;
 
     public MainWindow(
@@ -90,6 +91,11 @@ public sealed partial class MainWindow : Window
         model.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName == nameof(MainViewModel.AutoScan)) WatchFolders();
+            if (e.PropertyName == nameof(MainViewModel.Selected) && model.Selected is { } row && row.Id != _shown)
+            {
+                _shown = row.Id;
+                DetailScroll.Offset = default;
+            }
         };
         var command = OperatingSystem.IsMacOS() ? KeyModifiers.Meta : KeyModifiers.Control;
         KeyDown += (_, e) =>

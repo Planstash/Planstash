@@ -1,0 +1,133 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Headless;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
+using Microsoft.Extensions.DependencyInjection;
+using Planstash.Core.Abstractions;
+using Planstash.Core.Agents;
+using Planstash.Core.Models;
+using Planstash.Desktop;
+using Planstash.Desktop.Abstractions;
+using Planstash.Desktop.DependencyInjection;
+using Planstash.Desktop.Services;
+using Planstash.Desktop.ViewModels;
+using Planstash.Desktop.Views;
+
+namespace Planstash.Tests;
+
+[CollectionDefinition(nameof(MainWindowLayoutTests), DisableParallelization = true)]
+public sealed class NotParallel;
+
+[Collection(nameof(MainWindowLayoutTests))]
+public sealed class MainWindowLayoutTests(MainWindowLayoutTests.Ui ui) : IClassFixture<MainWindowLayoutTests.Ui>, IDisposable
+{
+    public sealed class Ui : IDisposable
+    {
+        public HeadlessUnitTestSession Session { get; } = HeadlessUnitTestSession.StartNew(typeof(MainWindowLayoutTests));
+
+        public void Dispose() => Session.Dispose();
+    }
+
+    private const string Agent = "mcp:codex";
+
+    private readonly string _temp = Directory.CreateTempSubdirectory("planstash-layout-").FullName;
+
+    public void Dispose() => Directory.Delete(_temp, recursive: true);
+
+    public static AppBuilder BuildAvaloniaApp() => AppBuilder.Configure<App>().UseSkia().WithInterFont()
+        .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
+
+    private ServiceProvider Services() => new ServiceCollection()
+        .AddPlanstashDesktop(Path.Combine(_temp, "db", "planstash.db"), installer: new McpBinaryInstaller("", Path.Combine(_temp, "planstash")))
+        .AddSingleton<ISettingsStore>(new JsonSettingsStore(Path.Combine(_temp, "settings.json")) { UpdateInterval = UpdateInterval.Off })
+        .BuildServiceProvider();
+
+    private (string Busy, string Long) Seed(ServiceProvider services)
+    {
+        var root = Path.Combine(_temp, "code");
+        Directory.CreateDirectory(Path.Combine(root, "shop-api", ".git"));
+        Directory.CreateDirectory(Path.Combine(root, "shop-api", "plans"));
+        File.WriteAllText(Path.Combine(root, "shop-api", "plans", "payment-endpoints-of-the-public-api.md"),
+            "---\nverify: dotnet test\n---\n# Payments\n\nSee `src/Payments/Handler.cs` and `src/Payments/Old.cs`.\n");
+        services.GetRequiredService<IScanService>().Scan(root);
+        var plans = services.GetRequiredService<IPlanService>();
+        var busy = plans.AllPlans().Single().Id;
+        var other = plans.SavePlan("Long", string.Join("\n\n", Enumerable.Range(0, 200).Select(i => $"Line {i}"))).Id;
+        services.GetRequiredService<IRelationService>().AddDependency(busy, other);
+        var claim = services.GetRequiredService<IClaimService>().Claim(busy, new ClaimRequest("payments, Codex", "main"), Agent);
+        services.GetRequiredService<IQuestionService>().Ask(busy,
+            "Should refunds be allowed after 30 days, or does the shop policy end at 14 days?", claim.ClaimToken, Agent);
+        return (busy, other);
+    }
+
+    private static async Task Settle()
+    {
+        for (var i = 0; i < 5; i++)
+        {
+            Dispatcher.UIThread.RunJobs();
+            await Task.Delay(20);
+        }
+    }
+
+    private static Rect Area(Control control, Visual window) =>
+        new(control.TranslatePoint(default, window)!.Value, control.Bounds.Size);
+
+    private Task<bool> Show(Func<MainWindow, MainViewModel, (string Busy, string Long), Task> check) =>
+        ui.Session.Dispatch(async () =>
+        {
+            await using var services = Services();
+            var ids = Seed(services);
+            var window = services.GetRequiredService<MainWindow>();
+            var model = services.GetRequiredService<MainViewModel>();
+            window.Show();
+            await Settle();
+            await check(window, model, ids);
+            window.Close();
+            return true;
+        }, CancellationToken.None);
+
+    [Fact]
+    public Task TheDetailFitsTheSmallestWindow() => Show(async (window, model, ids) =>
+    {
+        (window.Width, window.Height) = (window.MinWidth, window.MinHeight);
+        foreach (var culture in new[] { "en", "tr", "de", "ru" })
+        {
+            model.Language = model.Languages.Single(l => l.Name == culture);
+            model.Reveal(ids.Busy);
+            await Settle();
+
+            var header = Area(window.FindControl<Border>("DetailHeader")!, window);
+            var scroll = Area(window.FindControl<ScrollViewer>("DetailScroll")!, window);
+            var tabs = Area(window.FindControl<TabControl>("LogTabs")!, window);
+            var source = window.FindControl<SelectableTextBlock>("PlanSourceText")!.Bounds;
+            Assert.True(source is { Height: < 30, Width: > 200 }, $"{culture}: path {source}");
+            Assert.True(header.Bottom <= scroll.Top && scroll.Bottom <= tabs.Top, $"{culture}: {header} {scroll} {tabs}");
+            Assert.True(scroll.Height > 120, $"{culture}: text area {scroll}");
+            foreach (var control in window.GetVisualDescendants().OfType<Control>()
+                         .Where(c => c is Button or TextBox && c.IsEffectivelyVisible && Area(c, window).Left >= header.Left))
+            {
+                var area = Area(control, window);
+                Assert.True(area.Right <= window.ClientSize.Width + 0.5, $"{culture}: {control.GetType().Name} {control.Name} {area}");
+            }
+        }
+    });
+
+    [Fact]
+    public Task AnotherPlanStartsAtItsTop() => Show(async (window, model, ids) =>
+    {
+        var scroll = window.FindControl<ScrollViewer>("DetailScroll")!;
+        model.Reveal(ids.Long);
+        await Settle();
+        scroll.Offset = new Vector(0, 500);
+        await Settle();
+
+        model.Reload();
+        await Settle();
+        Assert.Equal(500, scroll.Offset.Y);
+
+        Assert.True(model.CreatePlan("Another", string.Join("\n\n", Enumerable.Range(0, 200)), null));
+        await Settle();
+        Assert.Equal(0, scroll.Offset.Y);
+    });
+}
