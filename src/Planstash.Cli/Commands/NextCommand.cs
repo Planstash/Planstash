@@ -8,6 +8,7 @@ internal sealed class NextCommand(IPlanService plans, IRepositoryService reposit
 {
     public Task<int> RunAsync(string[] args)
     {
+        if (!CommandOptions.Only(args, ["--limit", "--path"], [])) return Task.FromResult(2);
         var limit = 5;
         if (CommandOptions.Value(args, "--limit") is { } text && !int.TryParse(text, CultureInfo.InvariantCulture, out limit))
             return Task.FromResult(2);

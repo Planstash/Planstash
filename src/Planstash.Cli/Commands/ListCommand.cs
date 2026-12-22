@@ -7,6 +7,7 @@ internal sealed class ListCommand(IPlanService plans) : ICliCommand
 {
     public Task<int> RunAsync(string[] args)
     {
+        if (!CommandOptions.Only(args, ["--status", "--query", "--priority", "--group", "--tag"], ["--archived", "--waiting"])) return Task.FromResult(2);
         var status = CommandOptions.Value(args, "--status");
         string? cursor = null;
         do

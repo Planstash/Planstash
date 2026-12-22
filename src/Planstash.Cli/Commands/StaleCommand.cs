@@ -8,6 +8,7 @@ internal sealed class StaleCommand(IPlanService plans, IStalenessService stalene
 {
     public Task<int> RunAsync(string[] args)
     {
+        if (args.Length != 0) return Task.FromResult(2);
         var outdated = new List<PlanSummary>();
         string? cursor = null;
         do

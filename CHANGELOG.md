@@ -38,6 +38,7 @@ Notable changes are listed here. The format follows [Keep a Changelog](https://k
 - Git and other programs started by the MCP server no longer share its input stream.
 - `next_plan` and `planstash next` leave out plans that wait for your answer. A closed or cancelled plan no longer shows as waiting for you, and takes no new questions.
 - Changes that keep coming in a tracked folder no longer postpone the scan.
+- `list`, `next`, `decisions`, `stale`, `conflicts`, `set-status` and `answer` refuse unknown options instead of ignoring them.
 
 ## [0.1.1] - 2026-12-08
 

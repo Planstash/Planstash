@@ -105,4 +105,29 @@ public sealed class CliTests : IDisposable
         Assert.Equal(1, await Run("standup", "--since", "yesterday"));
         Assert.Equal(2, await Run("standup", "--bogus"));
     }
+
+    [Fact]
+    public async Task AnUnknownOptionIsRefused()
+    {
+        using (var catalog = new TestCatalog(Database))
+        {
+            catalog.Plans.SavePlan("Login", "x");
+            catalog.Questions.Ask("PL-1", "Which?");
+        }
+
+        var results = await Task.WhenAll(
+            Run("list", "--repo", "app"),
+            Run("list", "--status"),
+            Run("next", "--repo", "app"),
+            Run("decisions", "--bogus"),
+            Run("stale", "--json"),
+            Run("conflicts", "--json"),
+            Run("set-status", "PL-1", "closed", "--reason", "done"),
+            Run("answer", "PL-1", "This one", "--id", "1"));
+
+        Assert.All(results, code => Assert.Equal(2, code));
+        using (var catalog = new TestCatalog(Database)) Assert.True(Assert.Single(catalog.Plans.AllPlans()).Waiting);
+        Assert.Equal(0, await Run("list", "--status", "open", "--tag", "a", "--tag", "b", "--waiting"));
+        Assert.Equal(0, await Run("set-status", "PL-1", "closed", "--note", "--done"));
+    }
 }
