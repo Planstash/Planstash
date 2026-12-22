@@ -432,7 +432,7 @@ public sealed partial class MainViewModel : ObservableObject
                 && (!WaitingOnly || p.Waiting)
                 && (string.IsNullOrWhiteSpace(Search)
                     || inText!.Contains(p.Id)
-                    || new[] { p.Title, p.Repo, p.Path }.Concat(p.Tags.Select(t => $"#{t}")).Any(f => f is not null && compare.IndexOf(f, Search.Trim(), CompareOptions.IgnoreCase) >= 0)))
+                    || new[] { p.Id, p.Title, p.Repo, p.Path }.Concat(p.Tags.Select(t => $"#{t}")).Any(f => f is not null && compare.IndexOf(f, Search.Trim(), CompareOptions.IgnoreCase) >= 0)))
             .Select(p => new PlanRow(p) { Staleness = _judged.GetValueOrDefault(p.Id) })
             .ToList();
 
@@ -667,8 +667,7 @@ public sealed partial class MainViewModel : ObservableObject
     private void AnswerQuestion()
     {
         if (Selected is not { } row || string.IsNullOrWhiteSpace(AnswerText)) return;
-        Try(() => _questions.Answer(row.Plan.Id, AnswerText.Trim(), null, "user"));
-        AnswerText = "";
+        if (Try(() => _questions.Answer(row.Plan.Id, AnswerText.Trim(), null, "user"))) AnswerText = "";
         Reload();
     }
 
@@ -727,12 +726,13 @@ public sealed partial class MainViewModel : ObservableObject
         Reload();
     }
 
-    public void CreatePlan(string title, string markdown, long? repoId) => Try(() =>
+    public bool CreatePlan(string title, string markdown, long? repoId) => Try(() =>
     {
         var plan = _plans.SavePlan(title, markdown, repoId);
         Reload();
         ShowArchived = false;
-        Selected = Rows.FirstOrDefault(r => r.Plan.Id == plan.Id);
+        if (Rows.FirstOrDefault(r => r.Plan.Id == plan.Id) is { } row) Selected = row;
+        else Reveal(plan.Id);
         Message = Localizer.Format(Strings.Created, plan.Id);
     });
 
@@ -758,6 +758,7 @@ public sealed partial class MainViewModel : ObservableObject
         ShowMissing = false;
         ShowArchived = false;
         HighOnly = false;
+        WaitingOnly = false;
         SelectedGroup = Groups.FirstOrDefault();
         SelectedTag = Tags.FirstOrDefault();
         SelectedRepo = Repos.FirstOrDefault(r => r.Id == repoId) ?? Repos.FirstOrDefault();
@@ -771,6 +772,7 @@ public sealed partial class MainViewModel : ObservableObject
         foreach (var counter in Counters) counter.IsSelected = counter == Counters[0];
         Search = "";
         HighOnly = false;
+        WaitingOnly = false;
         ShowMissing = _all.Any(p => p.Id == id && p.Availability == Availability.Missing);
         ShowArchived = !ShowMissing && _all.Any(p => p.Id == id && p.Archived);
         SelectedRepo = Repos.FirstOrDefault();
@@ -783,17 +785,22 @@ public sealed partial class MainViewModel : ObservableObject
 
     public string? SelectedSourceFile() => Selected is { } row ? _plans.SourceFile(row.Plan.Id) : null;
 
-    private void Try(Action action)
+    private bool Try(Action action)
     {
         try
         {
             action();
+            return true;
         }
         catch (Exception e) when (IsCatalogError(e))
         {
-            Message = e is PlanstashException { Code: "conflict" } ? Strings.ChangedMeanwhile : e.Message;
+            Message = Describe(e);
+            return false;
         }
     }
+
+    private static string Describe(Exception e) =>
+        e is PlanstashException { Code: "conflict" } ? Strings.ChangedMeanwhile : e.Message;
 
     internal static bool IsCatalogError(Exception e) =>
         e is PlanstashException or DbException or DbUpdateException or IOException or UnauthorizedAccessException;

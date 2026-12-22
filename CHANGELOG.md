@@ -36,8 +36,11 @@ Notable changes are listed here. The format follows [Keep a Changelog](https://k
 
 - A verify command that leaves a program running in the background no longer holds the result until that program ends.
 - Git and other programs started by the MCP server no longer share its input stream.
+- The new plan window stays open with your text when the plan cannot be saved, and a saved plan is shown even when a filter would hide it.
 - `next_plan` and `planstash next` leave out plans that wait for your answer. A closed or cancelled plan no longer shows as waiting for you, and takes no new questions.
+- Opening a plan from a link, the graph or the Activity window works while **Waiting for you** is on.
 - Changes that keep coming in a tracked folder no longer postpone the scan.
+- The desktop search finds a plan by its id, such as `PL-12`.
 - `list`, `next`, `decisions`, `stale`, `conflicts`, `set-status` and `answer` refuse unknown options instead of ignoring them.
 - **Settings > Agents** lists every MCP tool.
 
