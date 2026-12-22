@@ -38,7 +38,7 @@ Versions are stored in the catalog, and so in its backups. A file that changed s
 
 A plan can say how to check that it is done: add `verify: <command>` to its front matter, for example `verify: dotnet test`. Planstash runs the command in the plan's repository folder, with your permissions, and keeps whether it passed, its exit code, how long it took and the end of its output. A plan saved in Planstash has no file, so give it a command with `planstash verify PL-<n> --set "<command>"`.
 
-The plan detail shows the command and the last run, with **Run check** beside it. Planstash asks you to confirm the exact command first. A run is marked out of date when the plan's text changed after it. Agents can read the command and the result, but they cannot run it; when they close a plan whose check is missing, failed or out of date, they get a warning.
+The plan detail shows the command and the last run, with **Run check** beside it. Planstash asks you to confirm the exact command first, and runs nothing if the plan has another command by then. A run is marked out of date when the plan's text or its command changed after it. Agents can read the command and the result, but they cannot run it; when they close a plan whose check is missing, failed or out of date, they get a warning.
 
 ## Dependencies, priority, groups and tags
 

@@ -543,26 +543,26 @@ public sealed partial class MainViewModel : ObservableObject
         VerifyResultText = verify.Stale ? $"{line}\n{Strings.VerifyStale}" : line;
     }
 
-    /// <summary>Runs the open plan's verify command. The view asks the user first; the command runs off the UI thread.</summary>
-    public async Task RunVerifyAsync()
+    /// <summary>Runs the command the user confirmed for a plan, off the UI thread. Nothing runs when the plan has another one by now.</summary>
+    public async Task RunVerifyAsync(string id, string confirmed)
     {
-        if (Selected is not { } row || _verify is null || !CanRunVerify) return;
-        var id = row.Plan.Id;
+        if (_verify is null || IsVerifying) return;
         IsVerifying = true;
         try
         {
-            var run = await Task.Run(() => _verify.Run(id));
+            var run = await Task.Run(() => _verify.Run(id, confirmed: confirmed));
             Message = Localizer.Format(run.Passed ? Strings.VerifyPassedMessage : Strings.VerifyFailedMessage, id);
         }
         catch (Exception e) when (IsCatalogError(e))
         {
-            Message = e.Message;
+            Message = Describe(e);
         }
         finally
         {
             IsVerifying = false;
         }
         Reload();
+        if (Selected?.Id == id) ShowDetail();
     }
 
     private async Task ShowCommitAsync(PlanSummary plan)

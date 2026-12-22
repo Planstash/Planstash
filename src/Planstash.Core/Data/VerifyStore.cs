@@ -24,7 +24,8 @@ internal static class VerifyStore
             .FirstOrDefault();
         // Each text change is kept as a version, so the newest one says when the plan last changed.
         var changed = db.Versions.Where(v => v.PlanId == planId).Max(v => (string?)v.At);
-        var stale = last is not null && changed is not null && string.CompareOrdinal(last.At, changed) < 0;
+        var stale = last is not null && command is not null
+            && (last.Command != command || (changed is not null && string.CompareOrdinal(last.At, changed) < 0));
         return new(command, last, stale);
     }
 }

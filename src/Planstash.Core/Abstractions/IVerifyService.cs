@@ -8,8 +8,11 @@ namespace Planstash.Core.Abstractions;
 /// </summary>
 public interface IVerifyService
 {
-    /// <summary>Runs the plan's verify command with a timeout and records the result.</summary>
-    VerifyRun Run(string id, string actor = "user");
+    /// <summary>
+    /// Runs the plan's verify command with a timeout and records the result. With <paramref name="confirmed"/>, nothing
+    /// runs unless it is still the plan's command.
+    /// </summary>
+    VerifyRun Run(string id, string actor = "user", string? confirmed = null);
 
     /// <summary>
     /// Sets or clears the verify command stored on a plan saved in Planstash. File plans declare theirs in the

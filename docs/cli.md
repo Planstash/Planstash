@@ -161,7 +161,7 @@ planstash verify PL-5
 planstash verify PL-7 --set "npm test"
 ```
 
-Agents cannot run the command through MCP. `set_plan_status` and `release_plan` with `closed` warn when the last run is missing, failed or older than the plan's last change.
+Agents cannot run the command through MCP. `set_plan_status` and `release_plan` with `closed` warn when the last run is missing, failed or older than the plan's last change, or ran another command.
 
 ## archive-after
 

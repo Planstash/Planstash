@@ -1,4 +1,5 @@
 using Planstash.Core.Models;
+using Planstash.Desktop.Resources;
 using Planstash.Desktop.ViewModels;
 
 namespace Planstash.Tests;
@@ -17,7 +18,8 @@ public sealed class MainViewModelTests : IDisposable
     }
 
     private MainViewModel Model() => new(
-        _catalog.Plans, _catalog.Repositories, _catalog.Accesses, _catalog.Scans, _catalog.Claims, _catalog.Relations, _catalog.Commits, _catalog.Questions);
+        _catalog.Plans, _catalog.Repositories, _catalog.Accesses, _catalog.Scans, _catalog.Claims, _catalog.Relations, _catalog.Commits, _catalog.Questions,
+        verify: _catalog.Verify);
 
     [Fact]
     public void AStatusConflictKeepsTheTypedNote()
@@ -169,5 +171,28 @@ public sealed class MainViewModelTests : IDisposable
 
         Assert.Contains("2 MiB", model.Message, StringComparison.Ordinal);
         Assert.Empty(model.Rows);
+    }
+
+    [Fact]
+    public async Task ACommandChangedAfterTheConfirmationDoesNotRun()
+    {
+        var root = Path.Combine(_temp, "notes");
+        Directory.CreateDirectory(root);
+        var file = Path.Combine(root, "PLAN.md");
+        File.WriteAllText(file, "---\nverify: echo safe\n---\n# Plan");
+        _catalog.Scans.Scan(root);
+        var model = Model();
+        model.Selected = Assert.Single(model.Rows);
+        var (id, confirmed) = (model.Selected.Id, model.VerifyCommandText!);
+        File.WriteAllText(file, "---\nverify: echo swapped\n---\n# Plan");
+
+        await model.RunVerifyAsync(id, confirmed);
+
+        Assert.Null(_catalog.Plans.GetPlan(id).Verify.Last);
+        Assert.Equal("echo swapped", model.VerifyCommandText);
+        Assert.Equal(Strings.ChangedMeanwhile, model.Message);
+
+        await model.RunVerifyAsync(id, "echo swapped");
+        Assert.True(_catalog.Plans.GetPlan(id).Verify.Last!.Passed);
     }
 }

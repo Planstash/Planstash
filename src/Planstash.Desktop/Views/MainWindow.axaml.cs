@@ -282,8 +282,8 @@ public sealed partial class MainWindow : Window
     /// <summary>Runs the verify command only after the user has seen exactly what it runs.</summary>
     private async void RunVerify(object? sender, RoutedEventArgs e)
     {
-        if (_model.VerifyCommandText is not { } command || !await ConfirmVerify(command)) return;
-        await _model.RunVerifyAsync();
+        if (_model.Selected is not { } row || _model.VerifyCommandText is not { } command || !await ConfirmVerify(command)) return;
+        await _model.RunVerifyAsync(row.Id, command);
     }
 
     private Task<bool> ConfirmVerify(string command)
