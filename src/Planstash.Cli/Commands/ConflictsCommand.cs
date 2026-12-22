@@ -6,6 +6,7 @@ internal sealed class ConflictsCommand(IConflictService conflicts) : ICliCommand
 {
     public Task<int> RunAsync(string[] args)
     {
+        if (args.Length != 0) return Task.FromResult(2);
         var overlaps = conflicts.Overlaps();
         if (overlaps.Count == 0) Console.WriteLine("No claimed plans change the same files.");
         foreach (var overlap in overlaps)

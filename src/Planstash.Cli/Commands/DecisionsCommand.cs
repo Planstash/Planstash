@@ -9,6 +9,7 @@ internal sealed class DecisionsCommand(IDecisionService decisions, IRepositorySe
 {
     public Task<int> RunAsync(string[] args)
     {
+        if (!CommandOptions.Only(args, ["--state", "--repo", "--query"], [])) return Task.FromResult(2);
         var filter = CommandOptions.Value(args, "--state") switch
         {
             null or "active" => DecisionFilter.Active,

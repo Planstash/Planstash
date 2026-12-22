@@ -7,6 +7,7 @@ internal sealed class AnswerCommand(IQuestionService questions) : ICliCommand
     public Task<int> RunAsync(string[] args)
     {
         if (args is not [var id, var text, .. var options]) return Task.FromResult(2);
+        if (!CommandOptions.Only(options, ["--question"], [])) return Task.FromResult(2);
         var number = CommandOptions.Value(options, "--question");
         long? questionId = null;
         if (number is not null)

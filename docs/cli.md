@@ -23,7 +23,7 @@ The `planstash` binary works on the same catalog as the desktop app. From a sour
 | [`doctor`](#doctor) | Check an installation |
 | `--version` | Print the version and catalog schema |
 
-Exit codes: `0` success, `1` the command failed, `2` the arguments were not understood (the usage text is printed).
+Exit codes: `0` success, `1` the command failed, `2` the arguments were not understood, such as an unknown option (the usage text is printed).
 
 ## scan
 
