@@ -24,5 +24,9 @@ public sealed class AgentConfigProvider(IMcpBinaryInstaller installer) : IAgentC
         - If another session holds the plan, tell me; take it over only if I ask.
         """;
 
+    public string Tools() => string.Join(" · ",
+        "list_repositories", "list_plans", "list_decisions", "next_plan", "standup_summary", "get_plan", "save_plan", "update_plan",
+        "set_plan_status", "claim_plan", "add_plan_note", "release_plan", "ask_user", "link_plans", "split_plan", "set_plan_details");
+
     public string Codex() => $"[mcp_servers.planstash]\ncommand = {Command()}\nargs = [\"mcp\"]";
 }

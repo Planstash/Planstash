@@ -1,3 +1,6 @@
+using System.Reflection;
+using ModelContextProtocol.Server;
+using Planstash.Cli.Mcp;
 using Planstash.Core.Abstractions;
 using Planstash.Core.Agents;
 using Planstash.Core.Models;
@@ -205,5 +208,17 @@ public sealed class AgentIntegrationTests : IDisposable
         Assert.Equal(AgentConnectionState.Unreadable, Json(path).State(Command));
         Assert.Throws<IOException>(() => Json(path).Connect(Command));
         Assert.Equal(content, File.ReadAllText(path));
+    }
+
+    [Fact]
+    public void TheSettingsNameEveryMcpTool()
+    {
+        var tools = typeof(PlanTools).Assembly.GetTypes().SelectMany(t => t.GetMethods())
+            .Select(m => m.GetCustomAttribute<McpServerToolAttribute>()?.Name)
+            .OfType<string>();
+
+        var named = new AgentConfigProvider(new McpBinaryInstaller("", "")).Tools().Split(" · ");
+
+        Assert.Equal(tools.Order(StringComparer.Ordinal), named.Order(StringComparer.Ordinal));
     }
 }

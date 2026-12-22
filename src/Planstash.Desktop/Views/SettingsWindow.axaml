@@ -220,8 +220,7 @@
           <Button Content="{l10n:Loc CopyConfig}" Click="CopyConfig" FontSize="12" />
           <Border Height="1" Background="{DynamicResource LineBrush}" Margin="0,6" />
           <TextBlock Text="{l10n:Loc AgentTools}" FontWeight="SemiBold" />
-          <TextBlock Classes="muted mono" TextWrapping="Wrap"
-                     Text="list_repositories · list_plans · get_plan · save_plan · set_plan_status · claim_plan · add_plan_note · release_plan · link_plans · set_plan_details · update_plan" />
+          <TextBlock x:Name="ToolsText" Classes="muted mono" TextWrapping="Wrap" />
           <Border Height="1" Background="{DynamicResource LineBrush}" Margin="0,6" />
           <TextBlock Text="{l10n:Loc AgentInstructions}" FontWeight="SemiBold" />
           <Border Background="{DynamicResource SubtleBrush}" CornerRadius="8" Padding="12">
