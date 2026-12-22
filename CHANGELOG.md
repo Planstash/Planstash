@@ -4,6 +4,8 @@ Notable changes are listed here. The format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-23
+
 ### Added
 
 - Before a plan is saved, the new plan window and quick note list open plans that look alike and let you edit one instead. `save_plan` reports them as `similar_plans` with a hint; `if_similar: "reject"` saves nothing and returns `duplicate_suspected`. The comparison is local.
