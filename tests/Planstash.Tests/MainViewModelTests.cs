@@ -104,4 +104,70 @@ public sealed class MainViewModelTests : IDisposable
         Assert.False(model.ShowArchived);
         Assert.Equal((0, 2), (_catalog.Plans.ArchiveAfterDays(), model.Rows.Count));
     }
+
+    [Fact]
+    public void RevealLeavesTheWaitingFilter()
+    {
+        var waiting = _catalog.Plans.SavePlan("Waiting", "x");
+        var other = _catalog.Plans.SavePlan("Other", "x");
+        _catalog.Questions.Ask(waiting.Id, "Which?", actor: "mcp:codex");
+        var model = Model();
+
+        model.WaitingOnly = true;
+        model.Reveal(other.Id);
+        Assert.Equal(other.Id, model.Selected?.Id);
+
+        model.WaitingOnly = true;
+        model.ShowRepository(null);
+        Assert.Equal(2, model.Rows.Count);
+    }
+
+    [Fact]
+    public void SearchFindsAPlanByItsId()
+    {
+        var plan = _catalog.Plans.SavePlan("Login", "x");
+        _catalog.Plans.SavePlan("Cart", "x");
+        var model = Model();
+
+        model.Search = plan.Id.ToLowerInvariant();
+
+        Assert.Equal(plan.Id, Assert.Single(model.Rows).Id);
+    }
+
+    [Fact]
+    public void ANewPlanIsShownWhenAFilterWouldHideIt()
+    {
+        _catalog.Plans.SavePlan("Old", "x");
+        var model = Model();
+        model.ToggleStatusCommand.Execute(model.Counters.Single(c => c.Value == PlanStatus.Closed));
+
+        Assert.True(model.CreatePlan("New", "x", null));
+
+        Assert.Equal("New", model.Selected?.Title);
+        Assert.Contains(model.Selected!.Id, model.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void ANewPlanKeepsTheFiltersThatShowIt()
+    {
+        _catalog.Plans.SavePlan("Old", "x");
+        var model = Model();
+        model.ToggleStatusCommand.Execute(model.Counters.Single(c => c.Value == PlanStatus.Open));
+
+        Assert.True(model.CreatePlan("New", "x", null));
+
+        Assert.Equal("New", model.Selected?.Title);
+        Assert.True(model.Counters.Single(c => c.Value == PlanStatus.Open).IsSelected);
+    }
+
+    [Fact]
+    public void APlanThatCannotBeSavedIsReported()
+    {
+        var model = Model();
+
+        Assert.False(model.CreatePlan("Big", new string('a', 3 * 1024 * 1024), null));
+
+        Assert.Contains("2 MiB", model.Message, StringComparison.Ordinal);
+        Assert.Empty(model.Rows);
+    }
 }

@@ -72,15 +72,20 @@ public sealed partial class NewPlanWindow : Window
                 return;
             }
         }
-        _model.CreatePlan(TitleBox.Text, BodyBox.Text ?? "", repoId);
-        Close();
+        if (_model.CreatePlan(TitleBox.Text, BodyBox.Text ?? "", repoId))
+        {
+            Close();
+            return;
+        }
+        SimilarText.Text = _model.Message;
+        SimilarText.IsVisible = true;
     }
 
     private void ClearWarning()
     {
+        SimilarText.IsVisible = false;
         if (!_warned) return;
         _warned = false;
-        SimilarText.IsVisible = false;
         SaveButton.Content = Strings.Save;
     }
 }
