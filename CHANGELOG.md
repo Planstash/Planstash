@@ -36,6 +36,7 @@ Notable changes are listed here. The format follows [Keep a Changelog](https://k
 
 - A verify command that leaves a program running in the background no longer holds the result until that program ends.
 - Git and other programs started by the MCP server no longer share its input stream.
+- Changes that keep coming in a tracked folder no longer postpone the scan.
 
 ## [0.1.1] - 2026-12-08
 
