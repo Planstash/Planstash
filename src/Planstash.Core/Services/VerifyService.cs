@@ -11,13 +11,15 @@ internal sealed class VerifyService(CatalogDatabase database, IProcessRunner pro
 {
     public static readonly TimeSpan Timeout = TimeSpan.FromMinutes(10);
 
-    public VerifyRun Run(string id, string actor = "user")
+    public VerifyRun Run(string id, string actor = "user", string? confirmed = null)
     {
         var detail = plans.GetPlan(id);
         var plan = detail.Plan;
         var command = detail.Verify.Command
             ?? throw new PlanstashException("invalid_input",
                 $"{plan.Id} has no verify command. Add verify: to its front matter, or store one with planstash verify {plan.Id} --set.");
+        if (confirmed is not null && confirmed != command)
+            throw new PlanstashException("conflict", $"The verify command of {plan.Id} changed since it was confirmed.", retryable: true);
         var folder = RepositoryFolder(plan.Id, plan.RepoId);
 
         // The process runs without the catalog open for writing, so other work is not held up for minutes.

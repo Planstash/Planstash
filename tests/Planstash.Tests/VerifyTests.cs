@@ -238,4 +238,35 @@ public sealed class VerifyTests : IDisposable
 
         Assert.Equal("invalid_input", error.Code);
     }
+
+    [Fact]
+    public void AnotherCommandMakesTheLastRunStale()
+    {
+        FilePlan("# Anchor");
+        var repository = Assert.Single(_catalog.Repositories.ListRepositories()).Id;
+        var plan = _catalog.Plans.SavePlan("Plan", "# Plan", repository);
+        _catalog.Verify.SetCommand(plan.Id, "dotnet build");
+        _catalog.Verify.Run(plan.Id);
+
+        _catalog.Verify.SetCommand(plan.Id, "dotnet test");
+
+        Assert.True(_catalog.Plans.GetPlan(plan.Id).Verify.Stale);
+        Assert.Equal("Closed, but the plan changed after its last verify run.", _catalog.Verify.CloseWarning(plan.Id));
+    }
+
+    [Fact]
+    public void OnlyTheConfirmedCommandRuns()
+    {
+        var (root, id) = FilePlan("---\nverify: dotnet test\n---\n# Plan");
+        File.WriteAllText(Path.Combine(root, "PLAN.md"), "---\nverify: rm -rf x\n---\n# Plan");
+
+        var error = Assert.Throws<PlanstashException>(() => _catalog.Verify.Run(id, confirmed: "dotnet test"));
+
+        Assert.Equal("conflict", error.Code);
+        Assert.Empty(_runner.Calls);
+        Assert.Null(_catalog.Plans.GetPlan(id).Verify.Last);
+
+        _catalog.Verify.Run(id, confirmed: "rm -rf x");
+        Assert.Equal("rm -rf x", Assert.Single(_runner.Calls).Arguments[^1]);
+    }
 }
