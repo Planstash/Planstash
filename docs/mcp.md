@@ -9,7 +9,7 @@
 | `list_repositories` | `query?` | Tracked repositories with their ids |
 | `list_plans` | `repo_id?` `path?` `status?` `query?` `group?` `priority?` `tags?` `limit?` `cursor?` `include_missing?` `archived?` `stale_only?` `waiting?` | List or search plans, without bodies |
 | `list_decisions` | `repo_id?` `path?` `query?` `state?` `limit?` `cursor?` | Decisions recorded on plans, newest first; `state` is `active` (default), `superseded` or `all` |
-| `next_plan` | `path?` `repo_id?` `limit?` | Plans nobody holds and nothing blocks, best first |
+| `next_plan` | `path?` `repo_id?` `limit?` | Plans nobody holds, nothing blocks and that do not wait for the user, best first |
 | `standup_summary` | `since?` `repo_id?` `path?` | Closed, opened, in progress, stuck and blocked plans since a span (`24h`, `7d`) or a date, by repository; also as `markdown` |
 | `get_plan` | `id` `max_chars?` `offset?` `include_history?` `include_reads?` `resume?` | Claim, last handoff, questions, dependencies, text, verify command with its last run, history, `staleness` and `conflicts`; with `resume`, also what to pick up |
 | `ask_user` | `id` `question` `claim_token?` | Ask the user a question; the plan waits for the answer |
@@ -33,7 +33,7 @@ A heading that occurs twice in the source is refused; pass that part's text as `
 
 When an agent cannot decide something only the user knows, it calls `ask_user` with one question and stops that part of the work. The plan then shows as **Waiting for you** in the app, and `list_plans` with `waiting` lists it. The user answers in the plan's detail, or with `planstash answer`.
 
-`get_plan` returns `questions` before the text: the open ones, then the five most recently answered. An answer carries who answered and when, and the next agent reads it there. A question on a plan another session holds needs that session's `claim_token`, like any other write.
+`get_plan` returns `questions` before the text: the open ones, then the five most recently answered. An answer carries who answered and when, and the next agent reads it there. A closed or cancelled plan does not wait and takes no new questions; an open question waits again when the plan is reopened. A question on a plan another session holds needs that session's `claim_token`, like any other write.
 
 ## Templates
 

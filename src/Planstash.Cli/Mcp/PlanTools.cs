@@ -96,7 +96,7 @@ public sealed class PlanTools(
         });
 
     [McpServerTool(Name = "next_plan", ReadOnly = true)]
-    [Description("What to work on next: plans nobody holds and nothing blocks, best first. Use it when the user asks for the next task; then get_plan and claim_plan.")]
+    [Description("What to work on next: plans nobody holds, nothing blocks and that do not wait for the user, best first. Use it when the user asks for the next task; then get_plan and claim_plan.")]
     public CallToolResult NextPlan(
         [Description("Your working folder (absolute). Only plans of the repository containing it; do not combine with repo_id.")] string? path = null,
         long? repo_id = null,

@@ -73,7 +73,7 @@ What closed, opened, is in progress, stuck (claim expired, or nothing for a week
 planstash next [--path <folder>] [--limit <n>]
 ```
 
-Plans nobody holds and nothing blocks: open ones, and work in progress that was released or whose claim expired. High priority comes first, then handed over work, then what unblocks most, then the oldest. `--path` keeps to the repository containing the folder; `--limit` is 1-20, default 5.
+Plans nobody holds, nothing blocks and no open question holds up: open ones, and work in progress that was released or whose claim expired. High priority comes first, then handed over work, then what unblocks most, then the oldest. `--path` keeps to the repository containing the folder; `--limit` is 1-20, default 5.
 
 ## agents
 
