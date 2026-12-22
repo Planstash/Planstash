@@ -149,7 +149,7 @@
 
               <ToggleButton x:Name="WaitingFilter" Classes="nav" IsChecked="{Binding WaitingOnly}" IsVisible="{Binding ShowWaitingFilter}">
                 <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="9">
-                  <TextBlock Text="●" Width="8" TextAlignment="Center" Foreground="{DynamicResource WarnInkBrush}" />
+                  <Ellipse Width="8" Height="8" Fill="{DynamicResource WarnInkBrush}" VerticalAlignment="Center" />
                   <TextBlock Grid.Column="1" Text="{l10n:Loc WaitingForYou}" />
                   <TextBlock Grid.Column="2" Text="{Binding WaitingCount}" Foreground="{DynamicResource MutedBrush}" />
                 </Grid>
@@ -283,18 +283,30 @@
       <!-- Detail -->
       <TextBlock Grid.Column="3" Classes="muted" Text="{l10n:Loc SelectPlan}" IsVisible="{Binding !HasSelection}"
                  HorizontalAlignment="Center" VerticalAlignment="Center" />
-      <DockPanel Grid.Column="3" IsVisible="{Binding HasSelection}">
-        <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,0,1" Padding="24,14">
+      <DockPanel Grid.Column="3" IsVisible="{Binding HasSelection}" Container.Name="detail" Container.Sizing="Width">
+        <DockPanel.Styles>
+          <Style Selector="WrapPanel#PlanActions">
+            <Setter Property="DockPanel.Dock" Value="Right" />
+          </Style>
+          <ContainerQuery Name="detail" Query="max-width:640">
+            <Style Selector="WrapPanel#PlanActions">
+              <Setter Property="DockPanel.Dock" Value="Bottom" />
+              <Setter Property="Margin" Value="0,8,0,0" />
+            </Style>
+          </ContainerQuery>
+        </DockPanel.Styles>
+        <Border x:Name="DetailHeader" DockPanel.Dock="Top" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,0,1" Padding="24,14">
           <StackPanel Spacing="10">
             <DockPanel>
-              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+              <WrapPanel x:Name="PlanActions" ItemSpacing="8" LineSpacing="6">
                 <ToggleButton x:Name="ChangesToggle" Content="{l10n:Loc ShowChanges}" IsChecked="{Binding ShowChanges}"
                               IsVisible="{Binding HasChanges}" FontSize="12" />
                 <Button Content="{l10n:Loc OpenInEditor}" Click="OpenSource" FontSize="12" />
                 <Button Content="{l10n:Loc SplitByHeadings}" Click="OpenSplit" FontSize="12" />
                 <Button Content="{l10n:Loc Export}" Click="Export" FontSize="12" />
-              </StackPanel>
-              <SelectableTextBlock Classes="muted mono" Text="{Binding SourceInfo}" VerticalAlignment="Center" Margin="0,0,8,0" />
+              </WrapPanel>
+              <SelectableTextBlock x:Name="PlanSourceText" Classes="muted mono" Text="{Binding SourceInfo}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"
+                                   ToolTip.Tip="{Binding SourceInfo}" VerticalAlignment="Center" Margin="0,0,8,0" />
             </DockPanel>
             <WrapPanel ItemSpacing="10" LineSpacing="8">
               <Border Background="{DynamicResource TrackBrush}" CornerRadius="9" Padding="2">
@@ -315,82 +327,6 @@
               </Border>
               <TextBox x:Name="NoteBox" Width="220" PlaceholderText="{l10n:Loc NoteHint}" Text="{Binding Note}" />
             </WrapPanel>
-            <Border IsVisible="{Binding IsLost}" Background="{DynamicResource WarnBackBrush}" CornerRadius="8" Padding="12,6">
-              <WrapPanel ItemSpacing="8" LineSpacing="6">
-                <TextBlock Text="{l10n:Loc RelinkPrompt}" Foreground="{DynamicResource WarnInkBrush}" FontSize="12" VerticalAlignment="Center" />
-                <ComboBox Width="320" ItemsSource="{Binding RelinkTargets}" SelectedItem="{Binding RelinkTarget}">
-                  <ComboBox.ItemTemplate>
-                    <DataTemplate x:DataType="vm:FilterOption">
-                      <TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" />
-                    </DataTemplate>
-                  </ComboBox.ItemTemplate>
-                </ComboBox>
-                <Button Content="{l10n:Loc RelinkAction}" Command="{Binding RelinkCommand}" FontSize="12" />
-              </WrapPanel>
-            </Border>
-            <Border IsVisible="{Binding OutdatedText, Converter={x:Static ObjectConverters.IsNotNull}}"
-                    Background="{DynamicResource WarnBackBrush}" CornerRadius="8" Padding="12,8">
-              <TextBlock Text="{Binding OutdatedText}" Foreground="{DynamicResource WarnInkBrush}" FontSize="12" TextWrapping="Wrap" />
-            </Border>
-            <Border IsVisible="{Binding IsWaiting}" Background="{DynamicResource WarnBackBrush}" CornerRadius="8" Padding="12,6">
-              <WrapPanel ItemSpacing="8" LineSpacing="6">
-                <TextBlock Text="{Binding WaitingText}" Foreground="{DynamicResource WarnInkBrush}" FontSize="12"
-                           VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="520" />
-                <TextBox Width="360" PlaceholderText="{l10n:Loc AnswerHint}" Text="{Binding AnswerText}" />
-                <Button Content="{l10n:Loc AnswerAction}" Command="{Binding AnswerQuestionCommand}" FontSize="12" />
-              </WrapPanel>
-            </Border>
-            <Border x:Name="ClaimBanner" IsVisible="{Binding ClaimText, Converter={x:Static ObjectConverters.IsNotNull}}"
-                    Background="{DynamicResource SelectionBrush}" CornerRadius="8" Padding="12,4">
-              <DockPanel>
-                <Button DockPanel.Dock="Right" Content="{l10n:Loc ReleaseClaim}" Command="{Binding ReleaseClaimCommand}"
-                        Background="Transparent" FontSize="12" FontWeight="SemiBold" />
-                <StackPanel VerticalAlignment="Center">
-                  <TextBlock Text="{Binding ClaimText}" FontSize="12" TextWrapping="Wrap" />
-                  <TextBlock x:Name="CommitLine" Text="{Binding CommitText}" FontSize="11" TextWrapping="Wrap"
-                             IsVisible="{Binding CommitText, Converter={x:Static ObjectConverters.IsNotNull}}"
-                             Classes="muted" Classes.quiet="{Binding IsQuiet}">
-                    <TextBlock.Styles>
-                      <Style Selector="TextBlock.quiet">
-                        <Setter Property="Foreground" Value="{DynamicResource WarnInkBrush}" />
-                        <Setter Property="FontWeight" Value="SemiBold" />
-                      </Style>
-                    </TextBlock.Styles>
-                  </TextBlock>
-                </StackPanel>
-              </DockPanel>
-            </Border>
-            <Border x:Name="ConflictBanner" IsVisible="{Binding ConflictText, Converter={x:Static ObjectConverters.IsNotNull}}"
-                    Background="{DynamicResource SelectionBrush}" CornerRadius="8" Padding="12,4">
-              <TextBlock Text="{Binding ConflictText}" FontSize="12" FontWeight="SemiBold" TextWrapping="Wrap"
-                         Foreground="{DynamicResource WarnInkBrush}" />
-            </Border>
-            <Border IsVisible="{Binding Relations.BlockedText, Converter={x:Static ObjectConverters.IsNotNull}}"
-                    Background="{DynamicResource WarnBackBrush}" CornerRadius="8" Padding="12,8">
-              <TextBlock Text="{Binding Relations.BlockedText}" Foreground="{DynamicResource WarnInkBrush}" FontSize="12" TextWrapping="Wrap" />
-            </Border>
-            <Border x:Name="VerifyBanner" IsVisible="{Binding VerifyCommandText, Converter={x:Static ObjectConverters.IsNotNull}}"
-                    BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="8" Padding="12,8">
-              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
-                <StackPanel Spacing="4">
-                  <TextBlock Text="{l10n:Loc VerifyHeading}" FontSize="12" FontWeight="SemiBold" />
-                  <SelectableTextBlock Classes="mono" FontSize="12" Text="{Binding VerifyCommandText}" TextWrapping="Wrap" />
-                  <TextBlock Classes="muted" FontSize="12" Text="{Binding VerifyResultText}" TextWrapping="Wrap" />
-                  <TextBlock Classes="muted" FontSize="12" Text="{l10n:Loc VerifyRunning}" IsVisible="{Binding IsVerifying}" />
-                  <SelectableTextBlock Classes="mono" FontSize="11" Text="{Binding VerifyOutputText}" TextWrapping="Wrap"
-                                       IsVisible="{Binding VerifyOutputText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
-                </StackPanel>
-                <Button Grid.Column="1" Content="{l10n:Loc VerifyRun}" Click="RunVerify" IsEnabled="{Binding CanRunVerify}"
-                        FontSize="12" VerticalAlignment="Top" />
-              </Grid>
-            </Border>
-            <Border IsVisible="{Binding CanUseSourceStatus}" Background="{DynamicResource WarnBackBrush}" CornerRadius="8" Padding="12,4">
-              <DockPanel>
-                <Button DockPanel.Dock="Right" Content="{l10n:Loc UseFileStatus}" Command="{Binding UseSourceStatusCommand}"
-                        Background="Transparent" Foreground="{DynamicResource WarnInkBrush}" FontSize="12" FontWeight="SemiBold" />
-                <TextBlock Text="{Binding FileStatusText}" Foreground="{DynamicResource WarnInkBrush}" FontSize="12" VerticalAlignment="Center" />
-              </DockPanel>
-            </Border>
           </StackPanel>
         </Border>
 
@@ -443,7 +379,7 @@
                     <Button Content="{l10n:Loc Save}" Command="{Binding SetGroupCommand}" FontSize="12" />
                   </WrapPanel>
                   <WrapPanel ItemSpacing="8" LineSpacing="6">
-                    <TextBox x:Name="TagsBox" Width="340" Text="{Binding TagText}" PlaceholderText="{l10n:Loc TagsHint}" />
+                    <TextBox x:Name="TagsBox" Width="300" Text="{Binding TagText}" PlaceholderText="{l10n:Loc TagsHint}" />
                     <Button Content="{l10n:Loc Save}" Command="{Binding SetTagsCommand}" FontSize="12" />
                   </WrapPanel>
                   <TextBlock Text="{l10n:Loc WaitsFor}" FontSize="12" />
@@ -465,7 +401,7 @@
                     </ItemsControl.ItemTemplate>
                   </ItemsControl>
                   <WrapPanel ItemSpacing="8">
-                    <AutoCompleteBox Width="340" ItemsSource="{Binding Candidates}" Text="{Binding NewDependency}"
+                    <AutoCompleteBox Width="300" ItemsSource="{Binding Candidates}" Text="{Binding NewDependency}"
                                      PlaceholderText="{l10n:Loc DependencyHint}" FilterMode="Contains" />
                     <Button Content="{l10n:Loc AddDependency}" Command="{Binding AddDependencyCommand}" FontSize="12" />
                   </WrapPanel>
@@ -517,30 +453,109 @@
           </TabControl>
         </Border>
 
-        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
-          <Panel>
-            <controls:MarkdownView Text="{Binding Markdown}" IsVisible="{Binding !IsDiffShown}" Margin="28,24" MaxWidth="680"
-                                   HorizontalAlignment="Left" FontSize="14" />
-            <StackPanel x:Name="ChangesView" IsVisible="{Binding IsDiffShown}" Margin="28,24" Spacing="10">
-              <TextBlock Classes="muted" FontSize="12" Text="{Binding ChangesText}" TextWrapping="Wrap" />
-              <ItemsControl x:Name="ChangeList" ItemsSource="{Binding Changes}">
-                <ItemsControl.ItemTemplate>
-                  <DataTemplate x:DataType="vm:DiffRow">
-                    <Panel>
-                      <Border Background="#332E9E5B" IsVisible="{Binding IsAdded}" />
-                      <Border Background="#33D64545" IsVisible="{Binding IsRemoved}" />
-                      <Grid ColumnDefinitions="20,*" Margin="6,1">
-                        <TextBlock Classes="mono" FontSize="12" Text="{Binding Marker}" />
-                        <SelectableTextBlock Grid.Column="1" Classes="mono" FontSize="12" Text="{Binding Text}" TextWrapping="Wrap" />
-                      </Grid>
-                    </Panel>
-                  </DataTemplate>
-                </ItemsControl.ItemTemplate>
-              </ItemsControl>
-              <TextBlock Classes="muted" FontSize="12" Text="{Binding MoreChangesText}"
-                         IsVisible="{Binding MoreChangesText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <ScrollViewer x:Name="DetailScroll" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel>
+            <StackPanel x:Name="PlanNotices" Spacing="10" Margin="24,12,24,0">
+              <Border IsVisible="{Binding IsLost}" Background="{DynamicResource WarnBackBrush}" CornerRadius="8" Padding="12,6">
+                <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="6" ColumnSpacing="8">
+                  <TextBlock Grid.ColumnSpan="2" Text="{l10n:Loc RelinkPrompt}" Foreground="{DynamicResource WarnInkBrush}" FontSize="12" TextWrapping="Wrap" />
+                  <ComboBox Grid.Row="1" HorizontalAlignment="Stretch" ItemsSource="{Binding RelinkTargets}" SelectedItem="{Binding RelinkTarget}">
+                    <ComboBox.ItemTemplate>
+                      <DataTemplate x:DataType="vm:FilterOption">
+                        <TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" />
+                      </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                  </ComboBox>
+                  <Button Grid.Row="1" Grid.Column="1" Content="{l10n:Loc RelinkAction}" Command="{Binding RelinkCommand}" FontSize="12" />
+                </Grid>
+              </Border>
+              <Border IsVisible="{Binding OutdatedText, Converter={x:Static ObjectConverters.IsNotNull}}"
+                      Background="{DynamicResource WarnBackBrush}" CornerRadius="8" Padding="12,8">
+                <TextBlock Text="{Binding OutdatedText}" Foreground="{DynamicResource WarnInkBrush}" FontSize="12" TextWrapping="Wrap" />
+              </Border>
+              <Border IsVisible="{Binding IsWaiting}" Background="{DynamicResource WarnBackBrush}" CornerRadius="8" Padding="12,6">
+                <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="6" ColumnSpacing="8">
+                  <TextBlock Grid.ColumnSpan="2" Text="{Binding WaitingText}" Foreground="{DynamicResource WarnInkBrush}" FontSize="12" TextWrapping="Wrap" />
+                  <TextBox x:Name="AnswerBox" Grid.Row="1" PlaceholderText="{l10n:Loc AnswerHint}" Text="{Binding AnswerText}" />
+                  <Button Grid.Row="1" Grid.Column="1" Content="{l10n:Loc AnswerAction}" Command="{Binding AnswerQuestionCommand}" FontSize="12" />
+                </Grid>
+              </Border>
+              <Border x:Name="ClaimBanner" IsVisible="{Binding ClaimText, Converter={x:Static ObjectConverters.IsNotNull}}"
+                      Background="{DynamicResource SelectionBrush}" CornerRadius="8" Padding="12,4">
+                <DockPanel>
+                  <Button DockPanel.Dock="Right" Content="{l10n:Loc ReleaseClaim}" Command="{Binding ReleaseClaimCommand}"
+                          Background="Transparent" FontSize="12" FontWeight="SemiBold" />
+                  <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{Binding ClaimText}" FontSize="12" TextWrapping="Wrap" />
+                    <TextBlock x:Name="CommitLine" Text="{Binding CommitText}" FontSize="11" TextWrapping="Wrap"
+                               IsVisible="{Binding CommitText, Converter={x:Static ObjectConverters.IsNotNull}}"
+                               Classes="muted" Classes.quiet="{Binding IsQuiet}">
+                      <TextBlock.Styles>
+                        <Style Selector="TextBlock.quiet">
+                          <Setter Property="Foreground" Value="{DynamicResource WarnInkBrush}" />
+                          <Setter Property="FontWeight" Value="SemiBold" />
+                        </Style>
+                      </TextBlock.Styles>
+                    </TextBlock>
+                  </StackPanel>
+                </DockPanel>
+              </Border>
+              <Border x:Name="ConflictBanner" IsVisible="{Binding ConflictText, Converter={x:Static ObjectConverters.IsNotNull}}"
+                      Background="{DynamicResource SelectionBrush}" CornerRadius="8" Padding="12,4">
+                <TextBlock Text="{Binding ConflictText}" FontSize="12" FontWeight="SemiBold" TextWrapping="Wrap"
+                           Foreground="{DynamicResource WarnInkBrush}" />
+              </Border>
+              <Border IsVisible="{Binding Relations.BlockedText, Converter={x:Static ObjectConverters.IsNotNull}}"
+                      Background="{DynamicResource WarnBackBrush}" CornerRadius="8" Padding="12,8">
+                <TextBlock Text="{Binding Relations.BlockedText}" Foreground="{DynamicResource WarnInkBrush}" FontSize="12" TextWrapping="Wrap" />
+              </Border>
+              <Border x:Name="VerifyBanner" IsVisible="{Binding VerifyCommandText, Converter={x:Static ObjectConverters.IsNotNull}}"
+                      BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="8" Padding="12,8">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                  <StackPanel Spacing="4">
+                    <TextBlock Text="{l10n:Loc VerifyHeading}" FontSize="12" FontWeight="SemiBold" />
+                    <SelectableTextBlock Classes="mono" FontSize="12" Text="{Binding VerifyCommandText}" TextWrapping="Wrap" />
+                    <TextBlock Classes="muted" FontSize="12" Text="{Binding VerifyResultText}" TextWrapping="Wrap" />
+                    <TextBlock Classes="muted" FontSize="12" Text="{l10n:Loc VerifyRunning}" IsVisible="{Binding IsVerifying}" />
+                    <SelectableTextBlock Classes="mono" FontSize="11" Text="{Binding VerifyOutputText}" TextWrapping="Wrap"
+                                         IsVisible="{Binding VerifyOutputText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                  </StackPanel>
+                  <Button Grid.Column="1" Content="{l10n:Loc VerifyRun}" Click="RunVerify" IsEnabled="{Binding CanRunVerify}"
+                          FontSize="12" VerticalAlignment="Top" />
+                </Grid>
+              </Border>
+              <Border IsVisible="{Binding CanUseSourceStatus}" Background="{DynamicResource WarnBackBrush}" CornerRadius="8" Padding="12,4">
+                <DockPanel>
+                  <Button DockPanel.Dock="Right" Content="{l10n:Loc UseFileStatus}" Command="{Binding UseSourceStatusCommand}"
+                          Background="Transparent" Foreground="{DynamicResource WarnInkBrush}" FontSize="12" FontWeight="SemiBold" />
+                  <TextBlock Text="{Binding FileStatusText}" Foreground="{DynamicResource WarnInkBrush}" FontSize="12" VerticalAlignment="Center" />
+                </DockPanel>
+              </Border>
             </StackPanel>
-          </Panel>
+            <Panel>
+              <controls:MarkdownView Text="{Binding Markdown}" IsVisible="{Binding !IsDiffShown}" Margin="28,16,28,24" MaxWidth="680"
+                                     HorizontalAlignment="Left" FontSize="14" />
+              <StackPanel x:Name="ChangesView" IsVisible="{Binding IsDiffShown}" Margin="28,16,28,24" Spacing="10">
+                <TextBlock Classes="muted" FontSize="12" Text="{Binding ChangesText}" TextWrapping="Wrap" />
+                <ItemsControl x:Name="ChangeList" ItemsSource="{Binding Changes}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:DiffRow">
+                      <Panel>
+                        <Border Background="#332E9E5B" IsVisible="{Binding IsAdded}" />
+                        <Border Background="#33D64545" IsVisible="{Binding IsRemoved}" />
+                        <Grid ColumnDefinitions="20,*" Margin="6,1">
+                          <TextBlock Classes="mono" FontSize="12" Text="{Binding Marker}" />
+                          <SelectableTextBlock Grid.Column="1" Classes="mono" FontSize="12" Text="{Binding Text}" TextWrapping="Wrap" />
+                        </Grid>
+                      </Panel>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock Classes="muted" FontSize="12" Text="{Binding MoreChangesText}"
+                           IsVisible="{Binding MoreChangesText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+              </StackPanel>
+            </Panel>
+          </StackPanel>
         </ScrollViewer>
       </DockPanel>
     </Grid>
