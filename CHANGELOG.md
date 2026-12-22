@@ -32,6 +32,11 @@ Notable changes are listed here. The format follows [Keep a Changelog](https://k
 - `planstash://plan/PL-<n>` links open the desktop app on that plan (macOS app and Windows installer).
 - A scorecard per agent name in the Activity window and `planstash agents --stats [--days <n>] [--json]`: plans closed, closures reopened later, handoffs and short handoffs, stale claims and median claim-to-close time, for today, 7 or 30 days. Names are self-reported.
 
+### Fixed
+
+- A verify command that leaves a program running in the background no longer holds the result until that program ends.
+- Git and other programs started by the MCP server no longer share its input stream.
+
 ## [0.1.1] - 2026-12-08
 
 ### Changed
