@@ -7,6 +7,9 @@ public interface IAgentConfigProvider
 
     string Codex();
 
+    /// <summary>The names of the MCP tools.</summary>
+    string Tools();
+
     /// <summary>The handoff routine, for a repository's agent instruction file.</summary>
     string Instructions();
 }

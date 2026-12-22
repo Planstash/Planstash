@@ -38,6 +38,7 @@ public sealed partial class SettingsWindow : Window
         InitializeComponent();
         DatabasePath.Text = Path.GetFullPath(PlanstashPaths.DefaultDatabasePath());
         AgentBox.SelectedIndex = 0;
+        ToolsText.Text = agentConfig.Tools();
         InstructionsText.Text = agentConfig.Instructions();
         _agents = agents;
         agents.Message = "";
