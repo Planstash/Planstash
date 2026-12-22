@@ -115,6 +115,7 @@ internal sealed class PlanService(CatalogDatabase database, IStalenessService st
             .Where(p => (repoId is null || p.RepoId == repoId)
                 && p.Availability == Availability.Ok
                 && p.BlockedBy.Count == 0
+                && !p.Waiting
                 && p.Claim is null or { IsStale: true })
             .Select(p => new ReadyPlan(p,
                 p.Status == PlanStatus.InProgress && (p.Claim is not null || handoffs.Contains(PlanId.Parse(p.Id))),

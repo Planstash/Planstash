@@ -79,6 +79,37 @@ public sealed class QuestionTests : IDisposable
     }
 
     [Fact]
+    public void APlanWaitingForTheUserIsNotNext()
+    {
+        var waiting = _catalog.Plans.SavePlan("Login", "# Login");
+        var ready = _catalog.Plans.SavePlan("Cart", "# Cart");
+        _catalog.Questions.Ask(waiting.Id, "Which?", actor: Agent);
+
+        Assert.Equal([ready.Id], _catalog.Plans.ReadyPlans(limit: 5).Select(r => r.Plan.Id));
+
+        _catalog.Questions.Answer(waiting.Id, "This one.");
+        Assert.Equal(2, _catalog.Plans.ReadyPlans(limit: 5).Count);
+    }
+
+    [Theory]
+    [InlineData(PlanStatus.Closed)]
+    [InlineData(PlanStatus.Cancelled)]
+    public void AFinishedPlanDoesNotWaitForTheUser(string status)
+    {
+        var plan = _catalog.Plans.SavePlan("Login", "# Login");
+        _catalog.Questions.Ask(plan.Id, "Which?", actor: Agent);
+
+        var finished = _catalog.Plans.SetStatus(plan.Id, status, plan.Revision);
+
+        Assert.False(finished.Waiting);
+        Assert.Empty(_catalog.Plans.ListPlans(waiting: true).Plans);
+        var refused = Assert.Throws<PlanstashException>(() => _catalog.Questions.Ask(plan.Id, "And now?", actor: Agent));
+        Assert.Equal("invalid_input", refused.Code);
+
+        Assert.True(_catalog.Plans.SetStatus(plan.Id, PlanStatus.Open, finished.Revision).Waiting);
+    }
+
+    [Fact]
     public async Task AgentsAskAndReadAnswersThroughMcp()
     {
         string id;

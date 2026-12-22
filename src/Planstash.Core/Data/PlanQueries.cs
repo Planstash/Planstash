@@ -74,7 +74,8 @@ internal static class PlanQueries
                 : new PlanClaim(k.Actor, k.SessionLabel, k.Branch, k.Worktree, k.HeadCommit, k.ClaimedAt, k.ExpiresAt,
                     ClaimStore.IsExpired(k.ExpiresAt));
             // Finished work is not blocked, whatever it once waited for.
-            string[] blockedBy = status is PlanStatus.Closed or PlanStatus.Cancelled
+            var finished = status is PlanStatus.Closed or PlanStatus.Cancelled;
+            string[] blockedBy = finished
                 ? []
                 : x.BlockedBy.Order().Select(PlanId.Format).ToArray();
             // A file that was already finished when a scan found it closed no later than it was last written.
@@ -82,11 +83,11 @@ internal static class PlanQueries
                 : f.FromStatus is null && string.CompareOrdinal(p.UpdatedAt, f.At) < 0 ? p.UpdatedAt
                 : f.At;
             var archived = cutoff is not null && finishedAt is not null
-                && status is PlanStatus.Closed or PlanStatus.Cancelled
+                && finished
                 && string.CompareOrdinal(finishedAt, cutoff) <= 0;
             return new PlanSummary(PlanId.Format(p.Id), p.Title, x.RepoId, x.Repo, status, p.FileStatus, p.Source, p.RelPath,
                 p.Availability, p.Revision, p.UpdatedAt, claim, x.LastNoteAt, p.TasksDone, p.TasksTotal, p.Priority, x.Group,
-                blockedBy, x.Tags.Order(StringComparer.Ordinal).ToArray(), archived, x.Waiting);
+                blockedBy, x.Tags.Order(StringComparer.Ordinal).ToArray(), archived, x.Waiting && !finished);
         })
         .ToList();
     }

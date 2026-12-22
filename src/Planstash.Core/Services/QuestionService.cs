@@ -17,8 +17,10 @@ internal sealed class QuestionService(CatalogDatabase database) : IQuestionServi
 
         return database.Write(db =>
         {
-            PlanQueries.Find(db, key);
+            var plan = PlanQueries.Find(db, key);
             db.Scope.Require(ProfileAccess.Work);
+            if (plan.Status is PlanStatus.Closed or PlanStatus.Cancelled)
+                throw new PlanstashException("invalid_input", $"{id} is {plan.Status}. Set it to open first if the work resumes.");
             ClaimStore.RequireOwnership(db, key, claimToken, actor);
             var entity = new QuestionEntity { PlanId = key, At = ContextExtensions.Now(), Actor = actor, Text = text };
             db.Questions.Add(entity);
