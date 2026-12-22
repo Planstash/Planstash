@@ -55,4 +55,26 @@ public sealed class WatcherTests : IDisposable
         File.Delete(plan);
         await Eventually(() => catalog.Plans.AllPlans() is [{ Availability: Availability.Missing }]);
     }
+
+    [Fact]
+    public async Task ChangesThatKeepComingDoNotPostponeTheScan()
+    {
+        var root = Path.Combine(_temp, "busy");
+        Directory.CreateDirectory(root);
+        using var catalog = new TestCatalog(Path.Combine(_temp, "db", "planstash.db"));
+        catalog.Scans.Scan(root);
+        using var watcher = catalog.CreateWatcher();
+        var scanned = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        watcher.Scanned += _ => scanned.TrySetResult();
+        watcher.Sync();
+
+        var deadline = DateTime.UtcNow.AddSeconds(10);
+        for (var i = 0; !scanned.Task.IsCompleted && DateTime.UtcNow < deadline; i++)
+        {
+            File.WriteAllText(Path.Combine(root, $"note-{i % 5}.md"), $"# {i}");
+            await Task.Delay(150);
+        }
+
+        Assert.True(scanned.Task.IsCompleted, "No scan while files kept changing.");
+    }
 }

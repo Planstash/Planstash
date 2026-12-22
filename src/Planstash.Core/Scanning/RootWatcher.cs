@@ -11,6 +11,7 @@ internal sealed class RootWatcher : IRootWatcher
 {
     private static readonly TimeSpan Quiet = TimeSpan.FromMilliseconds(700);
     private static readonly TimeSpan Retry = TimeSpan.FromSeconds(3);
+    private static readonly TimeSpan LongestWait = TimeSpan.FromSeconds(4);
 
     private readonly IScanService _scans;
     private readonly IRepositoryService _repositories;
@@ -31,6 +32,7 @@ internal sealed class RootWatcher : IRootWatcher
         public FileSystemWatcher Watcher { get; } = watcher;
         public Timer Timer { get; } = timer;
         public int Retries { get; set; }
+        public DateTime? ScanBy { get; set; }
 
         public void Dispose()
         {
@@ -102,11 +104,19 @@ internal sealed class RootWatcher : IRootWatcher
     private void Schedule(string root, TimeSpan delay)
     {
         lock (_gate)
-            if (_watched.TryGetValue(root, out var watched)) watched.Timer.Change(delay, Timeout.InfiniteTimeSpan);
+        {
+            if (!_watched.TryGetValue(root, out var watched)) return;
+            var now = DateTime.UtcNow;
+            var left = (watched.ScanBy ??= now + LongestWait) - now;
+            if (left < TimeSpan.Zero) left = TimeSpan.Zero;
+            watched.Timer.Change(left < delay ? left : delay, Timeout.InfiniteTimeSpan);
+        }
     }
 
     private void Scan(string root)
     {
+        lock (_gate)
+            if (_watched.TryGetValue(root, out var due)) due.ScanBy = null;
         ScanReport report;
         try
         {
