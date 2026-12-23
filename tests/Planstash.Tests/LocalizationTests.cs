@@ -32,6 +32,36 @@ public sealed partial class LocalizationTests
     }
 
     [Theory]
+    [InlineData("ru", @"\p{IsCyrillic}")]
+    [InlineData("uk", @"\p{IsCyrillic}")]
+    [InlineData("hi", @"\p{IsDevanagari}")]
+    [InlineData("ja", @"[\p{IsHiragana}\p{IsKatakana}\p{IsCJKUnifiedIdeographs}]")]
+    [InlineData("ko", @"\p{IsHangulSyllables}")]
+    [InlineData("zh-Hans", @"\p{IsCJKUnifiedIdeographs}")]
+    [InlineData("zh-Hant", @"\p{IsCJKUnifiedIdeographs}")]
+    public void SentencesAreWrittenInTheirLanguagesScript(string code, string script)
+    {
+        var neutral = Read(CultureInfo.InvariantCulture);
+        foreach (var (key, value) in Read(CultureInfo.GetCultureInfo(code)))
+            if (Placeholder().Replace(neutral[key], "").Split(' ', StringSplitOptions.RemoveEmptyEntries).Length > 3)
+                Assert.True(Regex.IsMatch(value, script), $"{code}: {key}: {value}");
+    }
+
+    [Theory]
+    [InlineData("de")]
+    [InlineData("es")]
+    [InlineData("fr")]
+    [InlineData("id")]
+    [InlineData("it")]
+    [InlineData("nl")]
+    [InlineData("pl")]
+    [InlineData("pt")]
+    [InlineData("tr")]
+    [InlineData("vi")]
+    public void LanguagesInLatinScriptHoldNoCyrillic(string code) =>
+        Assert.DoesNotContain(Read(CultureInfo.GetCultureInfo(code)), e => Regex.IsMatch(e.Value, @"\p{IsCyrillic}"));
+
+    [Theory]
     [InlineData("de-AT", "de")]
     [InlineData("pt-BR", "pt")]
     [InlineData("zh-CN", "zh-Hans")]

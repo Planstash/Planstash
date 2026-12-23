@@ -4,6 +4,10 @@ Notable changes are listed here. The format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+### Fixed
+
+- The texts of the verify check were mixed up between Turkish, Russian and Ukrainian.
+
 ## [0.2.0] - 2026-12-23
 
 ### Added

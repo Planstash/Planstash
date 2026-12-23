@@ -980,10 +980,10 @@
     <value>Henüz çalıştırılmadı.</value>
   </data>
   <data name="VerifyPassedLine" xml:space="preserve">
-    <value>Пройдено {0} за {1} с (код {2})</value>
+    <value>{0} tarihinde geçti, {1} sn (çıkış {2})</value>
   </data>
   <data name="VerifyFailedLine" xml:space="preserve">
-    <value>Не пройдено {0} за {1} с (код {2})</value>
+    <value>{0} tarihinde başarısız, {1} sn (çıkış {2})</value>
   </data>
   <data name="VerifyNoExit" xml:space="preserve">
     <value>çıkış kodu yok</value>
@@ -995,7 +995,7 @@
     <value>Bu kontrol çalıştırılsın mı?</value>
   </data>
   <data name="VerifyConfirmBody" xml:space="preserve">
-    <value>Запускається з вашими правами в папці репозиторію плану. Запускайте лише довірені команди.</value>
+    <value>Çalışma planın depo klasöründe, sizin yetkilerinizle yapılır. Yalnızca güvendiğiniz komutları çalıştırın.</value>
   </data>
   <data name="VerifyPassedMessage" xml:space="preserve">
     <value>{0} kontrolü geçti.</value>
