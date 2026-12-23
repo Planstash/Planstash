@@ -40,12 +40,6 @@
   <data name="AgentAccesses" xml:space="preserve">
     <value>एजेंट पठन</value>
   </data>
-  <data name="MarkOpen" xml:space="preserve">
-    <value>चुने हुए को “खुला” चिह्नित करें</value>
-  </data>
-  <data name="MarkClosed" xml:space="preserve">
-    <value>चुने हुए को “बंद” चिह्नित करें</value>
-  </data>
   <data name="ChooseFolder" xml:space="preserve">
     <value>वह फ़ोल्डर चुनें जिसमें आपकी रिपॉज़िटरी हैं</value>
   </data>
@@ -1047,5 +1041,14 @@
   </data>
   <data name="VerifyOutput" xml:space="preserve">
     <value>आउटपुट</value>
+  </data>
+  <data name="CopyLink" xml:space="preserve">
+    <value>लिंक कॉपी करें</value>
+  </data>
+  <data name="CopyId" xml:space="preserve">
+    <value>ID कॉपी करें</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>कॉपी किया गया: {0}</value>
   </data>
 </root>

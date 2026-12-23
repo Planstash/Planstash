@@ -40,12 +40,6 @@
   <data name="AgentAccesses" xml:space="preserve">
     <value>Gelezen door agents</value>
   </data>
-  <data name="MarkOpen" xml:space="preserve">
-    <value>Selectie markeren als Open</value>
-  </data>
-  <data name="MarkClosed" xml:space="preserve">
-    <value>Selectie markeren als Afgerond</value>
-  </data>
   <data name="ChooseFolder" xml:space="preserve">
     <value>Kies de map met je repository’s</value>
   </data>
@@ -1047,5 +1041,14 @@
   </data>
   <data name="VerifyOutput" xml:space="preserve">
     <value>Uitvoer</value>
+  </data>
+  <data name="CopyLink" xml:space="preserve">
+    <value>Link kopiëren</value>
+  </data>
+  <data name="CopyId" xml:space="preserve">
+    <value>ID kopiëren</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>Gekopieerd: {0}</value>
   </data>
 </root>

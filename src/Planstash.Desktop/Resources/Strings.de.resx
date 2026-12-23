@@ -40,12 +40,6 @@
   <data name="AgentAccesses" xml:space="preserve">
     <value>Agenten-Lesezugriffe</value>
   </data>
-  <data name="MarkOpen" xml:space="preserve">
-    <value>Auswahl als „Offen“ markieren</value>
-  </data>
-  <data name="MarkClosed" xml:space="preserve">
-    <value>Auswahl als „Erledigt“ markieren</value>
-  </data>
   <data name="ChooseFolder" xml:space="preserve">
     <value>Wähle den Ordner mit deinen Repositorys</value>
   </data>
@@ -1047,5 +1041,14 @@
   </data>
   <data name="VerifyOutput" xml:space="preserve">
     <value>Ausgabe</value>
+  </data>
+  <data name="CopyLink" xml:space="preserve">
+    <value>Link kopieren</value>
+  </data>
+  <data name="CopyId" xml:space="preserve">
+    <value>ID kopieren</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>Kopiert: {0}</value>
   </data>
 </root>

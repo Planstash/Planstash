@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Headless;
 using Avalonia.Input;
+using Avalonia.Input.Platform;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using Microsoft.Extensions.DependencyInjection;
@@ -128,11 +129,11 @@ public sealed class MainWindowLayoutTests(MainWindowLayoutTests.Ui ui) : IClassF
     private static List<TabItem> LogTabs(MainWindow window) =>
         window.FindControl<TabControl>("LogTabs")!.GetVisualDescendants().OfType<TabItem>().Where(t => t.IsEffectivelyVisible).ToList();
 
-    private static async Task Click(MainWindow window, Control control)
+    private static async Task Click(MainWindow window, Control control, MouseButton button = MouseButton.Left)
     {
         var point = Area(control, window).Center;
-        window.MouseDown(point, MouseButton.Left);
-        window.MouseUp(point, MouseButton.Left);
+        window.MouseDown(point, button);
+        window.MouseUp(point, button);
         await Settle();
     }
 
@@ -172,5 +173,128 @@ public sealed class MainWindowLayoutTests(MainWindowLayoutTests.Ui ui) : IClassF
         Assert.True(model.CreatePlan("Another", string.Join("\n\n", Enumerable.Range(0, 200)), null));
         await Settle();
         Assert.Equal(0, scroll.Offset.Y);
+    });
+
+    private static readonly RawInputModifiers Command = OperatingSystem.IsMacOS() ? RawInputModifiers.Meta : RawInputModifiers.Control;
+
+    private static async Task Press(Window window, Key key, RawInputModifiers modifiers = RawInputModifiers.None)
+    {
+        window.KeyPress(key, modifiers, PhysicalKey.None, null);
+        await Settle();
+    }
+
+    [Fact]
+    public Task ShortcutsReachThePlanFromTheKeyboard() => Show(async (window, model, ids) =>
+    {
+        var search = window.FindControl<TextBox>("SearchBox")!;
+        var list = window.FindControl<ListBox>("PlanList")!;
+        await Press(window, Key.F, Command);
+        Assert.True(search.IsFocused);
+
+        model.Search = "Long";
+        await Press(window, Key.Down);
+        Assert.Equal(ids.Long, model.Selected?.Id);
+        Assert.True(list.IsKeyboardFocusWithin);
+
+        await Press(window, Key.D3, Command);
+        Assert.Equal(PlanStatus.Closed, model.Selected?.StatusValue);
+
+        await Press(window, Key.C, Command | RawInputModifiers.Shift);
+        Assert.Equal($"planstash://plan/{ids.Long}", await window.Clipboard!.TryGetTextAsync());
+
+        await Press(window, Key.E, Command);
+        var edit = Assert.IsType<EditPlanWindow>(Assert.Single(window.OwnedWindows));
+        edit.Close();
+        await Settle();
+
+        await Press(window, Key.F, Command);
+        await Press(window, Key.Escape);
+        Assert.Equal("", model.Search);
+        Assert.Equal(2, model.Rows.Count);
+    });
+
+    [Fact]
+    public Task UnsavedTextIsDiscardedOnlyWhenConfirmed() => Show(async (window, model, ids) =>
+    {
+        model.Reveal(ids.Long);
+        var text = model.Markdown;
+        await Press(window, Key.E, Command);
+        var edit = Assert.IsType<EditPlanWindow>(Assert.Single(window.OwnedWindows));
+        ((PlanEditViewModel)edit.DataContext!).Text = "changed";
+
+        await Press(edit, Key.Escape);
+        var question = Assert.Single(edit.OwnedWindows);
+        await Press(question, Key.Escape);
+        Assert.True(edit.IsVisible);
+        Assert.Empty(edit.OwnedWindows);
+
+        await Press(edit, Key.S, Command);
+        Assert.False(edit.IsVisible);
+        Assert.NotEqual(text, model.Markdown);
+        Assert.Equal("changed", model.Markdown);
+    });
+
+    [Fact]
+    public Task DeletingFromTheListAsksFirst() => Show(async (window, model, ids) =>
+    {
+        var (key, modifiers) = OperatingSystem.IsMacOS() ? (Key.Back, Command) : (Key.Delete, RawInputModifiers.None);
+        var list = window.FindControl<ListBox>("PlanList")!;
+        model.Reveal(ids.Long);
+        await Settle();
+
+        window.FindControl<TextBox>("NoteBox")!.Focus();
+        await Press(window, key, modifiers);
+        Assert.Empty(window.OwnedWindows);
+
+        list.ContainerFromItem(model.Selected!)!.Focus();
+        await Press(window, key, modifiers);
+        await Press(Assert.Single(window.OwnedWindows), Key.Escape);
+        Assert.Equal(2, model.Rows.Count);
+
+        await Press(window, key, modifiers);
+        var dialog = Assert.Single(window.OwnedWindows);
+        dialog.GetVisualDescendants().OfType<Button>().Last().RaiseEvent(new(Button.ClickEvent));
+        await Settle();
+        Assert.Equal(ids.Busy, Assert.Single(model.Rows).Id);
+
+        list.ContainerFromItem(model.Rows[0])!.Focus();
+        model.Selected = model.Rows[0];
+        await Press(window, key, modifiers);
+        Assert.Empty(window.OwnedWindows);
+    });
+
+    [Fact]
+    public Task TheContextMenuFitsWhatIsSelected() => Show(async (window, model, ids) =>
+    {
+        var list = window.FindControl<ListBox>("PlanList")!;
+        var menu = list.ContextMenu!;
+        MenuItem Item(string name) => menu.Items.OfType<MenuItem>().Single(i => i.Name == name);
+        Control Row(string id) => list.ContainerFromItem(model.Rows.Single(r => r.Id == id))!;
+
+        await Click(window, Row(ids.Long), MouseButton.Right);
+        Assert.Equal(ids.Long, model.Selected?.Id);
+        Assert.True(Item("EditItem").IsVisible && Item("EditItem").IsEnabled && Item("DeleteItem").IsEnabled);
+        Assert.False(Item("OpenItem").IsVisible);
+        var statuses = Item("StatusItem").Items.OfType<MenuItem>().ToList();
+        Assert.Equal(PlanStatus.Settable, statuses.Select(i => i.Tag));
+        Assert.Equal(PlanStatus.Open, Assert.Single(statuses, i => i.IsChecked).Tag);
+        Assert.All(statuses, i => Assert.False(string.IsNullOrEmpty(i.Header as string)));
+        menu.Close();
+
+        list.SelectAll();
+        await Click(window, Row(ids.Long), MouseButton.Right);
+        Assert.Equal(2, list.SelectedItems!.Count);
+        Assert.False(Item("EditItem").IsEnabled || Item("SplitItem").IsEnabled || Item("DeleteItem").IsEnabled);
+        statuses[3].RaiseEvent(new(MenuItem.ClickEvent));
+        await Settle();
+        Assert.All(model.Rows, r => Assert.Equal(PlanStatus.Cancelled, r.StatusValue));
+        menu.Close();
+
+        list.UnselectAll();
+        var area = Area(list, window);
+        window.MouseDown(area.BottomLeft + new Point(20, -10), MouseButton.Right);
+        window.MouseUp(area.BottomLeft + new Point(20, -10), MouseButton.Right);
+        await Settle();
+        Assert.False(menu.IsOpen);
     });
 }

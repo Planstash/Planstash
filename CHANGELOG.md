@@ -8,6 +8,8 @@ Notable changes are listed here. The format follows [Keep a Changelog](https://k
 
 - Edit the title and text of a plan saved in Planstash with **Edit** in its detail. If an agent changed the plan in the meantime, you are told before your text replaces it. File plans keep **Open in editor**.
 - Delete plans saved in Planstash, or whose file is missing, one or several at a time and after a confirmation. Agents cannot delete plans.
+- Keyboard shortcuts for new, search, edit, status, copy link, delete and scan; the [user guide](docs/user-guide.md#keyboard-shortcuts) lists them.
+- The right-click menu of the list sets every status, edits, opens, splits, exports, deletes and copies a link or ID, also for several plans where that makes sense.
 
 ### Changed
 

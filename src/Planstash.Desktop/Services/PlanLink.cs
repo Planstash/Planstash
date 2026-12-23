@@ -8,6 +8,8 @@ public static partial class PlanLink
 {
     public const string Scheme = "planstash";
 
+    public static string For(string planId) => $"{Scheme}://plan/{planId}";
+
     public static bool TryParse(string? link, [NotNullWhen(true)] out string? planId)
     {
         var match = Pattern().Match(link ?? "");
