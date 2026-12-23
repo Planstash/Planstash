@@ -8,9 +8,26 @@ Closing or minimizing keeps Planstash running behind its menu bar (macOS) or not
 
 While it runs, Planstash sends a desktop notification when an agent releases a plan, when a plan stops being blocked, when a claim goes stale and when an agent asks you a question. Each is sent once, and what happened before the app started is not reported. Turn them off in **Settings > General**. On macOS they carry Planstash's name and icon, and the system asks for permission before the first one; change the answer in **System Settings > Notifications > Planstash**. Clicking one opens the window. Run from source with `dotnet run`, the app has no bundle, so they appear under **Script Editor** instead. On Windows they are shown through PowerShell and listed under **Windows PowerShell**. Allow notifications for that name if none appear.
 
+## Keyboard shortcuts
+
+Use Cmd on macOS and Ctrl on Windows.
+
+| Keys | Action |
+| --- | --- |
+| Cmd/Ctrl+N | New plan |
+| Cmd/Ctrl+F | Search; ↓ goes on to the list, Esc clears the search |
+| Cmd/Ctrl+E | Edit the plan, or open its file in your editor |
+| Cmd/Ctrl+1 to 4 | Set the selected plans to open, in progress, closed or cancelled |
+| Cmd/Ctrl+Shift+C | Copy a link to the selected plans |
+| Cmd+Backspace, Delete on Windows | Delete the plans selected in the list, after asking |
+| Cmd/Ctrl+R | Scan the tracked folders |
+| Cmd/Ctrl+, | Settings |
+
+Select several plans with Shift or Cmd/Ctrl. The right-click menu of the list offers the same actions, also for several plans where that makes sense, and shows their shortcuts.
+
 ## Links to a plan
 
-A `planstash://plan/PL-12` link, in a note, a commit message or a chat, opens the desktop app on that plan, starting it if needed. Only this exact form is accepted: anything added to it, such as a query or a trailing slash, is ignored. A link only shows a plan and changes nothing.
+**Copy link** in a plan's **⋯** menu or in the right-click menu of the list copies its link. A `planstash://plan/PL-12` link, in a note, a commit message or a chat, opens the desktop app on that plan, starting it if needed. Only this exact form is accepted: anything added to it, such as a query or a trailing slash, is ignored. A link only shows a plan and changes nothing.
 
 Links work with the installed app: the macOS `Planstash.app` and the Windows installer register them. The portable Windows zip does not.
 

@@ -40,12 +40,6 @@
   <data name="AgentAccesses" xml:space="preserve">
     <value>에이전트 읽기</value>
   </data>
-  <data name="MarkOpen" xml:space="preserve">
-    <value>선택 항목을 ‘열림’으로 표시</value>
-  </data>
-  <data name="MarkClosed" xml:space="preserve">
-    <value>선택 항목을 ‘완료’로 표시</value>
-  </data>
   <data name="ChooseFolder" xml:space="preserve">
     <value>저장소가 들어 있는 폴더를 선택하세요</value>
   </data>
@@ -1047,5 +1041,14 @@
   </data>
   <data name="VerifyOutput" xml:space="preserve">
     <value>출력</value>
+  </data>
+  <data name="CopyLink" xml:space="preserve">
+    <value>링크 복사</value>
+  </data>
+  <data name="CopyId" xml:space="preserve">
+    <value>ID 복사</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>복사됨: {0}</value>
   </data>
 </root>

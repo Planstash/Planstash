@@ -40,12 +40,6 @@
   <data name="AgentAccesses" xml:space="preserve">
     <value>代理程式讀取紀錄</value>
   </data>
-  <data name="MarkOpen" xml:space="preserve">
-    <value>將所選標示為「待辦」</value>
-  </data>
-  <data name="MarkClosed" xml:space="preserve">
-    <value>將所選標示為「已完成」</value>
-  </data>
   <data name="ChooseFolder" xml:space="preserve">
     <value>選擇存放儲存庫的資料夾</value>
   </data>
@@ -1047,5 +1041,14 @@
   </data>
   <data name="VerifyOutput" xml:space="preserve">
     <value>輸出</value>
+  </data>
+  <data name="CopyLink" xml:space="preserve">
+    <value>複製連結</value>
+  </data>
+  <data name="CopyId" xml:space="preserve">
+    <value>複製 ID</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>已複製：{0}</value>
   </data>
 </root>

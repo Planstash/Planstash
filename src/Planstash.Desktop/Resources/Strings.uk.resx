@@ -40,12 +40,6 @@
   <data name="AgentAccesses" xml:space="preserve">
     <value>Прочитання агентами</value>
   </data>
-  <data name="MarkOpen" xml:space="preserve">
-    <value>Позначити вибрані як «Відкрито»</value>
-  </data>
-  <data name="MarkClosed" xml:space="preserve">
-    <value>Позначити вибрані як «Закрито»</value>
-  </data>
   <data name="ChooseFolder" xml:space="preserve">
     <value>Виберіть теку з вашими репозиторіями</value>
   </data>
@@ -1047,5 +1041,14 @@
   </data>
   <data name="VerifyOutput" xml:space="preserve">
     <value>Вивід</value>
+  </data>
+  <data name="CopyLink" xml:space="preserve">
+    <value>Копіювати посилання</value>
+  </data>
+  <data name="CopyId" xml:space="preserve">
+    <value>Копіювати ID</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>Скопійовано: {0}</value>
   </data>
 </root>

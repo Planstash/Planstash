@@ -40,12 +40,6 @@
   <data name="AgentAccesses" xml:space="preserve">
     <value>Ajan okumaları</value>
   </data>
-  <data name="MarkOpen" xml:space="preserve">
-    <value>Seçilenleri Açık işaretle</value>
-  </data>
-  <data name="MarkClosed" xml:space="preserve">
-    <value>Seçilenleri Kapandı işaretle</value>
-  </data>
   <data name="ChooseFolder" xml:space="preserve">
     <value>Repo ana klasörünü seç</value>
   </data>
@@ -1047,5 +1041,14 @@
   </data>
   <data name="VerifyOutput" xml:space="preserve">
     <value>Çıktı</value>
+  </data>
+  <data name="CopyLink" xml:space="preserve">
+    <value>Bağlantıyı kopyala</value>
+  </data>
+  <data name="CopyId" xml:space="preserve">
+    <value>Kimliği kopyala</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>Kopyalandı: {0}</value>
   </data>
 </root>

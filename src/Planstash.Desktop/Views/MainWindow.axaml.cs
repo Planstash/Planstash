@@ -8,9 +8,11 @@ using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using Planstash.Core.Abstractions;
+using Planstash.Core.Models;
 using Planstash.Desktop.Abstractions;
 using Planstash.Desktop.Localization;
 using Planstash.Desktop.Resources;
+using Planstash.Desktop.Services;
 using Planstash.Desktop.ViewModels;
 
 namespace Planstash.Desktop.Views;
@@ -99,14 +101,18 @@ public sealed partial class MainWindow : Window
                 DetailScroll.Offset = default;
             }
         };
-        var command = OperatingSystem.IsMacOS() ? KeyModifiers.Meta : KeyModifiers.Control;
-        KeyDown += (_, e) =>
+        KeyDown += (_, e) => e.Handled = e.Handled || RunShortcut(e);
+        SearchBox.KeyDown += (_, e) => e.Handled = e.Handled || LeaveSearch(e.Key);
+        PlanList.KeyDown += async (_, e) =>
         {
-            if (e.Key != Key.OemComma || e.KeyModifiers != command) return;
+            if (e.Key != Key.Delete && (e.Key, e.KeyModifiers) != (Key.Back, Command)) return;
             e.Handled = true;
-            OpenSettings(this, new RoutedEventArgs());
+            await Delete(SelectedRows());
         };
-
+        EditItem.InputGesture = OpenItem.InputGesture = new KeyGesture(Key.E, Command);
+        CopyLinkItem.InputGesture = new KeyGesture(Key.C, Command | KeyModifiers.Shift);
+        DeleteItem.InputGesture = OperatingSystem.IsMacOS() ? new KeyGesture(Key.Back, Command) : new KeyGesture(Key.Delete);
+        foreach (var (item, key) in StatusItem.Items.OfType<MenuItem>().Zip(StatusKeys)) item.InputGesture = new KeyGesture(key, Command);
         LogTabs.AddHandler(PointerPressedEvent, OpenLogTab, RoutingStrategies.Tunnel);
 
         Activated += async (_, _) => await RescanIfStale();
@@ -115,6 +121,45 @@ public sealed partial class MainWindow : Window
             _poll.Stop();
             _watcher?.Dispose();
         };
+    }
+
+    private static readonly KeyModifiers Command = OperatingSystem.IsMacOS() ? KeyModifiers.Meta : KeyModifiers.Control;
+
+    // In the order of PlanStatus.Settable, as the buttons above a plan are.
+    private static readonly Key[] StatusKeys = [Key.D1, Key.D2, Key.D3, Key.D4];
+
+    private bool RunShortcut(KeyEventArgs e)
+    {
+        var none = new RoutedEventArgs();
+        if (e.KeyModifiers == (Command | KeyModifiers.Shift) && e.Key == Key.C) CopyLink(this, none);
+        else if (e.KeyModifiers != Command) return false;
+        else if (e.Key == Key.OemComma) OpenSettings(this, none);
+        else if (e.Key == Key.N) NewPlan(this, none);
+        else if (e.Key == Key.R) ScanNow(this, none);
+        else if (e.Key == Key.E && _model.CanEdit) EditPlan(this, none);
+        else if (e.Key == Key.E && _model.HasSelection) OpenSource(this, none);
+        else if (e.Key == Key.F)
+        {
+            SearchBox.Focus();
+            SearchBox.SelectAll();
+        }
+        else if (Array.IndexOf(StatusKeys, e.Key) is >= 0 and var index) Mark(PlanStatus.Settable[index]);
+        else return false;
+        return true;
+    }
+
+    private bool LeaveSearch(Key key)
+    {
+        if (key == Key.Escape && _model.Search.Length > 0)
+        {
+            _model.Search = "";
+            return true;
+        }
+        if (key != Key.Down || _model.Rows.Count == 0) return false;
+        _model.Selected ??= _model.Rows[0];
+        PlanList.ScrollIntoView(_model.Selected);
+        PlanList.ContainerFromItem(_model.Selected)?.Focus(NavigationMethod.Directional);
+        return true;
     }
 
     // The open tab's own header closes the panel again.
@@ -283,16 +328,36 @@ public sealed partial class MainWindow : Window
         if (sender is Button { Tag: string id }) _model.Reveal(id);
     }
 
+    private List<PlanRow> SelectedRows() => PlanList.SelectedItems!.OfType<PlanRow>().ToList();
+
     private void MarkSelected(object? sender, RoutedEventArgs e)
     {
-        var rows = PlanList.SelectedItems!.OfType<PlanRow>().ToList();
-        if (rows.Count > 0 && sender is MenuItem { Tag: string status }) _model.SetMany(rows, status);
+        if (sender is MenuItem { Tag: string status }) Mark(status);
+    }
+
+    private void Mark(string status)
+    {
+        var rows = SelectedRows();
+        if (rows.Count > 1) _model.SetMany(rows, status);
+        else _model.ApplyStatusCommand.Execute(status);
     }
 
     private void PrioritizeSelected(object? sender, RoutedEventArgs e)
     {
-        var rows = PlanList.SelectedItems!.OfType<PlanRow>().ToList();
+        var rows = SelectedRows();
         if (rows.Count > 0 && sender is MenuItem { Tag: string priority }) _model.SetPriorityMany(rows, priority);
+    }
+
+    private async void CopyLink(object? sender, RoutedEventArgs e) => await Copy(PlanLink.For);
+
+    private async void CopyId(object? sender, RoutedEventArgs e) => await Copy(id => id);
+
+    private async Task Copy(Func<string, string> text)
+    {
+        var ids = SelectedRows().Select(r => r.Id).ToList();
+        if (ids.Count == 0 || Clipboard is not { } clipboard) return;
+        await clipboard.SetTextAsync(string.Join('\n', ids.Select(text)));
+        _model.Message = Localizer.Format(Strings.Copied, string.Join(", ", ids));
     }
 
     /// <summary>Runs the verify command only after the user has seen exactly what it runs.</summary>
@@ -326,7 +391,7 @@ public sealed partial class MainWindow : Window
         if (_model.Selected is { } row) await Delete([row]);
     }
 
-    private async void DeleteSelected(object? sender, RoutedEventArgs e) => await Delete(PlanList.SelectedItems!.OfType<PlanRow>().ToList());
+    private async void DeleteSelected(object? sender, RoutedEventArgs e) => await Delete(SelectedRows());
 
     private async Task Delete(List<PlanRow> rows)
     {
@@ -345,8 +410,23 @@ public sealed partial class MainWindow : Window
 
     private void PlanMenuOpening(object? sender, CancelEventArgs e)
     {
-        var rows = PlanList.SelectedItems!.OfType<PlanRow>().ToList();
-        DeleteItem.IsEnabled = rows.Count > 0 && rows.All(r => r.Plan.CanDelete);
+        var rows = SelectedRows();
+        if (rows.Count == 0)
+        {
+            e.Cancel = true;
+            return;
+        }
+        EditItem.IsVisible = _model.CanEdit;
+        OpenItem.IsVisible = !_model.CanEdit;
+        EditItem.IsEnabled = OpenItem.IsEnabled = SplitItem.IsEnabled = ExportItem.IsEnabled = rows.Count == 1;
+        foreach (var (item, choice) in StatusItem.Items.OfType<MenuItem>().Zip(_model.StatusChoices))
+        {
+            item.Header = choice.Label;
+            item.IsChecked = rows.All(r => r.StatusValue == choice.Value);
+        }
+        HighItem.IsChecked = rows.All(r => r.Plan.Priority == PlanPriority.High);
+        NormalItem.IsChecked = rows.All(r => r.Plan.Priority == PlanPriority.Normal);
+        DeleteItem.IsEnabled = rows.All(r => r.Plan.CanDelete);
     }
 
     private async void Export(object? sender, RoutedEventArgs e)

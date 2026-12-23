@@ -40,12 +40,6 @@
   <data name="AgentAccesses" xml:space="preserve">
     <value>Прочтения агентами</value>
   </data>
-  <data name="MarkOpen" xml:space="preserve">
-    <value>Отметить выбранные как «Открыт»</value>
-  </data>
-  <data name="MarkClosed" xml:space="preserve">
-    <value>Отметить выбранные как «Закрыт»</value>
-  </data>
   <data name="ChooseFolder" xml:space="preserve">
     <value>Выберите папку с вашими репозиториями</value>
   </data>
@@ -1047,5 +1041,14 @@
   </data>
   <data name="VerifyOutput" xml:space="preserve">
     <value>Вывод</value>
+  </data>
+  <data name="CopyLink" xml:space="preserve">
+    <value>Копировать ссылку</value>
+  </data>
+  <data name="CopyId" xml:space="preserve">
+    <value>Копировать ID</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>Скопировано: {0}</value>
   </data>
 </root>

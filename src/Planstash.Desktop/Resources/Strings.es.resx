@@ -40,12 +40,6 @@
   <data name="AgentAccesses" xml:space="preserve">
     <value>Lecturas de agentes</value>
   </data>
-  <data name="MarkOpen" xml:space="preserve">
-    <value>Marcar selección como Abierto</value>
-  </data>
-  <data name="MarkClosed" xml:space="preserve">
-    <value>Marcar selección como Cerrado</value>
-  </data>
   <data name="ChooseFolder" xml:space="preserve">
     <value>Elige la carpeta que contiene tus repositorios</value>
   </data>
@@ -1047,5 +1041,14 @@
   </data>
   <data name="VerifyOutput" xml:space="preserve">
     <value>Salida</value>
+  </data>
+  <data name="CopyLink" xml:space="preserve">
+    <value>Copiar enlace</value>
+  </data>
+  <data name="CopyId" xml:space="preserve">
+    <value>Copiar ID</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>Copiado: {0}</value>
   </data>
 </root>

@@ -40,12 +40,6 @@
   <data name="AgentAccesses" xml:space="preserve">
     <value>Pembacaan agen</value>
   </data>
-  <data name="MarkOpen" xml:space="preserve">
-    <value>Tandai pilihan sebagai Terbuka</value>
-  </data>
-  <data name="MarkClosed" xml:space="preserve">
-    <value>Tandai pilihan sebagai Selesai</value>
-  </data>
   <data name="ChooseFolder" xml:space="preserve">
     <value>Pilih folder yang berisi repositori Anda</value>
   </data>
@@ -1047,5 +1041,14 @@
   </data>
   <data name="VerifyOutput" xml:space="preserve">
     <value>Keluaran</value>
+  </data>
+  <data name="CopyLink" xml:space="preserve">
+    <value>Salin tautan</value>
+  </data>
+  <data name="CopyId" xml:space="preserve">
+    <value>Salin ID</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>Disalin: {0}</value>
   </data>
 </root>

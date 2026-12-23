@@ -40,12 +40,6 @@
   <data name="AgentAccesses" xml:space="preserve">
     <value>エージェントの読み取り</value>
   </data>
-  <data name="MarkOpen" xml:space="preserve">
-    <value>選択項目を「未着手」にする</value>
-  </data>
-  <data name="MarkClosed" xml:space="preserve">
-    <value>選択項目を「完了」にする</value>
-  </data>
   <data name="ChooseFolder" xml:space="preserve">
     <value>リポジトリを含むフォルダを選択</value>
   </data>
@@ -1047,5 +1041,14 @@
   </data>
   <data name="VerifyOutput" xml:space="preserve">
     <value>出力</value>
+  </data>
+  <data name="CopyLink" xml:space="preserve">
+    <value>リンクをコピー</value>
+  </data>
+  <data name="CopyId" xml:space="preserve">
+    <value>ID をコピー</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>コピーしました: {0}</value>
   </data>
 </root>

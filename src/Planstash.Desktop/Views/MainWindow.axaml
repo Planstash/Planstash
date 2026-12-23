@@ -236,11 +236,22 @@
                    ScrollViewer.HorizontalScrollBarVisibility="Disabled">
             <ListBox.ContextMenu>
               <ContextMenu Opening="PlanMenuOpening">
-                <MenuItem Header="{l10n:Loc MarkOpen}" Tag="open" Click="MarkSelected" />
-                <MenuItem Header="{l10n:Loc MarkClosed}" Tag="closed" Click="MarkSelected" />
+                <MenuItem x:Name="EditItem" Header="{l10n:Loc Edit}" Click="EditPlan" />
+                <MenuItem x:Name="OpenItem" Header="{l10n:Loc OpenInEditor}" Click="OpenSource" />
+                <MenuItem x:Name="CopyLinkItem" Header="{l10n:Loc CopyLink}" Click="CopyLink" />
+                <MenuItem Header="{l10n:Loc CopyId}" Click="CopyId" />
                 <Separator />
-                <MenuItem Header="{l10n:Loc HighPriority}" Tag="high" Click="PrioritizeSelected" />
-                <MenuItem Header="{l10n:Loc NormalPriority}" Tag="normal" Click="PrioritizeSelected" />
+                <MenuItem x:Name="StatusItem" Header="{l10n:Loc StatusLabel}">
+                  <MenuItem ToggleType="Radio" Tag="open" Click="MarkSelected" />
+                  <MenuItem ToggleType="Radio" Tag="in_progress" Click="MarkSelected" />
+                  <MenuItem ToggleType="Radio" Tag="closed" Click="MarkSelected" />
+                  <MenuItem ToggleType="Radio" Tag="cancelled" Click="MarkSelected" />
+                </MenuItem>
+                <MenuItem x:Name="HighItem" Header="{l10n:Loc HighPriority}" ToggleType="Radio" Tag="high" Click="PrioritizeSelected" />
+                <MenuItem x:Name="NormalItem" Header="{l10n:Loc NormalPriority}" ToggleType="Radio" Tag="normal" Click="PrioritizeSelected" />
+                <Separator />
+                <MenuItem x:Name="SplitItem" Header="{l10n:Loc SplitByHeadings}" Click="OpenSplit" />
+                <MenuItem x:Name="ExportItem" Header="{l10n:Loc Export}" Click="Export" />
                 <Separator />
                 <MenuItem x:Name="DeleteItem" Header="{l10n:Loc Delete}" Click="DeleteSelected" />
               </ContextMenu>
@@ -310,6 +321,9 @@
                 <Button x:Name="MoreButton" Content="⋯" FontSize="12" ToolTip.Tip="{l10n:Loc MoreActions}" AutomationProperties.Name="{l10n:Loc MoreActions}">
                   <Button.Flyout>
                     <MenuFlyout Placement="BottomEdgeAlignedRight">
+                      <MenuItem Header="{l10n:Loc CopyLink}" Click="CopyLink" />
+                      <MenuItem Header="{l10n:Loc CopyId}" Click="CopyId" />
+                      <Separator />
                       <MenuItem Header="{l10n:Loc SplitByHeadings}" Click="OpenSplit" />
                       <MenuItem Header="{l10n:Loc Export}" Click="Export" />
                       <Separator />

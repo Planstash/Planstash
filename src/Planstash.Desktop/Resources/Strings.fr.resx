@@ -40,12 +40,6 @@
   <data name="AgentAccesses" xml:space="preserve">
     <value>Lectures des agents</value>
   </data>
-  <data name="MarkOpen" xml:space="preserve">
-    <value>Marquer la sélection « Ouvert »</value>
-  </data>
-  <data name="MarkClosed" xml:space="preserve">
-    <value>Marquer la sélection « Terminé »</value>
-  </data>
   <data name="ChooseFolder" xml:space="preserve">
     <value>Choisissez le dossier qui contient vos dépôts</value>
   </data>
@@ -1047,5 +1041,14 @@
   </data>
   <data name="VerifyOutput" xml:space="preserve">
     <value>Sortie</value>
+  </data>
+  <data name="CopyLink" xml:space="preserve">
+    <value>Copier le lien</value>
+  </data>
+  <data name="CopyId" xml:space="preserve">
+    <value>Copier l’identifiant</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>Copié : {0}</value>
   </data>
 </root>
