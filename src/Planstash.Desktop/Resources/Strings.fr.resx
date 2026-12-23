@@ -1042,4 +1042,10 @@
   <data name="MoreActions" xml:space="preserve">
     <value>Autres actions</value>
   </data>
+  <data name="ToggleDetails" xml:space="preserve">
+    <value>Afficher ou masquer les notes et l’historique</value>
+  </data>
+  <data name="VerifyOutput" xml:space="preserve">
+    <value>Sortie</value>
+  </data>
 </root>

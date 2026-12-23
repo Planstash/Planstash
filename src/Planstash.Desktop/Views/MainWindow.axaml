@@ -299,6 +299,8 @@
         </DockPanel.Styles>
         <Border x:Name="DetailHeader" DockPanel.Dock="Top" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,0,1" Padding="24,14">
           <StackPanel Spacing="10">
+            <SelectableTextBlock x:Name="PlanTitleText" Text="{Binding HeaderTitle}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" MaxLines="2"
+                                 IsVisible="{Binding HeaderTitle, Converter={x:Static ObjectConverters.IsNotNull}}" />
             <DockPanel>
               <WrapPanel x:Name="PlanActions" ItemSpacing="8" LineSpacing="6">
                 <ToggleButton x:Name="ChangesToggle" Content="{l10n:Loc ShowChanges}" IsChecked="{Binding ShowChanges}"
@@ -342,30 +344,36 @@
         </Border>
 
         <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0" Padding="12,0">
-          <TabControl x:Name="LogTabs" Height="210">
+          <Panel>
+          <TabControl x:Name="LogTabs" Classes.collapsed="{Binding !ShowLog}" SelectedIndex="{Binding LogTab}">
             <TabControl.Styles>
+              <Style Selector="TabControl#LogTabs">
+                <Setter Property="Height" Value="210" />
+              </Style>
+              <Style Selector="TabControl#LogTabs.collapsed">
+                <Setter Property="Height" Value="NaN" />
+              </Style>
+              <Style Selector="TabControl#LogTabs.collapsed /template/ ContentPresenter#PART_SelectedContentHost">
+                <Setter Property="IsVisible" Value="False" />
+              </Style>
               <Style Selector="TabItem">
                 <Setter Property="FontSize" Value="12" />
                 <Setter Property="FontWeight" Value="SemiBold" />
                 <Setter Property="MinHeight" Value="32" />
               </Style>
             </TabControl.Styles>
-            <TabItem Header="{l10n:Loc QuestionsTab}">
-              <ScrollViewer>
-                <ItemsControl ItemsSource="{Binding Questions}" Margin="12,6">
-                  <ItemsControl.ItemTemplate>
-                    <DataTemplate x:DataType="vm:QuestionRow">
-                      <StackPanel Margin="0,3" Spacing="2">
-                        <TextBlock Classes="muted" Text="{Binding Meta}" />
-                        <SelectableTextBlock Text="{Binding Text}" FontSize="12" FontWeight="Normal" TextWrapping="Wrap" />
-                        <SelectableTextBlock Text="{Binding Answer}" IsVisible="{Binding HasAnswer}" FontSize="12" FontWeight="Normal" TextWrapping="Wrap" />
-                      </StackPanel>
-                    </DataTemplate>
-                  </ItemsControl.ItemTemplate>
-                </ItemsControl>
-              </ScrollViewer>
-            </TabItem>
-            <TabItem Header="{l10n:Loc HandoffNotes}">
+            <TabControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <WrapPanel Margin="0,0,40,0" />
+              </ItemsPanelTemplate>
+            </TabControl.ItemsPanel>
+            <TabItem>
+              <TabItem.Header>
+                <StackPanel Orientation="Horizontal" Spacing="5">
+                  <TextBlock Text="{l10n:Loc HandoffNotes}" />
+                  <TextBlock Classes="muted" Text="{Binding Notes.Count}" IsVisible="{Binding !!Notes.Count}" VerticalAlignment="Center" />
+                </StackPanel>
+              </TabItem.Header>
               <ScrollViewer>
                 <ItemsControl x:Name="NoteList" ItemsSource="{Binding Notes}" Margin="12,6">
                   <ItemsControl.ItemTemplate>
@@ -430,7 +438,13 @@
                 </StackPanel>
               </ScrollViewer>
             </TabItem>
-            <TabItem Header="{l10n:Loc StatusHistory}">
+            <TabItem>
+              <TabItem.Header>
+                <StackPanel Orientation="Horizontal" Spacing="5">
+                  <TextBlock Text="{l10n:Loc StatusHistory}" />
+                  <TextBlock Classes="muted" Text="{Binding History.Count}" IsVisible="{Binding !!History.Count}" VerticalAlignment="Center" />
+                </StackPanel>
+              </TabItem.Header>
               <ScrollViewer>
                 <ItemsControl x:Name="HistoryList" ItemsSource="{Binding History}" Margin="12,6">
                   <ItemsControl.ItemTemplate>
@@ -444,7 +458,13 @@
                 </ItemsControl>
               </ScrollViewer>
             </TabItem>
-            <TabItem Header="{l10n:Loc AgentAccesses}">
+            <TabItem>
+              <TabItem.Header>
+                <StackPanel Orientation="Horizontal" Spacing="5">
+                  <TextBlock Text="{l10n:Loc AgentAccesses}" />
+                  <TextBlock Classes="muted" Text="{Binding Accesses.Count}" IsVisible="{Binding !!Accesses.Count}" VerticalAlignment="Center" />
+                </StackPanel>
+              </TabItem.Header>
               <ScrollViewer>
                 <Panel>
                 <TextBlock Classes="muted" Text="{l10n:Loc NoReads}" IsVisible="{Binding !Accesses.Count}" Margin="12,8" />
@@ -461,12 +481,49 @@
                 </Panel>
               </ScrollViewer>
             </TabItem>
+            <TabItem x:Name="QuestionsTab" IsVisible="{Binding !!Questions.Count}">
+              <TabItem.Header>
+                <StackPanel Orientation="Horizontal" Spacing="5">
+                  <TextBlock Text="{l10n:Loc QuestionsTab}" />
+                  <TextBlock Classes="muted" Text="{Binding Questions.Count}" IsVisible="{Binding !!Questions.Count}" VerticalAlignment="Center" />
+                </StackPanel>
+              </TabItem.Header>
+              <ScrollViewer>
+                <ItemsControl ItemsSource="{Binding Questions}" Margin="12,6">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:QuestionRow">
+                      <StackPanel Margin="0,3" Spacing="2">
+                        <TextBlock Classes="muted" Text="{Binding Meta}" />
+                        <SelectableTextBlock Text="{Binding Text}" FontSize="12" FontWeight="Normal" TextWrapping="Wrap" />
+                        <SelectableTextBlock Text="{Binding Answer}" IsVisible="{Binding HasAnswer}" FontSize="12" FontWeight="Normal" TextWrapping="Wrap" />
+                      </StackPanel>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </ScrollViewer>
+            </TabItem>
           </TabControl>
+          <ToggleButton x:Name="LogToggle" Classes="nav" IsChecked="{Binding ShowLog}" HorizontalAlignment="Right" VerticalAlignment="Top"
+                        Width="32" Height="28" Margin="0,3,0,0" Padding="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                        ToolTip.Tip="{l10n:Loc ToggleDetails}" AutomationProperties.Name="{l10n:Loc ToggleDetails}">
+            <Panel>
+              <Path Data="M0,5 L5,0 L10,5" Stroke="{DynamicResource MutedBrush}" StrokeThickness="1.5" IsVisible="{Binding !ShowLog}" />
+              <Path Data="M0,0 L5,5 L10,0" Stroke="{DynamicResource MutedBrush}" StrokeThickness="1.5" IsVisible="{Binding ShowLog}" />
+            </Panel>
+          </ToggleButton>
+          </Panel>
         </Border>
 
         <ScrollViewer x:Name="DetailScroll" HorizontalScrollBarVisibility="Disabled">
           <StackPanel>
             <StackPanel x:Name="PlanNotices" Spacing="10" Margin="24,12,24,0">
+              <Border IsVisible="{Binding IsWaiting}" Background="{DynamicResource WarnBackBrush}" CornerRadius="8" Padding="12,6">
+                <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="6" ColumnSpacing="8">
+                  <TextBlock Grid.ColumnSpan="2" Text="{Binding WaitingText}" Foreground="{DynamicResource WarnInkBrush}" FontSize="12" TextWrapping="Wrap" />
+                  <TextBox x:Name="AnswerBox" Grid.Row="1" PlaceholderText="{l10n:Loc AnswerHint}" Text="{Binding AnswerText}" />
+                  <Button Grid.Row="1" Grid.Column="1" Content="{l10n:Loc AnswerAction}" Command="{Binding AnswerQuestionCommand}" FontSize="12" />
+                </Grid>
+              </Border>
               <Border IsVisible="{Binding IsLost}" Background="{DynamicResource WarnBackBrush}" CornerRadius="8" Padding="12,6">
                 <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="6" ColumnSpacing="8">
                   <TextBlock Grid.ColumnSpan="2" Text="{l10n:Loc RelinkPrompt}" Foreground="{DynamicResource WarnInkBrush}" FontSize="12" TextWrapping="Wrap" />
@@ -478,17 +535,6 @@
                     </ComboBox.ItemTemplate>
                   </ComboBox>
                   <Button Grid.Row="1" Grid.Column="1" Content="{l10n:Loc RelinkAction}" Command="{Binding RelinkCommand}" FontSize="12" />
-                </Grid>
-              </Border>
-              <Border IsVisible="{Binding OutdatedText, Converter={x:Static ObjectConverters.IsNotNull}}"
-                      Background="{DynamicResource WarnBackBrush}" CornerRadius="8" Padding="12,8">
-                <TextBlock Text="{Binding OutdatedText}" Foreground="{DynamicResource WarnInkBrush}" FontSize="12" TextWrapping="Wrap" />
-              </Border>
-              <Border IsVisible="{Binding IsWaiting}" Background="{DynamicResource WarnBackBrush}" CornerRadius="8" Padding="12,6">
-                <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="6" ColumnSpacing="8">
-                  <TextBlock Grid.ColumnSpan="2" Text="{Binding WaitingText}" Foreground="{DynamicResource WarnInkBrush}" FontSize="12" TextWrapping="Wrap" />
-                  <TextBox x:Name="AnswerBox" Grid.Row="1" PlaceholderText="{l10n:Loc AnswerHint}" Text="{Binding AnswerText}" />
-                  <Button Grid.Row="1" Grid.Column="1" Content="{l10n:Loc AnswerAction}" Command="{Binding AnswerQuestionCommand}" FontSize="12" />
                 </Grid>
               </Border>
               <Border x:Name="ClaimBanner" IsVisible="{Binding ClaimText, Converter={x:Static ObjectConverters.IsNotNull}}"
@@ -520,6 +566,17 @@
                       Background="{DynamicResource WarnBackBrush}" CornerRadius="8" Padding="12,8">
                 <TextBlock Text="{Binding Relations.BlockedText}" Foreground="{DynamicResource WarnInkBrush}" FontSize="12" TextWrapping="Wrap" />
               </Border>
+              <Border IsVisible="{Binding CanUseSourceStatus}" Background="{DynamicResource WarnBackBrush}" CornerRadius="8" Padding="12,4">
+                <DockPanel>
+                  <Button DockPanel.Dock="Right" Content="{l10n:Loc UseFileStatus}" Command="{Binding UseSourceStatusCommand}"
+                          Background="Transparent" Foreground="{DynamicResource WarnInkBrush}" FontSize="12" FontWeight="SemiBold" />
+                  <TextBlock Text="{Binding FileStatusText}" Foreground="{DynamicResource WarnInkBrush}" FontSize="12" VerticalAlignment="Center" />
+                </DockPanel>
+              </Border>
+              <Border IsVisible="{Binding OutdatedText, Converter={x:Static ObjectConverters.IsNotNull}}"
+                      Background="{DynamicResource WarnBackBrush}" CornerRadius="8" Padding="12,8">
+                <TextBlock Text="{Binding OutdatedText}" Foreground="{DynamicResource WarnInkBrush}" FontSize="12" TextWrapping="Wrap" />
+              </Border>
               <Border x:Name="VerifyBanner" IsVisible="{Binding VerifyCommandText, Converter={x:Static ObjectConverters.IsNotNull}}"
                       BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" CornerRadius="8" Padding="12,8">
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
@@ -528,19 +585,14 @@
                     <SelectableTextBlock Classes="mono" FontSize="12" Text="{Binding VerifyCommandText}" TextWrapping="Wrap" />
                     <TextBlock Classes="muted" FontSize="12" Text="{Binding VerifyResultText}" TextWrapping="Wrap" />
                     <TextBlock Classes="muted" FontSize="12" Text="{l10n:Loc VerifyRunning}" IsVisible="{Binding IsVerifying}" />
-                    <SelectableTextBlock Classes="mono" FontSize="11" Text="{Binding VerifyOutputText}" TextWrapping="Wrap"
-                                         IsVisible="{Binding VerifyOutputText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                    <ToggleButton x:Name="VerifyOutputToggle" Content="{l10n:Loc VerifyOutput}" IsChecked="{Binding ShowVerifyOutput}" FontSize="11" Padding="8,3"
+                                  IsVisible="{Binding VerifyOutputText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                    <SelectableTextBlock x:Name="VerifyOutput" Classes="mono" FontSize="11" Text="{Binding VerifyOutputText}" TextWrapping="Wrap"
+                                         IsVisible="{Binding IsVerifyOutputShown}" />
                   </StackPanel>
                   <Button Grid.Column="1" Content="{l10n:Loc VerifyRun}" Click="RunVerify" IsEnabled="{Binding CanRunVerify}"
                           FontSize="12" VerticalAlignment="Top" />
                 </Grid>
-              </Border>
-              <Border IsVisible="{Binding CanUseSourceStatus}" Background="{DynamicResource WarnBackBrush}" CornerRadius="8" Padding="12,4">
-                <DockPanel>
-                  <Button DockPanel.Dock="Right" Content="{l10n:Loc UseFileStatus}" Command="{Binding UseSourceStatusCommand}"
-                          Background="Transparent" Foreground="{DynamicResource WarnInkBrush}" FontSize="12" FontWeight="SemiBold" />
-                  <TextBlock Text="{Binding FileStatusText}" Foreground="{DynamicResource WarnInkBrush}" FontSize="12" VerticalAlignment="Center" />
-                </DockPanel>
               </Border>
             </StackPanel>
             <Panel>

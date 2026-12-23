@@ -28,6 +28,10 @@ The new plan window can start from a template: bug fix, feature, migration or re
 
 When a new plan or quick note looks like an open plan of the same repository (all repositories for a quick note), the window lists up to three of them before saving, with their status and how similar they are. Edit one of them instead, or choose **Save anyway**. Changing the title or text hides the list again. The comparison happens on this computer; see [Similar plans](mcp.md#similar-plans) for agents.
 
+## A plan's detail
+
+What needs you comes first above the text: an open question, a missing file, who holds the plan and what blocks it. Below the text, the tabs **Handoff notes**, **Relations**, **Status history**, **Agent reads** and, when there are any, **Questions** show how many entries they hold. Click a tab to open it and click it again, or the arrow beside the tabs, to give the text the whole height. Planstash remembers whether they are open. Splitting, exporting and deleting are in the **⋯** menu.
+
 ## Editing a plan
 
 **Edit** in a plan's detail changes the title and text of a plan saved in Planstash. Cmd/Ctrl+S or Cmd/Ctrl+Enter saves. If an agent changed the plan while you were editing, you are told before your text replaces it. A plan that comes from a file is changed in that file: **Open in editor** opens it, and Planstash never writes to it.
@@ -48,13 +52,13 @@ Versions are stored in the catalog, and so in its backups. A file that changed s
 
 A plan can say how to check that it is done: add `verify: <command>` to its front matter, for example `verify: dotnet test`. Planstash runs the command in the plan's repository folder, with your permissions, and keeps whether it passed, its exit code, how long it took and the end of its output. A plan saved in Planstash has no file, so give it a command with `planstash verify PL-<n> --set "<command>"`.
 
-The plan detail shows the command and the last run, with **Run check** beside it. Planstash asks you to confirm the exact command first, and runs nothing if the plan has another command by then. A run is marked out of date when the plan's text or its command changed after it. Agents can read the command and the result, but they cannot run it; when they close a plan whose check is missing, failed or out of date, they get a warning.
+The plan detail shows the command and the last run, with **Run check** beside it. **Output** shows what the run printed; it is open after a failed run. Planstash asks you to confirm the exact command first, and runs nothing if the plan has another command by then. A run is marked out of date when the plan's text or its command changed after it. Agents can read the command and the result, but they cannot run it; when they close a plan whose check is missing, failed or out of date, they get a warning.
 
 ## Dependencies, priority, groups and tags
 
 A plan can wait for others, also across repositories, for example a screen waiting for its API. Until they are finished it shows as blocked. That is a warning, not a lock, and cycles are refused. Plans can be marked high priority and grouped. Set these in the **Relations** tab, or let an agent use `link_plans` and `set_plan_details`. Priority can also be set for several selected plans from their right-click menu. Unfinished high priority plans come first in every list, and **High priority** in the sidebar shows only them. To get the next thing to do, ask an agent (`next_plan`) or run `planstash next`.
 
-A large plan can be split into one plan per section: in the plan's detail, **Split by headings** lists its level 2 sections, with a preview of each, and makes a plan of each checked one, in one group with the original. The original and its file stay as they are. Agents can do the same with `split_plan`, and `planstash split PL-<n> --by-heading 2` does it from the command line.
+A large plan can be split into one plan per section: in the plan's detail, **Split by headings** in the **⋯** menu lists its level 2 sections, with a preview of each, and makes a plan of each checked one, in one group with the original. The original and its file stay as they are. Agents can do the same with `split_plan`, and `planstash split PL-<n> --by-heading 2` does it from the command line.
 
 Tags such as `backend` or `bug` say what a plan is about; priority is not a tag. A plan has up to 8 of them, each one word of letters, digits, `-` or `_`. Type them in the **Relations** tab, use `planstash tag` or press `t` in the terminal UI. The sidebar then filters by tag, and searching `#bug` finds it too.
 

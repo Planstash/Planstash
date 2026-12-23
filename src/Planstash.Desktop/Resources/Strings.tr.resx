@@ -1042,4 +1042,10 @@
   <data name="MoreActions" xml:space="preserve">
     <value>Diğer işlemler</value>
   </data>
+  <data name="ToggleDetails" xml:space="preserve">
+    <value>Notları ve geçmişi göster veya gizle</value>
+  </data>
+  <data name="VerifyOutput" xml:space="preserve">
+    <value>Çıktı</value>
+  </data>
 </root>

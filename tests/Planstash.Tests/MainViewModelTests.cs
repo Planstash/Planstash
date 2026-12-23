@@ -131,6 +131,39 @@ public sealed class MainViewModelTests : IDisposable
         Assert.Equal("new", model.Markdown);
     }
 
+    [Theory]
+    [InlineData("Text", "Plan")]
+    [InlineData("# Another heading\n\nText", "Plan")]
+    [InlineData("---\nstatus: open\n---\n# Plan\r\nText", null)]
+    public void TheTitleIsShownUnlessTheTextShowsIt(string text, string? expected)
+    {
+        _catalog.Plans.SavePlan("Plan", text);
+        var model = Model();
+        model.Selected = Assert.Single(model.Rows);
+        Assert.Equal(expected, model.HeaderTitle);
+    }
+
+    [Theory]
+    [InlineData("exit 3", true)]
+    [InlineData("echo ok", false)]
+    public async Task OnlyAFailedCheckOpensItsOutput(string command, bool shown)
+    {
+        var root = Path.Combine(_temp, "app");
+        Directory.CreateDirectory(Path.Combine(root, ".git"));
+        _catalog.Scans.Scan(root);
+        var plan = _catalog.Plans.SavePlan("Plan", "x", _catalog.Repositories.ListRepositories().Single().Id);
+        _catalog.Verify.SetCommand(plan.Id, $"echo out && {command}");
+        var model = Model();
+        model.Selected = Assert.Single(model.Rows);
+
+        await model.RunVerifyAsync(plan.Id, model.VerifyCommandText!);
+        Assert.Equal(shown, model.IsVerifyOutputShown);
+
+        model.ShowVerifyOutput = !shown;
+        model.Reload();
+        Assert.Equal(!shown, model.IsVerifyOutputShown);
+    }
+
     [Fact]
     public void RevealLeavesTheWaitingFilter()
     {

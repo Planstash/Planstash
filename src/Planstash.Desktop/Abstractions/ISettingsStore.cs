@@ -12,6 +12,9 @@ public interface ISettingsStore
 
     bool Notifications { get; set; }
 
+    /// <summary>Whether the notes and history under a plan are open.</summary>
+    bool ShowLog { get; set; }
+
     string? Hotkey { get; set; }
 
     /// <summary>One of off, startup, daily (default) or weekly.</summary>

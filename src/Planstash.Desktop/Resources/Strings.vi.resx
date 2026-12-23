@@ -1042,4 +1042,10 @@
   <data name="MoreActions" xml:space="preserve">
     <value>Thao tác khác</value>
   </data>
+  <data name="ToggleDetails" xml:space="preserve">
+    <value>Hiện hoặc ẩn ghi chú và lịch sử</value>
+  </data>
+  <data name="VerifyOutput" xml:space="preserve">
+    <value>Kết quả</value>
+  </data>
 </root>
