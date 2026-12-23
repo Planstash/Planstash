@@ -14,11 +14,11 @@ public static class PathPattern
 
     public static bool MatchesAny(IEnumerable<string> patterns, string path) => patterns.Any(p => Matches(p, path));
 
-    /// <summary>Whether a Markdown file is a plan under these rules.</summary>
-    public static bool IsTracked(string path, RepoRules rules) =>
+    /// <summary>Whether a Markdown file of the repository or folder named <paramref name="folder"/> is a plan under these rules.</summary>
+    public static bool IsTracked(string path, RepoRules rules, string folder) =>
         !rules.Skip
         && path.EndsWith(".md", StringComparison.OrdinalIgnoreCase)
-        && (PlanCandidateRules.IsPlanCandidate(path) || MatchesAny(rules.Include, path))
+        && (PlanCandidateRules.IsPlanCandidate(path, folder) || MatchesAny(rules.Include, path))
         && !MatchesAny(rules.Exclude, path);
 
     private static Regex Compile(string pattern)

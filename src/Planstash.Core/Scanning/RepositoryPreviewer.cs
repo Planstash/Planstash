@@ -32,7 +32,7 @@ internal static class RepositoryPreviewer
                         var relative = RepositoryWalker.Relative(repository, file.FullName);
                         var document = PlanDocument.Parse(File.ReadAllText(file.FullName, Encoding.UTF8),
                             Path.GetFileNameWithoutExtension(file.Name));
-                        files.Add(new(relative, document.Title, document.Status, PlanCandidateRules.IsPlanCandidate(relative)));
+                        files.Add(new(relative, document.Title, document.Status, PlanCandidateRules.IsPlanCandidate(relative, Path.GetFileName(repository))));
                     }
                 }
             }

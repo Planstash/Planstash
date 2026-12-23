@@ -13,6 +13,7 @@ Notable changes are listed here. The format follows [Keep a Changelog](https://k
 
 ### Changed
 
+- More plans are found by default: `plans/`, `.plans/`, `.planning/` and `.local-planning/` at any depth (such as `.claude/plans/` and `.cursor/plans/`), plan files in nested `docs/` and in `specs/`, and `plan.md` or `*.plan.md` anywhere. A tracked folder that is itself named `plans`, such as `~/.claude/plans`, counts as a whole. The next scan adds them to repositories you already track; leave files out under **Settings > Folders > Rules…**.
 - A simpler plan detail: the notes, relations and history below the text open when you need them and show how many entries they hold, what needs you comes first above the text, and split, export and delete are in the **⋯** menu. The title of a plan is shown when its text does not have it. The output of a check that passed is folded.
 
 ### Fixed

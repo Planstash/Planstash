@@ -1,4 +1,5 @@
 using Planstash.Core.Exceptions;
+using Planstash.Core.Models;
 using Planstash.Core.Scanning;
 
 namespace Planstash.Tests;
@@ -40,6 +41,53 @@ public sealed class ScanRuleTests : IDisposable
     [InlineData("a.md", "abmd", false)]
     public void PatternsMatchRelativePaths(string pattern, string path, bool expected) =>
         Assert.Equal(expected, PathPattern.Matches(pattern, path));
+
+    [Theory]
+    [InlineData("PLAN.md", true)]
+    [InlineData("release-plan.md", true)]
+    [InlineData("design.md", false)]
+    [InlineData("plans/a/b.md", true)]
+    [InlineData("plans/README.md", false)]
+    [InlineData("docs/gelistirme-planı.md", true)]
+    [InlineData("docs/explanation.md", false)]
+    [InlineData(".claude/plans/quiet-otter.md", true)]
+    [InlineData(".cursor/plans/login.md", true)]
+    [InlineData("packages/web/plans/login.md", true)]
+    [InlineData("packages/web/docs/login-plan.md", true)]
+    [InlineData("packages/web/docs/login.md", false)]
+    [InlineData("specs/001-login/plan.md", true)]
+    [InlineData("specs/001-login/spec.md", false)]
+    [InlineData("src/login/PLAN.md", true)]
+    [InlineData("src/login/login.plan.md", true)]
+    [InlineData("src/content/pricing-plans.md", false)]
+    [InlineData("src/planner/notes.md", false)]
+    [InlineData("vendor/lib/plans/a.md", false)]
+    [InlineData("tests/fixtures/plan.md", false)]
+    [InlineData("docs/vendor/move-plan.md", true)]
+    [InlineData("src/plans/a.txt", false)]
+    public void TheDefaultLocationsAreFoundAtAnyDepth(string path, bool expected) =>
+        Assert.Equal(expected, PathPattern.IsTracked(path, RepoRules.Default, "app"));
+
+    [Fact]
+    public void ATrackedFolderCanBeThePlanFolderItself()
+    {
+        var folder = Path.Combine(_temp, "home", ".claude", "plans");
+        Directory.CreateDirectory(folder);
+        var file = Path.Combine(folder, "quiet-otter.md");
+        File.WriteAllText(file, "# From Claude Code");
+        Assert.True(Assert.Single(Assert.Single(_catalog.Scans.Preview(folder)).Files).IsDefault);
+
+        _catalog.Scans.Scan(folder);
+        Assert.Equal(["From Claude Code"], Titles());
+
+        File.Delete(file);
+        _catalog.Scans.Scan(folder);
+        Assert.Equal(Availability.Missing, _catalog.Plans.AllPlans().Single().Availability);
+        File.WriteAllText(file, "# From Claude Code");
+        _catalog.Scans.Scan(folder);
+        Assert.Equal(Availability.Ok, _catalog.Plans.AllPlans().Single().Availability);
+        Assert.Equal([file], Directory.GetFileSystemEntries(folder));
+    }
 
     [Fact]
     public void PreviewListsEveryMarkdownFileWithoutTrackingAnything()

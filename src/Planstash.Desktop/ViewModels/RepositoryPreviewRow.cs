@@ -62,8 +62,8 @@ public sealed partial class RepositoryPreviewRow : ObservableObject
         var include = Patterns(IncludeText);
         var exclude = Patterns(ExcludeText);
         var byDefault = new RepoRules(include, exclude);
-        var added = Files.Where(f => f.IsSelected && !PathPattern.IsTracked(f.Path, byDefault)).Select(f => f.Path);
-        var removed = Files.Where(f => !f.IsSelected && PathPattern.IsTracked(f.Path, byDefault)).Select(f => f.Path);
+        var added = Files.Where(f => f.IsSelected && !PathPattern.IsTracked(f.Path, byDefault, _preview.Name)).Select(f => f.Path);
+        var removed = Files.Where(f => !f.IsSelected && PathPattern.IsTracked(f.Path, byDefault, _preview.Name)).Select(f => f.Path);
         return new([.. include, .. added], [.. exclude, .. removed],
             Skip: !IsIncluded, TrackLinked: _preview.IsLinked && IsIncluded);
     }
@@ -76,7 +76,7 @@ public sealed partial class RepositoryPreviewRow : ObservableObject
         foreach (var row in Files)
         {
             row.CanSelect = !PathPattern.MatchesAny(rules.Exclude, row.Path);
-            row.Follow(row.CanSelect && (row.Choice ?? PathPattern.IsTracked(row.Path, rules)));
+            row.Follow(row.CanSelect && (row.Choice ?? PathPattern.IsTracked(row.Path, rules, _preview.Name)));
         }
     }
 

@@ -35,6 +35,8 @@ Links work with the installed app: the macOS `Planstash.app` and the Windows ins
 
 Adding a folder first shows its repositories and Markdown files, with common plan locations ticked. Per repository you can untick files, add include or exclude patterns (`*`, `**`, `?`; exclude wins) or leave it out. Worktrees and submodules start unticked. Reopen this from **Settings > Folders > Rules…**. A file the rules leave out is hidden with its history.
 
+Claude Code keeps its plans in your home folder unless a project sets another place. To see them, add `~/.claude/plans` as a folder of its own: every Markdown file in a tracked folder named `plans` is a plan. In the macOS folder dialog, Cmd+Shift+. shows hidden folders.
+
 Removing a folder hides its plans and keeps their history. Adding it again brings them back.
 
 ## Templates
