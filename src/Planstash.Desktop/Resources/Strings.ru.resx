@@ -980,10 +980,10 @@
     <value>Ещё не запускалась.</value>
   </data>
   <data name="VerifyPassedLine" xml:space="preserve">
-    <value>{0} tarihinde geçti, {1} sn (çıkış {2})</value>
+    <value>Пройдено {0} за {1} с (код {2})</value>
   </data>
   <data name="VerifyFailedLine" xml:space="preserve">
-    <value>{0} tarihinde başarısız, {1} sn (çıkış {2})</value>
+    <value>Не пройдено {0} за {1} с (код {2})</value>
   </data>
   <data name="VerifyNoExit" xml:space="preserve">
     <value>без кода выхода</value>

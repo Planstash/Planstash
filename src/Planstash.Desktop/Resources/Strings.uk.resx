@@ -995,7 +995,7 @@
     <value>Запустити цю перевірку?</value>
   </data>
   <data name="VerifyConfirmBody" xml:space="preserve">
-    <value>Çalışma planın depo klasöründe, sizin yetkilerinizle yapılır. Yalnızca güvendiğiniz komutları çalıştırın.</value>
+    <value>Запускається з вашими правами в папці репозиторію плану. Запускайте лише довірені команди.</value>
   </data>
   <data name="VerifyPassedMessage" xml:space="preserve">
     <value>{0} пройшов перевірку.</value>
