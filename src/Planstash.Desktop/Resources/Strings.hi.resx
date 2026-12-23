@@ -1003,4 +1003,22 @@
   <data name="VerifyFailedMessage" xml:space="preserve">
     <value>{0} अपनी जाँच में विफल रहा।</value>
   </data>
+  <data name="Edit" xml:space="preserve">
+    <value>संपादित करें</value>
+  </data>
+  <data name="EditPlan" xml:space="preserve">
+    <value>प्लान संपादित करें</value>
+  </data>
+  <data name="EditConflict" xml:space="preserve">
+    <value>आपके संपादन के दौरान प्लान बदल गया। उस संस्करण को अपने संस्करण से बदलने के लिए फिर भी सहेजें।</value>
+  </data>
+  <data name="DiscardTitle" xml:space="preserve">
+    <value>अपने बदलाव छोड़ें?</value>
+  </data>
+  <data name="DiscardBody" xml:space="preserve">
+    <value>आपका बदला हुआ टेक्स्ट सहेजा नहीं गया है।</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>बदलाव छोड़ें</value>
+  </data>
 </root>

@@ -3,8 +3,6 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
-using Avalonia.Layout;
-using Avalonia.Media;
 using Planstash.Core.Agents;
 using Planstash.Core.Configuration;
 using Planstash.Desktop.Abstractions;
@@ -204,38 +202,6 @@ public sealed partial class SettingsWindow : Window
     }
 
     /// <summary>Asked before removing a folder (history is dropped) or changing another tool's settings.</summary>
-    private Task<bool> Confirm(string title, string detail, string body, string action)
-    {
-        var cancel = new Button { Content = Strings.Cancel, IsCancel = true };
-        var remove = new Button { Content = action };
-        var dialog = new Window
-        {
-            Title = title,
-            Width = 440,
-            SizeToContent = SizeToContent.Height,
-            CanResize = false,
-            WindowStartupLocation = WindowStartupLocation.CenterOwner,
-            Content = new StackPanel
-            {
-                Margin = new(20),
-                Spacing = 12,
-                Children =
-                {
-                    new TextBlock { Text = title, FontSize = 15, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap },
-                    new TextBlock { Text = detail, TextWrapping = TextWrapping.Wrap, Classes = { "mono" } },
-                    new TextBlock { Text = body, TextWrapping = TextWrapping.Wrap },
-                    new StackPanel
-                    {
-                        Orientation = Orientation.Horizontal,
-                        HorizontalAlignment = HorizontalAlignment.Right,
-                        Spacing = 8,
-                        Children = { cancel, remove },
-                    },
-                },
-            },
-        };
-        cancel.Click += (_, _) => dialog.Close(false);
-        remove.Click += (_, _) => dialog.Close(true);
-        return dialog.ShowDialog<bool>(this);
-    }
+    private Task<bool> Confirm(string title, string detail, string body, string action) =>
+        ConfirmDialog.Show(this, title, detail, body, action);
 }

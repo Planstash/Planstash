@@ -1003,4 +1003,22 @@
   <data name="VerifyFailedMessage" xml:space="preserve">
     <value>{0} nie zaliczył sprawdzenia.</value>
   </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Edytuj</value>
+  </data>
+  <data name="EditPlan" xml:space="preserve">
+    <value>Edytuj plan</value>
+  </data>
+  <data name="EditConflict" xml:space="preserve">
+    <value>Plan zmienił się podczas edycji. Zapisz mimo to, aby zastąpić tamtą wersję swoją.</value>
+  </data>
+  <data name="DiscardTitle" xml:space="preserve">
+    <value>Odrzucić zmiany?</value>
+  </data>
+  <data name="DiscardBody" xml:space="preserve">
+    <value>Zmieniony tekst nie został zapisany.</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>Odrzuć</value>
+  </data>
 </root>

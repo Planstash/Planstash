@@ -1003,4 +1003,22 @@
   <data name="VerifyFailedMessage" xml:space="preserve">
     <value>{0} は確認に失敗しました。</value>
   </data>
+  <data name="Edit" xml:space="preserve">
+    <value>編集</value>
+  </data>
+  <data name="EditPlan" xml:space="preserve">
+    <value>プランを編集</value>
+  </data>
+  <data name="EditConflict" xml:space="preserve">
+    <value>編集中にプランが変更されました。その版を自分の内容で置き換えるには「そのまま保存」を選んでください。</value>
+  </data>
+  <data name="DiscardTitle" xml:space="preserve">
+    <value>変更を破棄しますか？</value>
+  </data>
+  <data name="DiscardBody" xml:space="preserve">
+    <value>変更したテキストは保存されていません。</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>破棄</value>
+  </data>
 </root>

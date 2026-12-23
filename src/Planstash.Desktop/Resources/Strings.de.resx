@@ -1003,4 +1003,22 @@
   <data name="VerifyFailedMessage" xml:space="preserve">
     <value>{0} hat die Prüfung nicht bestanden.</value>
   </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Bearbeiten</value>
+  </data>
+  <data name="EditPlan" xml:space="preserve">
+    <value>Plan bearbeiten</value>
+  </data>
+  <data name="EditConflict" xml:space="preserve">
+    <value>Der Plan wurde während der Bearbeitung geändert. Mit „Trotzdem speichern“ ersetzen Sie diese Version durch Ihre.</value>
+  </data>
+  <data name="DiscardTitle" xml:space="preserve">
+    <value>Änderungen verwerfen?</value>
+  </data>
+  <data name="DiscardBody" xml:space="preserve">
+    <value>Der geänderte Text wurde nicht gespeichert.</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>Verwerfen</value>
+  </data>
 </root>

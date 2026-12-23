@@ -1003,4 +1003,22 @@
   <data name="VerifyFailedMessage" xml:space="preserve">
     <value>{0} не прошёл проверку.</value>
   </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Изменить</value>
+  </data>
+  <data name="EditPlan" xml:space="preserve">
+    <value>Изменить план</value>
+  </data>
+  <data name="EditConflict" xml:space="preserve">
+    <value>План изменился, пока вы его редактировали. Чтобы заменить ту версию своей, всё равно сохраните.</value>
+  </data>
+  <data name="DiscardTitle" xml:space="preserve">
+    <value>Отменить изменения?</value>
+  </data>
+  <data name="DiscardBody" xml:space="preserve">
+    <value>Изменённый текст не сохранён.</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>Не сохранять</value>
+  </data>
 </root>

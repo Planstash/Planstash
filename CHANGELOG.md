@@ -4,6 +4,10 @@ Notable changes are listed here. The format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+### Added
+
+- Edit the title and text of a plan saved in Planstash with **Edit** in its detail. If an agent changed the plan in the meantime, you are told before your text replaces it. File plans keep **Open in editor**.
+
 ### Fixed
 
 - The texts of the verify check were mixed up between Turkish, Russian and Ukrainian.

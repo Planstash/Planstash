@@ -2,8 +2,6 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
-using Avalonia.Layout;
-using Avalonia.Media;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using Planstash.Core.Abstractions;
@@ -288,43 +286,9 @@ public sealed partial class MainWindow : Window
     /// <summary>Runs the verify command only after the user has seen exactly what it runs.</summary>
     private async void RunVerify(object? sender, RoutedEventArgs e)
     {
-        if (_model.Selected is not { } row || _model.VerifyCommandText is not { } command || !await ConfirmVerify(command)) return;
+        if (_model.Selected is not { } row || _model.VerifyCommandText is not { } command
+            || !await ConfirmDialog.Show(this, Strings.VerifyConfirmTitle, command, Strings.VerifyConfirmBody, Strings.VerifyRun)) return;
         await _model.RunVerifyAsync(row.Id, command);
-    }
-
-    private Task<bool> ConfirmVerify(string command)
-    {
-        var cancel = new Button { Content = Strings.Cancel, IsCancel = true };
-        var run = new Button { Content = Strings.VerifyRun };
-        var dialog = new Window
-        {
-            Title = Strings.VerifyConfirmTitle,
-            Width = 480,
-            SizeToContent = SizeToContent.Height,
-            CanResize = false,
-            WindowStartupLocation = WindowStartupLocation.CenterOwner,
-            Content = new StackPanel
-            {
-                Margin = new(20),
-                Spacing = 12,
-                Children =
-                {
-                    new TextBlock { Text = Strings.VerifyConfirmTitle, FontSize = 15, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap },
-                    new TextBlock { Text = command, TextWrapping = TextWrapping.Wrap, Classes = { "mono" } },
-                    new TextBlock { Text = Strings.VerifyConfirmBody, TextWrapping = TextWrapping.Wrap },
-                    new StackPanel
-                    {
-                        Orientation = Orientation.Horizontal,
-                        HorizontalAlignment = HorizontalAlignment.Right,
-                        Spacing = 8,
-                        Children = { cancel, run },
-                    },
-                },
-            },
-        };
-        cancel.Click += (_, _) => dialog.Close(false);
-        run.Click += (_, _) => dialog.Close(true);
-        return dialog.ShowDialog<bool>(this);
     }
 
     private void OpenSource(object? sender, RoutedEventArgs e)
@@ -336,6 +300,13 @@ public sealed partial class MainWindow : Window
         }
         // Only a scanned .md file inside its repository reaches this point.
         _shell.OpenFile(path);
+    }
+
+    private async void EditPlan(object? sender, RoutedEventArgs e)
+    {
+        if (_model.StartEdit() is not { } edit) return;
+        await new EditPlanWindow(edit).ShowDialog(this);
+        _model.ReloadIfChanged();
     }
 
     private async void Export(object? sender, RoutedEventArgs e)
