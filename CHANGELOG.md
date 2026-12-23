@@ -4,6 +4,8 @@ Notable changes are listed here. The format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-23
+
 ### Added
 
 - Edit the title and text of a plan saved in Planstash with **Edit** in its detail. If an agent changed the plan in the meantime, you are told before your text replaces it. File plans keep **Open in editor**.
