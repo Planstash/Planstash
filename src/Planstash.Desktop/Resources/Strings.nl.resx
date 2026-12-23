@@ -1003,4 +1003,22 @@
   <data name="VerifyFailedMessage" xml:space="preserve">
     <value>{0} is niet geslaagd voor de controle.</value>
   </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Bewerken</value>
+  </data>
+  <data name="EditPlan" xml:space="preserve">
+    <value>Plan bewerken</value>
+  </data>
+  <data name="EditConflict" xml:space="preserve">
+    <value>Het plan is gewijzigd terwijl u het bewerkte. Sla toch op om die versie door de uwe te vervangen.</value>
+  </data>
+  <data name="DiscardTitle" xml:space="preserve">
+    <value>Uw wijzigingen verwerpen?</value>
+  </data>
+  <data name="DiscardBody" xml:space="preserve">
+    <value>De gewijzigde tekst is niet opgeslagen.</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>Verwerpen</value>
+  </data>
 </root>

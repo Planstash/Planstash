@@ -1003,4 +1003,22 @@
   <data name="VerifyFailedMessage" xml:space="preserve">
     <value>{0} không đạt kiểm tra.</value>
   </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Sửa</value>
+  </data>
+  <data name="EditPlan" xml:space="preserve">
+    <value>Sửa kế hoạch</value>
+  </data>
+  <data name="EditConflict" xml:space="preserve">
+    <value>Kế hoạch đã thay đổi trong lúc bạn sửa. Chọn Vẫn lưu để thay phiên bản đó bằng bản của bạn.</value>
+  </data>
+  <data name="DiscardTitle" xml:space="preserve">
+    <value>Bỏ các thay đổi?</value>
+  </data>
+  <data name="DiscardBody" xml:space="preserve">
+    <value>Nội dung bạn sửa chưa được lưu.</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>Bỏ thay đổi</value>
+  </data>
 </root>

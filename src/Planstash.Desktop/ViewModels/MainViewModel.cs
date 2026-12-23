@@ -219,6 +219,7 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty] public partial string Summary { get; set; } = "";
     [ObservableProperty] public partial bool IsScanning { get; set; }
     [ObservableProperty] public partial bool HasSelection { get; set; }
+    [ObservableProperty] public partial bool CanEdit { get; set; }
     [ObservableProperty] public partial bool CanUseSourceStatus { get; set; }
     [ObservableProperty] public partial bool WaitingOnly { get; set; }
     [ObservableProperty] public partial int WaitingCount { get; set; }
@@ -470,7 +471,7 @@ public sealed partial class MainViewModel : ObservableObject
         if (Selected is null)
         {
             Markdown = SourceInfo = "";
-            CanUseSourceStatus = false;
+            CanEdit = CanUseSourceStatus = false;
             FileStatusText = null;
             return;
         }
@@ -485,6 +486,7 @@ public sealed partial class MainViewModel : ObservableObject
             var plan = detail.Plan;
             Markdown = detail.Markdown ?? $"*{Strings.FileUnreadable}*";
             foreach (var choice in StatusChoices) choice.IsCurrent = choice.Value == plan.Status;
+            CanEdit = plan.Source == PlanSource.App;
             CanUseSourceStatus = plan.Source == "file" && plan.SourceStatus is not null && plan.SourceStatus != plan.Status;
             SourceInfo = plan.Source != "file"
                 ? $"{plan.Id}  ·  {Strings.AppRecord}"
@@ -735,6 +737,15 @@ public sealed partial class MainViewModel : ObservableObject
         else Reveal(plan.Id);
         Message = Localizer.Format(Strings.Created, plan.Id);
     });
+
+    /// <summary>The open plan's text for editing. Null for a file plan, which is edited in its file.</summary>
+    public PlanEditViewModel? StartEdit()
+    {
+        if (Selected is not { Plan.Source: PlanSource.App } row) return null;
+        PlanEditViewModel? edit = null;
+        Try(() => edit = new PlanEditViewModel(_plans, row.Id));
+        return edit;
+    }
 
     /// <summary>Open plans that resemble a plan about to be saved. Empty when the catalog cannot be read.</summary>
     public IReadOnlyList<SimilarPlan> FindSimilar(string title, string markdown, long? repoId)

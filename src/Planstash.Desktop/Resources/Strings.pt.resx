@@ -1003,4 +1003,22 @@
   <data name="VerifyFailedMessage" xml:space="preserve">
     <value>{0} falhou na verificação.</value>
   </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="EditPlan" xml:space="preserve">
+    <value>Editar plano</value>
+  </data>
+  <data name="EditConflict" xml:space="preserve">
+    <value>O plano mudou enquanto você editava. Salve mesmo assim para substituir aquela versão pela sua.</value>
+  </data>
+  <data name="DiscardTitle" xml:space="preserve">
+    <value>Descartar as alterações?</value>
+  </data>
+  <data name="DiscardBody" xml:space="preserve">
+    <value>O texto alterado não foi salvo.</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>Descartar</value>
+  </data>
 </root>

@@ -301,7 +301,8 @@
               <WrapPanel x:Name="PlanActions" ItemSpacing="8" LineSpacing="6">
                 <ToggleButton x:Name="ChangesToggle" Content="{l10n:Loc ShowChanges}" IsChecked="{Binding ShowChanges}"
                               IsVisible="{Binding HasChanges}" FontSize="12" />
-                <Button Content="{l10n:Loc OpenInEditor}" Click="OpenSource" FontSize="12" />
+                <Button x:Name="EditButton" Content="{l10n:Loc Edit}" Click="EditPlan" IsVisible="{Binding CanEdit}" FontSize="12" />
+                <Button Content="{l10n:Loc OpenInEditor}" Click="OpenSource" IsVisible="{Binding !CanEdit}" FontSize="12" />
                 <Button Content="{l10n:Loc SplitByHeadings}" Click="OpenSplit" FontSize="12" />
                 <Button Content="{l10n:Loc Export}" Click="Export" FontSize="12" />
               </WrapPanel>

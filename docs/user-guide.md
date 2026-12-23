@@ -28,6 +28,10 @@ The new plan window can start from a template: bug fix, feature, migration or re
 
 When a new plan or quick note looks like an open plan of the same repository (all repositories for a quick note), the window lists up to three of them before saving, with their status and how similar they are. Edit one of them instead, or choose **Save anyway**. Changing the title or text hides the list again. The comparison happens on this computer; see [Similar plans](mcp.md#similar-plans) for agents.
 
+## Editing a plan
+
+**Edit** in a plan's detail changes the title and text of a plan saved in Planstash. Cmd/Ctrl+S or Cmd/Ctrl+Enter saves. If an agent changed the plan while you were editing, you are told before your text replaces it. A plan that comes from a file is changed in that file: **Open in editor** opens it, and Planstash never writes to it.
+
 ## Changes to a plan's text
 
 Planstash keeps the last 10 texts of each plan: what was saved or updated in Planstash, and what a scan read from a file. **Show changes** appears above a plan when its text differs from what an agent last read, and shows the changed lines with a few lines around them. If no agent has read the plan, it compares with the previous version instead. When the text an agent read is no longer kept, the oldest kept one is used.

@@ -1003,4 +1003,22 @@
   <data name="VerifyFailedMessage" xml:space="preserve">
     <value>{0} no superó su comprobación.</value>
   </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="EditPlan" xml:space="preserve">
+    <value>Editar plan</value>
+  </data>
+  <data name="EditConflict" xml:space="preserve">
+    <value>El plan cambió mientras lo editabas. Guarda de todos modos para sustituir esa versión por la tuya.</value>
+  </data>
+  <data name="DiscardTitle" xml:space="preserve">
+    <value>¿Descartar los cambios?</value>
+  </data>
+  <data name="DiscardBody" xml:space="preserve">
+    <value>El texto que cambiaste no se ha guardado.</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>Descartar</value>
+  </data>
 </root>

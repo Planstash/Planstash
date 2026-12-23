@@ -1003,4 +1003,22 @@
   <data name="VerifyFailedMessage" xml:space="preserve">
     <value>{0}이(가) 검사에 실패했습니다.</value>
   </data>
+  <data name="Edit" xml:space="preserve">
+    <value>편집</value>
+  </data>
+  <data name="EditPlan" xml:space="preserve">
+    <value>계획 편집</value>
+  </data>
+  <data name="EditConflict" xml:space="preserve">
+    <value>편집하는 동안 계획이 변경되었습니다. 그 버전을 내 내용으로 바꾸려면 그래도 저장하세요.</value>
+  </data>
+  <data name="DiscardTitle" xml:space="preserve">
+    <value>변경 내용을 버릴까요?</value>
+  </data>
+  <data name="DiscardBody" xml:space="preserve">
+    <value>변경한 텍스트가 저장되지 않았습니다.</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>버리기</value>
+  </data>
 </root>

@@ -1,0 +1,27 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Planstash.Desktop.ViewModels"
+        xmlns:l10n="using:Planstash.Desktop.Localization"
+        x:Class="Planstash.Desktop.Views.EditPlanWindow"
+        x:DataType="vm:PlanEditViewModel"
+        Width="720" Height="640" MinWidth="460" MinHeight="420" WindowStartupLocation="CenterOwner">
+
+  <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,Auto,Auto" Margin="24,20" RowSpacing="6">
+    <Border Background="{DynamicResource SelectionBrush}" CornerRadius="8" Padding="12,8" Margin="0,0,0,8"
+            IsVisible="{Binding ClaimText, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <TextBlock Text="{Binding ClaimText}" FontSize="12" TextWrapping="Wrap" />
+    </Border>
+    <TextBlock Grid.Row="1" Text="{l10n:Loc Title}" FontSize="12" FontWeight="SemiBold" />
+    <TextBox Grid.Row="2" x:Name="TitleBox" Text="{Binding Title}" Margin="0,0,0,8" />
+    <TextBlock Grid.Row="3" Text="{l10n:Loc MarkdownPlan}" FontSize="12" FontWeight="SemiBold" />
+    <TextBox Grid.Row="4" x:Name="BodyBox" Text="{Binding Text}" NewLine="{Binding NewLine}" AcceptsReturn="True" TextWrapping="Wrap"
+             VerticalContentAlignment="Top" FontFamily="{StaticResource MonoFont}" FontSize="12" />
+    <TextBlock Grid.Row="5" Text="{Binding Message}" Foreground="{DynamicResource WarnInkBrush}" FontSize="12" TextWrapping="Wrap"
+               IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+    <Grid Grid.Row="6" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" Margin="0,8,0,0">
+      <TextBlock Classes="muted" Text="{l10n:Loc StoredInApp}" VerticalAlignment="Center" />
+      <Button Grid.Column="1" Content="{l10n:Loc Cancel}" IsCancel="True" Click="Cancel" />
+      <Button Grid.Column="2" x:Name="SaveButton" Classes="primary" Content="{Binding SaveLabel}" IsEnabled="{Binding CanSave}" Click="Save" />
+    </Grid>
+  </Grid>
+</Window>

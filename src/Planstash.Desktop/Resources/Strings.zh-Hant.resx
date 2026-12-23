@@ -1003,4 +1003,22 @@
   <data name="VerifyFailedMessage" xml:space="preserve">
     <value>{0} 未通過檢查。</value>
   </data>
+  <data name="Edit" xml:space="preserve">
+    <value>編輯</value>
+  </data>
+  <data name="EditPlan" xml:space="preserve">
+    <value>編輯計畫</value>
+  </data>
+  <data name="EditConflict" xml:space="preserve">
+    <value>您編輯期間計畫已變更。選擇「仍然儲存」可用您的版本取代該版本。</value>
+  </data>
+  <data name="DiscardTitle" xml:space="preserve">
+    <value>捨棄變更？</value>
+  </data>
+  <data name="DiscardBody" xml:space="preserve">
+    <value>您修改的文字尚未儲存。</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>捨棄</value>
+  </data>
 </root>

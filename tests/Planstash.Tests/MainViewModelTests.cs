@@ -108,6 +108,30 @@ public sealed class MainViewModelTests : IDisposable
     }
 
     [Fact]
+    public void OnlyAPlanSavedInTheAppIsEditedHere()
+    {
+        var root = Path.Combine(_temp, "notes");
+        Directory.CreateDirectory(root);
+        File.WriteAllText(Path.Combine(root, "PLAN.md"), "# File");
+        _catalog.Scans.Scan(root);
+        _catalog.Plans.SavePlan("Saved", "old");
+        var model = Model();
+        Assert.Null(model.StartEdit());
+
+        model.Selected = model.Rows.Single(r => r.Title == "File");
+        Assert.False(model.CanEdit);
+        Assert.Null(model.StartEdit());
+
+        model.Selected = model.Rows.Single(r => r.Title == "Saved");
+        Assert.True(model.CanEdit);
+        var edit = model.StartEdit()!;
+        edit.Text = "new";
+        Assert.True(edit.Save());
+        model.ReloadIfChanged();
+        Assert.Equal("new", model.Markdown);
+    }
+
+    [Fact]
     public void RevealLeavesTheWaitingFilter()
     {
         var waiting = _catalog.Plans.SavePlan("Waiting", "x");

@@ -1003,4 +1003,22 @@
   <data name="VerifyFailedMessage" xml:space="preserve">
     <value>{0} failed its check.</value>
   </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="EditPlan" xml:space="preserve">
+    <value>Edit plan</value>
+  </data>
+  <data name="EditConflict" xml:space="preserve">
+    <value>The plan changed while you were editing. Save anyway to replace that version with yours.</value>
+  </data>
+  <data name="DiscardTitle" xml:space="preserve">
+    <value>Discard your changes?</value>
+  </data>
+  <data name="DiscardBody" xml:space="preserve">
+    <value>The text you changed has not been saved.</value>
+  </data>
+  <data name="Discard" xml:space="preserve">
+    <value>Discard</value>
+  </data>
 </root>
