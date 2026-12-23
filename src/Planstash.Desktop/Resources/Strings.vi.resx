@@ -1021,4 +1021,25 @@
   <data name="Discard" xml:space="preserve">
     <value>Bỏ thay đổi</value>
   </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Xóa…</value>
+  </data>
+  <data name="DeleteTitle" xml:space="preserve">
+    <value>Xóa kế hoạch này?</value>
+  </data>
+  <data name="DeleteManyTitle" xml:space="preserve">
+    <value>Xóa các kế hoạch này?</value>
+  </data>
+  <data name="DeleteBody" xml:space="preserve">
+    <value>Nội dung, trạng thái, lịch sử và ghi chú bị xóa vĩnh viễn. Không tệp nào trong kho mã bị thay đổi.</value>
+  </data>
+  <data name="Deleted" xml:space="preserve">
+    <value>Đã xóa: {0}</value>
+  </data>
+  <data name="DeleteClaimed" xml:space="preserve">
+    <value>Một tác nhân đang làm {0}. Hãy nhả việc trước.</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>Thao tác khác</value>
+  </data>
 </root>

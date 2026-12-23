@@ -1021,4 +1021,25 @@
   <data name="Discard" xml:space="preserve">
     <value>Buang</value>
   </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Hapus…</value>
+  </data>
+  <data name="DeleteTitle" xml:space="preserve">
+    <value>Hapus rencana ini?</value>
+  </data>
+  <data name="DeleteManyTitle" xml:space="preserve">
+    <value>Hapus rencana-rencana ini?</value>
+  </data>
+  <data name="DeleteBody" xml:space="preserve">
+    <value>Teks, status, riwayat, dan catatan dihapus permanen. Tidak ada berkas repositori yang diubah.</value>
+  </data>
+  <data name="Deleted" xml:space="preserve">
+    <value>Dihapus: {0}</value>
+  </data>
+  <data name="DeleteClaimed" xml:space="preserve">
+    <value>Agen sedang mengerjakan {0}. Lepaskan klaimnya lebih dulu.</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>Tindakan lain</value>
+  </data>
 </root>

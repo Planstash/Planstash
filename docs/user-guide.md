@@ -32,6 +32,12 @@ When a new plan or quick note looks like an open plan of the same repository (al
 
 **Edit** in a plan's detail changes the title and text of a plan saved in Planstash. Cmd/Ctrl+S or Cmd/Ctrl+Enter saves. If an agent changed the plan while you were editing, you are told before your text replaces it. A plan that comes from a file is changed in that file: **Open in editor** opens it, and Planstash never writes to it.
 
+## Deleting a plan
+
+**Delete…**, in the **⋯** menu of a plan's detail and in the right-click menu of the list, removes a plan with its text, status, history and notes, after asking you. It works for plans saved in Planstash and for plans whose file is missing. To stop tracking a file that exists, delete the file yourself or [leave it out](#choosing-what-is-tracked).
+
+A plan an agent holds is not deleted until its claim is released. Plans that waited for a deleted plan no longer do, and get a note that says so. A deleted plan comes back only by restoring a [backup](#backups). Agents have no tool to delete plans.
+
 ## Changes to a plan's text
 
 Planstash keeps the last 10 texts of each plan: what was saved or updated in Planstash, and what a scan read from a file. **Show changes** appears above a plan when its text differs from what an agent last read, and shows the changed lines with a few lines around them. If no agent has read the plan, it compares with the previous version instead. When the text an agent read is no longer kept, the oldest kept one is used.

@@ -1021,4 +1021,25 @@
   <data name="Discard" xml:space="preserve">
     <value>Non salvare</value>
   </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Elimina…</value>
+  </data>
+  <data name="DeleteTitle" xml:space="preserve">
+    <value>Eliminare questo piano?</value>
+  </data>
+  <data name="DeleteManyTitle" xml:space="preserve">
+    <value>Eliminare questi piani?</value>
+  </data>
+  <data name="DeleteBody" xml:space="preserve">
+    <value>Testo, stato, cronologia e note vengono eliminati definitivamente. Nessun file dei repository viene modificato.</value>
+  </data>
+  <data name="Deleted" xml:space="preserve">
+    <value>Eliminato: {0}</value>
+  </data>
+  <data name="DeleteClaimed" xml:space="preserve">
+    <value>Un agente sta lavorando a {0}. Rilascia prima la prenotazione.</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>Altre azioni</value>
+  </data>
 </root>

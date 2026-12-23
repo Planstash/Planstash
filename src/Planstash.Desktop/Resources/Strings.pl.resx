@@ -1021,4 +1021,25 @@
   <data name="Discard" xml:space="preserve">
     <value>Odrzuć</value>
   </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Usuń…</value>
+  </data>
+  <data name="DeleteTitle" xml:space="preserve">
+    <value>Usunąć ten plan?</value>
+  </data>
+  <data name="DeleteManyTitle" xml:space="preserve">
+    <value>Usunąć te plany?</value>
+  </data>
+  <data name="DeleteBody" xml:space="preserve">
+    <value>Tekst, status, historia i notatki zostaną trwale usunięte. Żaden plik w repozytorium się nie zmieni.</value>
+  </data>
+  <data name="Deleted" xml:space="preserve">
+    <value>Usunięto: {0}</value>
+  </data>
+  <data name="DeleteClaimed" xml:space="preserve">
+    <value>Agent pracuje nad {0}. Najpierw zwolnij jego rezerwację.</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>Więcej działań</value>
+  </data>
 </root>

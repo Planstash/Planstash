@@ -450,6 +450,37 @@ internal sealed class PlanService(CatalogDatabase database, IStalenessService st
         });
     }
 
+    public void DeletePlan(string id)
+    {
+        var key = PlanId.Parse(id);
+        database.Write(db =>
+        {
+            var plan = PlanQueries.Find(db, key);
+            db.Scope.Require(ProfileAccess.Manage);
+            if (!plan.CanDelete) throw Invalid($"{id} comes from {plan.Path}. Delete that file, or leave it out with the scan rules.");
+            if (plan.Claim is { IsStale: false } claim) throw ClaimStore.Claimed(claim.Actor, claim.SessionLabel, claim.ExpiresAt);
+
+            foreach (var waiting in db.Links.Where(l => l.DependsOnId == key).Select(l => l.PlanId).ToList())
+                ClaimStore.AddNote(db, waiting, "user", null, NoteKind.Change,
+                    $"No longer waits for {PlanId.Format(key)} ({plan.Title}), which was deleted.", null, null);
+            db.SaveChanges();
+            db.Links.Where(l => l.PlanId == key || l.DependsOnId == key).ExecuteDelete();
+            ClaimStore.Release(db, key);
+            db.ClaimLog.Where(c => c.PlanId == key).ExecuteDelete();
+            db.Notes.Where(n => n.PlanId == key).ExecuteDelete();
+            db.Questions.Where(q => q.PlanId == key).ExecuteDelete();
+            db.Tags.Where(t => t.PlanId == key).ExecuteDelete();
+            db.VerifyRuns.Where(r => r.PlanId == key).ExecuteDelete();
+            db.Versions.Where(v => v.PlanId == key).ExecuteDelete();
+            db.Accesses.Where(a => a.PlanId == key).ExecuteDelete();
+            db.Events.Where(e => e.PlanId == key).ExecuteDelete();
+            db.Plans.Where(p => p.Id == key).ExecuteDelete();
+            db.Touch();
+            return key;
+        });
+        _bodies.TryRemove(key, out _);
+    }
+
     public string? SourceFile(string id)
     {
         using var db = database.Open();

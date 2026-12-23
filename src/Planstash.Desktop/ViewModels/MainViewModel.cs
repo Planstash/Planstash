@@ -220,6 +220,7 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty] public partial bool IsScanning { get; set; }
     [ObservableProperty] public partial bool HasSelection { get; set; }
     [ObservableProperty] public partial bool CanEdit { get; set; }
+    [ObservableProperty] public partial bool CanDelete { get; set; }
     [ObservableProperty] public partial bool CanUseSourceStatus { get; set; }
     [ObservableProperty] public partial bool WaitingOnly { get; set; }
     [ObservableProperty] public partial int WaitingCount { get; set; }
@@ -471,7 +472,7 @@ public sealed partial class MainViewModel : ObservableObject
         if (Selected is null)
         {
             Markdown = SourceInfo = "";
-            CanEdit = CanUseSourceStatus = false;
+            CanEdit = CanDelete = CanUseSourceStatus = false;
             FileStatusText = null;
             return;
         }
@@ -487,6 +488,7 @@ public sealed partial class MainViewModel : ObservableObject
             Markdown = detail.Markdown ?? $"*{Strings.FileUnreadable}*";
             foreach (var choice in StatusChoices) choice.IsCurrent = choice.Value == plan.Status;
             CanEdit = plan.Source == PlanSource.App;
+            CanDelete = plan.CanDelete;
             CanUseSourceStatus = plan.Source == "file" && plan.SourceStatus is not null && plan.SourceStatus != plan.Status;
             SourceInfo = plan.Source != "file"
                 ? $"{plan.Id}  ·  {Strings.AppRecord}"
@@ -645,6 +647,24 @@ public sealed partial class MainViewModel : ObservableObject
         foreach (var row in rows)
             Try(() => _relations.SetPriority(row.Plan.Id, priority));
         Reload();
+    }
+
+    /// <summary>Deletes plans the user has confirmed and opens the one that takes their place in the list.</summary>
+    public void Delete(IReadOnlyList<PlanRow> rows)
+    {
+        Message = "";
+        var next = Rows.Skip(Rows.IndexOf(rows[0])).Concat(Rows.Reverse()).FirstOrDefault(r => !rows.Contains(r))?.Id;
+        var done = new List<string>();
+        foreach (var row in rows)
+            if (Try(() => _plans.DeletePlan(row.Id)))
+                done.Add(row.Id);
+        if (done.Count > 0)
+        {
+            var deleted = Localizer.Format(Strings.Deleted, string.Join(", ", done));
+            Message = done.Count == rows.Count ? deleted : $"{deleted}  ·  {Message}";
+        }
+        Reload();
+        Selected ??= Rows.FirstOrDefault(r => r.Id == next);
     }
 
     [RelayCommand]

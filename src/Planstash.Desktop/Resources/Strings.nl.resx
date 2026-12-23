@@ -1021,4 +1021,25 @@
   <data name="Discard" xml:space="preserve">
     <value>Verwerpen</value>
   </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Verwijderen…</value>
+  </data>
+  <data name="DeleteTitle" xml:space="preserve">
+    <value>Dit plan verwijderen?</value>
+  </data>
+  <data name="DeleteManyTitle" xml:space="preserve">
+    <value>Deze plannen verwijderen?</value>
+  </data>
+  <data name="DeleteBody" xml:space="preserve">
+    <value>Tekst, status, geschiedenis en notities worden definitief verwijderd. Geen enkel bestand in een repository wordt gewijzigd.</value>
+  </data>
+  <data name="Deleted" xml:space="preserve">
+    <value>Verwijderd: {0}</value>
+  </data>
+  <data name="DeleteClaimed" xml:space="preserve">
+    <value>Een agent werkt aan {0}. Geef eerst de claim vrij.</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>Meer acties</value>
+  </data>
 </root>
