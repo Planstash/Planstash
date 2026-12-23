@@ -1021,4 +1021,25 @@
   <data name="Discard" xml:space="preserve">
     <value>Не сохранять</value>
   </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Удалить…</value>
+  </data>
+  <data name="DeleteTitle" xml:space="preserve">
+    <value>Удалить этот план?</value>
+  </data>
+  <data name="DeleteManyTitle" xml:space="preserve">
+    <value>Удалить эти планы?</value>
+  </data>
+  <data name="DeleteBody" xml:space="preserve">
+    <value>Текст, статус, история и заметки удаляются навсегда. Файлы в репозиториях не меняются.</value>
+  </data>
+  <data name="Deleted" xml:space="preserve">
+    <value>Удалено: {0}</value>
+  </data>
+  <data name="DeleteClaimed" xml:space="preserve">
+    <value>Агент работает над {0}. Сначала освободите бронь.</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>Другие действия</value>
+  </data>
 </root>

@@ -93,6 +93,13 @@ public interface IPlanService
     /// <summary>Drops the local choice of a file plan so that the file's own status applies again.</summary>
     PlanSummary UseSourceStatus(string id, string actor = "user");
 
+    /// <summary>
+    /// Removes a plan saved in Planstash, or a file plan whose file is gone, with its history. A plan whose file
+    /// exists would be found again, so it is refused, and so is one a session holds. For the user only: no agent
+    /// tool calls this.
+    /// </summary>
+    void DeletePlan(string id);
+
     /// <summary>The full path of a file plan that can be safely opened, or null.</summary>
     string? SourceFile(string id);
 }

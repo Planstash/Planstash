@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Input.Platform;
@@ -6,6 +7,7 @@ using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using Planstash.Core.Abstractions;
 using Planstash.Desktop.Abstractions;
+using Planstash.Desktop.Localization;
 using Planstash.Desktop.Resources;
 using Planstash.Desktop.ViewModels;
 
@@ -307,6 +309,34 @@ public sealed partial class MainWindow : Window
         if (_model.StartEdit() is not { } edit) return;
         await new EditPlanWindow(edit).ShowDialog(this);
         _model.ReloadIfChanged();
+    }
+
+    private async void DeleteOpen(object? sender, RoutedEventArgs e)
+    {
+        if (_model.Selected is { } row) await Delete([row]);
+    }
+
+    private async void DeleteSelected(object? sender, RoutedEventArgs e) => await Delete(PlanList.SelectedItems!.OfType<PlanRow>().ToList());
+
+    private async Task Delete(List<PlanRow> rows)
+    {
+        if (rows.Count == 0 || !rows.All(r => r.Plan.CanDelete)) return;
+        if (rows.FirstOrDefault(r => r.Plan.Claim is { IsStale: false }) is { } held)
+        {
+            _model.Message = Localizer.Format(Strings.DeleteClaimed, held.Id);
+            return;
+        }
+        const int Listed = 8;
+        var names = string.Join('\n', rows.Take(Listed).Select(r => $"{r.Id}  {r.Title}")) + (rows.Count > Listed ? $"\n+{rows.Count - Listed}" : "");
+        if (await ConfirmDialog.Show(this, rows.Count == 1 ? Strings.DeleteTitle : Strings.DeleteManyTitle, names,
+                Strings.DeleteBody, Strings.Delete.TrimEnd('…')))
+            _model.Delete(rows);
+    }
+
+    private void PlanMenuOpening(object? sender, CancelEventArgs e)
+    {
+        var rows = PlanList.SelectedItems!.OfType<PlanRow>().ToList();
+        DeleteItem.IsEnabled = rows.Count > 0 && rows.All(r => r.Plan.CanDelete);
     }
 
     private async void Export(object? sender, RoutedEventArgs e)
