@@ -1,10 +1,12 @@
 using System.ComponentModel;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using Planstash.Core.Abstractions;
 using Planstash.Desktop.Abstractions;
 using Planstash.Desktop.Localization;
@@ -105,12 +107,20 @@ public sealed partial class MainWindow : Window
             OpenSettings(this, new RoutedEventArgs());
         };
 
+        LogTabs.AddHandler(PointerPressedEvent, OpenLogTab, RoutingStrategies.Tunnel);
+
         Activated += async (_, _) => await RescanIfStale();
         Closed += (_, _) =>
         {
             _poll.Stop();
             _watcher?.Dispose();
         };
+    }
+
+    // The open tab's own header closes the panel again.
+    private void OpenLogTab(object? sender, PointerPressedEventArgs e)
+    {
+        if ((e.Source as Visual)?.FindAncestorOfType<TabItem>(includeSelf: true) is { } tab) _model.ShowLog = !_model.ShowLog || !tab.IsSelected;
     }
 
     private bool _checkedForUpdate;

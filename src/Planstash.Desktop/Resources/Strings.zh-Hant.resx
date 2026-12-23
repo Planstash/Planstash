@@ -1042,4 +1042,10 @@
   <data name="MoreActions" xml:space="preserve">
     <value>更多動作</value>
   </data>
+  <data name="ToggleDetails" xml:space="preserve">
+    <value>顯示或隱藏備註與歷程</value>
+  </data>
+  <data name="VerifyOutput" xml:space="preserve">
+    <value>輸出</value>
+  </data>
 </root>

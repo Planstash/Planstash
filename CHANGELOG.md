@@ -9,6 +9,10 @@ Notable changes are listed here. The format follows [Keep a Changelog](https://k
 - Edit the title and text of a plan saved in Planstash with **Edit** in its detail. If an agent changed the plan in the meantime, you are told before your text replaces it. File plans keep **Open in editor**.
 - Delete plans saved in Planstash, or whose file is missing, one or several at a time and after a confirmation. Agents cannot delete plans.
 
+### Changed
+
+- A simpler plan detail: the notes, relations and history below the text open when you need them and show how many entries they hold, what needs you comes first above the text, and split, export and delete are in the **⋯** menu. The title of a plan is shown when its text does not have it. The output of a check that passed is folded.
+
 ### Fixed
 
 - The texts of the verify check were mixed up between Turkish, Russian and Ukrainian.

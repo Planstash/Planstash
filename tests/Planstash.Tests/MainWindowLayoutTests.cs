@@ -1,6 +1,8 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Headless;
+using Avalonia.Input;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using Microsoft.Extensions.DependencyInjection;
@@ -97,6 +99,11 @@ public sealed class MainWindowLayoutTests(MainWindowLayoutTests.Ui ui) : IClassF
             model.Reveal(ids.Busy);
             await Settle();
 
+            Assert.False(model.ShowLog);
+            var closed = Area(window.FindControl<ScrollViewer>("DetailScroll")!, window).Height;
+            model.ShowLog = true;
+            await Settle();
+
             var header = Area(window.FindControl<Border>("DetailHeader")!, window);
             var scroll = Area(window.FindControl<ScrollViewer>("DetailScroll")!, window);
             var tabs = Area(window.FindControl<TabControl>("LogTabs")!, window);
@@ -104,6 +111,11 @@ public sealed class MainWindowLayoutTests(MainWindowLayoutTests.Ui ui) : IClassF
             Assert.True(source is { Height: < 30, Width: > 200 }, $"{culture}: path {source}");
             Assert.True(header.Bottom <= scroll.Top && scroll.Bottom <= tabs.Top, $"{culture}: {header} {scroll} {tabs}");
             Assert.True(scroll.Height > 120, $"{culture}: text area {scroll}");
+            Assert.True(closed > scroll.Height + 100, $"{culture}: closed {closed}, open {scroll.Height}");
+            var toggle = Area(window.FindControl<ToggleButton>("LogToggle")!, window);
+            foreach (var tab in LogTabs(window))
+                Assert.False(Area(tab, window).Intersects(toggle), $"{culture}: {Area(tab, window)} {toggle}");
+            model.ShowLog = false;
             foreach (var control in window.GetVisualDescendants().OfType<Control>()
                          .Where(c => c is Button or TextBox && c.IsEffectivelyVisible && Area(c, window).Left >= header.Left))
             {
@@ -111,6 +123,37 @@ public sealed class MainWindowLayoutTests(MainWindowLayoutTests.Ui ui) : IClassF
                 Assert.True(area.Right <= window.ClientSize.Width + 0.5, $"{culture}: {control.GetType().Name} {control.Name} {area}");
             }
         }
+    });
+
+    private static List<TabItem> LogTabs(MainWindow window) =>
+        window.FindControl<TabControl>("LogTabs")!.GetVisualDescendants().OfType<TabItem>().Where(t => t.IsEffectivelyVisible).ToList();
+
+    private static async Task Click(MainWindow window, Control control)
+    {
+        var point = Area(control, window).Center;
+        window.MouseDown(point, MouseButton.Left);
+        window.MouseUp(point, MouseButton.Left);
+        await Settle();
+    }
+
+    [Fact]
+    public Task ATabHeaderOpensTheLogAndTheOpenOneClosesIt() => Show(async (window, model, ids) =>
+    {
+        model.Reveal(ids.Busy);
+        await Settle();
+        Assert.Equal(5, LogTabs(window).Count);
+
+        await Click(window, LogTabs(window)[4]);
+        Assert.Equal((true, 4), (model.ShowLog, model.LogTab));
+        await Click(window, LogTabs(window)[1]);
+        Assert.Equal((true, 1), (model.ShowLog, model.LogTab));
+        await Click(window, LogTabs(window)[1]);
+        Assert.False(model.ShowLog);
+
+        model.LogTab = 4;
+        model.Reveal(ids.Long);
+        await Settle();
+        Assert.Equal((4, 0), (LogTabs(window).Count, model.LogTab));
     });
 
     [Fact]

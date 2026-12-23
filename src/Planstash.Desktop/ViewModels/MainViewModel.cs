@@ -34,6 +34,7 @@ public sealed partial class MainViewModel : ObservableObject
     private long _sequence = -1;
     private bool _reloading;
     private string? _noteFor;
+    private string? _outputFor;
     private readonly PlanNotices _notices;
     private bool _scannedOnce;
     private bool _catchingUp;
@@ -69,6 +70,7 @@ public sealed partial class MainViewModel : ObservableObject
         Theme = settings?.Theme;
         AutoScan = settings?.AutoScan ?? true;
         Notifications = settings?.Notifications ?? true;
+        ShowLog = settings?.ShowLog ?? false;
         Localizer.Instance.Culture = Localizer.Resolve(settings?.Language);
         Language = Localizer.Instance.Culture;
         Translate();
@@ -140,6 +142,11 @@ public sealed partial class MainViewModel : ObservableObject
         if (_settings is not null && _settings.AutoScan != value) _settings.AutoScan = value;
     }
 
+    partial void OnShowLogChanged(bool value)
+    {
+        if (_settings is not null && _settings.ShowLog != value) _settings.ShowLog = value;
+    }
+
     partial void OnNotificationsChanged(bool value)
     {
         if (_settings is not null && _settings.Notifications != value) _settings.Notifications = value;
@@ -171,6 +178,7 @@ public sealed partial class MainViewModel : ObservableObject
     public ObservableCollection<DiffRow> Changes { get; } = [];
 
     private const int MaxDiffRows = 1000;
+    private const int QuestionsTab = 4;
 
     [ObservableProperty, NotifyPropertyChangedFor(nameof(IsDiffShown))] public partial bool HasChanges { get; set; }
     [ObservableProperty, NotifyPropertyChangedFor(nameof(IsDiffShown))] public partial bool ShowChanges { get; set; }
@@ -182,8 +190,11 @@ public sealed partial class MainViewModel : ObservableObject
     // The verify command of the open plan, or null when it declares none.
     [ObservableProperty, NotifyPropertyChangedFor(nameof(CanRunVerify))] public partial string? VerifyCommandText { get; set; }
     [ObservableProperty] public partial string VerifyResultText { get; set; } = "";
-    [ObservableProperty] public partial string VerifyOutputText { get; set; } = "";
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(IsVerifyOutputShown))] public partial string VerifyOutputText { get; set; } = "";
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(IsVerifyOutputShown))] public partial bool ShowVerifyOutput { get; set; }
     [ObservableProperty, NotifyPropertyChangedFor(nameof(CanRunVerify))] public partial bool IsVerifying { get; set; }
+
+    public bool IsVerifyOutputShown => ShowVerifyOutput && VerifyOutputText.Length > 0;
 
     public bool CanRunVerify => VerifyCommandText is not null && !IsVerifying;
 
@@ -211,6 +222,9 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty] public partial PlanRow? Selected { get; set; }
     [ObservableProperty] public partial string Markdown { get; set; } = "";
     [ObservableProperty] public partial string SourceInfo { get; set; } = "";
+    [ObservableProperty] public partial string? HeaderTitle { get; set; }
+    [ObservableProperty] public partial bool ShowLog { get; set; }
+    [ObservableProperty] public partial int LogTab { get; set; }
     [ObservableProperty] public partial string? FileStatusText { get; set; }
     [ObservableProperty] public partial bool IsEmpty { get; set; }
     [ObservableProperty] public partial bool HasNoRows { get; set; }
@@ -472,13 +486,14 @@ public sealed partial class MainViewModel : ObservableObject
         if (Selected is null)
         {
             Markdown = SourceInfo = "";
+            HeaderTitle = null;
             CanEdit = CanDelete = CanUseSourceStatus = false;
             FileStatusText = null;
             return;
         }
 
         // A background refresh of the same plan must not discard a half-typed note.
-        if (_noteFor != Selected.Plan.Id) (Note, ShowChanges, AnswerText) = ("", false, "");
+        if (_noteFor != Selected.Plan.Id) (Note, ShowChanges, AnswerText, _outputFor) = ("", false, "", null);
         _noteFor = Selected.Plan.Id;
 
         Try(() =>
@@ -486,6 +501,7 @@ public sealed partial class MainViewModel : ObservableObject
             var detail = _plans.GetPlan(Selected.Plan.Id);
             var plan = detail.Plan;
             Markdown = detail.Markdown ?? $"*{Strings.FileUnreadable}*";
+            HeaderTitle = ShowsTitle(Markdown, plan.Title) ? null : plan.Title;
             foreach (var choice in StatusChoices) choice.IsCurrent = choice.Value == plan.Status;
             CanEdit = plan.Source == PlanSource.App;
             CanDelete = plan.CanDelete;
@@ -496,6 +512,7 @@ public sealed partial class MainViewModel : ObservableObject
             FileStatusText = CanUseSourceStatus ? Localizer.Format(Strings.FileStatusIs, Localizer.Status(plan.SourceStatus!)) : null;
             foreach (var e in detail.History) History.Add(HistoryFormatter.Event(e));
             foreach (var question in detail.Questions) Questions.Add(new(question));
+            if (Questions.Count == 0 && LogTab == QuestionsTab) LogTab = 0;
             if (detail.Questions.FirstOrDefault(q => q.AnsweredAt is null) is { } open)
                 (IsWaiting, WaitingText) = (true, Localizer.Format(Strings.WaitingBanner, open.Text));
             foreach (var note in _claims.ListNotes(plan.Id)) Notes.Add(HistoryFormatter.Note(note));
@@ -518,6 +535,10 @@ public sealed partial class MainViewModel : ObservableObject
         });
     }
 
+    // A text that opens with its own title needs no second one above it.
+    private static bool ShowsTitle(string markdown, string title) =>
+        markdown.Split('\n').Any(line => line.StartsWith("# ", StringComparison.Ordinal) && line[2..].Trim() == title);
+
     private string? OutdatedFor(string id)
     {
         if (_judged.GetValueOrDefault(id) is not { MayBeOutdated: true } staleness) return null;
@@ -535,6 +556,9 @@ public sealed partial class MainViewModel : ObservableObject
         VerifyCommandText = verify.Command;
         var last = verify.Last;
         VerifyOutputText = last?.OutputTail ?? "";
+        // The output of a failed run is what is needed next; a passed one is there on demand.
+        if (_outputFor != (last?.At ?? "")) ShowVerifyOutput = last is { Passed: false };
+        _outputFor = last?.At ?? "";
         if (last is null)
         {
             VerifyResultText = Strings.VerifyNotRun;
