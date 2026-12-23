@@ -123,10 +123,11 @@ PL-1    in_progress mobile-app               Offline cart
 
 | Location in a repository | Included |
 | --- | --- |
-| `plans/`, `.planning/`, `.local-planning/` | every `.md` file |
-| repository root, `docs/`, `local-docs/` | `.md` files with the word `plan`, `plans`, `plani` or `planı` in the name |
+| `plans/`, `.plans/`, `.planning/`, `.local-planning/`, at any depth, such as `.claude/plans/`, `.cursor/plans/` or `packages/web/plans/` | every `.md` file |
+| repository root, and `docs/`, `local-docs/` or `specs/` at any depth | `.md` files with the word `plan`, `plans`, `plani` or `planı` in the name |
+| anywhere else | `plan.md` and `*.plan.md` |
 
-`README.md`, `AGENTS.md`, files over 2 MiB and the folders `.git`, `node_modules`, `.venv`, `bin`, `obj`, `dist`, `build` are left out. Links are not followed. You can change this per repository with [include and exclude rules](docs/user-guide.md#choosing-what-is-tracked).
+`README.md`, `AGENTS.md`, files over 2 MiB and the folders `.git`, `node_modules`, `.venv`, `bin`, `obj`, `dist`, `build` are left out. Links are not followed. Below the top level, the folders `vendor`, `third_party`, `Pods`, `site-packages`, `target`, `coverage`, `testdata` and `fixtures` are left out too. You can change this per repository with [include and exclude rules](docs/user-guide.md#choosing-what-is-tracked).
 
 An optional front matter block sets the title and status:
 

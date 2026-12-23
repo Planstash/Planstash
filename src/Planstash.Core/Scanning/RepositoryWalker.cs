@@ -48,7 +48,7 @@ internal static class RepositoryWalker
                 }
 
                 var relative = Relative(repo, entry.FullName);
-                if (!PathPattern.IsTracked(relative, rules)) continue;
+                if (!PathPattern.IsTracked(relative, rules, Path.GetFileName(repo))) continue;
                 var file = (FileInfo)entry;
                 try
                 {

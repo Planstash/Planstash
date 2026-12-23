@@ -82,7 +82,7 @@ internal sealed class ScanResultWriter(CatalogDatabase database)
 
             // A move keeps its ID only when exactly one lost record and one new file share the content.
             var matches = gone.Where(p => repo.Reachable && p.ContentHash == file.Hash && p.Size > 0
-                && !IsUnder(repo.Unreadable, p.RelPath!) && PathPattern.IsTracked(p.RelPath!, repo.Rules)).ToList();
+                && !IsUnder(repo.Unreadable, p.RelPath!) && PathPattern.IsTracked(p.RelPath!, repo.Rules, repository.Name)).ToList();
             if (matches.Count == 1 && fresh.Count(f => f.Hash == file.Hash) == 1)
             {
                 matches[0].RelPath = file.Path;
@@ -119,7 +119,7 @@ internal sealed class ScanResultWriter(CatalogDatabase database)
 
         foreach (var plan in gone.Where(p => !rebound.Contains(p.Id)))
         {
-            var availability = !PathPattern.IsTracked(plan.RelPath!, repo.Rules) ? Availability.Excluded
+            var availability = !PathPattern.IsTracked(plan.RelPath!, repo.Rules, repository.Name) ? Availability.Excluded
                 : !repo.Reachable || rootError is not null || IsUnder(repo.Unreadable, plan.RelPath!) ? Availability.Unavailable
                 : Availability.Missing;
             if (availability == plan.Availability) continue;
